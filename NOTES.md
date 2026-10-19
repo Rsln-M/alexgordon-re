@@ -19,7 +19,7 @@
 | Game data folder (read-only) | `/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS/data` |
 
 Recon report: `recon/AlexGordon-recon.md`
-Framework reference: `sexy/` (public SexyAppFramework 1.34; check its `PopCap Framework License.txt` before reusing code)
+Framework reference: `sexy/` = **personal** SexyAppFramework repo (not upstream): `b2daf5a` "Init commit" 2009-08-10 = pre-1.34 state (used as the **1.33 baseline**), `b67671a` "1.34 branch merge into trunk" 2009-08-11 = **1.34 baseline**; working tree = 1.34 + personal patches. Always compare via `git -C sexy show <rev>:<path>`. Check `PopCap Framework License.txt` before reusing code.
 
 ## 1. Phase status
 
@@ -27,7 +27,7 @@ Framework reference: `sexy/` (public SexyAppFramework 1.34; check its `PopCap Fr
 |---|---|---|---|---|
 | 0 | Recon (compiler, packing, imports, strings) | DONE | 2026-10-16 | See recon report |
 | 1 | Class map from RTTI/vtables | DONE | 2026-10-16 | 207 classes, 243 vtables; table in §2 |
-| 2 | Framework diff against `sexy/` | NOT STARTED | | next; Phase 1 hints in §3 |
+| 2 | Framework diff against `sexy/` | DONE | 2026-10-19 | 49/49 Sexy classes checked: 47 match 1.33-generation framework, Image modified (+4 virtuals, fork), DDImage uses them; 10/10 1.34 discriminators show pre-1.34 behaviour → §3; evidence export `recon/phase2_evidence.md` |
 | 3 | main.pak extractor + file formats | NOT STARTED | | |
 | 4 | WinMain + app class | NOT STARTED | | |
 | 5 | Simple game classes (coins, checkpoints, jumpads) | NOT STARTED | | |
@@ -289,17 +289,140 @@ most-derived): `PakInterfaceBase`, `Sexy::GraphicsState`, `cBaseStone`,
 `cHeroControls`, `cTransfer`, `cUnit`, `sButton`, `std::_Iosb<int>`,
 `std::codecvt_base`, `std::ctype_base`.
 
-## 3. Framework diff (Phase 2)
+## 3. Framework diff (Phase 2) — DONE 2026-10-19
 
-Likely framework version: **unknown**
+**Verdict: framework = 1.33-generation build of this tree (pre-1.34 on every tested point),
+with one game-specific structural change: `Sexy::Image` has 4 extra virtuals.**
+Exact public label: 1.33 (or a private 1.33-based build). Baselines: `b2daf5a` pre-1.34
+("1.33") vs `b67671a` 1.34. Full evidence with IDs: `recon/phase2_evidence.md`.
+Short IDs below are REA evidence (`recon/` has the full 64-hex IDs).
 
-> Phase 2 hints from Phase 1: 1.34 `PakLib/PakInterface.h` is global-namespace and
-> matches the binary; binary `Sexy::Dialog` derives from `ButtonListener` (check
-> 1.34 `Dialog.h`); BASS + FMod + DSound backends all present.
+### 3.1 Version discriminators (all = pre-1.34)
 
-| Sexy class / function | In `sexy/`? | Result (match / modified / absent) | Differences | Evidence |
+Every item is a change listed in `Framework 1.34 Changes.txt` (added by the 1.34 merge).
+
+| # | 1.34 change | 1.33 (b2daf5a) form | Binary says | Evidence |
 |---|---|---|---|---|
-| | | | | |
+| D1 | "Password Support to PAK Files" | per-byte XOR 0xF7 | `XOR AL,0xf7` @0x58a6f2 in FRead 0x58a6b0 (2nd site @0x58a753) | ev_d31ca156, ev_4d9428b1 |
+| D2 | same (FGetS) | XOR 0xF7 | `XOR CL,0xf7` @0x58a801 in FGetS(char*) 0x58a7d0 (slot 9) | ev_71fac1e0 |
+| D3 | PakInterface ctor sets `mDecryptPassword="PopCapSexyFramework"` | absent | string search: 0 hits | ev_7d4a8682 |
+| D4 | "DDImage invalid surface (GetSurface() can return NULL and must be checked)" | unguarded Lock | LockSurface 0x4b83a0 locks with no NULL check | ev_346f04b9 |
+| D5 | "XMLParser '=' in attribute value" | `if (c == L'=')` | NextElement 0x4e9d80: `CMP BX,0x3d` @0x4ea4e9, no `!AttributeVal` test | ev_532aa6d9 |
+| D6 | D3DInterface PreDraw NULL guard | direct SetRenderTarget | PreDraw 0x4afe10: `[mD3DDevice]+0x20(...)` with no NULL tests; error flag 0x62f259 | ev_f0c93c45 |
+| D7 | BassMusicInterface PAK/memory loading (`BASS_StreamCreateFile(TRUE,aData,…)`, `mMusicLoadFlags`) | `(FALSE, theFileName.c_str(),…)`, flags 4 / 0x204 | LoadMusic 0x58e780 calls `[gBass+0x94](0,c_str,0,0,0)`; `[gBass+0x88](0,c_str,0,0,4)`; `[gBass+0x8c](0,c_str,0,0,0x204,0)`; mVersion2 @gBass+8 | ev_2cd68355, ev_789898eb |
+| D8 | Dialog buttons use `GetString("ID_YES"/"ID_OK")` | hard-coded DIALOG_*_STRINGS | "ID_YES": 0 hits, "ID_OK": 0 hits | ev_b48c65e4, ev_4901de31 |
+| D9 | ButtonWidget MouseUp: `MarkDirty()` moved before ButtonDepress | after | 1.33 order (prior session) | phase2_handoff.md |
+| D10 | (lower bound) Widget::ShowFinger NULL-checks mWidgetManager since ≥1.30 | check present | slot 38 = 0x521530: test [this+0x10], then SetCursor(1/0) via 0x518a40 | ev_b4bbfbd4 |
+
+Not a discriminator: D3DENUM flag. D3D8 enumeration 0x4e4c40 calls
+`GetAdapterIdentifier(0, 2, ...)`; `D3DENUM_NO_WHQL_LEVEL = 2` at D3D8Helper.cpp:194/244 in
+**both** baselines → matches, no version signal (prior session, ev_9ecc828b).
+Also: BASS `StreamCreate*` strings ARE present (an earlier handoff note said they weren't — wrong).
+
+### 3.2 The one structural delta: Sexy::Image +4 virtuals
+
+Binary vtable 0x60592c = **21 slots** vs 17 in Image.h (1.33, 1.34, HEAD). Extras = slots 17..20
+(after StretchBltMirror); base stubs no-op (`ret 0x38/0x30/0x24/0x2c` = 14/12/9/11 args at
+0x4d5300/0x4d5310/0x4d52e0/0x4d5320); **DDImage** is the only class with real bodies
+(0x4d2130/0x4d21a0/0x4d2220/0x4d2270): set `theImage->mDrawn`, require `Check3D()` (0x4b8380),
+3D-only, call D3DInterface helpers (FUN_004b3c60, FUN_004b3ce0 → FUN_004b4110, FUN_004b42c0 →
+FUN_004b4330, FUN_004b4dd0 → FUN_004b4e50) which run after `PreDraw()`; slots 17/18 first call
+`this->vtable[30]` (0x4bdb50). **Names unknown** (no symbols; not in any `sexy/` header).
+Evidence: ev_ea174085, ev_ebdcc17f, ev_d53a9b9d, ev_a0cb3c65.
+
+### 3.3 Per-class results (49 Sexy classes)
+
+"slots" = primary vtable slots; "+N" = secondary vtables. "(prior)" = verified in the previous
+Phase-2 session (`phase2_handoff.md`); other checks re-run 2026-10-19.
+
+| Class | File in `sexy/` | vtable [slots] | Result | Checked / differences | Evidence |
+|---|---|---|---|---|---|
+| PakInterface | PakLib/PakInterface.h | 0x609b74 [14] | match | FRead XOR 0xF7 @0x58a6f2; FGetS(char) 0x58a7d0 (slot 9), wchar stub 0x589a40 (slot 8); slot map = header order + reverse-overload rule | ev_d31ca156, ev_71fac1e0 |
+| PakInterfaceBase | PakLib/PakInterface.h | none (TD+CHD+BCA) | match | all-pure interface; vftable never emitted (control case, §3.5) | ev_09e47340, ev_219ebd5b |
+| Sexy::ActiveFontLayer | ImageFont.h | 0x605af8 [1] | match | dtor 0x4d9090 | prior |
+| Sexy::BASS_INSTANCE | BassLoader.h | 0x60a7c0 [1] | match | dtor 0x58e300; gBass global 0x62f534, fn ptrs @+0x88/+0x8c/+0x94, mVersion2 @+8 | prior, ev_2cd68355 |
+| Sexy::BassMusicInterface | BassMusicInterface.h | 0x60a824 [20] | match | LoadMusic 0x58e780 = 1.33 form (D7) | ev_2cd68355 |
+| Sexy::Buffer | Buffer.h | 0x608224 [1] | match | dtor 0x4f49a0 | prior |
+| Sexy::ButtonListener | ButtonListener.h | 0x609264 [7] | match | 7 slots = header's 7; slot0 0x480c50 = `ButtonPress(int,int)` forwarder to `[vptr+4](id)`; slot1 0x521650 = ICF'd empty 1-arg stub | ev_d4e2eefd |
+| Sexy::ButtonWidget | ButtonWidget.h | 0x6097c4 [73] | match | MouseUp MarkDirty order = 1.33 (D9) | phase2_handoff.md |
+| Sexy::D3DInterface | D3DInterface.h | 0x605a24 [1] | match | dtor 0x4af870 (→0x4af8b0); PreDraw 0x4afe10 = 1.33 (D6) | ev_f0c93c45 |
+| Sexy::D3DTestImage | D3DTester.h | 0x605a78 [1] | match | dtor 0x4b5920 | prior |
+| Sexy::D3DTester | D3DTester.h | 0x605a2c [1] | match | dtor 0x4b6090 | prior |
+| Sexy::D3DTester::TestException | D3DTester.h | 0x605a80 [2] | match | dtor 0x4ac6a0 (frees string @+0x10, ICF-shared with ResourceManagerException); `what()` 0x5c2e3e | ev_d4e2eefd |
+| Sexy::DDImage | DDImage.h | 0x60584c [54] | **modified** (via new base virtuals) | inherits 4 extra Image virtuals and overrides all four; LockSurface 0x4b83a0 (D4); slot30 0x4bdb50; mDDInterface +0x6c, mSurface +0x70 | ev_a0cb3c65, ev_346f04b9, ev_ebdcc17f |
+| Sexy::DDInterface | DDInterface.h | 0x605a34 [1] | match | dtor 0x4ac8e0 | worklist |
+| Sexy::DSoundInstance | DSoundInstance.h | 0x60a738 [12] | match | dtor 0x58d9e0 (→0x58da10); DSound backend 0x58dce0 | prior, ev_d4e2eefd |
+| Sexy::DSoundManager | DSoundManager.h | 0x60a76c [18] | match | DSoundManager1 0x58bce0 | prior |
+| Sexy::DataElement | DescParser.h | 0x605ac0 [2] | match | dtor 0x4d5340; `Duplicate()` pure | prior, ev_d4e2eefd |
+| Sexy::DescParser | DescParser.h | 0x6082dc [4] | match | [0]0x4fb400 [1]0x4fb420 [2] purecall 0x5c564e (=`HandleCommand=0` as declared) [3] dtor 0x4fb340 — header order preserved | ev_d4e2eefd |
+| Sexy::Dialog | Dialog.h | 0x60966c [76] +ButtonListener[7] | match | dtor 0x522af0 (→0x522b20); no ID_YES/ID_OK (D8) | ev_d4e2eefd, ev_b48c65e4 |
+| Sexy::DialogButton | Dialog.h | 0x6098ec [73] | match | dtor 0x521c30 (→0x521c60) | ev_d4e2eefd |
+| Sexy::DialogListener | DialogListener.h | 0x609284 [2] | match | both slots = ICF'd empty stub 0x5215c0 (header: two inline-empty methods) | ev_8eb2eb55, ev_d4e2eefd |
+| Sexy::FMOD_INSTANCE | FModLoader.h | 0x60a7b8 [1] | match | dtor 0x58fae0 | prior |
+| Sexy::FModMusicInterface | FModMusicInterface.h | 0x60a87c [22] | match | LoadSample overloads [20]/[21] = 0x5902b0 (4-arg) / 0x590190 (3-arg); file identical in 1.33 and 1.34 | ev_9ecc828b, prior |
+| Sexy::Font | Font.h | 0x605a8c [12] | match | dtor 0x4d22e0 (→0x4d2330); Duplicate [7] 0x4d23a0 | prior, ev_d4e2eefd |
+| Sexy::FontData | ImageFont.h | 0x605ae4 [4] | match | [0] override 0x4d5f80; [1] inherited 0x4fb420; [2] override 0x4d63d0 | ev_d4e2eefd |
+| Sexy::Graphics | Graphics.h | 0x605a3c [1] | match | dtor 0x4d2550; base GraphicsState (Graphics.h:56) | worklist |
+| Sexy::GraphicsState | Graphics.h | none (TD+CHD+BCA) | match | non-polymorphic control case (§3.5) | ev_219ebd5b, ev_f0c6ccfc |
+| Sexy::HTTPTransfer | HTTPTransfer.h | 0x60821c [1] | match | dtor 0x4f0380 | prior |
+| **Sexy::Image** | Image.h | 0x60592c [21] | **modified** | +4 virtuals slots 17..20 (§3.2); 21 vs 17 | ev_ea174085, ev_ebdcc17f |
+| Sexy::ImageFont | ImageFont.h | 0x605b04 [23] | match | spot checks 0x4d9090 / 0x4e40f0 / 0x4d9ac0 | prior |
+| Sexy::ListDataElement | DescParser.h | 0x605ad8 [2] | match | clone 0x4d58e0 | prior |
+| Sexy::MemoryImage | MemoryImage.h | 0x605984 [39] | match | dtor 0x4da810 (→0x4dab10); slot30 fallback 0x4dca70; leaves the 4 extras as base stubs | ev_d4e2eefd, prior |
+| Sexy::MusicInterface | MusicInterface.h | 0x60a7cc [20] | match | dtor 0x591020 (→0x591050); slot19 `Update` per SexyAppBase reconciliation | ev_d4e2eefd, prior |
+| Sexy::NativeDisplay | NativeDisplay.h | 0x605840 [1] | match | dtor 0x4d4b20 | ev_d4e2eefd |
+| Sexy::ResourceManager | ResourceManager.h | 0x60822c [19] | match | LoadNextResource 0x4f9510; res subclass slots | prior |
+| Sexy::ResourceManager::BaseRes | ResourceManager.h | 0x6082a0 [2] | match | dtor 0x4f5290 (→0x4f5070; ICF-shared with SoundRes) | ev_d4e2eefd |
+| Sexy::ResourceManager::FontRes | ResourceManager.h | 0x6082c4 [2] | match | dtor 0x4f52c0 (→0x4f5410) | ev_d4e2eefd |
+| Sexy::ResourceManager::ImageRes | ResourceManager.h | 0x6082ac [2] | match | dtor 0x4f51d0 (→0x4f52f0) | ev_d4e2eefd |
+| Sexy::ResourceManager::SoundRes | ResourceManager.h | 0x6082b8 [2] | match | dtor 0x4f5290 (ICF with BaseRes) | ev_d4e2eefd |
+| Sexy::ResourceManagerException | ResourceManager.h | 0x6082d0 [2] | match | dtor 0x4ac6a0 (ICF with TestException) | ev_d4e2eefd |
+| Sexy::SexyAppBase | SexyAppBase.h | 0x609294 [97] +DialogListener[2] | match | 92-virtual reconciliation incl. CreateMusicInterface backend choice | prior |
+| Sexy::SingleDataElement | DescParser.h | 0x605acc [2] | match | clone 0x4d54a0 | prior |
+| Sexy::SoundInstance | SoundManager.h | 0x60a6b8 [12] | match (abstract) | [1] = purecall 0x5c564e; dtor 0x58b680 stores SoundInstance vftable | ev_d4e2eefd |
+| Sexy::SoundManager | SoundManager.h | 0x60a6ec [18] | match (abstract) | [1] = purecall 0x5c564e; dtor 0x58b640 stores SoundManager vftable | ev_d4e2eefd |
+| Sexy::SysFont | SysFont.h | 0x605a44 [12] | match | Duplicate 0x4e4910; SysFont10 0x4e40f0 | prior |
+| Sexy::Widget | Widget.h | 0x60944c [70] | match | ShowFinger 0x521530 (mWidgetManager NULL check, ≥1.30, D10); mouse block slots 53..69; SetDisabled 0x521440; GetColor 0x5212e0/0x521270 | ev_b4bbfbd4 |
+| Sexy::WidgetContainer | WidgetContainer.h | 0x6095ec [30] | match | MarkDirty chain | prior |
+| Sexy::WidgetManager | WidgetManager.h | 0x60956c [30] | match | overrides slots 0/6/8 | prior |
+| Sexy::XMLParser | XMLParser.h | 0x608214 [1] | match | dtor 0x4e9530 (→0x4e9560 stores `Sexy::XMLParser::vftable`); NextElement 0x4e9d80 = 1.33 '=' form (D5) | ev_42240892, ev_532aa6d9 |
+
+Summary: 47 match, 2 modified (Image +4 virtuals; DDImage overrides all four). Game classes are out of
+scope for Phase 2 and are not in this table. (Reported as "49/49 checked".)
+
+### 3.4 Framework classes present in `sexy/` but absent from the binary
+
+84 of the 126 framework-derived names in `tools/class_table_final.json` have no RTTI/vtable in the
+binary. Most are non-polymorphic utility types (Color, Insets, SexyVector2/3, SexyMatrix3,
+SexyTransform2D, MTRand, CritSect, PFILE, ...) or header/include artifacts (DISPPARAMS, EXCEPINFO,
+IOleObject etc. from Flash Widget headers). Notably **polymorphic** classes that are entirely absent:
+widget-toolbox/format classes `EditWidget`, `HyperlinkWidget`, `ScrollbarWidget`/`ScrollbuttonWidget`,
+`Slider`, `TextWidget`, `ListWidget`, `CursorWidget`, `FlashWidget`, `Checkbox` (all derive from
+Widget/ButtonWidget in the tree) and `PropertiesParser` — i.e. this game does not compile/include
+that toolbox (or never instantiates it). Caveat: unused classes emit no RTTI, so "absent" =
+"not compiled in or completely unused". `XMLElement` is non-polymorphic in the source
+(only `XMLParser` has a virtual dtor), consistent with its absence from RTTI.
+
+### 3.5 No-vtable-with-RTTI classes (the "novtable" question) — resolved as inference
+
+`cUnit` (struct: `.?AUcUnit@@`), `cTransfer`, `cBaseStone`, `cHeroControls`, `sButton` have TD+CHD+BCA
+but no vftable. Two control cases produce the **identical footprint** in this binary:
+`Sexy::GraphicsState` (source: non-polymorphic, fields only) and `PakInterfaceBase` (source: all-pure
+interface; vftable simply never referenced). Therefore "no vftable" does **not** imply
+`__declspec(novtable)`; the novtable hypothesis is unnecessary and unprovable here. For
+`cHeroControls`: it is the 2nd base of `cHero` at +552 with no secondary vtable in `cHero` → it has
+no virtuals of its own. For the others: most likely non-polymorphic structs (matching `.?AU`),
+virtual-ness otherwise indeterminate — **inference**. Supporting scan: no purecall (0x5c564e) slots
+in the primary vtables of cInstance/cDynamic/cBoundInstance/cActionUnit/cBox/cKinematic/cProto/
+cLaunchStone/sObjButton/sObjCheckbox/cHero/cRollingStone (ev_9a04c888, ev_e70903de, ev_49ee453c,
+ev_41c78a69 — all 12 IDs in `recon/phase2_evidence.md`); none of those is abstract.
+
+### 3.6 Coverage & limits
+
+Covered: all 49 Sexy classes vs b2daf5a layout (slot counts, direct bases), 10 discriminators, ~20
+method bodies, the Image delta, RTTI-footprint analysis. Not covered: a full file-by-file diff of
+the whole framework tree vs b2daf5a; float/ILP-level body equivalence; adjustor thunks (Phase 8);
+exact names of the 4 Image extras (no symbols → unknown).
 
 ## 4. File formats (Phase 3)
 
@@ -340,25 +463,47 @@ Format: `[F-nnn] claim (address / evidence ID) [confidence]`
 - [F-011] Method counts: largest vtables are Sexy::GameApp and Sexy::SexyAppBase (97 slots), dialog family 78 slots; no empty vtables (V,R) [high]
 - [F-012] cHero spot check: fresh Ghidra reads of COL/CHD/vtable match the offline walk byte-for-byte; 42 primary slots (ev_70442f03, ev_ee58ed2b, ev_8bddcb0b) [high]
 - [F-013] Vtable layout verified across the 0x605a1c–0x605b00 cluster: every vtable's -4 slot is its COL pointer and each vtable's slots end exactly at the next vtable's meta slot (ev_d9c7fe07fc9cc90a28676623db9411a9711d0907839a563c637ccc6a7175c3a9, V, R) [high]
+- [F-014] Framework version = **1.33-generation build, pre-1.34 on all 10 tested 1.34 changelog items** (PAK password/XOR, DDImage LockSurface guard, XMLParser '=', PreDraw NULL guard, BassMusicInterface PAK loading, Dialog ID_YES/ID_OK, ButtonWidget MouseUp, plus ≥1.30 lower bound via ShowFinger). Table in §3.1 [high]
+- [F-015] Lower bound: framework ≥ 1.30 — `Widget::ShowFinger` (slot 38 = 0x521530) NULL-checks `mWidgetManager` (+0x10) before `SetCursor` (0x518a40); that check was added in 1.30 (ev_b4bbfbd4) [medium-high]
+- [F-016] `Sexy::Image` vtable 0x60592c has **21 slots** vs 17 virtuals in Image.h (1.33, 1.34, HEAD): 4 extra virtuals at slots 17..20 — a game-specific extension, not in any `sexy/` revision (ev_ea174085, ev_a0cb3c65) [high]
+- [F-017] The 4 extra Image virtuals take 14/12/9/11 dwords, have no-op `ret 0` stubs in Image/MemoryImage and real 3D-only bodies only in **DDImage** (0x4d2130/0x4d21a0/0x4d2220/0x4d2270; set `theImage->mDrawn`, require `Check3D()` 0x4b8380, call D3DInterface helpers after `PreDraw()`; slots 17/18 first call `this->vtable[30]` = 0x4bdb50). **Names unknown** (ev_ebdcc17f, ev_d53a9b9d) [high for behaviour, names unknown]
+- [F-018] RTTI footprint "TD+CHD+BCA, no vftable" is produced both by a source-verified **non-polymorphic** class (Sexy::GraphicsState) and by an all-pure interface whose vftable is never emitted (PakInterfaceBase) → this footprint does **not** indicate `__declspec(novtable)` (controls in §3.5; ev_219ebd5b, ev_09e47340, ev_6bf46b10) [high]
+- [F-019] `cHeroControls` is non-polymorphic: it is `cHero`'s 2nd base at +552 and `cHero`'s vtable set (0x5fce14 +…) contains no secondary vtable group for it; also TD `.?AUcHeroControls@@`, CHD numBases=1 (ev_135b20b0, ev_7df87621) [inference, high]
+- [F-020] `cUnit`/`cTransfer`/`cBaseStone`/`sButton` TDs are struct-name `.?AU…@@`; CHD numBases = 5 / 1 / 9 / 2; virtual-ness otherwise indeterminate — best explained as non-polymorphic structs (ev_b65a5e13, ev_8f472443, ev_102a1692, ev_db35e111 + CHDs) [inference, medium]
+- [F-021] BASS stream support **is** compiled in: strings `BASS_StreamCreateFile`/`BASS_MusicLoad`/`BASS_StreamFree`/`BASS_Sample*` present; `BassMusicInterface::LoadMusic` (0x58e780) uses the 1.33 call forms `StreamCreateFile(FALSE, filename, 0,0,0)` and `MusicLoad(…FALSE, filename, 0,0,4)` / `MusicLoad2(…, 0x204)`, `mVersion2` @gBass+8; FMod + DSound backends also compiled in — default backend still open (ev_2cd68355, ev_789898eb) [high]
+- [F-022] Anchor globals/members for later phases: `gSexyAppBase` = 0x62f2f0 (`mPhysMinimized` +0x4d0), `gD3DInterfacePreDrawError` = 0x62f259, `D3DInterface::PreDraw` = 0x4afe10, D3DInterface `mDDSDrawSurface` +0x14 / `mD3DDevice` +0x20 / `mSceneBegun` +0x3c, `gBass` = 0x62f534 (BASS_MusicLoad +0x88, BASS_MusicLoad2 +0x8c, BASS_StreamCreateFile +0x94), `Check3D(DDImage*)` = 0x4b8380, DDImage `mDDInterface` +0x6c / `mSurface` +0x70 (ev_f0c93c45, ev_2cd68355) [high]
+- [F-023] PakInterface slot map correction: slot 7 = `UnGetC` 0x58a790, slot 8 = `FGetS(wchar)` stub 0x589a40, slot 9 = `FGetS(char*)` 0x58a7d0; the `phase2_handoff.md` label "FGetS 0x58a790" is wrong (ev_71fac1e0) [high]
+- [F-024] `DialogListener` vtable 0x609284 = `[0x5215c0, 0x5215c0]` — both slots point to the same empty `ret` stub (header's two inline-empty methods, ICF-merged); `ButtonListener` vtable 0x609264 = 7 slots incl. the `ButtonPress` overload forwarder 0x480c50 → `[vptr+4]` (ev_8eb2eb55, ev_d4e2eefd) [high]
+- [F-025] `sexy/` is a **personal** framework repo: `b2daf5a` "Init commit" 2009-08-10 (1.33 state) → `adb4385` "personal version with bug fixes" → `b67671a` "1.34 branch merge into trunk" 2009-08-11 (adds `Framework 1.34 Changes.txt` and `docs/SexyAppBase_1_33_Code_Reference.chm`); working tree = 1.34 + personal patches [high]
 
 ## 6. Inferences (not yet verified)
 
 - Win32 imports suggest HTTP crash reporting and an update check, no multiplayer hosting (recon report sec. 3).
 - The non-vtable pointer tables at 0x5ed3d4/0x5ed490 etc. are CRT-internal dispatch/thunk tables (targets sit in the static-CRT tail of .text; base facts in F-010). [medium]
 - The sXxx toolkit classes predate or parallel the 1.34 Widget hierarchy (categorised Game; see F-008 footnote in §2). [medium]
+- The 4 extra `Sexy::Image` virtuals (F-016/F-017) are fork additions implementing extra D3D-only blit primitives for this title; base stubs return 0 so all 2D paths ignore them. [medium]
+- "1.33" as the label for `b2daf5a`: supported by the 1.34 changelog and by the 1.33 code-reference doc added in the merge commit; the repo has no 1.30–1.32 history, so the hard bound is "pre-1.34" and 1.33 is the best-supported label. [medium-high]
+- `cUnit`/`cTransfer`/`cBaseStone`/`sButton` are plain non-polymorphic structs (from `.?AU` TDs + no secondary vtables anywhere). [medium]
 
 ## 7. Open questions / unknowns
 
-1. Which SexyAppFramework version (or fork) does the game use? (Phase 1 data points:
-   PakInterface global-scope matches 1.34; Widget/Dialog exist with extra bases;
-   sXxx toolkit not in 1.34 — an older generation?)
-2. Where is `main.pak` and what is its exact format?
-3. Why do both BASS and FMOD backends exist? Which is used by default?
-4. Is `data.txt` produced by the game, by a tool, or by the user?
-5. Exact original game title and publisher (not present in strings).
-6. What are the CRT-side tables at 0x5ed3d4 / 0x5ed490 exactly? (low priority; not classes)
-7. Multi-vtable layout details for the dialog classes (adjustor thunks for
+1. ~~Which SexyAppFramework version (or fork)?~~ **Answered 2026-10-19**: 1.33-generation build,
+   pre-1.34 on all 10 tested 1.34 changelog items (§3.1); one game-specific delta (Image +4 virtuals,
+   §3.2). Residual: 1.31/1.32 cannot be formally excluded (repo has no 1.3x history) — every tested
+   point matches b2daf5a; sXxx toolkit is game code compiled inside `namespace Sexy`.
+2. Names/roles of the 4 extra `Sexy::Image` virtuals (F-016/F-017): no symbols; only DDImage
+   implements them (D3D-only). Which game feature calls them? (probably the 3D sprite/rideable path)
+3. Where is `main.pak` and what is its exact format?
+4. Why do both BASS and FMOD (+DSound) backends exist? Which is used by default? (all are compiled
+   in; default selection happens in `SexyAppBase::CreateMusicInterface`)
+5. Is `data.txt` produced by the game, by a tool, or by the user?
+6. Exact original game title and publisher (not present in strings).
+7. What are the CRT-side tables at 0x5ed3d4 / 0x5ed490 exactly? (low priority; not classes)
+8. Multi-vtable layout details for the dialog classes (adjustor thunks for
    ButtonListener@136 / sListener@336) — confirm in Phase 8.
+9. Coverage limit from Phase 2: are there further framework-file deltas vs `b2daf5a` outside the
+   ~15 files that were actually diffed? (check opportunistically in later phases, per function
+   when reconstructing)
 
 ## 8. Reconstruction conventions
 
@@ -378,6 +523,12 @@ Format: `[F-nnn] claim (address / evidence ID) [confidence]`
 | 2026-10-16 | cHero COL/CHD/vtable | Byte compare: fresh REA reads vs offline walk | MATCH | 42 slots; ev_70442f03, ev_ee58ed2b, ev_8bddcb0b |
 | 2026-10-16 | Vtable region 0x605a1c–0x605b00 | Byte compare: meta/COL/slot adjacency (SysFont 12 slots etc.) | MATCH | ev_d9c7fe07…; confirms method counts stop correctly |
 | 2026-10-16 | All 207 classes | Parse consistency: every COL→TD resolves to a labeled class; 0 unresolved | PASS | L/R evidence; tools/build_class_table.py |
+| 2026-10-19 | Image vtable / FRead / DDImage slot 51 | Byte compare vs 1.33 header: 21 slots, XOR 0xF7, no LockSurface guard | MATCH (pre-1.34) | ev_ea174085, ev_d31ca156, ev_346f04b9, ev_a0cb3c65 |
+| 2026-10-19 | 8 independent 1.34 changelog items (D1–D8) | Behavior/byte compare against 1.33 vs 1.34 source forms | ALL pre-1.34 | §3.1; recon/phase2_evidence.md |
+| 2026-10-19 | XMLParser::NextElement 0x4e9d80 | Instruction-level: `CMP BX,0x3d` without `!AttributeVal` test | 1.33 form | ev_532aa6d9 |
+| 2026-10-19 | D3DInterface::PreDraw 0x4afe10 | Decompile: SetRenderTarget `[mD3DDevice]+0x20` w/o NULL checks | 1.33 form | ev_f0c93c45 |
+| 2026-10-19 | 16 slot-0 dtor/entry probes | Decompile shape check (deleting dtors, purecall slots, ICF stubs) | consistent | ev_d4e2eefd, ev_8eb2eb55 |
+| 2026-10-19 | 5 no-vtable classes + 2 controls | RTTI TD/CHD/BCA reads + purecall scan of 12 game vtables | footprint explained; no novtable | §3.5; ev_219ebd5b, ev_6bf46b10 |
 
 ## 10. Session log
 
@@ -388,3 +539,5 @@ Format: `[F-nnn] claim (address / evidence ID) [confidence]`
 | 2026-10-16 | Phase 1: RTTI/vtable class map. 207 classes (Game 127 / Sexy 49 / Lib 31), 243 vtable instances, 6,058 slots; per-class table in §2; tools/build_class_table.py, classify_classes.py, finalize_table.py; evidence bundle recon/phase1_evidence.json | Phase 2: framework diff vs `sexy/` (pin the framework version first) |
 | 2026-10-16 | Phase 1 verification: cHero byte-compare, vtable adjacency check, parse consistency (see §9) | Phase 2 |
 | 2026-10-16 | Session start: NOTES.md read, status reported, no analysis done; awaiting go-ahead for Phase 2 | Phase 2: framework diff vs `sexy/` (pin the framework version first) |
+| 2026-10-19 | Phase 2 (framework diff): re-verified Image/FRead/DDImage slots; characterized the 4 extra Image virtuals (names unknown); ran discriminators ShowFinger/FGetS/FMod-LoadSample/XMLParser='='; resolved D3DENUM + novtable questions; **version verdict = 1.33-generation, pre-1.34 on all 10 tested points**; §3 rewritten, §5–§7 updated, export `recon/phase2_evidence.md` | Await user go-ahead for Phase 3 (main.pak extractor) |
+| 2026-10-19 | Correction: `phase2_handoff.md` had two wrong labels (FGetS 0x58a790 is UnGetC; BASS StreamCreate* strings ARE present) — see F-023, F-021 | Phase 3 |
