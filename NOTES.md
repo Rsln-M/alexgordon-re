@@ -27,8 +27,8 @@ Framework reference: `sexy/` = **personal** SexyAppFramework repo (not upstream)
 |---|---|---|---|---|
 | 0 | Recon (compiler, packing, imports, strings) | DONE | 2026-10-16 | See recon report |
 | 1 | Class map from RTTI/vtables | DONE | 2026-10-16 | 207 classes, 243 vtables; table in §2 |
-| 2 | Framework diff against `sexy/` | DONE | 2026-10-19 | 49/49 Sexy classes checked: 47 match 1.33-generation framework, Image modified (+4 virtuals, fork), DDImage uses them; 10/10 1.34 discriminators show pre-1.34 behaviour → §3; evidence export `recon/phase2_evidence.md` |
-| 3 | main.pak extractor + file formats | NOT STARTED | | |
+| 2 | Framework diff against `sexy/` | DONE | 2026-10-19 | 49/49 Sexy classes checked: 47 match 1.33-generation framework, Image modified (+4 virtuals, fork), DDImage uses them; 8 1.34 discriminators verified in the binary (D1-D8), D9 unverified (no evidence ID), D10 a lower bound only → §3; evidence export `recon/phase2_evidence.md` |
+| 3 | Loose-file inventory + game formats (no .pak exists) | DONE | 2026-10-19 | 2,364 files/95.6 MiB inventoried; PAK path compiled but unused (falls back to `fopen`); formats documented: `.ini`, font `.txt`, `data.xml`, `Resources.dtm` (+`Resources.xml` source; full recursive module tree + type→class factory), `.map`, `.wrf`, `profile.dat`, `highscore.dat`, `record.dat`, `.dmo`, `vhw*.dat`, `data.txt` → §4, `recon/phase3_formats.md`, `recon/phase3_handoff.md` |
 | 4 | WinMain + app class | NOT STARTED | | |
 | 5 | Simple game classes (coins, checkpoints, jumpads) | NOT STARTED | | |
 | 6 | Hazards and enemies | NOT STARTED | | |
@@ -297,9 +297,12 @@ Exact public label: 1.33 (or a private 1.33-based build). Baselines: `b2daf5a` p
 ("1.33") vs `b67671a` 1.34. Full evidence with IDs: `recon/phase2_evidence.md`.
 Short IDs below are REA evidence (`recon/` has the full 64-hex IDs).
 
-### 3.1 Version discriminators (all = pre-1.34)
+### 3.1 Version discriminators (8 verified in the binary: D1-D8; D9 unverified, D10 lower bound only)
 
 Every item is a change listed in `Framework 1.34 Changes.txt` (added by the 1.34 merge).
+Verification status: **D1-D8 are verified in the binary with evidence IDs below. D9 is
+unverified (no evidence ID; it rests on the prior handoff note only). D10 is a lower bound
+(≥1.30), not a 1.34 discriminator.**
 
 | # | 1.34 change | 1.33 (b2daf5a) form | Binary says | Evidence |
 |---|---|---|---|---|
@@ -426,25 +429,49 @@ exact names of the 4 Image extras (no symbols → unknown).
 
 ## 4. File formats (Phase 3)
 
-### main.pak
-- Location: **unknown**
-- Header / magic: **unknown**
-- Obfuscation (e.g. XOR): **unknown** (verify in `PakInterface`, don't assume)
-- Extractor: `tools/extract_pak.py` (not yet written)
-- Evidence:
+Full detail: `recon/phase3_formats.md`; validators: `tools/parse_map.py`, `tools/parse_wrf.py`,
+`tools/parse_dtm.py`; inventory: `recon/data_inventory.md`.
 
-### Other formats
+### 4.0 No `.pak` — loose-file path is the real one
+
+- `SexyAppBase::Init` 0x517d10 calls `gPakInterface->AddPakFile("main.pak")` once (call site
+  0x518040; string `main.pak` @0x6091d8). No `main.pak` exists in the distribution, and no other
+  `AddPakFile` call site exists → the pak is empty.
+- `PakInterface::FOpen` 0x58a410: for read modes it builds a normalized lookup key with
+  `FixFileName` 0x58a300 (`/`→`\`, uppercase, strip `X:`+CWD, resolve `..`), looks the key up in the
+  pak map; **if absent it calls `_fopen` with the original path string**. Non-read modes call
+  `fopen` directly.
+- Path convention: relative DOS paths, mostly backslash (`DATA\MAPS\map%d-%d.map` @0x603fc0,
+  `DATA\STORY\story%d-%d.ini` @0x5ff9d8, `data\objects\hero\cat.ini` @0x5fcd34); one mixed path
+  `data/data.xml` @0x5fffe4. Resolved against the process CWD (= exe folder on a normal launch).
+  Windows `fopen` is case-insensitive, so `DATA\` vs `data\` is not a problem.
+- Alpha-mask convention: `ImageLib::GetImage` 0x5892b0 (matches `sexy133/.../ImageLib.cpp:1554`
+  except for the suffix fallback, see F-040) loads `<dir>_<name><ext>` (literal `"_"` @0x609b5c)
+  when `lookForAlphaImage` is set, and applies its low byte as the alpha channel. Data: 915
+  `_`-files, 907 with a sibling base (762 `.tga` mask over `.jpg` base, 78 `.gif`/`.gif`,
+  47 `.gif`/`.jpg`, 19 `.tga`/`.tga`, 1 `.jpg`/`.jpg`); 8 without a sibling base. Suffix form
+  `<name>_` occurs 0 times and is not implemented in this build.
+
+### 4.1 Formats
 
 | File | Parser function addr | Structure | Status | Evidence |
 |---|---|---|---|---|
-| `.map` (`DATA\MAPS\map%d-%d.map`) | | | unknown | |
-| `.ini` (hero, rideables, story, char, epilog) | | | unknown | |
-| `data/data.xml` | | | unknown | |
-| `profile.dat` | | | unknown | |
-| `highscore.dat` | | | unknown | |
-| `record.dat` / `.dmo` demo files | | | unknown | |
-| `vhw.dat` / `vhwb.dat` | | | unknown | |
-| `data.txt` | | | unknown | |
+| `.map` (`DATA\MAPS\map%d-%d.map`) | 0x40ab30 loader, 0x40b1d0 section parser, whole-file read 0x401850 | `"MAP_V3.0"` + ver byte 4 + 64-B hdr + name[128] + W/H u32 + N1 proto records (`u16 typeId`) + `N2a+N2b` object records (`u16 protoIndex`, interleaved; N2a=non-200, N2b=type-200) + N3 layer record **pairs** (u32 size framing; sizes 212–279 / 44–215 / 60–26,588) | verified on all 51 files (exact EOF) | `ev_14f26417…`, `ev_a4438e26…`, `ev_bc4498f4…` |
+| `.wrf` (sibling of each `.map`) | create/load 0x404130, writer 0x404200, reader 0x4045e0, name builder 0x4040f0 | u8 version (all 3) + i32 count + count × 21 B `{float x1,y1,x2,y2,c; u8 flag}`; generated if missing | verified on all 51 (size==5+21n, 8,534 recs) | `ev_49e72dad…`, `ev_85c77126…`, `ev_3880c397…` |
+| `.ini` (82 files) | whole-file 0x48a3b0, get 0x48ffd0, section 0x48fe80, key 0x48ff20, int 0x4901a0 | `[section]` + `key=value`; values trimmed at CR/LF, no quotes; `;` comment lines only in hippo.ini; layout/animation/dialogue data | verified (all 82 parse, usages cited) | `ev_ca382ec4…`, `ev_190017c2…` |
+| font `.txt` (8) | framework `FontData::HandleCommand` 0x4d5f80, `DescParser` vtable 0x6082dc | `Define CharList/WidthList/RectList/OffsetList/Kerning*`; ISO-8859-1/CP1251, CRLF | identified (framework) | Phase 2 (0x4d5f80) |
+| `data/data.xml` | `GameApp::Init` 0x47f7d0 → 0x516bf0 → `ParseResourcesFile` 0x4f8710 | `<ResourceManifest>`: 2 `<Resources>` groups (`Loading`: 8 Fonts; `Game`: 135 Sounds), 2 `<SetDefaults>`; **no Image entries** | verified | `ev_3ffc2837…`, `ev_714453e8…` |
+| `Resources.dtm` | 0x48a5d0 (blocks 0x48d670/0x48a790/0x48d210, entries 0x48d3e0, lookup 0x48d6d0, child build 0x48d5a0, class factory 0x4945f0) | 36-B header `"DATA",0,0x24` + 3 (offset,size) block pairs; A=29×32 B index `{name[24],off,size}` over a 58,459-B **recursive module tree** (293 nodes: MAIN 1, MENU 11, DLG 17, SPRITE 129, TEXT 66, BTN 67, UNKN 2; node = name[24],type,subTypeId,nProps,nChildren,props,children); type→class via factory (see F-032); B=170 objects × 5 key/value props (image defs); C=290 objects × 2 props (CP1251 UI strings) | verified byte-exact (28/29 entries + root own record) | `ev_e366c625…`, `ev_00bd9871…` |
+| `Resources.xml` | none (no binary reference) | editor source XML: MAIN/MENU/SPRITE/TEXT/BTN/DLG/IMAGE/STRING modules | identified (tool source, not loaded) | string search |
+| `profile.dat` (root) | read 0x494e10, write 0x495240, entry ctor 0x495860 | 28-B hdr `{u32 count; char name[20]; u32 recSize=0x6E0}` + count × 1,760-B records (record starts with name) | verified on shipped file (1 rec, 1,788 B) | `ev_1cd42668…`, `ev_533ed902…` |
+| `highscore.dat` (runtime) | read 0x495d70, write 0x495e10 | fixed 0xF0 B = 10 × 24-B entries `{char name[20]; u32 score}` sorted descending; reader trusts file size; writer inserts current profile and rewrites on change | verified | `ev_ad29de41…`, `ev_3bc30a46…` |
+| `record.dat` (runtime) | read 0x495440 | flat array of 32-B records; no writer in this binary | verified | `ev_79b58b61…` |
+| `.dmo` demo files | framework `ReadDemoBuffer` (strings 0x609074 `*.dmo`, 0x60907c `%d.dmo`) | `0x42BEEF78`, version, rand seed, product string, marker list, bit-packed input stream | identified (framework; none shipped) | strings |
+| `vhw.dat` / `vhwb.dat` | 0x4b66f0 (`D3DTester::IsSupportedCard`) | plain text: whitelist/blacklist of display-driver substrings; fallback heuristic (`nvidia`, `radeon`, `ati `, driver year ≥2002) | identified (framework; none shipped) | `ev_8cb29041…` |
+| `data.txt` | none | external `FullName`/`Length` listing with absolute paths; 2,368 lines = inventory | verified (no binary reference; mtime 2026-10-08) | filesystem |
+
+No shipped file is XOR-ed, compressed, or custom-packed; `.dtm`/`.map`/`.wrf` and the three `.dat`
+files are the only containers and are documented above.
 
 ## 5. Confirmed findings
 
@@ -475,12 +502,110 @@ Format: `[F-nnn] claim (address / evidence ID) [confidence]`
 - [F-023] PakInterface slot map correction: slot 7 = `UnGetC` 0x58a790, slot 8 = `FGetS(wchar)` stub 0x589a40, slot 9 = `FGetS(char*)` 0x58a7d0; the `phase2_handoff.md` label "FGetS 0x58a790" is wrong (ev_71fac1e0) [high]
 - [F-024] `DialogListener` vtable 0x609284 = `[0x5215c0, 0x5215c0]` — both slots point to the same empty `ret` stub (header's two inline-empty methods, ICF-merged); `ButtonListener` vtable 0x609264 = 7 slots incl. the `ButtonPress` overload forwarder 0x480c50 → `[vptr+4]` (ev_8eb2eb55, ev_d4e2eefd) [high]
 - [F-025] `sexy/` is a **personal** framework repo: `b2daf5a` "Init commit" 2009-08-10 (1.33 state) → `adb4385` "personal version with bug fixes" → `b67671a` "1.34 branch merge into trunk" 2009-08-11 (adds `Framework 1.34 Changes.txt` and `docs/SexyAppBase_1_33_Code_Reference.chm`); working tree = 1.34 + personal patches [high]
+- [F-026] D3D path: `InitD3D` 0x4afbb0 uses **Direct3D 7** (`QueryInterface(IID_IDirect3D7)` +
+  `CreateDevice(IID_IDirect3DHALDevice)`); 0x4e4c40 is **only** D3D8 adapter enumeration
+  (D3D8Helper), not a rendering path (prior session, ev_f0c93c45 context) [high]
+- [F-027] **No `.pak` exists in the game folder** — all 2,364 assets are loose files under
+  `data/`; the loose-file path (plain Win32 file I/O) is the real one, the PAK path is compiled
+  in but unused at runtime (Phase 3 inventory) [high]
+- [F-028] `data/credits` contains `credits_Alawar`, `credits_DayTerium` and `credits_Sands`
+  images — a **probable (not confirmed)** hint that Alawar published and DayTerium/Sands were
+  involved in development (Phase 3 inventory) [low, inference]
+- [F-029] **PAK path is compiled but dead**: `AddPakFile("main.pak")` is called exactly once
+  (0x518040, string 0x6091d8) and fails (no file); `PakInterface::FOpen` 0x58a410 then falls back
+  to `_fopen(original_path, mode)`, using the normalized key only for the pak lookup
+  (`FixFileName` 0x58a300) (ev_7efd5a57…, ev_c9a19c85…) [high]
+- [F-030] `GameApp::Init` 0x47f7d0 (vtable 0x600144 slot 49) loads save files
+  (`record.dat` 0x495440 → `profile.dat` 0x494e10 → `highscore.dat` 0x495d70), then calls
+  `SexyAppBase::LoadResourceManifest(std::string)` 0x516bf0 on `"data/data.xml"` @0x5fffe4 →
+  `ResourceManager::ParseResourcesFile` 0x4f8710. This differs from 1.33's no-argument
+  `LoadResourceManifest()` (`properties\resources.xml`) — a framework fork deviation; evidence
+  also shows the call order (ev_3ffc2837…, ev_714453e8…) [high]
+- [F-031] `data/data.xml` is the framework `ResourceManifest`: 2 `<Resources>` groups —
+  `Loading` (8 `<Font>` → `data/images/font/*.txt`) and `Game` (135 `<Sound>` →
+  `data/sound/*.ogg`), plus 2 `<SetDefaults>`; **no `<Image>` entries** — sprites are not
+  registered here (ev_714453e8…) [high]
+- [F-032] `Resources.dtm` = compiled resource DB (loader 0x48a5d0, name lookup 0x48d6d0):
+  36-byte header (`"DATA"`, 0, 0x24) + three blocks. A = 29 × 32-byte index records
+  `{char name[24]; u32 off; u32 size}` tiling a 58,459-byte blob exactly; the blob is a
+  recursive module tree `{name[24]; u32 type; u32 subTypeId; u16 nProps;
+  u16 nChildren; props{u16 klen,u16 vlen,key,val}; children…}` with types
+  0=MAIN/1=MENU/2=DLG/3=SPRITE/4=TEXT/5=BTN/6=UNKN and 293 nodes (1+11+17+129+66+67+2,
+  matching `Resources.xml`); 28/29 index entries parse exactly, the `Arcade` root entry's
+  size covers only its own 175-byte record (children inline + separately indexed).
+  Type→class factory `FUN_004945f0`: MENU→`sMenu`, DLG→`sDialog`, TEXT→`sText`,
+  SPRITE→`sSprite` + subtype 1 `sObjectBar`, 2 `sSpriteLeaf`, 3 `sSpriteOblako`,
+  4 `sSpriteWater`, 5 `cEmitterInterface`, 6 `cParticleInterface`, 7 `sSpriteHorde`,
+  8 `sSpriteCaustic`, 9 `sSpriteWave`, 10 `sSpriteSkew`, 11 `sSpriteEyes`,
+  12 `cFishArea`, 13 `cMapArrow`, 14 `cButtonGlow`, 15 `cAnimSprite`; BTN→`sObjButton`
+  (subtype 1 `sObjCheckbox`); UNKN→`sUnkn` (1 `sListBox`, 2 `sEditBox`); MAIN→`sMain`
+  via 0x48fb40; children built recursively by 0x48d5a0. `subTypeId` = XML `_subType`. B = 170 objects × 5 key/value properties
+  (image defs, e.g. `path=data\images\menu\loading_back.jpg`); C = 290 objects × 2
+  properties (CP1251 UI strings). All block extents verified byte-exact
+  (ev_e366c625…) [high]
+- [F-033] `Resources.xml` (120,331 B) is an editor source XML (`MAIN_MODULE`, `MENU_MODULE` 11,
+  `DLG_MODULE` 17, `IMAGE_MODULE` 170, `STRING_MODULE` 290, …); its module counts match the
+  `.dtm` block counts, and no binary string references it → not loaded at runtime
+  (**inference**: source for `Resources.dtm`) [high for "not referenced", medium for source role]
+- [F-034] `.map` (MAP_V3.0) layout verified on all 51 files to exact EOF: magic + version 4 +
+  64-byte header + name[128] + W/H + N1 prototype records (`u32 size, u16 typeId`; each becomes a
+  0x14C-byte `cProto`, typeId at proto+4) + (N2a,N2b) + `N2a+N2b` **interleaved** object records
+  (`u32 size, u16 protoIndex`; index into the N1 array) + N3 layer record **pairs**; loader
+  0x40ab30 / parser 0x40b1d0 (ev_14f26417…, ev_a4438e26…, ev_bc4498f4…) [high]
+- [F-035] `.wrf` is a **generated cache** of per-map segments (create-if-missing in 0x404130;
+  writer 0x404200; reader 0x4045e0): `u8 version=3`, `i32 count`, `count × 21 B`
+  `{5 float32; u8 flag}`; all 51 files satisfy `size == 5 + 21*count` (8,534 records); flag
+  values 0–9, semantics unknown (ev_49e72dad…, ev_3880c397…) [high]
+- [F-036] `.ini` files are read by a custom whole-file INI reader, not the framework's registry
+  INI: 0x48a3b0 (load/cache), 0x48ffd0 (get value), 0x48fe80 (find section), 0x48ff20 (find key),
+  0x4901a0 (get int); whitespace set 0x5fca18 = `"\n\t\r "`; section/key compare is exact
+  (0x48fe10) (ev_ca382ec4…, ev_190017c2…) [high]
+- [F-037] `profile.dat` = 28-byte header `{u32 count; char name[20]; u32 recordSize=0x6E0}` +
+  `count × 1760-byte` records (reader 0x494e10, writer 0x495240, entry ctor 0x495860); shipped
+  file = 1 record, 1,788 B, name `ruslan` (ev_1cd42668…, ev_533ed902…) [high]
+- [F-038] `highscore.dat` = fixed 0xF0-byte table (10 × 24-byte entries `{char name[20];
+  u32 score}`, sorted descending, zero-filled); reader 0x495d70 (no size validation), writer
+  0x495e10 inserts the current profile's score/name and rewrites the table only on change;
+  `record.dat` = flat array of 32-byte records read by 0x495440, **no writer** in this binary
+  (the only `record.dat` string refs and the only name-global ref are inside the loader)
+  (ev_ad29de41…, ev_3bc30a46…, ev_79b58b61…) [high]
+- [F-039] `data.txt` (257,898 B) is an external `FullName`/`Length` listing of the `data/` tree
+  with absolute Windows paths (2,368 lines = 1 blank + 2 header + 2,364 file lines + 1 trailing
+  blank; root files are not listed); no binary string reference, mtime 2026-10-08 → not game
+  content [high]
+- [F-040] Image alpha masks: `ImageLib::GetImage` 0x5892b0 loads `<dir>_<base><ext>` when
+  `lookForAlphaImage` is set (`"_"` literal @0x609b5c; the only self-recursive call is 0x58983f,
+  second arg 0 — **no `<name>_` suffix fallback**, unlike 1.33 source lines 1601-1603) and copies
+  the mask's low byte into the base image's alpha; data has 907 resolved pairs (762 `.tga` over
+  `.jpg`, 78 `.gif`/`.gif`, 47 `.gif`/`.jpg`, 19 `.tga`/`.tga`, 1 `.jpg`/`.jpg`) and 8 masks
+  without a sibling base (ev_2cd51d19…) [high]
+- [F-041] `data/data.xml` is UTF-8 (BOM); font `.txt` descriptors are ISO-8859-1/CP1251 with CRLF;
+  `Resources.dtm` block C strings are CP1251; `data.txt` is CRLF [high]
+- [F-042] `.dtm` modules are instantiated **by name**: the `GameApp` constructor 0x47f2f0 loads
+  `"Arcade"` via 0x48d6d0 (0x47f390), then copies `sMain+0x60`/`+0x64` into GameApp
+  +0xC0/+0xC4; the property dispatcher 0x48b4a0 maps `_intXResolution` @0x601380 → `+0x60`
+  and `_intYResolution` @0x601390 → `+0x64` (`_strNameGame` @0x601358 → `+0x68`,
+  `_strCompany` @0x601368 → `+0xA0`, `_strVersion` @0x601374 → `+0x84`), so
+  the copied pair is the 800×600 resolution. The `CBaseMenu`/`CBaseDialog` constructors
+  0x49f320 / 0x49e890 also call the by-name loader 0x48d6d0 (their name argument), which
+  builds the corresponding `sMenu`/`sDialog` tree through the factory. The factory 0x4945f0 maps
+  (type, subtype) → class and 0x48d5a0 recursively builds children (ev_81267760…,
+  ev_00bd9871…, ev_33122ccb…, ev_473b2179…) [high]
+
+- [F-043] `.map` N2 objects are prototype **instances**: the record's u16 indexes the N1 prototype
+  array (max index < N1 on all 51 files); the prototype's type id selects the class. N2a = number
+  of records whose prototype type id ≠ 200, N2b = number whose type id == 200 (exact on all 51
+  maps: 41,867 / 269,182). Type 200 → `cInstance` (0x74 B) from a preallocated vector at
+  map+0x94/+0x98; all other types go through factory 0x40d460 (switch covering 1, 10, 100,
+  201–214, 1001, 1101–1127: cLayer, cOmni, cFolder, cWaterPlane…, cHero, cElevator…cWaterCaustic;
+  default `cDynamic` 0x1C0). Every shipped type id is covered
+  (ev_3546703d…, ev_bc4498f4…) [high]
 
 ## 6. Inferences (not yet verified)
 
 - Win32 imports suggest HTTP crash reporting and an update check, no multiplayer hosting (recon report sec. 3).
 - The non-vtable pointer tables at 0x5ed3d4/0x5ed490 etc. are CRT-internal dispatch/thunk tables (targets sit in the static-CRT tail of .text; base facts in F-010). [medium]
-- The sXxx toolkit classes predate or parallel the 1.34 Widget hierarchy (categorised Game; see F-008 footnote in §2). [medium]
+- The sXxx toolkit is likely an in-house UI layer built on Widget (categorised Game; see F-008 footnote in §2). [medium]
 - The 4 extra `Sexy::Image` virtuals (F-016/F-017) are fork additions implementing extra D3D-only blit primitives for this title; base stubs return 0 so all 2D paths ignore them. [medium]
 - "1.33" as the label for `b2daf5a`: supported by the 1.34 changelog and by the 1.33 code-reference doc added in the merge commit; the repo has no 1.30–1.32 history, so the hard bound is "pre-1.34" and 1.33 is the best-supported label. [medium-high]
 - `cUnit`/`cTransfer`/`cBaseStone`/`sButton` are plain non-polymorphic structs (from `.?AU` TDs + no secondary vtables anywhere). [medium]
@@ -493,17 +618,28 @@ Format: `[F-nnn] claim (address / evidence ID) [confidence]`
    point matches b2daf5a; sXxx toolkit is game code compiled inside `namespace Sexy`.
 2. Names/roles of the 4 extra `Sexy::Image` virtuals (F-016/F-017): no symbols; only DDImage
    implements them (D3D-only). Which game feature calls them? (probably the 3D sprite/rideable path)
-3. Where is `main.pak` and what is its exact format?
-4. Why do both BASS and FMOD (+DSound) backends exist? Which is used by default? (all are compiled
-   in; default selection happens in `SexyAppBase::CreateMusicInterface`)
-5. Is `data.txt` produced by the game, by a tool, or by the user?
-6. Exact original game title and publisher (not present in strings).
+3. ~~Where is `main.pak` and what is its exact format?~~ **Answered 2026-10-19**: there is no
+   `.pak`; the PAK path is compiled in (`main.pak` @0x6091d8, one `AddPakFile` call at 0x518040)
+   but always falls back to plain `fopen` (§4.0). Format of a hypothetical pak is therefore moot;
+   `PakInterface` still matches 1.33 (FRead/XOR 0xF7 verified in Phase 2).
+4. Default audio backend: **BASS unless `mWantFMod` is set** (SexyAppBase::CreateMusicInterface
+   selects `new BassMusicInterface` by default, `new FModMusicInterface` when `mWantFMod` is
+   true). Who sets `mWantFMod` in the game is a Phase 4 question.
+5. ~~Is `data.txt` produced by the game, by a tool, or by the user?~~ **Answered 2026-10-19**:
+   external listing, no binary reference, mtime 2026-10-08 (§4.1, F-039) — not game content.
+6. Exact original game title and publisher (not present in strings); `Resources.xml`
+   `_strNameGame="Алекс Гордон"`, `_strCompany="DayTerium"`, `_strVersion="v.1.0.3"`
+   (0x? none — XML file, not binary) and `credits_*` images support DayTerium + Alawar
+   (F-028), still **not confirmed**.
 7. What are the CRT-side tables at 0x5ed3d4 / 0x5ed490 exactly? (low priority; not classes)
 8. Multi-vtable layout details for the dialog classes (adjustor thunks for
    ButtonListener@136 / sListener@336) — confirm in Phase 8.
 9. Coverage limit from Phase 2: are there further framework-file deltas vs `b2daf5a` outside the
    ~15 files that were actually diffed? (check opportunistically in later phases, per function
    when reconstructing)
+10. Phase 3 format unknowns: `.map` 64-byte header fields and per-class object body fields;
+    `.wrf` flag-byte semantics; `.dtm` unused factory branches (sprite subtypes 2/5/15);
+    `highscore.dat`/`record.dat`/`profile.dat` record fields (see `recon/phase3_formats.md` §6).
 
 ## 8. Reconstruction conventions
 
@@ -529,6 +665,15 @@ Format: `[F-nnn] claim (address / evidence ID) [confidence]`
 | 2026-10-19 | D3DInterface::PreDraw 0x4afe10 | Decompile: SetRenderTarget `[mD3DDevice]+0x20` w/o NULL checks | 1.33 form | ev_f0c93c45 |
 | 2026-10-19 | 16 slot-0 dtor/entry probes | Decompile shape check (deleting dtors, purecall slots, ICF stubs) | consistent | ev_d4e2eefd, ev_8eb2eb55 |
 | 2026-10-19 | 5 no-vtable classes + 2 controls | RTTI TD/CHD/BCA reads + purecall scan of 12 game vtables | footprint explained; no novtable | §3.5; ev_219ebd5b, ev_6bf46b10 |
+| 2026-10-19 | No-pak hypothesis | `find` over the shipped tree + `AddPakFile` xref scan (exactly 1 call) | CONFIRMED: 0 pak files, fallback to `fopen` | F-029; ev_7efd5a57…, ev_c9a19c85… |
+| 2026-10-19 | `.map` section model | Byte-walk of all 51 maps with the pair-aware model | PASS: 51/51 parse to exact EOF | `tools/parse_map.py`, `recon/map_parse.jsonl` |
+| 2026-10-19 | `.map` N2 prototype-index model | Resolve every N2 record's u16 against N1 + check N2a/N2b against proto type 200 on all 51 files | PASS: max index < N1 and N2a=non-200, N2b=type-200 on 51/51 | F-043; `tools/parse_map.py`, `ev_bc4498f4…`, `ev_3546703d…` |
+| 2026-10-19 | `.wrf` record model | `size == 5 + 21*count` on all 51 files; first byte = 3 everywhere | PASS: 51/51, 8,534 records | `tools/parse_wrf.py`, `recon/wrf_parse.json` |
+| 2026-10-19 | `Resources.dtm` block model | Parse all three blocks; index tiling + property counts vs `Resources.xml` module counts | PASS: block A tiles 58,459 B exactly; B 170×5; C 290×2; exact block ends | `tools/parse_dtm.py`, `recon/dtm_parse.json` |
+| 2026-10-19 | `Resources.dtm` block-A module tree | Recursive parse of all 29 entries; node type/subtype vs `Resources.xml`; factory 0x4945f0 class mapping | PASS: 28/29 exact + root own record 175 B exact; 293 nodes match XML counts; subtype ids 0–14 map to `_subType` strings; every type/subtype branch resolves to a named vtable | `tools/parse_dtm.py`, `recon/dtm_parse.json`, `ev_00bd9871…` |
+| 2026-10-19 | DTM consumers | Cross-check by-name loading in GameApp ctor 0x47f2f0 and CBaseMenu/CBaseDialog ctors 0x49f320/0x49e890 | MATCH: all call 0x48d6d0; `Arcade` props give 800×600 | ev_81267760…, ev_33122ccb… |
+| 2026-10-19 | `profile.dat` header model | Header dword 6 == 0x6E0 check + `28 + count*1760 == 1788` | PASS: 1 record | F-037 |
+| 2026-10-19 | Alpha-mask convention | Sibling-pair census over all 2,364 files + `GetImage` decompile | 907 pairs; `_` prefix only; suffix form 0 | F-040; ev_2cd51d19… |
 
 ## 10. Session log
 
@@ -541,3 +686,5 @@ Format: `[F-nnn] claim (address / evidence ID) [confidence]`
 | 2026-10-16 | Session start: NOTES.md read, status reported, no analysis done; awaiting go-ahead for Phase 2 | Phase 2: framework diff vs `sexy/` (pin the framework version first) |
 | 2026-10-19 | Phase 2 (framework diff): re-verified Image/FRead/DDImage slots; characterized the 4 extra Image virtuals (names unknown); ran discriminators ShowFinger/FGetS/FMod-LoadSample/XMLParser='='; resolved D3DENUM + novtable questions; **version verdict = 1.33-generation, pre-1.34 on all 10 tested points**; §3 rewritten, §5–§7 updated, export `recon/phase2_evidence.md` | Await user go-ahead for Phase 3 (main.pak extractor) |
 | 2026-10-19 | Correction: `phase2_handoff.md` had two wrong labels (FGetS 0x58a790 is UnGetC; BASS StreamCreate* strings ARE present) — see F-023, F-021 | Phase 3 |
+| 2026-10-19 | Session start: NOTES.md read; Phase 3 (loose files + formats) executed. Confirmed no `.pak` and the `fopen` fallback; documented `.ini`, font `.txt`, `data.xml`, `Resources.dtm`/`Resources.xml`, `.map`, `.wrf`, `profile.dat`, `highscore.dat`, `record.dat`, `.dmo`, `vhw*.dat`, `data.txt`; wrote `tools/parse_map.py`, `tools/parse_wrf.py`, `tools/parse_dtm.py` (incl. recursive block-A module tree + type→class factory 0x4945f0); export `recon/phase3_formats.md`; NOTES §4 rewritten, F-029…F-042 added; block-A module tree + type→class factory 0x4945f0 documented | Await go-ahead for Phase 4 (WinMain + app class); do not start it |
+| 2026-10-19 | Phase 3 close-out: corrected `.map` N2 semantics — records index the N1 prototype table (0..N1−1, 51/51); N2a/N2b are non-200/type-200 tallies (51/51, 41,867/269,182); recovered the full prototype-type→class factory table 0x40d460; regenerated `recon/map_parse.jsonl`; NOTES F-034 updated, F-043 added | Phase 3 DONE; await go-ahead for Phase 4 |
