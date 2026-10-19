@@ -1,0 +1,553 @@
+diff --git a/Framework 1.34 Changes.txt b/Framework 1.34 Changes.txt
+new file mode 100644
+index 0000000..d5a991f
+--- /dev/null
++++ b/Framework 1.34 Changes.txt	
+@@ -0,0 +1,59 @@
++Changelog for Framework version 1.34:
++
++General
++=======
++* Added Support for BASS Stream support (Needed for FFMpeg)
++* Fixed BassMusicInterface to allow music files loaded from PAK
++* Fixed MouseUp() bug in ButtonWidget that would cause an access violation if button was removed in callback
++* Added AppData folder support to Windows XP version of Sexy as APP_DATA_FOLDER has been around since NT 5.0
++* Fixed bug in VFormat Widestring(size of w_char != 1)
++* Fixed Rare race condition where Mouse thread would crash during Mode switch
++* Fixed bug in DDImage when trying to access an invalid surface (GetSurface() can return NULL and must be checked)
++* Added Check to make sure mOldCursorArea was not NULL in Mouse Thread
++* Fixed Dialog buttons to look in String Database for ID_YES, ID_NO instead of being hard coded for English.
++* Fixed EditWidget to allow characters > 128 if (gSexyAppBase->mbAllowExtendedChars == true) 
++* Fixed Bug in DrawLineClipHelper where floating point index would cause access violation int array
++* changed expected format of Properties.xml file to ANSI instead of UTF-8 (for porting reasons)
++* Commented out Stupid ASSERT when image refcount != 0 on Shutdown
++* Added support for 'PAUSED' screen when dragging window instead of Game Window Freezing
++* Fixed Window Placement Bug that put window title bar above the top of the screen
++* Fixed bug in XMLParser where you couldn't have an '=' in the attribute value.
++* Added Password Support to PAK Files
++
++
++PopPak Password Edition (PopPakPWE)
++===================================
++The new PopPak now allows for PAK files to be encrypted using a string instead 
++of '0x7F'.  The encryption is still XOR based (fastest decryption), but instead
++of using the same HEX value of '0x7F', the PAK Interface will now cycle through 
++the password string using each character as the XOR key.
++
++The header on a PAK Lib is standard, with the first 8 bytes being 0xBAC04AC000000000
++where 0xBAC04AC0 is the 4 byte 'magic word' and 0x00000000 is the file version. Because
++these values are known, the first 8 characters of the password can be broken quite easily.
++This means that passwords for PAK files have to be longer than 8 characters to be secure
++and that they shouldn't be easily guessable from the first 8 letters.
++
++The new PAK utility also supports unpaking (including the ability to unpak standard 
++PAK files).
++
++Usage: PopPak [/U] [/P] [/K "The Password in Quotes"] <FileName> <DirPath>
++  /U    Unpacks pak file to DirPath
++  /P    Creates pak file from files in DirPath
++  /K    Changes the Default Encryption Password
++  
++The '/K' Key can also be a single hexadecimal byte (for instance 0x7F).  This
++is very useful for unpaking PopCap games:
++
++PopPakPWE /U /K 0x7F main.pak _unpakdir
++
++PakInterface
++---------------------------
++To use the new Password feature, you need to change the default password in the
++PakInterface and create a batch file with the new password on the command line.
++
++In your GameApp Ctor:
++GetPakPtr()->mDecryptPassword = "MyNewPassword"; // "LKJALK;NDFICN,LAJKGLKAJ89084TOIGJM,VN";
++
++In the batch file:
++PopPakPWE /P /K "MyNewPassword" main.pak "content"
+\ No newline at end of file
+diff --git a/docs/Font Building.doc b/docs/Font Building.doc
+deleted file mode 100644
+index 19a09b3..0000000
+Binary files a/docs/Font Building.doc and /dev/null differ
+diff --git a/docs/Font Building.pdf b/docs/Font Building.pdf
+new file mode 100644
+index 0000000..92d8789
+Binary files /dev/null and b/docs/Font Building.pdf differ
+diff --git a/docs/Framework Open Source Wstring.doc b/docs/Framework Open Source Wstring.doc
+deleted file mode 100644
+index 3d0d860..0000000
+Binary files a/docs/Framework Open Source Wstring.doc and /dev/null differ
+diff --git a/docs/Framework Open Source Wstring.pdf b/docs/Framework Open Source Wstring.pdf
+new file mode 100644
+index 0000000..5414435
+Binary files /dev/null and b/docs/Framework Open Source Wstring.pdf differ
+diff --git a/docs/Framework Version 1.2 Usage Notes.doc b/docs/Framework Version 1.2 Usage Notes.doc
+deleted file mode 100644
+index 48077ec..0000000
+Binary files a/docs/Framework Version 1.2 Usage Notes.doc and /dev/null differ
+diff --git a/docs/Framework Version 1.2 Usage Notes.pdf b/docs/Framework Version 1.2 Usage Notes.pdf
+new file mode 100644
+index 0000000..02bead3
+Binary files /dev/null and b/docs/Framework Version 1.2 Usage Notes.pdf differ
+diff --git a/docs/Pak Resource File Support.doc b/docs/Pak Resource File Support.doc
+deleted file mode 100644
+index 1128952..0000000
+Binary files a/docs/Pak Resource File Support.doc and /dev/null differ
+diff --git a/docs/Pak Resource File Support.pdf b/docs/Pak Resource File Support.pdf
+new file mode 100644
+index 0000000..6d47bb4
+Binary files /dev/null and b/docs/Pak Resource File Support.pdf differ
+diff --git a/docs/PopPak Password Edition.pdf b/docs/PopPak Password Edition.pdf
+new file mode 100644
+index 0000000..667c84d
+Binary files /dev/null and b/docs/PopPak Password Edition.pdf differ
+diff --git a/docs/SexyAppBase_1_33_Code_Reference.chm b/docs/SexyAppBase_1_33_Code_Reference.chm
+new file mode 100644
+index 0000000..e11905c
+Binary files /dev/null and b/docs/SexyAppBase_1_33_Code_Reference.chm differ
+diff --git a/docs/SexyAppFramework.doc b/docs/SexyAppFramework.doc
+deleted file mode 100644
+index 1ca0f26..0000000
+Binary files a/docs/SexyAppFramework.doc and /dev/null differ
+diff --git a/docs/SexyAppFramework.pdf b/docs/SexyAppFramework.pdf
+new file mode 100644
+index 0000000..e829be9
+Binary files /dev/null and b/docs/SexyAppFramework.pdf differ
+diff --git a/docs/Using PopCap Resource Manifests.doc b/docs/Using PopCap Resource Manifests.doc
+deleted file mode 100644
+index e2eed97..0000000
+Binary files a/docs/Using PopCap Resource Manifests.doc and /dev/null differ
+diff --git a/docs/Using PopCap Resource Manifests.pdf b/docs/Using PopCap Resource Manifests.pdf
+new file mode 100644
+index 0000000..73a7261
+Binary files /dev/null and b/docs/Using PopCap Resource Manifests.pdf differ
+diff --git a/docs/Vista Support.doc b/docs/Vista Support.doc
+deleted file mode 100644
+index 99b496b..0000000
+Binary files a/docs/Vista Support.doc and /dev/null differ
+diff --git a/docs/Vista Support.pdf b/docs/Vista Support.pdf
+new file mode 100644
+index 0000000..c5edaa9
+Binary files /dev/null and b/docs/Vista Support.pdf differ
+diff --git a/source/PakLib/PakInterface.cpp b/source/PakLib/PakInterface.cpp
+index 99f57e0..f4b2e9a 100644
+--- a/source/PakLib/PakInterface.cpp
++++ b/source/PakLib/PakInterface.cpp
+@@ -27,6 +27,9 @@ PakInterface::PakInterface()
+ {
+ 	if (GetPakPtr() == NULL)
+ 		*gPakInterfaceP = this;
++
++	// Init to be the same default as the default in PopPakPWE.exe
++	mDecryptPassword = "PopCapSexyFramework";
+ }
+ 
+ PakInterface::~PakInterface()
+@@ -79,6 +82,10 @@ bool PakInterface::AddPakFile(const std::string& theFileName)
+ 	FRead(&aMagic, sizeof(ulong), 1, aFP);
+ 	if (aMagic != 0xBAC04AC0)
+ 	{
++		// This next line is for debugging purposes only.  If you release a game
++		// with this enabled, then the game will be hacked
++// 		mError = "Invalid File or Invalid Password: " + mDecryptPassword;
++		mError = "Invalid File or Invalid Password.";
+ 		FClose(aFP);
+ 		return false;
+ 	}
+@@ -87,6 +94,10 @@ bool PakInterface::AddPakFile(const std::string& theFileName)
+ 	FRead(&aVersion, sizeof(ulong), 1, aFP);
+ 	if (aVersion > 0)
+ 	{
++		// This next line is for debugging purposes only.  If you release a game
++		// with this enabled, then the game will be hacked
++// 		mError = "Invalid Version or Invalid Password: " + mDecryptPassword;
++		mError = "Invalid Version or Invalid Password.";
+ 		FClose(aFP);
+ 		return false;
+ 	}
+@@ -255,8 +266,13 @@ size_t PakInterface::FRead(void* thePtr, int theElemSize, int theCount, PFILE* t
+ 
+ 		uchar* src = (uchar*) theFile->mRecord->mCollection->mDataPtr + theFile->mRecord->mStartPos + theFile->mPos;
+ 		uchar* dest = (uchar*) thePtr;		
++
++		int aPos = theFile->mRecord->mStartPos + theFile->mPos;
++		int aPWLength = mDecryptPassword.length();
++		aPos = aPos % aPWLength;
++
+ 		for (int i = 0; i < aSizeBytes; i++)
+-			*(dest++) = (*src++) ^ 0xF7; // 'Decrypt'
++			*(dest++) = (*src++) ^ mDecryptPassword[(aPos++)%aPWLength]; // 'Decrypt'
+ 		theFile->mPos += aSizeBytes;
+ 		return aSizeBytes / theElemSize;
+ 	}
+@@ -272,7 +288,12 @@ int PakInterface::FGetC(PFILE* theFile)
+ 		{
+ 			if (theFile->mPos >= theFile->mRecord->mSize)
+ 				return EOF;		
+-			char aChar = *((char*) theFile->mRecord->mCollection->mDataPtr + theFile->mRecord->mStartPos + theFile->mPos++) ^ 0xF7;
++
++			int aPos = theFile->mRecord->mStartPos + theFile->mPos;
++			int aPWLength = mDecryptPassword.length();
++			aPos = aPos % aPWLength;
++
++			char aChar = *((char*) theFile->mRecord->mCollection->mDataPtr + theFile->mRecord->mStartPos + theFile->mPos++) ^ mDecryptPassword[(aPos++)%aPWLength];
+ 			if (aChar != '\r')
+ 				return (uchar) aChar;
+ 		}
+@@ -306,7 +327,12 @@ char* PakInterface::FGetS(char* thePtr, int theSize, PFILE* theFile)
+ 					return NULL;
+ 				break;
+ 			}
+-			char aChar = *((char*) theFile->mRecord->mCollection->mDataPtr + theFile->mRecord->mStartPos + theFile->mPos++) ^ 0xF7;
++
++			int aPos = theFile->mRecord->mStartPos + theFile->mPos;
++			int aPWLength = mDecryptPassword.length();
++			aPos = aPos % aPWLength;
++
++			char aChar = *((char*) theFile->mRecord->mCollection->mDataPtr + theFile->mRecord->mStartPos + theFile->mPos++) ^ mDecryptPassword[(aPos++)%aPWLength];
+ 			if (aChar != '\r')
+ 				thePtr[anIdx++] = aChar;
+ 			if (aChar == '\n')
+diff --git a/source/PakLib/PakInterface.h b/source/PakLib/PakInterface.h
+index 22a9c5a..a1aa7d3 100644
+--- a/source/PakLib/PakInterface.h
++++ b/source/PakLib/PakInterface.h
+@@ -71,6 +71,8 @@ class PakInterface : public PakInterfaceBase
+ public:
+ 	PakCollectionList		mPakCollectionList;	
+ 	PakRecordMap			mPakRecordMap;
++	std::string				mDecryptPassword;
++	std::string				mError;
+ 
+ public:
+ 	bool					PFindNext(PFindData* theFindData, LPWIN32_FIND_DATA lpFindFileData);
+diff --git a/source/SexyAppFramework/BassLoader.cpp b/source/SexyAppFramework/BassLoader.cpp
+index a88108a..a6f886f 100644
+--- a/source/SexyAppFramework/BassLoader.cpp
++++ b/source/SexyAppFramework/BassLoader.cpp
+@@ -78,6 +78,7 @@ BASS_INSTANCE::BASS_INSTANCE(const char *dllName)
+ 	GETPROC(BASS_MusicSetAttribute);
+ 
+ 	GETPROC(BASS_StreamCreateFile);
++	GETPROC(BASS_StreamCreate);
+ 	GETPROC(BASS_StreamFree);
+ 
+ 	GETPROC(BASS_MusicGetOrders);
+diff --git a/source/SexyAppFramework/BassLoader.h b/source/SexyAppFramework/BassLoader.h
+index b72428a..f819e6a 100644
+--- a/source/SexyAppFramework/BassLoader.h
++++ b/source/SexyAppFramework/BassLoader.h
+@@ -68,6 +68,7 @@ struct BASS_INSTANCE
+ 	void(WINAPI *BASS_MusicFree)(HMUSIC handle);
+ 
+ 	HSTREAM(WINAPI *BASS_StreamCreateFile)(BOOL mem, void *file, DWORD offset, DWORD length, DWORD flags); 
++	HSTREAM(WINAPI *BASS_StreamCreate)(DWORD freq, DWORD chans, DWORD flags, STREAMPROC *proc, DWORD user); 
+ 	void(WINAPI *BASS_StreamFree)(HSTREAM handle);
+ 
+ 	BOOL (WINAPI *BASS_FXSetParameters)(HFX handle, void *par);
+diff --git a/source/SexyAppFramework/BassMusicInterface.cpp b/source/SexyAppFramework/BassMusicInterface.cpp
+index 06c8f77..0169836 100644
+--- a/source/SexyAppFramework/BassMusicInterface.cpp
++++ b/source/SexyAppFramework/BassMusicInterface.cpp
+@@ -87,14 +87,30 @@ bool BassMusicInterface::LoadMusic(int theSongId, const std::string& theFileName
+ {
+ 	HMUSIC aHMusic = NULL;
+ 	HSTREAM aStream = NULL;
+-	
++
+ 	std::string anExt;
+ 	int aDotPos = theFileName.find_last_of('.');
+ 	if (aDotPos!=std::string::npos)
+ 		anExt = StringToLower(theFileName.substr(aDotPos+1));
+ 
+ 	if (anExt=="wav" || anExt=="ogg" || anExt=="mp3")
+-		aStream = gBass->BASS_StreamCreateFile(FALSE, (void*) theFileName.c_str(), 0, 0, 0);
++	{
++		PFILE* aFP = p_fopen(theFileName.c_str(), "rb");
++		if (aFP == NULL)
++			return false;
++
++		p_fseek(aFP, 0, SEEK_END);
++		int aSize = p_ftell(aFP);
++		p_fseek(aFP, 0, SEEK_SET);
++
++		uchar* aData = new uchar[aSize];
++		p_fread(aData, 1, aSize, aFP);
++		p_fclose(aFP);
++
++		aStream = gBass->BASS_StreamCreateFile(TRUE, aData, 0, aSize, 0);
++		// it seems like it is deleted from BASS_StreamFree
++		//delete aData; 	
++	}
+ 	else
+ 	{
+ 		PFILE* aFP = p_fopen(theFileName.c_str(), "rb");
+@@ -110,9 +126,9 @@ bool BassMusicInterface::LoadMusic(int theSongId, const std::string& theFileName
+ 		p_fclose(aFP);
+ 
+ 		if (gBass->mVersion2)
+-			aHMusic = gBass->BASS_MusicLoad2(FALSE, (void*) theFileName.c_str(), 0, 0, BASS_MUSIC_LOOP | BASS2_MUSIC_RAMP, 0);
++			aHMusic = gBass->BASS_MusicLoad2(TRUE, aData, 0, 0, mMusicLoadFlags, 0);
+ 		else
+-			aHMusic = gBass->BASS_MusicLoad(FALSE, (void*) theFileName.c_str(), 0, 0, BASS_MUSIC_LOOP);
++			aHMusic = gBass->BASS_MusicLoad(TRUE, aData, 0, 0, mMusicLoadFlags);  
+ 
+ 		delete aData;
+ 	}
+diff --git a/source/SexyAppFramework/ButtonWidget.cpp b/source/SexyAppFramework/ButtonWidget.cpp
+index 8896f32..3d50026 100644
+--- a/source/SexyAppFramework/ButtonWidget.cpp
++++ b/source/SexyAppFramework/ButtonWidget.cpp
+@@ -250,10 +250,10 @@ void ButtonWidget::MouseUp(int theX, int theY, int theBtnNum, int theClickCount)
+ {	
+ 	Widget::MouseUp(theX, theY, theBtnNum, theClickCount);
+ 	
++	MarkDirty();
++
+ 	if (mIsOver && mWidgetManager->mHasFocus)
+ 		mButtonListener->ButtonDepress(mId);
+-	
+-	MarkDirty();
+ }
+ 
+ void ButtonWidget::Update()
+diff --git a/source/SexyAppFramework/Common.cpp b/source/SexyAppFramework/Common.cpp
+index ea801fd..5cf54bf 100644
+--- a/source/SexyAppFramework/Common.cpp
++++ b/source/SexyAppFramework/Common.cpp
+@@ -97,7 +97,7 @@ std::string Sexy::GetAppDataFolder()
+ 
+ void Sexy::SetAppDataFolder(const std::string& thePath)
+ {
+-	if (CheckForVista())
++// 	if (CheckForVista())
+ 	{
+ 		std::string aPath = thePath;
+ 		if (!aPath.empty())
+@@ -978,7 +978,7 @@ std::wstring Sexy::vformat(const wchar_t* fmt, va_list argPtr)
+ 	{
+         // Try a bigger size
+         attemptedSize *= 2;
+-		heapBuffer = (wchar_t*)realloc(heapBuffer, (attemptedSize + 1));
++		heapBuffer = (wchar_t*)realloc(heapBuffer, (attemptedSize + 1)*sizeof(wchar_t));
+ #ifdef _WIN32
+ 		numChars = _vsnwprintf(heapBuffer, attemptedSize, fmt, argPtr);
+ #else
+@@ -988,7 +988,7 @@ std::wstring Sexy::vformat(const wchar_t* fmt, va_list argPtr)
+ 
+ 	heapBuffer[numChars] = 0;
+ 
+-	std::wstring result = std::wstring(heapBuffer);
++	std::wstring result(heapBuffer);
+ 
+     free(heapBuffer);
+ 
+diff --git a/source/SexyAppFramework/D3DInterface.cpp b/source/SexyAppFramework/D3DInterface.cpp
+index 6a6214f..780097f 100644
+--- a/source/SexyAppFramework/D3DInterface.cpp
++++ b/source/SexyAppFramework/D3DInterface.cpp
+@@ -361,7 +361,7 @@ bool D3DInterface::PreDraw()
+ 		HRESULT hr;
+ 
+ 
+-		if (!SUCCEEDED(mD3DDevice->SetRenderTarget(mDDSDrawSurface, 0))) // this happens when there's been a mode switch (this caused the nvidia screensaver bluescreen)
++		if (mD3DDevice == NULL || mDDSDrawSurface == NULL || !SUCCEEDED(mD3DDevice->SetRenderTarget(mDDSDrawSurface, 0))) // this happens when there's been a mode switch (this caused the nvidia screensaver bluescreen)
+ 		{
+ 			gD3DInterfacePreDrawError = true;
+ 			return false;
+diff --git a/source/SexyAppFramework/DDImage.cpp b/source/SexyAppFramework/DDImage.cpp
+index cbaafe5..476bcc6 100644
+--- a/source/SexyAppFramework/DDImage.cpp
++++ b/source/SexyAppFramework/DDImage.cpp
+@@ -76,7 +76,9 @@ bool DDImage::LockSurface()
+ 	{
+ 		memset(&mLockedSurfaceDesc, 0, sizeof(mLockedSurfaceDesc));
+ 		mLockedSurfaceDesc.dwSize = sizeof(mLockedSurfaceDesc);
+-		int aResult = GetSurface()->Lock(NULL, &mLockedSurfaceDesc, DDLOCK_SURFACEMEMORYPTR | DDLOCK_WAIT, NULL);
++		int aResult = S_FALSE;
++		if(GetSurface())
++			aResult = GetSurface()->Lock(NULL, &mLockedSurfaceDesc, DDLOCK_SURFACEMEMORYPTR | DDLOCK_WAIT, NULL);
+ 
+ 		if (aResult != DD_OK)
+ 			return false;
+diff --git a/source/SexyAppFramework/DDInterface.cpp b/source/SexyAppFramework/DDInterface.cpp
+index 8103cff..4567703 100644
+--- a/source/SexyAppFramework/DDInterface.cpp
++++ b/source/SexyAppFramework/DDInterface.cpp
+@@ -1151,7 +1151,7 @@ void DDInterface::RestoreOldCursorAreaFrom(LPDIRECTDRAWSURFACE theSurface, bool
+ 
+ void DDInterface::DrawCursorTo(LPDIRECTDRAWSURFACE theSurface, bool adjust)
+ {
+-	if ((mCursorImage != NULL) && (mPrimarySurface != NULL))
++	if ((mOldCursorArea != NULL) && (mCursorImage != NULL) && (mPrimarySurface != NULL))
+ 	{
+ 		DDSURFACEDESC aDesc;
+ 		ZeroMemory(&aDesc, sizeof(aDesc));
+diff --git a/source/SexyAppFramework/Dialog.cpp b/source/SexyAppFramework/Dialog.cpp
+index 0a273bd..95eb3ac 100644
+--- a/source/SexyAppFramework/Dialog.cpp
++++ b/source/SexyAppFramework/Dialog.cpp
+@@ -49,13 +49,13 @@ Dialog::Dialog(Image* theComponentImage, Image* theButtonComponentImage, int the
+ 
+ 		if (mButtonMode == BUTTONS_YES_NO)
+ 		{
+-			mYesButton->mLabel = DIALOG_YES_STRING;
+-			mNoButton->mLabel = DIALOG_NO_STRING;
++			mYesButton->mLabel = gSexyAppBase->GetString(("ID_YES"), DIALOG_YES_STRING);
++			mNoButton->mLabel = gSexyAppBase->GetString(("ID_NO"), DIALOG_NO_STRING);
+ 		}
+ 		else
+ 		{
+-			mYesButton->mLabel = DIALOG_OK_STRING;
+-			mNoButton->mLabel = DIALOG_CANCEL_STRING;
++			mYesButton->mLabel = gSexyAppBase->GetString(("ID_OK"), DIALOG_OK_STRING);
++			mNoButton->mLabel = gSexyAppBase->GetString(("ID_CANCEL"), DIALOG_CANCEL_STRING);
+ 		}
+ 	}
+ 	else if (mButtonMode == BUTTONS_FOOTER)
+diff --git a/source/SexyAppFramework/EditWidget.cpp b/source/SexyAppFramework/EditWidget.cpp
+index c47a987..fa28da7 100644
+--- a/source/SexyAppFramework/EditWidget.cpp
++++ b/source/SexyAppFramework/EditWidget.cpp
+@@ -468,8 +468,8 @@ void EditWidget::ProcessKey(KeyCode theKey, SexyChar theChar)
+ 	else
+ 	{
+ 		SexyString aString = SexyString(1, theChar);
+-		unsigned int uTheChar = (unsigned int)theChar;
+-		unsigned int range = 127;
++		unsigned char uTheChar = (unsigned int)theChar;
++		unsigned char range = 127;
+ 		if (gSexyAppBase->mbAllowExtendedChars)
+ 		{
+ 			range = 255;
+diff --git a/source/SexyAppFramework/Graphics.cpp b/source/SexyAppFramework/Graphics.cpp
+index ccba9d5..74b7609 100644
+--- a/source/SexyAppFramework/Graphics.cpp
++++ b/source/SexyAppFramework/Graphics.cpp
+@@ -598,7 +598,7 @@ bool Graphics::DrawLineClipHelper(double* theStartX, double* theStartY, double*
+ 
+ 	if (aEndY >= mClipRect.mY + mClipRect.mHeight)
+ 	{
+-		if (aStartY >= mClipRect.mY + mClipRect.mHeight)
++		if (ceil(aStartY) >= mClipRect.mY + mClipRect.mHeight)
+ 			return false;
+ 
+ 		double aSlope = (aEndX - aStartX) / (aEndY - aStartY);
+diff --git a/source/SexyAppFramework/HyperlinkWidget.h b/source/SexyAppFramework/HyperlinkWidget.h
+index 53c435c..74551fb 100644
+--- a/source/SexyAppFramework/HyperlinkWidget.h
++++ b/source/SexyAppFramework/HyperlinkWidget.h
+@@ -16,6 +16,7 @@ public:
+ 
+ public:
+ 	HyperlinkWidget(int theId, ButtonListener* theButtonListener);
++	virtual ~HyperlinkWidget(){};
+ 
+ 	void					Draw(Graphics* g);
+ 	void					MouseEnter();
+diff --git a/source/SexyAppFramework/PropertiesParser.cpp b/source/SexyAppFramework/PropertiesParser.cpp
+index 0c03ac1..70f0c61 100644
+--- a/source/SexyAppFramework/PropertiesParser.cpp
++++ b/source/SexyAppFramework/PropertiesParser.cpp
+@@ -248,7 +248,14 @@ bool PropertiesParser::ParsePropertiesBuffer(const Buffer& theBuffer)
+ {
+ 	mXMLParser = new XMLParser();
+ 
+-	mXMLParser->SetStringSource(theBuffer.UTF8ToWideString());
++	//mXMLParser->SetStringSource(theBuffer.UTF8ToWideString());
++
++	// HACK: see framework 1.22
++	// here we disable converting from UTF-8, and alway load file as plain ANSI
++	std::string aString;
++	aString.insert(aString.begin(), (char*)theBuffer.GetDataPtr(), (char*)theBuffer.GetDataPtr() + theBuffer.GetDataLen());
++	mXMLParser->SetStringSource(aString); 
++
+ 	return DoParseProperties();
+ }
+ 
+diff --git a/source/SexyAppFramework/SexyAppBase.cpp b/source/SexyAppFramework/SexyAppBase.cpp
+index 2f2f5fb..b3c8a66 100644
+--- a/source/SexyAppFramework/SexyAppBase.cpp
++++ b/source/SexyAppFramework/SexyAppBase.cpp
+@@ -447,7 +447,7 @@ SexyAppBase::~SexyAppBase()
+ 	while (aSharedImageItr != mSharedImageMap.end())
+ 	{
+ 		SharedImage* aSharedImage = &aSharedImageItr->second;
+-		DBG_ASSERTE(aSharedImage->mRefCount == 0);		
++	//	DBG_ASSERTE(aSharedImage->mRefCount == 0);		// Possibly the stupidest thing ever, I'm tired of tripping this
+ 		delete aSharedImage->mImage;
+ 		mSharedImageMap.erase(aSharedImageItr++);		
+ 	}
+@@ -2303,22 +2303,6 @@ void SexyAppBase::Redraw(Rect* theClipRect)
+ 
+ 			mWidgetManager->mImage = NULL;
+ 
+-			// Re-check resolution at this point, because we hit here when you change your resolution.
+-			if (((mWidth >= GetSystemMetrics(SM_CXFULLSCREEN)) || (mHeight >= GetSystemMetrics(SM_CYFULLSCREEN))) && (mIsWindowed))
+-			{
+-				if (mForceWindowed)
+-				{
+-					Popup(GetString("PLEASE_SET_COLOR_DEPTH", _S("Please set your desktop color depth to 16 bit."))); 
+-					Shutdown();
+-					return;
+-				}
+-				mForceFullscreen = true;
+-
+-				SwitchScreenMode(false);
+-				return;
+-			}
+-
+-
+ 			int aResult = InitDDInterface();
+ 
+ 			//gDebugStream << GetTickCount() << " ReInit..." << std::endl;
+@@ -3641,6 +3625,13 @@ LRESULT CALLBACK SexyAppBase::WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LP
+ 		}
+ 		if (wParam==SC_SCREENSAVE && aSexyApp!=NULL && (!aSexyApp->mLoaded || !aSexyApp->mIsPhysWindowed))
+ 			return FALSE;
++		if((wParam & 0x0000FFF0) == SC_MOVE && aSexyApp!=NULL)
++		{
++			aSexyApp->mPaused = true;
++			aSexyApp->mWidgetManager->MarkAllDirty();
++			aSexyApp->DrawDirtyStuff();
++			aSexyApp->mPaused = false;
++		}
+ 
+ 		break;
+ 
+@@ -4665,7 +4656,7 @@ void SexyAppBase::MakeWindow()
+ 				aPlaceX = aDesktopRect.right - aWidth - aSpacing;
+ 			
+ 			if (aPlaceY + aHeight >= aDesktopRect.bottom - aSpacing)
+-				aPlaceY = aDesktopRect.bottom - aHeight - aSpacing;
++				aPlaceY = aDesktopRect.bottom - aHeight;
+ 		}
+ 
+ 		if (CheckFor98Mill())
+@@ -6058,12 +6049,12 @@ void SexyAppBase::Init()
+ 	InitPropertiesHook();
+ 	ReadFromRegistry();	
+ 
+-	if (CheckForVista())
++//  	if (CheckForVista())
+ 	{
+ 		HMODULE aMod;
+ 		SHGetFolderPathFunc aFunc = (SHGetFolderPathFunc)GetSHGetFolderPath("shell32.dll", &aMod);
+ 		if (aFunc == NULL || aMod == NULL)
+-			SHGetFolderPathFunc aFunc = (SHGetFolderPathFunc)GetSHGetFolderPath("shfolder.dll", &aMod);
++			aFunc = (SHGetFolderPathFunc)GetSHGetFolderPath("shfolder.dll", &aMod);
+ 
+ 		if (aMod != NULL)
+ 		{
+diff --git a/source/SexyAppFramework/XMLParser.cpp b/source/SexyAppFramework/XMLParser.cpp
+index 6a0ee11..f7623ac 100644
+--- a/source/SexyAppFramework/XMLParser.cpp
++++ b/source/SexyAppFramework/XMLParser.cpp
+@@ -642,7 +642,7 @@ bool XMLParser::NextElement(XMLElement* theElement)
+ 							}
+ 							else
+ 							{
+-								if (c == L'=')
++								if (!AttributeVal && c == L'=')
+ 								{
+ 									AttributeVal = true;
+ 									gotEndQuote = false;
