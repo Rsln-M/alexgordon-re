@@ -93,7 +93,11 @@ binary** by body inspection or by an indirect vtable call inside a known functio
 **Six overrides total**: slots **16, 17, 22, 49, 81, 82**
 (`ev_74631cb8`, `ev_589aad04`).
 
-Framework deviation found here (new): the binary's `SexyAppBase` primary vtable has
+> **CORRECTED 2026-10-19 (Phase 4b) — see `recon/phase4b_corrections.md`.**
+> The paragraph below (previously finding F-045) is **RETRACTED**. The slot table above is
+> correct and unchanged; only the conclusion drawn from slots 79/80 was wrong.
+
+Framework deviation claimed here (since retracted): the binary's `SexyAppBase` primary vtable has
 **90 own virtuals**, not the 92 in `sexy133`'s `SexyAppBase.h`. Slots 79/80 hold the
 shared empty stub `0x50b9c0`, which is the shape of `ModalOpen()`/`ModalClose()`;
 `DialogButtonPress(int,int)` / `DialogButtonDepress(int,int)` have loop bodies in
@@ -102,6 +106,15 @@ stack cleanup) so they cannot be the two-`int` dialog callbacks. Conclusion:
 **`DialogButtonPress` / `DialogButtonDepress` are not virtuals (or do not exist) in
 the binary's `SexyAppBase`** — a further deviation from `b2daf5a`. Confidence:
 medium-high. See F-045.
+
+**Why it was wrong:** the two dialog callbacks *are* virtual and *do* exist — in the
+**secondary `DialogListener` sub-vtable**, where a two-base class must put them. Both
+`SexyAppBase` (`0x60941c`/`0x609420`) and `GameApp` (`0x6002cc`/`0x6002d0`) hold
+`[0x50b9d0, 0x50ba20]`, whose bodies reproduce `sexy133/SexyAppBase.cpp:1016-1030` exactly
+(`ID_YES`=1000 → `ButtonPress(2000+id)`, `ID_NO`=1001 → `ButtonPress(3000+id)`).
+`sexy133/SexyAppBase.h` declares 92 `virtual`s = 90 primary + these 2, so
+`7 (ButtonListener) + 90 = 97` primary slots. `SexyAppBase` is **not** a fork delta;
+the only structural fork delta is `Sexy::Image` +4 virtuals (F-016).
 
 ### 2.2 `GameApp::GameApp()` — `0x47f2f0` (body to `0x47f4d3`, `RET 0x4`)
 

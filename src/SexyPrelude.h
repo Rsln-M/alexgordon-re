@@ -63,6 +63,18 @@ class DialogListener;
 //---------------------------------------------------------------------------
 // Sexy::SexyAppBase -- only the fields the Phase 4 code touches.
 // Offsets are verified against the binary (recon/phase4_evidence.md 2.5).
+//
+// Virtual layout (Phase 4b, recon/phase4b_corrections.md):
+//   primary vtable   97 slots = 7 inherited ButtonListener slots (0..6)
+//                              + 90 own slots (7..96)
+//   secondary vtable  2 slots = DialogButtonPress / DialogButtonDepress,
+//                     which override DialogListener and therefore live in the
+//                     DialogListener sub-vtable (subobject at +4), NOT in the
+//                     primary table. sexy133 declares 92 virtuals = 90 + these 2.
+//   Slots 79/80 = ModalOpen / ModalClose; 81/82 = GotFocus / LostFocus;
+//   86 = CloseRequestAsync (all empty).
+// The reduced declaration list below is only a compile-time stand-in for the
+// framework's own header; it is not intended to reproduce the 97/2 slot split.
 //---------------------------------------------------------------------------
 namespace Sexy
 {

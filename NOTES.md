@@ -13,7 +13,7 @@
 | Image base | `0x400000` |
 | Entry point | `0x5c4f92` |
 | Toolchain | MSVC 2005 (linker 8.0), static CRT + STL, built 2008-06-16 |
-| Framework | PopCap SexyAppFramework, **1.33-generation build** of this tree (pre-1.34 on 8 verified discriminators), with two game-side deltas: `Image` +4 virtuals and `SexyAppBase` without `DialogButtonPress`/`DialogButtonDepress` — see §3 and F-016/F-045 |
+| Framework | PopCap SexyAppFramework, **1.33-generation build** of this tree (pre-1.34 on 8 verified discriminators), with **one** game-side structural delta: `Image` +4 virtuals — see §3 and F-016. (F-045's `SexyAppBase` delta was **retracted** in Phase 4b: the two dialog callbacks exist, in the secondary `DialogListener` sub-vtable) |
 | Analysis engine | Ghidra 12.1.4 via REA |
 | Packed? | No |
 | Game data folder (read-only) | `/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS/data` |
@@ -29,7 +29,7 @@ Framework reference: `sexy/` = **personal** SexyAppFramework repo (not upstream)
 | 1 | Class map from RTTI/vtables | DONE | 2026-10-16 | 207 classes, 243 vtables; table in §2 |
 | 2 | Framework diff against `sexy/` | DONE | 2026-10-19 | 49/49 Sexy classes checked: 47 match 1.33-generation framework, Image modified (+4 virtuals, fork), DDImage uses them; 8 1.34 discriminators verified in the binary (D1-D8), D9 unverified (no evidence ID), D10 a lower bound only → §3; evidence export `recon/phase2_evidence.md` |
 | 3 | Loose-file inventory + game formats (no .pak exists) | DONE | 2026-10-19 | 2,364 files/95.6 MiB inventoried; PAK path compiled but unused (falls back to `fopen`); formats documented: `.ini`, font `.txt`, `data.xml`, `Resources.dtm` (+`Resources.xml` source; full recursive module tree + type→class factory), `.map`, `.wrf`, `profile.dat`, `highscore.dat`, `record.dat`, `.dmo`, `vhw*.dat`, `data.txt` → §4, `recon/phase3_formats.md`, `recon/phase3_handoff.md` |
-| 4 | WinMain / GameApp / sMain / resource loader | DONE | 2026-10-19 | Entry 0x5c4f92 → `__tmainCRTStartup` 0x5c4db2 → **WinMain 0x481460** (109 B, 4 args) → `new GameApp` (`operator new(0x698)` = sizeof) → ctor 0x47f2f0 → slots 49/48/17. **GameApp overrides exactly 6 SexyAppBase virtuals: slots 16, 17, 22, 49, 81, 82** (90 own virtuals in the binary, not 92 → F-045). `sMain` = 0xBC B, strings at +0x68/+0x84/+0xA0, ints at +0x60/+0x64. Loader chain 0x48a5d0 / 0x48d670 / 0x48d6d0 / 0x48d3e0 / 0x48d5a0 / 0x48e0f0 / 0x48dfe0 / 0x4945f0 reconstructed into `src/`. **`mWantFMod` is never set → BASS**. New deviation F-045. Evidence: `recon/phase4_evidence.md` |
+| 4 | WinMain / GameApp / sMain / resource loader | DONE | 2026-10-19 | Entry 0x5c4f92 → `__tmainCRTStartup` 0x5c4db2 → **WinMain 0x481460** (109 B, 4 args) → `new GameApp` (`operator new(0x698)` = sizeof) → ctor 0x47f2f0 → slots 49/48/17. **GameApp overrides exactly 6 SexyAppBase virtuals: slots 16, 17, 22, 49, 81, 82**. Primary vtable = 7 `ButtonListener` + **90 own** = 97 slots = 92 declared virtuals − 2 `DialogListener` overrides, which live in the secondary sub-vtable (`0x6002cc` = `[0x50b9d0, 0x50ba20]`); F-045 retracted in Phase 4b. Slot 17 is the scalar deleting dtor ⇒ WinMain ends `delete gGameApp`. `mWantFMod` is never set → BASS (**medium-high**; game folder ships `bass.dll`, no `fmod.dll`). `sMain` = 0xBC B, strings at +0x68/+0x84/+0xA0, ints at +0x60/+0x64. Loader chain 0x48a5d0 / 0x48d670 / 0x48d6d0 / 0x48d3e0 / 0x48d5a0 / 0x48e0f0 / 0x48dfe0 / 0x4945f0 reconstructed into `src/`. Evidence: `recon/phase4_evidence.md`, `recon/phase4b_corrections.md` |
 | 5 | sXxx toolkit (sObject, sSprite, sMenu, sDialog, sButton, sObj*, sEditBox, sListBox, sText, sObjectBar, sMain) | NOT STARTED | | |
 | 6 | Menus and dialogs (CBaseMenu, CBaseDialog, CMainMenu, CMapMenu, …, CFade, cGame) | NOT STARTED | | |
 | 7 | Map loader (`.map`/`.wrf`, cProto/cContext/cInstance tree) + remaining game classes in frequency order | NOT STARTED | | |
@@ -405,8 +405,10 @@ Phase-2 session (`phase2_handoff.md`); other checks re-run 2026-10-19.
 | Sexy::WidgetManager | WidgetManager.h | 0x60956c [30] | match | overrides slots 0/6/8 | prior |
 | Sexy::XMLParser | XMLParser.h | 0x608214 [1] | match | dtor 0x4e9530 (→0x4e9560 stores `Sexy::XMLParser::vftable`); NextElement 0x4e9d80 = 1.33 '=' form (D5) | ev_42240892, ev_532aa6d9 |
 
-Summary: 47 match, 2 modified (Image +4 virtuals; DDImage overrides all four). Game classes are out of
+Summary: 47 match, 2 modified — but both stem from **one** structural delta: `Image` +4 virtuals,
+which `DDImage` then overrides (§3.2). Game classes are out of
 scope for Phase 2 and are not in this table. (Reported as "49/49 checked".)
+Phase 4b retracted the second candidate delta (`SexyAppBase` dialog pair, F-045); see §4b.
 
 ### 3.4 Framework classes present in `sexy/` but absent from the binary
 
@@ -627,15 +629,33 @@ Full evidence: `recon/phase4_evidence.md`. Format as §5: `[F-nnn] claim (addres
   vtable slot 49 (`Init`), slot 48 (`Start`) and slot 17 with the integer 1. The CRT path
   is `entry 0x5c4f92` → `__tmainCRTStartup 0x5c4db2` → `WinMain(0x400000, 0, cmdLine,
   nShowCmd)` (ev_9f6c7573, ev_a8b35728, ev_1f8af6aa) [high]
-- [F-045] **NEW FRAMEWORK DEVIATION**: the binary's `SexyAppBase` primary vtable has
-  **90 own virtuals**, not the 92 in `sexy133/.../SexyAppBase.h`. Slots 79/80 hold the
-  shared empty stub `0x50b9c0` (the shape of `ModalOpen`/`ModalClose`, both `{}` in
-  `sexy133`), and slots 81/82 — which `GameApp` overrides — are **argument-less**
-  (`RET`, no stack cleanup, ev_e72c1868 / ev_2bd46069), so they cannot be
-  `DialogButtonPress(int,int)`/`DialogButtonDepress(int,int)`. Those two dialog callbacks
-  therefore are **not virtuals (or do not exist) in the binary's `SexyAppBase`**.
-  Together with F-016 (`Image` +4 virtuals) this is the second structural fork point.
-  Verified against 15 slot anchors (ev_74631cb8, ev_589aad04) [medium-high]
+- [F-045] **RETRACTED 2026-10-19 (Phase 4b)** — the original claim ("binary's `SexyAppBase`
+  has 90 own virtuals, not 92; `DialogButtonPress`/`DialogButtonDepress` are not virtuals /
+  do not exist") was **wrong**, and `SexyAppBase` is *not* a second fork delta. Both methods
+  exist as virtuals and occupy the **secondary `DialogListener` sub-vtable**: `0x60941c`/`0x609420`
+  (SexyAppBase) and `0x6002cc`/`0x6002d0` (GameApp) both = `[0x50b9d0, 0x50ba20]`; the standalone
+  `DialogListener` vtable `0x609284` = `[0x5215c0, 0x5215c0]` is only the inline-empty bodies.
+  Arithmetic: `sexy133/SexyAppBase.h` has **92** `virtual` keywords, of which 2 (lines 479/480)
+  override `DialogListener` ⇒ 90 own → primary table `7 + 90 = 97` slots, `2` → secondary table.
+  Phase 2's "92-virtual state matches baseline" and Phase 4's "90 own virtuals" were both
+  correct; only the interpretation and the slot 79/80 label were wrong. Full evidence:
+  `recon/phase4b_corrections.md` §1 [high]
+- [F-045b] The two sub-vtable targets are `SexyAppBase::DialogButtonPress` (`0x50b9d0`, 69 B,
+  `RET 0x8` ⇒ `this` + 2 ints) and `::DialogButtonDepress` (`0x50ba20`, same), matching
+  `sexy133/SexyAppBase.cpp:1016-1030` line for line: `if (theButtonId == ID_YES=1000)
+  ButtonPress(2000+id); else if (== ID_NO=1001) ButtonPress(3000+id);` — `0x3E8/0x3E9`,
+  `0x7D0/0xBB8`, virtual slots `[vptr+4]` = `ButtonPress(int)` and `[vptr+8]` =
+  `ButtonDepress(int)`. The this-adjustment (`ADD ECX,-4` next to `MOV EAX,[ECX-4]`) is folded
+  into the callee rather than emitted as a standalone `sub esp,4/pop ecx/add ecx,-4/jmp` thunk;
+  functionally identical for a `GameApp*` whose `DialogListener` subobject is at +4 [high for
+  behaviour and arguments; "thunk shape" is a codegen detail, see corrections §1.2]
+- [F-045c] Independent confirmation of the slot map with the dialog pair removed from the
+  primary table: `SexyAppBase` vtable slots 76..86 (`0x6093c4`, `ev_28317f9b…`) = `0x50b840`,
+  `0x50b6d0`, `0x50b880`, **`0x50b9c0`×3**, `0x514200`, `0x514230`, `0x48fc30`, `0x50b9c0`.
+  Slots 79, 80, 81, 82, 86 are the bare `C3` stub `0x50b9c0` — exactly the five members that are
+  `{}` in the header at slots 79/80/81/82/86 (`ModalOpen`, `ModalClose`, `GotFocus`, `LostFocus`,
+  `CloseRequestAsync`); 83/84/85 have real bodies. Had 79/80 been the dialog pair they would hold
+  `0x50b9d0`/`0x50ba20`. **Slots 79/80 = `ModalOpen`/`ModalClose`** [high]
 - [F-046] `GameApp` overrides exactly **6** `SexyAppBase` virtuals: slot 16
   `LoadingThreadCompleted` (0x47fe60), slot 17 `~GameApp` (0x47f4e0, scalar deleting
   dtor), slot 22 `LoadingThreadProc` (0x47fb00), slot 49 `Init` (0x47f7d0), slot 81
@@ -657,10 +677,17 @@ Full evidence: `recon/phase4_evidence.md`. Format as §5: `[F-nnn] claim (addres
   common `mov byte ptr [reg+0xF1], imm8` encodings returned 0 hits. `mNoSoundNeeded` is
   `+0xF0` (both confirmed by `CreateMusicInterface` 0x517c20 reading exactly those two
   offsets, ev_5ae285e1, and by the member order in `SexyAppBase.h:145-146` after the four
-  doubles at +0xD0..+0xE8). ⇒ the game always uses the **BASS** backend (ev_decaf2af,
-  ev_016b31a0, ev_12e24915, ev_269e387a, ev_6d258c84, ev_8e604d67, ev_c1e4d5f2,
+  doubles at +0xD0..+0xE8). ⇒ the game always uses the **BASS** backend
+  (ev_decaf2af, ev_016b31a0, ev_12e24915, ev_269e387a, ev_6d258c84, ev_8e604d67, ev_c1e4d5f2,
   ev_f97312c3, ev_5b3b4e54, ev_1b1c4f63, evxc9b08139, ev_6c215e03, ev_010130d5,
-  ev_953a89ab) [high]
+  ev_953a89ab). **Downgraded high → medium-high on 2026-10-19 (Phase 4b)** and corroborated
+  by the shipped-file census: the game folder contains exactly one DLL, `bass.dll`
+  (92,216 B, 2006-04-19, sha256 `3627adef7e04dd7aa9b8e116d0afc11dcee40d0e09d573210a4f86bdc81a80b6`),
+  and no `fmod.dll` anywhere in the tree. Both backends are nevertheless compiled in and carry
+  loader strings (`.\\bass.dll` @0x60a080, `fmod.dll` @0x60a690; ev_5ebe8119, ev_443f39c4), so
+  the census is corroboration, not proof; I could not pin the `LoadLibrary` call site — a dword
+  byte search for 0x60a080/0x60a690 returns 0 hits (MSVC pooled-string addressing, ev_ea8012de,
+  ev_dd02be8c) [medium-high]
 - [F-050] `GameApp::Init` (0x47f7d0) order: `SexyAppBase::Init` → global 0x62f224 = this →
   `0x495440` record.dat → `0x494e10` profile.dat → on failure defaults
   (fullscreen/music/sfx flags = 1, `SetMasterVolume(0.5)` from 0x60d108,
@@ -757,15 +784,21 @@ Full evidence: `recon/phase4_evidence.md`. Format as §5: `[F-nnn] claim (addres
     `.wrf` flag-byte semantics; `.dtm` unused factory branches (sprite subtypes 2/5/15);
     `highscore.dat`/`record.dat`/`profile.dat` record fields (see `recon/phase3_formats.md` §6).
 
-11. **Phase 4**: the third virtual `WinMain` calls -- vtable slot 17 with the integer `1`
-    (0x4814c5). It takes no stack arguments, so it is not `LoadingThreadCompleted`
-    (slot 16). Unknown.
-12. **Phase 4**: are slots 79/80 `ModalOpen`/`ModalClose` (assumed) or
-    `DialogButtonPress`/`DialogButtonDepress`? Both pairs could be empty stubs at those
-    slots, but the dialog pair has loop bodies in `sexy133` and slots 81/82 are
-    argument-less -- which pins *some* other pair there. One more check settles it (does
-    anything in the binary iterate `mDialogList` calling `Widget::ButtonPress`?). Affects
-    only the exact wording of F-045.
+11. ~~The third virtual `WinMain` calls — vtable slot 17 with the integer `1`.~~ **Answered
+    2026-10-19 (Phase 4b)**: it is **not** argument-less. `WinMain` pushes the flag
+    (`PUSH 0x1` @0x4814c1) and slot 17 is the **scalar deleting destructor** `~GameApp`
+    (`0x47f4e0`: `CALL 0x47f530; TEST byte [ESP+8],1; JZ; operator delete 0x5c2ce3; RET 0x4`;
+    ev_7a306c58…). So `WinMain` ends with **`delete gGameApp;`** and returns 0
+    (`XOR EAX,EAX; POP ESI; RET 0x10`). Base slot 17 = `~SexyAppBase` `0x509ef0`, same shape
+    (ev_b37d75ec…). WinMain read reproduces Phase 4's `ev_1f8af6aa` exactly. Q11 answered.
+12. ~~Are slots 79/80 `ModalOpen`/`ModalClose` or `DialogButtonPress`/`DialogButtonDepress`?~~
+    **Answered 2026-10-19 (Phase 4b)**: slots **79/80 = `ModalOpen`/`ModalClose`** (both the
+    bare `C3` stub `0x50b9c0`), and the two dialog callbacks live in the secondary
+    `DialogListener` sub-vtable (`0x50b9d0`/`0x50ba20`). Slots 79, 80, 81, 82, 86 are all
+    `0x50b9c0` = exactly the five `{}` members at those slots; see F-045b/F-045c. Also settled
+    as a side effect: nothing in the binary iterates `mDialogList` calling `Widget::ButtonPress`
+    for this purpose — `DialogButtonPress` forwards straight to the `ButtonListener` slots.
+    Q12 answered; F-045 retracted.
 13. **Phase 4**: names for `GameApp+0x398`, `+0x508`, `+0x5A8`, `+0x5C3`, `+0x678`,
     `+0x680`; for the globals `0x6273A6/A7/AD`, `0x62F219`, `0x62F21A`, `0x62F222`,
     `0x628B04`; and for the GameApp helpers `0x480850`, `0x480900`, `0x47EE30`,
@@ -821,6 +854,11 @@ Full evidence: `recon/phase4_evidence.md`. Format as §5: `[F-nnn] claim (addres
 | 2026-10-19 | MSVC2005 `std::string` layout | Out-of-line assign helpers 0x403ad0/0x403990 + every string init site | MATCH: 0x1C B, `_Bx`@+4, `_Size`@+0x14, `_Res`@+0x18 | F-051; ev_b5bcf321 |
 | 2026-10-19 | `.dtm` factory vs file map | Code-derived (type,subType)->class,size table vs `tools/parse_dtm.py` CLASS_MAP | PASS: 23/23 agree | F-055; ev_b37cb623 |
 | 2026-10-19 | `sMain` property mapping | Key lengths in 0x48b4a0 vs `Resources.xml` MAIN_MODULE attributes + ctor copies | MATCH: 12/11/11/15/15 -> +0x68/+0x84/+0xA0/+0x60/+0x64 | F-054; ev_b83fd52c |
+| 2026-10-19 | **F-045 / DialogListener sub-vtable (Phase 4b)** | Byte read of both sub-vtables + full disassembly of both targets vs `sexy133/SexyAppBase.cpp:1016-1030`; `virtual`-count arithmetic | **F-045 RETRACTED**: both callbacks exist in the secondary table; `7 + 90 = 97`, `2` in secondary | F-045b; ev_88201ae0, ev_fba5d69e, ev_acbc56fc, ev_b053350d, ev_31efcd58 |
+| 2026-10-19 | `SexyAppBase` slots 79/80 identification (Phase 4b) | Prediction from the header (5 `{}` members at 79/80/81/82/86) vs vtable bytes 0x6093c4 | MATCH 5/5: all five hold the bare `RET` stub 0x50b9c0, 83/84/85 have bodies | F-045c; ev_28317f9b, ev_538b46a9 |
+| 2026-10-19 | WinMain slot 17 (Phase 4b) | Instruction read + target body shape (`TEST byte [ESP+8],1` / `operator delete`) | MATCH: scalar deleting dtor, flag pushed at 0x4814c1 ⇒ `delete gGameApp` | Q11 answered; ev_1f8af6aa (reproduced), ev_7a306c58, ev_b37d75ec |
+| 2026-10-19 | `LoadCursorA` label at 0x5ed350 (Phase 4b, side check) | `address_name` | MATCH: `PTR_LoadCursorA_005ed350`, called `(NULL, 0x7F00)` | F-044 confirmed; ev_fa2d8b76 |
+| 2026-10-19 | `bass.dll` vs `fmod.dll` census (Phase 4b) | Full-tree file census + string search of both backends | bass.dll present (only DLL), fmod.dll absent; both loaders compiled in | F-049 → medium-high; ev_5ebe8119, ev_443f39c4 |
 
 ## 10. Session log
 
@@ -835,4 +873,5 @@ Full evidence: `recon/phase4_evidence.md`. Format as §5: `[F-nnn] claim (addres
 | 2026-10-19 | Correction: `phase2_handoff.md` had two wrong labels (FGetS 0x58a790 is UnGetC; BASS StreamCreate* strings ARE present) — see F-023, F-021 | Phase 3 |
 | 2026-10-19 | Session start: NOTES.md read; Phase 3 (loose files + formats) executed. Confirmed no `.pak` and the `fopen` fallback; documented `.ini`, font `.txt`, `data.xml`, `Resources.dtm`/`Resources.xml`, `.map`, `.wrf`, `profile.dat`, `highscore.dat`, `record.dat`, `.dmo`, `vhw*.dat`, `data.txt`; wrote `tools/parse_map.py`, `tools/parse_wrf.py`, `tools/parse_dtm.py` (incl. recursive block-A module tree + type→class factory 0x4945f0); export `recon/phase3_formats.md`; NOTES §4 rewritten, F-029…F-042 added; block-A module tree + type→class factory 0x4945f0 documented | Await go-ahead for Phase 4 (WinMain + app class); do not start it |
 | 2026-10-19 | Phase 3 close-out: corrected `.map` N2 semantics — records index the N1 prototype table (0..N1−1, 51/51); N2a/N2b are non-200/type-200 tallies (51/51, 41,867/269,182); recovered the full prototype-type→class factory table 0x40d460; regenerated `recon/map_parse.jsonl`; NOTES F-034 updated, F-043 added | Phase 3 DONE; await go-ahead for Phase 4 |
-| 2026-10-19 | Phase 4 (WinMain/GameApp/sMain/loader): pinned the full `SexyAppBase` 97-slot map (15 anchors), found **6 GameApp overrides** (slots 16, 17, 22, 49, 81, 82), established `sizeof(GameApp) == 0x698`, the MSVC2005 `std::string` layout (0x1C), the loader's 4-byte-prefix vector layout, `sObject`/`sMain` layouts and the property->field map, and the `.dtm` factory (23/23 rows agree with the file-derived map). New deviation F-045 (`DialogButtonPress`/`Depress` not virtual). Answered Q4: `mWantFMod` is never set -> BASS. Reconstructed `src/Main.cpp`, `src/GameApp.*`, `src/ResourceLoader.*`, `src/SexyPrelude.h`, `src/stubs.h`; export `recon/phase4_evidence.md`; NOTES section 4a + F-044...F-056, open questions 11-16 | Phase 4 DONE; await go-ahead for Phase 5 (sXxx toolkit). Do not start it |
+| 2026-10-19 | Phase 4 (WinMain/GameApp/sMain/loader): pinned the full `SexyAppBase` 97-slot map (15 anchors), found **6 GameApp overrides** (slots 16, 17, 22, 49, 81, 82), established `sizeof(GameApp) == 0x698`, the MSVC2005 `std::string` layout (0x1C), the loader's 4-byte-prefix vector layout, `sObject`/`sMain` layouts and the property->field map, and the `.dtm` factory (23/23 rows agree with the file-derived map). Reconstructed `src/Main.cpp`, `src/GameApp.*`, `src/ResourceLoader.*`, `src/SexyPrelude.h`, `src/stubs.h`; export `recon/phase4_evidence.md`; NOTES section 4a + F-044...F-056, open questions 11-16 | Phase 4 DONE; await go-ahead for Phase 5 (sXxx toolkit). Do not start it |
+| 2026-10-19 | Phase 4b (cleanup, no reconstruction): **F-045 RETRACTED** — `DialogButtonPress`/`DialogButtonDepress` exist and live in the secondary `DialogListener` sub-vtable (`0x50b9d0`/`0x50ba20`, both `RET 0x8`, matching `sexy133/SexyAppBase.cpp:1016-1030` line for line); `sexy133` declares 92 `virtual`s = 90 own + 2 secondary ⇒ `7 + 90 = 97` primary slots; slots 79/80 = `ModalOpen`/`ModalClose` (5/5 hit on the `{}` prediction) ⇒ **one** framework fork delta remains (`Image` +4 virtuals). **Q11 answered**: WinMain's slot-17 call reads the `PUSH 0x1` flag and is the scalar deleting dtor ⇒ `delete gGameApp`. **F-049 high → medium-high** + `bass.dll`-only census. §0 headline, Phase 4 tracker row, F-045 (→RETRACTED), F-045b, F-045c, F-049, Q11, Q12, §9 and §10 updated; export `recon/phase4b_corrections.md`; clarifying comment added to `src/SexyPrelude.h` | Phase 4b DONE; **await go-ahead for Phase 5 (sXxx toolkit). Do not start it** |
