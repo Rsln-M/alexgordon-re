@@ -25,12 +25,15 @@ pre-1.34 generation on 8 binary-verified discriminators (NOTES.md §3.1, D1-D8).
 |---|---|---|
 | `SexyAppFramework/Image.h` | added four virtuals (`ForkBlt17..ForkBlt20`) after `StretchBltMirror` | the binary's `Sexy::Image` vtable (0x60592c) has 21 slots, this header declares 17. Slots 17..20 are a game-side fork addition (F-016/F-017). Names and parameter types are unknown, so the four are placeholders with default arguments that only fix the argument count. |
 | `SexyAppFramework/DDImage.h` | comment only | records that DDImage is the only class that overrides the four (0x4d2130/0x4d21a0/0x4d2220/0x4d2270) and that they are deliberately left unimplemented here. |
+| `SexyAppFramework/SexyAppBase.h` | **member layout patched to the binary** (Phase 4e): `BYTE unk_0x564[4];` inserted before `mDemoLength`; the tail reordered to `mOldWndProc` (+0x630) + `DWORD unk_0x634`; `#include <stddef.h>` and a block of `typedef char ...` layout assertions appended after the class | the binary's `SexyAppBase` is the 1.33 header's layout **with four extra bytes at +0x564**, so every member from `mDemoLength` to `mResourceManager` is shifted by +4 (F-058, Phase 4e). The shift is proven by the constructor's constants (`mDemoNeedsCommand=true` @+0x578, `mDemoCmdOrder=-1` @+0x580, `mSyncRefreshRate=100` @+0x5AC, `mMinVidMemory3D=6` @+0x5C8, `mRecommendedVidMemory3D=14` @+0x5CC, `mScreenBounds=0,0,0,0` @+0x5D4). The member **names** are unchanged — only their offsets move — so the framework sources compile unchanged. |
 
 Everything else is byte-identical to `b2daf5a`; verify with
 
 ```
 git -C sexy show b2daf5a:source/SexyAppFramework/<file> | diff - src/framework/SexyAppFramework/<file>
 ```
+
+(`SexyAppBase.h` is the only file that now differs beyond `Image.h`/`DDImage.h`.)
 
 ## Known deviations of the binary's framework from this tree
 
@@ -40,12 +43,25 @@ git -C sexy show b2daf5a:source/SexyAppFramework/<file> | diff - src/framework/S
    immediately calls `mResourceManager->ParseResourcesFile(...)`
    (0x4f8710).  The 1.33 header declares a no-argument
    `LoadResourceManifest()`.  See NOTES F-030.
-3. `sizeof(SexyAppBase)` in the binary is ~0x630-0x638 (see NOTES F-058 for how
-   that bound was obtained); a header walk of this tree
-   (`../../tools/sexyappbase_offsets.py`) reproduces the binary exactly up to
-   `mWidgetManager` (+0x320) but drifts by up to 0x30 in the tail, so the two
-   builds' member lists differ somewhere after +0x320.  `mResourceManager` is
-   at +0x62c in the binary.
+3. `SexyAppBase`'s member list: the binary has **four extra bytes** in the demo
+   zone (+0x564), so everything from `mDemoLength` onwards is shifted by +4
+   and the tail order differs (`mOldWndProc` at +0x630, an unknown 4-byte
+   member at +0x634 — `mZylomGameId` is a candidate, but the `ZYLOM` build
+   switch can no longer be concluded from the layout).  `sizeof(SexyAppBase)`
+   is 0x638 in both.  See NOTES F-058 (Phase 4e) and
+   `../../recon/sexyappbase_layout.md`.
+
+## Toolchain note (Phase 4e)
+
+The layout assertions in `SexyAppBase.h` encode the **VS2005/VS2008**
+container layout (`std::string` 0x1C, `std::vector` 0x10, `std::map`/`list`/
+`set` 0x0C — the compressed-pair layout with the `_SECURE_SCL` leading word).
+`_ITERATOR_DEBUG_LEVEL` is a **VS2010+** switch; the release container layouts
+of VS2005/VS2008 are the ones the binary uses.  The assertions are therefore
+only expected to pass when the framework is compiled with **VS2005 or VS2008**;
+a VS2010+ build with `_ITERATOR_DEBUG_LEVEL=0` uses different container sizes
+and will fail the assertions (which is the intended failure mode).
+
 
 ## Not copied
 

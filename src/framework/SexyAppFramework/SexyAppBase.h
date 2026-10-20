@@ -11,6 +11,8 @@
 #include "SharedImage.h"
 #include "Ratio.h"
 
+#include <stddef.h>		// offsetof, for the layout assertions at the bottom
+
 namespace ImageLib
 {
 	class Image;
@@ -272,6 +274,30 @@ public:
 	std::string			mDemoPrefix;
 	std::string			mDemoFileName;
 	Buffer					mDemoBuffer;
+
+	//-----------------------------------------------------------------------
+	// BINARY LAYOUT ZONE (NOTES.md F-058, Phase 4e)
+	//
+	// The 1.33 header (b2daf5a) has `int mDemoLength` at +0x564.  In
+	// AlexGordon.exe this build has FOUR EXTRA BYTES there and every member
+	// from mDemoLength up to mResourceManager is shifted by +4.  The shift is
+	// proven by the constructor's constants (SexyAppBase::SexyAppBase,
+	// 0x508f10, evidence ev_11854fef):
+	//
+	//   +0x578 = 1   = mDemoNeedsCommand   = true   (header +0x574)
+	//   +0x580 = -1  = mDemoCmdOrder        = -1     (header +0x57C)
+	//   +0x5AC = 100 = mSyncRefreshRate     = 100    (header +0x5A8)
+	//   +0x5C8 = 6   = mMinVidMemory3D      = 6      (header +0x5C4)
+	//   +0x5CC = 14  = mRecommendedVidMemory3D = 14   (header +0x5C8)
+	//   +0x5D4..+0x5E0 = 0,0,0,0 = mScreenBounds     (header +0x5D0, 4 ints)
+	//
+	// The exact position of the four extra bytes is an INFERENCE: the
+	// constructor never writes +0x564..+0x567, so the insertion point is not
+	// observable.  The simplest model -- four unknown bytes immediately
+	// before mDemoLength -- is used here.
+	//-----------------------------------------------------------------------
+	BYTE					unk_0x564[4];    // +0x564 .. +0x567  (never written)
+
 	int						mDemoLength;
 	int						mLastDemoMouseX;
 	int						mLastDemoMouseY;
@@ -320,11 +346,26 @@ public:
 	StringStringVectorMap	mStringVectorProperties;
 	ResourceManager*		mResourceManager;
 
-#ifdef ZYLOM
-	uint					mZylomGameId;
-#endif
-
-	LONG					mOldWndProc;
+	//-----------------------------------------------------------------------
+	// TAIL (NOTES.md F-058, Phase 4e)
+	//
+	// The 1.33 header declares, in this order:
+	//     ResourceManager* mResourceManager;   (+0x628 -> binary +0x62C)
+	//     #ifdef ZYLOM
+	//     uint           mZylomGameId;         (+0x630 -> binary +0x634)
+	//     #endif
+	//     LONG           mOldWndProc;          (+0x634 -> binary +0x638)
+	//
+	// The binary writes 0 at +0x630 and NEVER touches +0x634, and the
+	// framework's own constructor assigns `mOldWndProc = 0`
+	// (SexyAppBase.cpp:264).  The only member that is written there is
+	// therefore mOldWndProc at +0x630, and the last four bytes (+0x634) are a
+	// member that the constructor never writes.  mZylomGameId is a CANDIDATE
+	// for that slot -- its presence (i.e. whether ZYLOM was defined for this
+	// build) can NOT be concluded from the layout alone.
+	//-----------------------------------------------------------------------
+	LONG					mOldWndProc;      // +0x630
+	DWORD					unk_0x634;        // +0x634  (mZylomGameId candidate)
 
 protected:	
 	void					RehupFocus();
@@ -571,6 +612,36 @@ public:
 };
 
 extern SexyAppBase* gSexyAppBase;
+
+//===========================================================================
+// Compile-time layout checks for the AlexGordon.exe build of SexyAppBase.
+//
+// VS2005 has no static_assert, so a negative array bound is used instead --
+// it is an error in every compiler.  The expected values are the offsets the
+// SexyAppBase constructor (0x508f10) actually writes, see NOTES.md F-058 and
+// recon/sexyappbase_layout.md.
+//
+// NOTE: the expected layout is the VS2005/VS2008 container layout
+// (std::string 0x1C, std::vector 0x10, std::map/list/set 0x0C -- the
+// compressed-pair layout with the _SECURE_SCL leading word).  It is NOT the
+// VS2010+ layout, so these assertions are only expected to pass when the
+// framework is compiled with VS2005 or VS2008.
+//===========================================================================
+typedef char SexyAppBase_SizeIs_0x638            [sizeof(SexyAppBase) == 0x638 ? 1 : -1];
+typedef char SexyAppBase_WidgetManagerAt_0x320   [offsetof(SexyAppBase, mWidgetManager)  == 0x320 ? 1 : -1];
+typedef char SexyAppBase_TabletPCAt_0x36A        [offsetof(SexyAppBase, mTabletPC)       == 0x36A ? 1 : -1];
+typedef char SexyAppBase_PrimaryThreadIdAt_0x33C [offsetof(SexyAppBase, mPrimaryThreadId) == 0x33C ? 1 : -1];
+typedef char SexyAppBase_LoadingFailedAt_0x4FD   [offsetof(SexyAppBase, mLoadingFailed)  == 0x4FD ? 1 : -1];
+typedef char SexyAppBase_CompletedTasksAt_0x508  [offsetof(SexyAppBase, mCompletedLoadingThreadTasks) == 0x508 ? 1 : -1];
+typedef char SexyAppBase_ShutdownAt_0x341        [offsetof(SexyAppBase, mShutdown)       == 0x341 ? 1 : -1];
+typedef char SexyAppBase_ProductVersionAt_0x398  [offsetof(SexyAppBase, mProductVersion) == 0x398 ? 1 : -1];
+typedef char SexyAppBase_DemoLengthAt_0x568      [offsetof(SexyAppBase, mDemoLength)     == 0x568 ? 1 : -1];
+typedef char SexyAppBase_SyncRefreshRateAt_0x5AC[offsetof(SexyAppBase, mSyncRefreshRate) == 0x5AC ? 1 : -1];
+typedef char SexyAppBase_ScreenBoundsAt_0x5D4    [offsetof(SexyAppBase, mScreenBounds)   == 0x5D4 ? 1 : -1];
+typedef char SexyAppBase_StringPropsAt_0x5F0    [offsetof(SexyAppBase, mStringProperties) == 0x5F0 ? 1 : -1];
+typedef char SexyAppBase_ResourceManagerAt_0x62C[offsetof(SexyAppBase, mResourceManager) == 0x62C ? 1 : -1];
+typedef char SexyAppBase_OldWndProcAt_0x630     [offsetof(SexyAppBase, mOldWndProc)      == 0x630 ? 1 : -1];
+typedef char SexyAppBase_Unk634At_0x634          [offsetof(SexyAppBase, unk_0x634)        == 0x634 ? 1 : -1];
 
 };
 

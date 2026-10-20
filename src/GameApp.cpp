@@ -35,22 +35,18 @@ unsigned char  unk_0x62F222  = 0;
 std::string    unk_0x628AF0;
 
 //---------------------------------------------------------------------------
-// Accessors for the offsets that belong to the SexyAppBase subobject.
-// The binary's SexyAppBase is not byte-identical to the 1.33 header (F-058),
-// so these reach into the base subobject by a fixed offset instead of by a
-// member name.
+// The SexyAppBase members GameApp touches are now reached through the base
+// class directly (the 1.33 header's layout + 4 extra bytes at +0x564 --
+// NOTES F-058), so the offset accessors are gone.  The names used are the
+// framework's own:
+//   +0x398  mProductVersion   std::string
+//   +0x341  mShutdown         bool
+//   +0x4FD  mLoadingFailed    bool
+//   +0x508  mCompletedLoadingThreadTasks  int
+//   +0x5A8  mDebugKeysEnabled bool
+//   +0x5C3  mAutoEnable3D     bool
+//   +0x62C  mResourceManager  ResourceManager*
 //---------------------------------------------------------------------------
-// Original: 0x50902b (SexyAppBase's own constructor)  Confidence: high  Verified: no
-std::string& VersionStringOf(SexyAppBase* theApp)
-{
-	return *(std::string*) ((char*) theApp + 0x398);
-}
-
-BYTE& Unk_0x4FD(SexyAppBase* theApp)         { return *(BYTE*)   ((char*) theApp + 0x4FD); }
-DWORD& Unk_0x508(SexyAppBase* theApp)        { return *(DWORD*)  ((char*) theApp + 0x508); }
-BYTE& Unk_0x5A8(SexyAppBase* theApp)         { return *(BYTE*)   ((char*) theApp + 0x5A8); }
-BYTE& Unk_0x5C3(SexyAppBase* theApp)         { return *(BYTE*)   ((char*) theApp + 0x5C3); }
-ResourceManager* ResourceManagerOf(SexyAppBase* theApp) { return *(ResourceManager**) ((char*) theApp + 0x62C); }
 
 //===========================================================================
 // String helpers of the constructor (reconstructed from the instructions)
@@ -105,7 +101,8 @@ void AppendString(std::string& theOut, const std::string& theIn, const std::stri
 //   5. mCFade (+0x638) = NULL, unk_0x680 (+0x680) = NULL  0x47f35c / 0x47f362
 //   6. LoadResourcesDtm()   -- the return value is discarded  0x47f368
 //   7. LoadModuleByName("Arcade", &mMainModules)         0x47f390
-//   8. [this+0x5A8] = 0, [this+0x5C3] = 1                 0x47f395 / 0x47f39b
+//   8. mDebugKeysEnabled (+0x5A8) = 0, mAutoEnable3D (+0x5C3) = 1
+//      0x47f395 / 0x47f39b  (evidence ev_614bbff1)
 //   9. CRT iterator checks on mMainModules, then
 //      mWidth/mHeight <- sMain+0x60/+0x64                  0x47f3c0
 //  10. mProdName (+0x44)      <- sMain+0x68  (_strNameGame) 0x47f3de
@@ -143,8 +140,8 @@ GameApp::GameApp() : SexyAppBase()
 	LoadModuleByName(std::string("Arcade", 6), &mMainModules);
 
 	// step 8
-	Unk_0x5A8((SexyAppBase*) this) = 0;
-	Unk_0x5C3((SexyAppBase*) this) = 1;
+	mDebugKeysEnabled = false;               // +0x5A8
+	mAutoEnable3D = true;                    // +0x5C3
 
 	// step 9 -- the original calls the CRT invalid-parameter handler when the
 	// list is empty (0x5c393c at 0x47f3b6) and then dereferences it anyway.
@@ -161,7 +158,7 @@ GameApp::GameApp() : SexyAppBase()
 
 	// step 10
 	mProdName = theMain->mStrNameGame;             // SexyAppBase+0x44
-	VersionStringOf((SexyAppBase*) this) = theMain->mStrVersion;   // +0x398
+	mProductVersion = theMain->mStrVersion;                 // +0x398
 
 	// step 11 -- mTitle = mProdName + " - " + <version>
 	//           (0x5fffac = " - ", 0x5fffb0 = "test.map", 0x5fffa4 = "Arcade")
@@ -169,7 +166,7 @@ GameApp::GameApp() : SexyAppBase()
 	ConcatWithSuffix(theTitlePart, " - ", mProdName);               // 0x480850
 
 	std::string theTitle;
-	AppendString(theTitle, theTitlePart, VersionStringOf((SexyAppBase*) this)); // 0x480900
+	AppendString(theTitle, theTitlePart, mProductVersion);    // 0x480900
 
 	mTitle = theTitle;                                               // SexyAppBase+0x60
 
@@ -272,17 +269,17 @@ void GameApp::Init()
 
 	// 0x47fa30: ResourceManager vtable slot 15 with the group name; the result
 	// is a bool.  On false: set +0x4FD and ShowResourceError(true).
-	if (!ResourceManager_Slot15(ResourceManagerOf((SexyAppBase*) this), std::string("Loading", 7)))
+	if (!ResourceManager_Slot15(mResourceManager, std::string("Loading", 7)))
 	{
-		Unk_0x4FD((SexyAppBase*) this) = 1;
+		mLoadingFailed = true;
 		ShowResourceError(true);              // 0x516c60
 		return;
 	}
 
 	// 0x47faa0
-	if (!GameAppCheckResources(ResourceManagerOf((SexyAppBase*) this)))   // 0x483470
+	if (!GameAppCheckResources(mResourceManager))   // 0x483470
 	{
-		Unk_0x4FD((SexyAppBase*) this) = 1;
+		mLoadingFailed = true;
 		ShowResourceError(true);
 		return;
 	}
@@ -368,7 +365,7 @@ void GameApp::LoadingThreadProc()
 
 	std::string theGroup("Game", 4);
 
-	ResourceManager* theRes = ResourceManagerOf((SexyAppBase*) this);
+	ResourceManager* theRes = mResourceManager;
 
 	ResourceManager_Slot14(theRes, theGroup);   // vtable offset 0x38
 
@@ -384,15 +381,15 @@ void GameApp::LoadingThreadProc()
 	// of the loop and continue with the post-load work.
 	while (ResourceManager_Slot12(theRes))      // vtable offset 0x30
 	{
-		Unk_0x508((SexyAppBase*) this)++;
+		mCompletedLoadingThreadTasks++;
 
-		if (IsSet_0x341((SexyAppBase*) this))   // the byte at +0x341
+		if (mShutdown)   // the byte at +0x341
 			return;
 
 		if (theBar)
 		{
 			const float theRatio =
-				(float) Unk_0x508((SexyAppBase*) this) / (float) theCount;
+				(float) mCompletedLoadingThreadTasks / (float) theCount;
 			GameApp_BarSetProgress(theBar, theRatio * 0.3f + 0.5f);
 			GameApp_BarInvalidate(theBar);
 		}
@@ -409,7 +406,7 @@ void GameApp::LoadingThreadProc()
 	{
 		// 0x47fde2
 		ShowResourceError(false);                   // 0x516c60 with 0
-		Unk_0x4FD((SexyAppBase*) this) = 1;         // 0x47fdea
+		mLoadingFailed = true;         // 0x47fdea
 		return;
 	}
 
@@ -458,7 +455,7 @@ void GameApp::LoadingThreadProc()
 // NOTE: 0x518A50 was not disassembled; it is SexyAppBase::SetCursor's helper.
 void GameApp::LoadingThreadCompleted()
 {
-	if (Unk_0x4FD((SexyAppBase*) this) != 0)
+	if (mLoadingFailed)
 		return;
 
 	GameAppAfterLoad(this);                    // 0x4807a0

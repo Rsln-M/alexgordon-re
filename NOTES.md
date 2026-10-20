@@ -13,7 +13,7 @@
 | Image base | `0x400000` |
 | Entry point | `0x5c4f92` |
 | Toolchain | MSVC 2005 (linker 8.0), static CRT + STL, built 2008-06-16 |
-| Framework | PopCap SexyAppFramework, **1.33-generation build** of this tree (pre-1.34 on 8 verified discriminators), with **one** game-side structural delta: `Image` +4 virtuals — see §3 and F-016. (F-045's `SexyAppBase` delta was **retracted** in Phase 4b: the two dialog callbacks exist, in the secondary `DialogListener` sub-vtable) |
+| Framework | PopCap SexyAppFramework, **pre-1.34 generation, but NOT the 1.33 header verbatim**: the binary's `SexyAppBase` is the 1.33 header's layout **with four extra bytes at +0x564** (every member from `mDemoLength` to `mResourceManager` is shifted by +4) and a different tail order. **Label: between 1.30 and 1.33** (the 1.33 header is the closest source, not an exact match). One game-side structural delta: `Image` +4 virtuals — see §3 and F-016/F-058/F-070. (F-045's `SexyAppBase` delta was **retracted** in Phase 4b: the two dialog callbacks exist, in the secondary `DialogListener` sub-vtable) |
 | Analysis engine | Ghidra 12.1.4 via REA |
 | Packed? | No |
 | Game data folder (read-only) | `/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS/data` |
@@ -32,7 +32,9 @@ Framework reference: `sexy/` = **personal** SexyAppFramework repo (not upstream)
 | 4 | WinMain / GameApp / sMain / resource loader | DONE | 2026-10-19 | Entry 0x5c4f92 → `__tmainCRTStartup` 0x5c4db2 → **WinMain 0x481460** (109 B, 4 args) → `new GameApp` (`operator new(0x698)` = sizeof) → ctor 0x47f2f0 → slots 49/48/17. **GameApp overrides exactly 6 SexyAppBase virtuals: slots 16, 17, 22, 49, 81, 82**. Primary vtable = 7 `ButtonListener` + **90 own** = 97 slots = 92 declared virtuals − 2 `DialogListener` overrides, which live in the secondary sub-vtable (`0x6002cc` = `[0x50b9d0, 0x50ba20]`); F-045 retracted in Phase 4b. Slot 17 is the scalar deleting dtor ⇒ WinMain ends `delete gGameApp`. `mWantFMod` is never set → BASS (**medium-high**; game folder ships `bass.dll`, no `fmod.dll`). `sMain` = 0xBC B, strings at +0x68/+0x84/+0xA0, ints at +0x60/+0x64. Loader chain 0x48a5d0 / 0x48d670 / 0x48d6d0 / 0x48d3e0 / 0x48d5a0 / 0x48e0f0 / 0x48dfe0 / 0x4945f0 reconstructed into `src/`. Evidence: `recon/phase4_evidence.md`, `recon/phase4b_corrections.md` |
 | 4c | Fix-up of `src/` (defect list from the Phase 4 review) | DONE | 2026-10-19 | 9 defects fixed: loader root retyped (a LIST, not an sObject), `ResVector` deleted (real `std::vector`/`std::string` + size assertions), `mProdName` fixed, the two string helpers reconstructed with their real inputs, `delete theApp;`, globals renamed to `unk_<address>` and merged, compile errors fixed, the double `PostLoad` fixed (slot 13 vs slot 2), `mName` corrected to +0x04. `src/framework/` = a verbatim copy of `sexy133` (1.33) + the four fork virtuals in `Image.h`. Export `recon/phase4c_corrections.md` |
 | 4d | Verification round on `src/` (no new RE except where noted) | DONE | 2026-10-20 | The 0x628b04 branch sense settled (F-050 was inverted), `0x480af0` shown to be an APPEND, the +0x341 test shown to RETURN, vector element types retyped to pointers, the factory's hard-coded ctor addresses replaced by sized stub classes, the doubled bar block made explicit, `CFade`'s base chain read from the RTTI, the 0x800 scratch buffer proven sufficient, F-048 corrected, and F-058 written out in full (SexyAppBase layout: first divergence +0x5A8, `sizeof` 0x638). Export `recon/phase4d_corrections.md` |
-| 5 | sXxx toolkit (sObject, sSprite, sMenu, sDialog, sButton, sObj*, sEditBox, sListBox, sText, sObjectBar, sMain) | NOT STARTED | | |
+| 4e | Step 0: tidy F-058 and `src/` before Phase 5 (register-alias re-run of the layout diff; `src/framework/SexyAppBase.h` patched to the binary; `src/GameApp.*` de-`unk_`'ed) | DONE | 2026-10-20 | The alias-aware re-run of `tools/sexyappbase_layout_diff.py` (844 instructions, `this` tracked in ECX/EDI/ESI/EAX and the stack slot EBP-0x154) raises the confirmed members below +0x5A8 from **112/156 to 123/156** and finds `mWidgetManager` (+0x320), `mTabletPC` (+0x36A) and `mResourceManager` (+0x62C) after all. The divergence is NOT a width mismatch: it is **four extra bytes at +0x564** (proven by six constructor constants) → F-058 rewritten, F-070 added, the `ZYLOM` claim retracted (F-071), the `_ITERATOR_DEBUG_LEVEL` note corrected (F-072). `src/framework/SexyAppBase.h` patched (member names kept, offsets shifted) + layout assertions; `src/GameApp.h/.cpp` now use the real member names. Export `recon/phase4e_corrections.md` |
+| 5a | sXxx toolkit foundation: `sObject` (all 17 vtable slots), the `.dtm` block B/C readers, `sSprite` + the SPRITE branch of the property dispatcher | DONE | 2026-10-20 | `sObject`'s layout **corrected** (+0x20..+0x2C are four ints, NOT a children vector — F-065); all 17 slots disassembled and named (F-066); blocks B/C reconstructed with their entry structures and the two global tables (F-067); `sSprite` reconstructed with its 19 slots and the SPRITE branch of the dispatcher (F-068, F-069). Export `recon/phase5a_evidence.md` |
+| 5b | `sMenu`, `sDialog`, `sText`, `sButton`/`sObjButton`/`sObjCheckbox`, `sEditBox`, `sListBox`, `sObjectBar` + the MENU/DLG/TEXT/BTN/UNKN branches of the dispatcher | NOT STARTED | | |
 | 6 | Menus and dialogs (CBaseMenu, CBaseDialog, CMainMenu, CMapMenu, …, CFade, cGame) | NOT STARTED | | |
 | 7 | Map loader (`.map`/`.wrf`, cProto/cContext/cInstance tree) + remaining game classes in frequency order | NOT STARTED | | |
 | 8 | Hero and enemies (cHero + cHeroControls, cKinematic/cActionUnit/cUnit, cEnemyUnit and subclasses) | NOT STARTED | | |
@@ -49,11 +51,11 @@ five-phase plan above. Phase numbering below is the revised one.
 |---|---|---|
 | `src/SexyPrelude.h` | framework forward declarations + verified `SexyAppBase` member offsets | skeleton |
 | `src/stubs.h` | declaration-only stubs for every sXxx / game class not yet reconstructed + named globals | declarations only |
-| `src/ResourceLoader.h/.cpp` | `ResVector<T>`, `ResDtmHeader`, `ResIndexRecord`, `ResModuleRecord`, `ResProperty`, `sObject`, `sMain`, and the whole loader chain + factory | **reconstructed** (blocks B/C stubbed) |
-| `src/GameApp.h/.cpp` | `Sexy::GameApp`: ctor, dtor, and the 6 overrides | **reconstructed** (helpers stubbed) |
+| `src/ResourceLoader.h/.cpp` | `ResVector<T>`, `ResDtmHeader`, `ResIndexRecord`, `ResModuleRecord`, `ResProperty`, `sObject`, `sMain`, `sSprite`, the whole loader chain + factory + **the `.dtm` block B/C readers** | **reconstructed** (blocks B/C done in Phase 5a) |
+| `src/GameApp.h/.cpp` | `Sexy::GameApp`: ctor, dtor, and the 6 overrides | **reconstructed** (helpers stubbed); Phase 4e: the SexyAppBase members are now reached by their **real names** (`mLoadingFailed`, `mCompletedLoadingThreadTasks`, `mProductVersion`, `mShutdown`, `mResourceManager`, `mDebugKeysEnabled`, `mAutoEnable3D`) |
 | `src/Main.cpp` | `WinMain` | **reconstructed** |
 | `src/GameStubs.cpp` | the globals no other unit owns (0x62F223, 0x62F8BC, 0x62F8C0) | definitions only |
-| `src/framework/` | **verbatim copy of `sexy133/source/SexyAppFramework` + `PakLib` (b2daf5a, the 1.33 baseline)** + the four fork virtuals in `Image.h` (slots 17..20) + a TODO block in `DDImage.h`; `README.md` lists every edit | framework, not reconstruction |
+| `src/framework/` | **copy of `sexy133/source/SexyAppFramework` + `PakLib` (b2daf5a, the 1.33 baseline)** + the four fork virtuals in `Image.h` (slots 17..20) + the Phase-4e member-layout patch in `SexyAppBase.h`; `README.md` lists every edit | framework, not reconstruction |
 
 ## 2. Class table (Phase 1 — recovered from RTTI/vtables)
 
@@ -260,9 +262,9 @@ vtable `ev_8bddcb0b623ba076fdbfb473d86a63b63114d3885fd615dac5ee8c3188cea462`.
 | sMenu | Game | 0x6018cc | 17 | sObject | identified | LVR |
 | sObjButton | Game | 0x601684 | 20 | sButton | identified | LVR |
 | sObjCheckbox | Game | 0x6016dc | 22 | sObjButton | identified | LVR |
-| sObject | Game | 0x601494 | 17 | none | **reconstructed** (Phase 4: layout + dispatcher MAIN branch) | LVR + F-052, F-053 |
+| sObject | Game | 0x601494 | 17 | none | **reconstructed** (Phase 5a: all 17 slots named + layout corrected) | LVR + F-052, F-053, F-065, F-066 |
 | sObjectBar | Game | 0x60161c | 24 | sSprite | identified | LVR |
-| sSprite | Game | 0x601834 | 19 | sObject | identified | LVR |
+| sSprite | Game | 0x601834 | 19 | sObject | **reconstructed** (Phase 5a: ctor, 19 slots, SPRITE branch) | LVR + F-068, F-069 |
 | sText | Game | 0x601aa4 | 18 | sObject | identified | LVR |
 | sUnkn | Game | 0x6015d4 | 17 | sObject | identified | LVR |
 | std::_Iosb<int> | Lib | none | - | none | identified | LVR |
@@ -310,8 +312,12 @@ most-derived): `PakInterfaceBase`, `Sexy::GraphicsState`, `cBaseStone`,
 
 ## 3. Framework diff (Phase 2) — DONE 2026-10-19
 
-**Verdict: framework = 1.33-generation build of this tree (pre-1.34 on every tested point),
-with one game-specific structural change: `Sexy::Image` has 4 extra virtuals.**
+**Verdict: framework = a pre-1.34 generation of this tree, close to (but NOT
+byte-identical to) the 1.33 header: the binary's `SexyAppBase` has FOUR EXTRA
+BYTES in the demo zone (F-058/F-070, rewritten in Phase 4e), and `Sexy::Image`
+has 4 extra virtuals.**  The exact label is therefore **"between 1.30 and
+1.33"**; the 1.33 header (b2daf5a) is the closest source tree but is not the
+binary's header verbatim.
 Exact public label: 1.33 (or a private 1.33-based build). Baselines: `b2daf5a` pre-1.34
 ("1.33") vs `b67671a` 1.34. Full evidence with IDs: `recon/phase2_evidence.md`.
 Short IDs below are REA evidence (`recon/` has the full 64-hex IDs).
@@ -521,7 +527,7 @@ Format: `[F-nnn] claim (address / evidence ID) [confidence]`
 - [F-011] Method counts: largest vtables are Sexy::GameApp and Sexy::SexyAppBase (97 slots), dialog family 78 slots; no empty vtables (V,R) [high]
 - [F-012] cHero spot check: fresh Ghidra reads of COL/CHD/vtable match the offline walk byte-for-byte; 42 primary slots (ev_70442f03, ev_ee58ed2b, ev_8bddcb0b) [high]
 - [F-013] Vtable layout verified across the 0x605a1c–0x605b00 cluster: every vtable's -4 slot is its COL pointer and each vtable's slots end exactly at the next vtable's meta slot (ev_d9c7fe07fc9cc90a28676623db9411a9711d0907839a563c637ccc6a7175c3a9, V, R) [high]
-- [F-014] Framework version = **1.33-generation build, pre-1.34 on 8 binary-verified discriminators** (PAK password/XOR D1/D2/D3, DDImage LockSurface guard D4, XMLParser '=' D5, PreDraw NULL guard D6, BassMusicInterface PAK loading D7, Dialog ID_YES/ID_OK D8) — plus D9 (ButtonWidget MouseUp) **unverified** and D10 (ShowFinger) a **≥1.30 lower bound, not a 1.34 discriminator**. Table in §3.1 [high for the 8; D9 unsupported, D10 out of scope as discriminator]
+- [F-014] Framework version = **pre-1.34 on 8 binary-verified discriminators** (PAK password/XOR D1/D2/D3, DDImage LockSurface guard D4, XMLParser '=' D5, PreDraw NULL guard D6, BassMusicInterface PAK loading D7, Dialog ID_YES/ID_OK D8) — plus D9 (ButtonWidget MouseUp) **unverified** and D10 (ShowFinger) a **≥1.30 lower bound, not a 1.34 discriminator**.  **Label refined in Phase 4e: "between 1.30 and 1.33"** — the 1.33 header is the closest source tree but is *not* verbatim (the binary's `SexyAppBase` has four extra bytes at +0x564, F-058/F-070).  Table in §3.1 [high for the 8; D9 unsupported, D10 out of scope as discriminator]
 - [F-015] Lower bound: framework ≥ 1.30 — `Widget::ShowFinger` (slot 38 = 0x521530) NULL-checks `mWidgetManager` (+0x10) before `SetCursor` (0x518a40); that check was added in 1.30 (ev_b4bbfbd4) [medium-high]
 - [F-016] `Sexy::Image` vtable 0x60592c has **21 slots** vs 17 virtuals in Image.h (1.33, 1.34, HEAD): 4 extra virtuals at slots 17..20 — a game-specific extension, not in any `sexy/` revision (ev_ea174085, ev_a0cb3c65) [high]
 - [F-017] The 4 extra Image virtuals take 14/12/9/11 dwords, have no-op `ret 0` stubs in Image/MemoryImage and real 3D-only bodies only in **DDImage** (0x4d2130/0x4d21a0/0x4d2220/0x4d2270; set `theImage->mDrawn`, require `Check3D()` 0x4b8380, call D3DInterface helpers after `PreDraw()`; slots 17/18 first call `this->vtable[30]` = 0x4bdb50). **Names unknown** (ev_ebdcc17f, ev_d53a9b9d) [high for behaviour, names unknown]
@@ -793,52 +799,56 @@ Format as §5: `[F-nnn] claim (address / evidence ID) [confidence]`.
   ⇒ "game classes live inside namespace Sexy" is wrong as a blanket statement: the sXxx
   toolkit is global, only its derived sprite variants and the whole Widget layer are in
   `Sexy` [high]
-- [F-058] **`SexyAppBase`'s member layout in the binary vs the 1.33 header — full table.**
-  Method: `tools/sexyappbase_offsets.py` lays out the member list of
-  `sexy133/source/SexyAppFramework/SexyAppBase.h` (b2daf5a) with MSVC 2005 x86 rules;
-  `tools/sexyappbase_layout_diff.py` compares it with the 199 `[EDI+0xNN]` offsets the
-  constructor touches (`SexyAppBase::SexyAppBase` 0x508f10, ev_11854fef; the offsets are
-  saved in `recon/sexyappbase_ctor_offsets.txt` and the generated 182-row table in
-  `recon/sexyappbase_layout.md`).
-  *Type sizes that make the model work* (all measured in the binary, not assumed):
-  `std::string` 0x1C, `std::vector` 0x10 (`_Myfirst`+4, `_Mylast`+8, `_Myend`+0xC),
-  **`std::map`/`std::list`/`std::set` 0x0C** (sentinel-node pointer at +4, null at +8),
-  `Rect` 0x10, `Ratio` 0x08, `Buffer` 0x1C.
-  *Result*: the header's member list, order and count reproduce the binary **member for
-  member from +0x08 to +0x5A8** — 155 members at exactly the predicted offsets — and every
-  value the constructor writes matches the header's semantics (`mWidth`=640 @+0xC0,
-  `mHeight`=480 @+0xC4, `mFullscreenBits`=32 @+0xC8, `mIsWindowed`=1 @+0x343,
-  `mIsPhysWindowed`=1 @+0x344, `mIsScreenSaver`=0 @+0x358, `mAllowMonitorPowersave`=1
-  @+0x359, `mTabletPC`=1 @+0x36A, `mAlphaDisabled`=0 @+0x370, `mReadFromRegistry`=0 @+0x378,
-  13 cursor slots @+0x3B4, `mLoadingFailed` @+0x4FD, `mNumLoadingThreadTasks` @+0x504,
-  `mCompletedLoadingThreadTasks` @+0x508, `mDemoPrefix` @+0x510, `mDemoFileName` @+0x52C,
-  `mDemoBuffer` @+0x548, `mRecommendedVidMemory3D`=100 @+0x5AC, `mWidgetManager` new'd
-  @+0x320, `mResourceManager` new'd @+0x62C, `mZylomGameId` @+0x630, `mOldWndProc` @+0x634).
-  *FIRST DIVERGENCE: +0x5A8* — the binary has four byte-sized members there (0x5A8/0x5A9/
-  0x5AA/0x5AB, four separate `MOV byte` stores) where the header has three
-  (`mAutoEnable3D`, `mTest3D`, `mMinVidMemory3D` = DWORD); the total size coincides, so the
-  downstream offsets stay in step. A second difference follows at +0x5B4 (the binary writes
-  three dwords there and then five individual bytes, i.e. a 12-byte rectangle-like member
-  where the header has a 16-byte `Rect`).
-  *Third difference*: the binary has **four bytes between `mWindowAspect` (+0x5E4) and the
-  first property map (+0x5F0)** that the header does not have. The shape (two bools + two
-  padding bytes) is exactly what the personal fork added on 2009-08-21
-  (`mAspectCorrect`, `mAspectNoStretch`, commit 58aa461) — but the binary was linked in
-  **June 2008**, ten months earlier, so this is *not* that commit: it is an earlier PopCap
-  revision of the same shape, or an unrelated pair of members. Name: **unknown**.
-  *Net*: `sizeof(SexyAppBase) == 0x638` in the binary — and 0x638 is exactly the offset of
-  `GameApp`'s first own member (`mCFade`), which the binary confirms independently
-  (`operator new(0x98)` stored at this+0x638). The Phase 4c
-  `unk_SexyAppBaseTail[0x638 - sizeof(SexyAppBase)]` is therefore a **zero-length** pad.
-  *Verdict*: this is a **framework-revision difference** (the binary's framework predates
-  the 2009-08-10 1.33 snapshot), not a game-side fork change and not a compiler-flag
-  difference. The flags the data pins: 32-bit x86, `/Zp8` default packing (155 exact
-  offsets), MSVC 2005 with the **release** `_ITERATOR_DEBUG_LEVEL` (containers 12 bytes,
-  not the checked-iterator layout), the VC8 Dinkumware STL, static CRT. The one build
-  switch demonstrably different is **`ZYLOM`**: `mZylomGameId` sits inside `#ifdef ZYLOM`
-  (`SexyAppBase.h:323`) and the binary *has* that member at +0x630, so `ZYLOM` was defined
-  in the build. The only game-side fork change remains the `Image` +4 virtuals (F-016)
-  [high for the layout, medium for the cause]
+- [F-058] **REWRITTEN 2026-10-20 (Phase 4e)** -- `SexyAppBase`'s member layout in
+  the binary vs the 1.33 header.  The Phase-4d version of this finding was
+  **wrong**: it claimed the divergence was a *width* mismatch in the zone
+  +0x5A8..+0x5CC plus "four extra bytes at +0x5EC".  The alias-aware re-run of
+  the constructor (see F-070) shows something much simpler and fully
+  self-consistent:
+  * **The binary's `SexyAppBase` is the 1.33 header's layout with FOUR EXTRA
+    BYTES inserted in the demo zone.**  Every member from `mDemoLength` onwards
+    is shifted by **+4**:
+    `mDemoLength` +0x564 -> +0x568, `mDemoNeedsCommand` +0x574 -> +0x578,
+    `mDemoCmdOrder` +0x57C -> +0x580, `mSyncRefreshRate` +0x5A8 -> +0x5AC,
+    `mMinVidMemory3D` +0x5C4 -> +0x5C8, `mRecommendedVidMemory3D` +0x5C8 ->
+    +0x5CC, `mScreenBounds` +0x5D0 -> +0x5D4, `mWindowAspect` +0x5E4 -> +0x5E8,
+    `mStringProperties` +0x5EC -> +0x5F0, `mResourceManager` +0x628 -> +0x62C.
+  * The shift is **proven by six constants** the constructor writes
+    (0x508f10): `mDemoNeedsCommand = true` @+0x578 (=1), `mDemoCmdOrder = -1`
+    @+0x580, `mSyncRefreshRate = 100` @+0x5AC, `mMinVidMemory3D = 6` @+0x5C8,
+    `mRecommendedVidMemory3D = 14` @+0x5CC, and `mScreenBounds = 0,0,0,0`
+    (four dwords) @+0x5D4..+0x5E0.  All six match the 1.33 constructor's
+    assignments (`sexy133/.../SexyAppBase.cpp:268-283`) exactly.
+  * **There are NO extra bytes at +0x5EC.**  The Phase-4d claim was an artefact
+    of the old tool, which inserted a *synthetic* 4-byte member at +0x5EC to
+    make the model fit; with the synthetic removed the 1.33 header's five
+    property maps land exactly on the binary's +0x5F0/+0x5FC/+0x608/+0x614/
+    +0x620 (head pointer at +4, size at +8, 12 bytes each) and
+    `mResourceManager` on +0x62C.  The old "mAspectCorrect / mAspectNoStretch"
+    speculation is **withdrawn**.
+  * The four extra bytes are at **+0x564** (the header's `mDemoLength` slot);
+    the exact insertion point is an **inference** -- the constructor never
+    writes +0x564..+0x567, so the position is not observable.  They are named
+    `unk_0x564[4]` in `src/framework/SexyAppFramework/SexyAppBase.h`.
+  * The **tail differs**: the binary writes 0 at +0x630 and never touches
+    +0x634, whereas the 1.33 header declares `uint mZylomGameId` (+0x630, in a
+    `#ifdef ZYLOM`) and `LONG mOldWndProc` (+0x634).  The framework's own
+    constructor assigns `mOldWndProc = 0` (SexyAppBase.cpp:264) and nothing
+    assigns `mZylomGameId`, so the binary's revision has **mOldWndProc at
+    +0x630** and an unknown 4-byte member at +0x634 (F-071).
+  * `sizeof(SexyAppBase) == 0x638` in the binary and in the patched header,
+    and `GameApp`'s first own member is at +0x638 -- confirmed independently by
+    `operator new(0x698)` (0x48147c) and the `new CFade` store at +0x638
+    (0x47f967).
+  * **Members confirmed by the constructor: 123 of the 156 header members
+    below +0x5A8** (112 before the register-alias fix).  The 33 that are not
+    confirmed are simply never written by the constructor -- they are not
+    contradicted.  Full table: `recon/sexyappbase_layout.md`.
+  * Tool: `tools/sexyappbase_layout_diff.py` (v2, alias aware; input
+    `recon/phase5a_evidence.json.gz`, evidence `ev_11854fef`).
+  [high for the +4 shift and the offsets; the insertion point of the four
+  extra bytes is an inference; the identity of the +0x634 member is unknown]
+
 - [F-059] `SexyAppBase::mResourceManager` is at **+0x62C** and is allocated by
   `SexyAppBase`'s own constructor (`CALL 0x4F55A0`, `MOV [ESI+0x62C], EAX` at 0x509E9A) —
   it is a **base-class** member, not a GameApp one. `LoadResourceManifest` (0x516BF0) reads
@@ -867,25 +877,133 @@ Format as §5: `[F-nnn] claim (address / evidence ID) [confidence]`.
   the function (the `JNZ 0x47FDF1` target is the epilogue), it does not break out of the
   loading loop (ev_94c2c943) [high]
 
+## 5c. Phase 4e / 5a findings (Step 0 tidy + the sXxx toolkit foundation) — 2026-10-20
+
+Full evidence: `recon/phase4e_corrections.md` and `recon/phase5a_evidence.md`.
+Format as §5: `[F-nnn] claim (address / evidence ID) [confidence]`.
+
+- [F-065] **`sObject`'s +0x20..+0x2C are FOUR INTS (`mX`, `mY`, `mWidth`,
+  `mHeight`), NOT a `std::vector<sObject*> mChildren`.**  F-053's claim was an
+  inference and it is **wrong**.  The SPRITE branch of the property dispatcher
+  writes `_intX` -> +0x20, `_intY` -> +0x24 (0x48ba04 / 0x48baa3), `_intWidth`
+  -> +0x28 and `_intHeight` -> +0x2C (0x48bc42 / 0x48bc00), and
+  `sText::Draw` (0x48de50) assembles those four ints into a Rect before
+  calling `Font::DrawString` (ev_1f31437).  `sObject`'s constructor zeroes
+  exactly those four words (0x48fda9..0x48fdb2) and only the property vector's
+  three words at +0x34..+0x3C (0x48fdb5..0x48fdb8) -- the vector's head word
+  at +0x30 is never written, which is what a compressed-pair container looks
+  like (ev_502a8be3).  The loader never fills a children vector; the tree
+  lives in the caller's `std::vector` (F-056).  **The corrected `sObject`
+  layout**: +0x00 vptr, +0x04 `std::string mName`, +0x20/+0x24/+0x28/+0x2C
+  `mX`/`mY`/`mWidth`/`mHeight`, +0x30 property vector, +0x40 `mType`, +0x44
+  `mSubTypeId`, +0x48 `mParent`, +0x4C `mParent2`, +0x50 `mOwner`, +0x54
+  `mFlag`, +0x58 `mValue`, +0x5C `mValue2`, sizeof 0x60 [high]
+- [F-066] **All 17 `sObject` vtable slots (0x601494) are now disassembled and
+  named from behaviour**: 0 `GetValue()` -> +0x58 (0x48fc00), 1
+  `SetValue(int)` -> +0x58 (0x48fc10), 2 `PostLoad()` = empty (0x50b9c0,
+  called once per object by BuildChild at 0x48d618), 3 `SetImage(int)` -> +0x5C
+  (0x48fc20), 4 `Draw(Graphics*)` (0x521650), 5 `DrawOverlay(Graphics*)`
+  (0x521650), 6 `MouseMove(int,int)` (0x5215c0), 7 `MouseDown(int,int,int)`
+  -> false (0x48fc30), 8 `MouseUp(int,int,int)` -> false (0x48fc30), 9
+  `Scroll(int,int,int)` (0x591080), 10/11/12 empty (0x521650), 13
+  `SetFlag(BYTE)` -> +0x54 (0x48fc40; the dispatcher calls it with the literal
+  1 at 0x48b4e6), 14 `AttachToParent()` -> `mParent->mParent2 = this`
+  (0x48fc50), 15 `CanAttachTo(sObject*)` -> compares `mParent` and then calls
+  the ARGUMENT's slot 14 (0x48fc60), 16 empty (0x5215c0).  Evidence:
+  ev_a7c62eaf, ev_f15d6a278, ev_f0b9116f5, ev_a4446af0d, ev_8a49b86b7,
+  ev_1b3b7b009, ev_23850cba7, ev_57596d862, ev_4b14846e, ev_a02113b29,
+  ev_8245184ca; the table bytes: ev_19ad7fdd [high for the bodies; the NAMES
+  are behavioural -- the binary has no symbols]
+- [F-067] **The `.dtm` block B and C readers are reconstructed.**  Block B
+  (0x48a790) is the **image table**: 170 objects x 5 properties (`key`, `path`,
+  `preload`, `column`, `row`); the entry builder 0x48cc30 stores the strings
+  at entry+0x00 (`key`) and +0x1C (`path`), a byte at +0x38 (`preload` !=
+  "0"), and ints at +0x3C (`column`) and +0x40 (`row`) -- a **0x48-byte entry**
+  appended to the global `std::vector` at 0x62F8A0 (0x48e2a0).  Block C
+  (0x48d210) is the **UI string table**: 290 objects x 2 properties (`key`,
+  `text`); the entry builder 0x48ca80 stores the strings at entry+0x00 and
+  +0x1C -- a **0x38-byte entry** appended to the global vector at 0x62F890
+  (0x48e180).  The game reads the image table through 0x48AC50 (the "load an
+  image by key" helper the SPRITE branch calls for `_keyImg`) and the string
+  table through 0x48B100.  Evidence: ev_acbbe737, ev_151578da, ev_7532b066,
+  ev_6fd3a6ee, ev_28dc189c, ev_a8757cac, ev_931fa25c, ev_3f3cc2b6 [high]
+- [F-068] **`sSprite` reconstructed**: vtable 0x601834, 19 slots (the 17
+  `sObject` slots plus slot 17 = 0x48dd90 and slot 18 = 0x48ddf0, both of which
+  walk a callback vector and call every entry as `(this, int)`); slot 4 is
+  overridden (0x48dd40: `if (mFlag && mImage && mDrawCallback) { slot17(arg);
+  mDrawCallback(this,arg); slot18(arg); }`).  Layout: +0x60 `Image* mImage`,
+  +0x64 `Sexy::Color mColor` (4 ints), +0x74 an **unidentified framework
+  object** of 0x44 bytes (constructor 0x4eb350), +0xB8 the draw-callback
+  vector, +0xC8 the default callback (0x48a480), +0xCC the second vector;
+  sizeof 0xDC.  Constructor 0x494560.  Evidence: ev_74646148, ev_28a2325a,
+  ev_6b4779bf, ev_0f142d0, ev_8d8301b, ev_f2b14ff [high]
+- [F-069] **The property dispatcher 0x48b4a0 dispatches on `mType` (+0x40)**
+  and always calls **vtable slot 13 with the literal 1** first
+  (0x48b4dd..0x48b4e6) -- i.e. `mFlag` is set before any property is applied.
+  Its property keys are the literals at 0x601358..0x601424: `_strNameGame`,
+  `_strCompany`, `_strVersion`, `_intXResolution`, `_intYResolution`, `_intX`,
+  `_intY`, `_intWidth`, `_intHeight`, `_keyImg`, `_colorItemSpr`,
+  `_intAlphaSpr`, `_strModeDraw` ("NORMAL"/"ADD"), `_keyText`, `_intAlign`,
+  `_strFontName`, `_intLineSpacing`, `_colorItem`, `_intDeltaX`, `_intDeltaY`,
+  plus the block keys `key`, `path`, `preload`, `column`, `row` and `text`.  The
+  property element is `{std::string mKey; std::string mValue;}` = **0x38
+  bytes**; the dispatcher compares the key's length first and then the text.
+  Evidence: ev_c588db39, ev_13395bd3, ev_95923b40, ev_2dc60561 [high]
+- [F-070] **The `SexyAppBase` constructor must be analysed with REGISTER
+  ALIASING.**  Phase 4d only collected `[EDI+0xNN]`, but the constructor keeps
+  `this` in EDI *and* re-derives it into ECX/ESI/EAX and into the stack slot
+  EBP-0x154 (`MOV ESI, [EBP-0x154]` at 0x509df1).  Tracking every alias
+  raises the number of distinct member offsets seen from 199 to 209 and the
+  number of confirmed members below +0x5A8 from **112 to 123**; the newly
+  visible ones are `mWidgetManager` (+0x320, `operator new(0x1FC)` +
+  `WidgetManager` ctor 0x51fc10), `mPrimaryThreadId` (+0x33C), `mTabletPC`
+  (+0x36A, `GetSystemMetrics(SM_REMOTESESSION)`), the three demo bools
+  (+0x50C..+0x50E) and the whole demo/3D zone +0x568..+0x5AB.  The re-run also
+  produced the +4 shift of F-058.  Tool: `tools/sexyappbase_layout_diff.py`
+  (v2), report `recon/sexyappbase_layout.md` [high]
+- [F-071] **The "ZYLOM was defined" claim is retracted.**  F-058 (Phase 4d)
+  inferred it from the presence of a member at +0x630 (`mZylomGameId`).  With
+  the corrected layout the only write at +0x630 is 0, which is exactly what the
+  1.33 constructor's `mOldWndProc = 0` (SexyAppBase.cpp:264) produces, and
+  +0x634 is never written at all.  The binary's revision therefore has
+  `mOldWndProc` at **+0x630** and an unknown 4-byte member at **+0x634**
+  (`mZylomGameId` is a candidate).  Whether `ZYLOM` was defined **cannot be
+  concluded** from the layout.  Evidence: ev_11854fef [high for the writes;
+  unknown for the +0x634 member]
+- [F-072] **Toolchain correction.**  `_ITERATOR_DEBUG_LEVEL` is a **VS2010+**
+  switch, so the Phase-4d note that the binary "uses the release
+  `_ITERATOR_DEBUG_LEVEL`" was wrong.  The container layouts the binary uses
+  (`std::string` 0x1C, `std::vector` 0x10, `std::map`/`list`/`set` 0x0C -- the
+  compressed-pair layout with the `_SECURE_SCL` leading word) are the
+  **VS2005/VS2008** layouts.  The layout assertions added in Phase 4e are
+  therefore only expected to pass when the framework is compiled with **VS2005
+  or VS2008**. [high]
+- [F-073] `GameApp`'s constructor sets `mDebugKeysEnabled = false` (+0x5A8) and
+  **`mAutoEnable3D = true`** (+0x5C3) (0x47f395 / 0x47f39b, ev_614bbff1).  Under
+  the Phase-4d layout these were unknown bytes; F-048's claim that the
+  constructor "does not touch ... any 3D flag" is therefore **wrong**.  The
+  byte at +0x341 (`mShutdown`) is tested by `LoadingThreadProc` and makes it
+  RETURN (F-064). [high]
+
 ## 6. Inferences (not yet verified)
 
 - Win32 imports suggest HTTP crash reporting and an update check, no multiplayer hosting (recon report sec. 3).
 - The non-vtable pointer tables at 0x5ed3d4/0x5ed490 etc. are CRT-internal dispatch/thunk tables (targets sit in the static-CRT tail of .text; base facts in F-010). [medium]
 - The sXxx toolkit is likely an in-house UI layer built on Widget (categorised Game; see F-008 footnote in §2). [medium]
 - The 4 extra `Sexy::Image` virtuals (F-016/F-017) are fork additions implementing extra D3D-only blit primitives for this title; base stubs return 0 so all 2D paths ignore them. [medium]
-- "1.33" as the label for `b2daf5a`: supported by the 1.34 changelog and by the 1.33 code-reference doc added in the merge commit; the repo has no 1.30–1.32 history, so the hard bound is "pre-1.34" and 1.33 is the best-supported label. [medium-high]
+- "1.33" as the label for `b2daf5a`: supported by the 1.34 changelog and by the 1.33 code-reference doc added in the merge commit; the repo has no 1.30–1.32 history, so the hard bound is "pre-1.34".  **Phase 4e**: the binary's `SexyAppBase` differs from the 1.33 header by four bytes in the demo zone, so the binary is *not* the 1.33 header verbatim -- the version label is now **"between 1.30 and 1.33"**.  The four extra bytes are consistent with an OLDER framework revision that had different 3D/vsync/demo members; the identity of the revision is **unknown**. [medium for the "older revision" hypothesis, high for the layout]
 - `cUnit`/`cTransfer`/`cBaseStone`/`sButton` are plain non-polymorphic structs (from `.?AU` TDs + no secondary vtables anywhere). [medium]
 
 ## 7. Open questions / unknowns
 
-1. ~~Which SexyAppFramework version (or fork)?~~ **Answered 2026-10-19**: 1.33-generation build.
-   Of the 10 items in `Framework 1.34 Changes.txt` that were used as discriminators (§3.1):
-   **8 verified in the binary (D1-D8), 1 unverified (D9 — no evidence ID, rests on a prior
-   handoff note only), 1 is a lower bound rather than a 1.34 discriminator (D10, framework ≥1.30)**.
-   So the version claim rests on 8 binary-verified discriminators, not 10. One game-specific
-   structural delta (Image +4 virtuals, §3.2). Residual: 1.31/1.32 cannot be formally excluded
-   (repo has no 1.3x history) — every tested point matches b2daf5a; sXxx toolkit is game code
-   compiled inside `namespace Sexy`.
+1. ~~Which SexyAppFramework version (or fork)?~~ **Answered 2026-10-19, REFINED 2026-10-20
+   (Phase 4e)**: of the 10 items in `Framework 1.34 Changes.txt` used as discriminators (§3.1),
+   **8 verified in the binary (D1-D8), 1 unverified (D9), 1 a lower bound (D10)**.  The binary
+   is therefore **pre-1.34**, and the closest source tree is the 1.33 header — but **not
+   verbatim**: `SexyAppBase` has four extra bytes at +0x564 and a different tail order
+   (F-058/F-070/F-071).  **Version label: "between 1.30 and 1.33"**.  The hypothesis that the
+   binary's framework revision is an *older* one with different 3D/vsync/demo members is an
+   **inference**.  One game-specific structural delta (Image +4 virtuals, §3.2).
 2. Names/roles of the 4 extra `Sexy::Image` virtuals (F-016/F-017): no symbols; only DDImage
    implements them (D3D-only). Which game feature calls them? (probably the 3D sprite/rideable path)
 3. ~~Where is `main.pak` and what is its exact format?~~ **Answered 2026-10-19**: there is no
@@ -937,25 +1055,38 @@ Format as §5: `[F-nnn] claim (address / evidence ID) [confidence]`.
     not pinned (ev_3bf03d58). Likewise `CFade` vtable slot 40, called with
     `(mWidth, mHeight, 0, 0)`. Phase 4d re-read the call: slot 15 takes **one**
     argument (a `const std::string&`) and returns bool.
-15. **Partly answered (Phase 4c)**: `sObject+0x20` is a `std::vector<sObject*>` (the ctor
-    zeroes +0x24/+0x28/+0x2C), but the loader **never writes it** -- the created
-    objects go into the CALLER's list and the parent link is +0x48. What fills
-    `mChildren` is still unknown. **inference** for its purpose.
+15. ~~**What fills `sObject::mChildren`?**~~ **Answered 2026-10-20 (Phase 5a, F-065):
+    there IS no children vector.**  `sObject+0x20..+0x2C` are four ints (`mX`,
+    `mY`, `mWidth`, `mHeight`) -- the SPRITE branch of the dispatcher writes
+    `_intX`/`_intY`/`_intWidth`/`_intHeight` there and `sText::Draw` builds a Rect
+    from them.  F-053's "+0x20 children vector" was an inference and is WRONG.
+    The module tree is kept in the caller's `std::vector` (F-056) and the object
+    tree is linked through `mParent` (+0x48) / `mParent2` (+0x4C) / `mOwner` (+0x50).
 16. **Phase 4**: the SPRITE / TEXT / BTN / UNKN branches of the property dispatcher
     0x48b4a0 were characterised only at key-length level; they are Phase 5 work. Blocks B
     and C of `Resources.dtm` (0x48a790 / 0x48d210) were not decompiled -- only their file
     layout is known (Phase 3).
-17. **Phase 4d**: the name of the **four extra bytes** in the binary's `SexyAppBase`
-    between `mWindowAspect` (+0x5E4) and the first property map (+0x5F0) — the shape
-    matches the personal fork's `mAspectCorrect`/`mAspectNoStretch`, but the binary
-    predates that commit by ten months (F-058).
-18. **Phase 4d**: the identity of the base members at +0x398 (a `std::string`), +0x4FD,
-    +0x508, +0x5A8, +0x5C3, and of the tail members the header has but the binary
-    spells differently (+0x5A8..+0x5C4) (F-058/F-060).
-19. **Still open**: `0x47F530` (`~GameApp`'s body), the seven unknown `sObject` vtable
-    slots (1, 3, 7, 8, 9, 14, 15), `ResourceManager` slot 15's name, `CFade` slot 40's
-    name, the literal at 0x60004C in `LoadingThreadProc`, and the base classes of the
-    Phase 5 module classes.
+17. **Phase 4e: RESOLVED and the question was wrong.**  There are **no** "four extra
+    bytes between `mWindowAspect` (+0x5E4) and the first property map (+0x5F0)":
+    the five property maps sit exactly at +0x5F0/+0x5FC/+0x608/+0x614/+0x620 and
+    `mResourceManager` at +0x62C, exactly as the 1.33 header says.  The real
+    divergence is **four extra bytes at +0x564** (the demo zone), which shift every
+    member from `mDemoLength` onwards by +4 (F-058/F-070).  The
+    `mAspectCorrect`/`mAspectNoStretch` speculation is **withdrawn**.
+18. **Phase 4e: RESOLVED.**  +0x398 is `mProductVersion`, +0x4FD is
+    `mLoadingFailed`, +0x508 is `mCompletedLoadingThreadTasks`, +0x341 is
+    `mShutdown`, +0x62C is `mResourceManager` -- all of them are ordinary 1.33
+    header members at their 1.33 offsets (they sit below +0x564 and are therefore
+    NOT shifted).  +0x5A8 is `mDebugKeysEnabled` and +0x5C3 is `mAutoEnable3D`
+    (both shifted by +4).  The identity of the +0x634 member is still unknown
+    (F-071).
+19. **Partly answered (Phase 5a)**: the seven unknown `sObject` vtable slots are
+    **closed** -- all 17 slots are disassembled and named (F-066).  **Still open**:
+    `0x47F530` (`~GameApp`'s body), `ResourceManager` slot 15's name, `CFade` slot 40's
+    name, the literal at 0x60004C in `LoadingThreadProc`, the base classes of the
+    remaining Phase 5b module classes (sMenu/sDialog/sText/sButton/sEditBox/sListBox/
+    sObjectBar), the five sprite draw callbacks (0x48a430/0x48a450/0x48a460/0x48a470/
+    0x48a480) and the framework class at `sSprite+0x74` (constructor 0x4eb350).
 20. **Never done**: nothing in `src/` has ever been compiled — there is no compiler on
     this machine (`g++`, `gcc`, `clang++`, `cl`, `tcc`, `cc`, `i686-w64-mingw32-g++` all
     absent). The compile-time layout assertions added in Phase 4c are therefore still
@@ -1031,4 +1162,14 @@ Format as §5: `[F-nnn] claim (address / evidence ID) [confidence]`.
 | 2026-10-19 | Phase 4 (WinMain/GameApp/sMain/loader): pinned the full `SexyAppBase` 97-slot map (15 anchors), found **6 GameApp overrides** (slots 16, 17, 22, 49, 81, 82), established `sizeof(GameApp) == 0x698`, the MSVC2005 `std::string` layout (0x1C), the loader's 4-byte-prefix vector layout, `sObject`/`sMain` layouts and the property->field map, and the `.dtm` factory (23/23 rows agree with the file-derived map). Reconstructed `src/Main.cpp`, `src/GameApp.*`, `src/ResourceLoader.*`, `src/SexyPrelude.h`, `src/stubs.h`; export `recon/phase4_evidence.md`; NOTES section 4a + F-044...F-056, open questions 11-16 | Phase 4 DONE; await go-ahead for Phase 5 (sXxx toolkit). Do not start it |
 | 2026-10-19 | Phase 4c (fix-up of `src/`, no new RE except the re-reads): fixed the nine defects of the Phase 4 review — the loader's root parameter is the caller's `std::vector<T*>` list (not an `sObject*`; Phase 4 read past the end of `GameApp`), `ResVector` deleted in favour of the real `std::vector`/`std::string` with compile-time size assertions, `gProdName` → `SexyAppBase::mProdName`, the two constructor string helpers rebuilt from 0x480850/0x480900 with their real inputs, `delete theApp;` in `Main.cpp`, all guessed globals renamed to `unk_<address>` and de-duplicated, the three compile errors fixed, the double `PostLoad` resolved (slot 13 in the dispatcher, slot 2 in `BuildChild`), and `sObject::mName` corrected to +0x04. `src/SexyPrelude.h` deleted; `src/framework/` created as a verbatim copy of `sexy133` (1.33) with the four fork virtuals added to `Image.h`. **No compiler exists on this machine, so nothing was compiled.** Export `recon/phase4c_corrections.md`; new findings F-057..F-060 | Phase 4c DONE; await go-ahead |
 | 2026-10-20 | Phase 4d (verification round, no new RE except where noted): settled the 0x628B04 branch sense (F-050 was inverted), proved `0x480AF0` is an APPEND (the title would have lost the product name), proved the +0x341 test RETURNS, retyped every list to `std::vector<T*>`, replaced the factory's hard-coded constructor addresses with sized stub classes, made the doubled loading-bar block explicit, read `CFade`'s base chain from the RTTI, measured the `.dtm` key/value lengths (the 0x800 buffer is never at risk), corrected F-048, and wrote F-058 out in full (the `SexyAppBase` layout: 155 members match exactly, first divergence at +0x5A8, four extra bytes at +0x5EC, `sizeof` 0x638 = GameApp's first own member). **Still no compiler on this machine: nothing has ever been compiled.** Export `recon/phase4d_corrections.md`; `recon/sexyappbase_layout.md`; new tools `tools/sexyappbase_layout_diff.py` | Phase 4d DONE; **await go-ahead for Phase 5 (sXxx toolkit). Do not start it** |
+| 2026-10-20 | `SexyAppBase` layout, alias-aware re-run (Phase 4e) | Abstract interpretation of all 844 constructor instructions, tracking every register and the stack slot that holds `this`, then a byte-level comparison with the 1.33 header model | **+4 shift found**: the binary = the 1.33 header + four bytes at +0x564; 123/156 members below +0x5A8 confirmed (was 112) | F-058, F-070; ev_11854fef; `recon/sexyappbase_layout.md` |
+| 2026-10-20 | The +4 shift, independent check | The six constants the constructor writes vs the 1.33 constructor's source assignments (`SexyAppBase.cpp:268-283`) | **6/6 match** (`mDemoNeedsCommand`=true @0x578, `mDemoCmdOrder`=-1 @0x580, `mSyncRefreshRate`=100 @0x5AC, `mMinVidMemory3D`=6 @0x5C8, `mRecommendedVidMemory3D`=14 @0x5CC, `mScreenBounds`=0,0,0,0 @0x5D4) | F-058 |
+| 2026-10-20 | The five property maps | Read of the constructor's map initialisation (head pointer at +4, size at +8, 12 bytes each) | **5/5 land on the header's +0x5F0/+0x5FC/+0x608/+0x614/+0x620** -> the "4 extra bytes at +0x5EC" claim is withdrawn | F-058 |
+| 2026-10-20 | `sObject` vtable | Disassembly of all 17 slot targets + the vtable bytes at 0x601494 | **17/17 slots resolved**, 11 distinct bodies | F-066; ev_19ad7fdd and 11 body reads |
+| 2026-10-20 | `sObject` layout | The SPRITE branch of the dispatcher (four int stores) + `sText::Draw` (Rect assembly) + the constructor's zeroing pattern | **+0x20..+0x2C are four ints**, not a vector -> F-053 corrected | F-065; ev_1f31437, ev_502a8be3 |
+| 2026-10-20 | `.dtm` blocks B and C | Disassembly of 0x48a790 / 0x48d210 / 0x48cc30 / 0x48ca80 / 0x48e2a0 / 0x48e180 + the shipped file | PASS: 170×5 and 290×2 objects, the entry layouts (0x48 / 0x38) and the two global vectors match the file exactly | F-067; ev_acbbe737, ev_151578da, ev_7532b066, ev_6fd3a6ee |
+| 2026-10-20 | `sSprite` | Constructor + vtable + the two callback slots + the SPRITE branch of the dispatcher | 19 slots, sizeof 0xDC (matches F-055), 8 property keys mapped | F-068, F069 |
+| 2026-10-20 | Session start: NOTES.md + both handoff files read; phase status reported; no analysis done until the user's Step-0/5a instructions | Phase 4e (Step 0) then Phase 5a |
+| 2026-10-20 | **Phase 4e (Step 0)**: re-ran the layout diff with REGISTER ALIASING (844 instructions, `this` tracked in ECX/EDI/ESI/EAX and the stack slot EBP-0x154) -> 209 distinct offsets (was 199) and **123/156 confirmed below +0x5A8 (was 112)**; `mWidgetManager` (+0x320), `mTabletPC` (+0x36A) and `mResourceManager` (+0x62C) **do** show up.  Found the real divergence: the binary = the 1.33 header **+ four bytes at +0x564** (proven by six constructor constants) -- so the Phase-4d "width mismatch in +0x5A8..+0x5CC" and "4 extra bytes at +0x5EC" were both artefacts of the old tool and are **withdrawn**.  Rewrote F-058, retracted the ZYLOM claim (F-071), corrected the toolchain note (F-072), patched `src/framework/SexyAppFramework/SexyAppBase.h` (names kept, offsets shifted, `unk_0x564[4]`, tail reorder, 15 layout assertions) and re-based `src/GameApp.h/.cpp` on the real member names (F-073).  New tool version `tools/sexyappbase_layout_diff.py`; report `recon/sexyappbase_layout.md`; export `recon/phase4e_corrections.md` | Phase 4e DONE |
+| 2026-10-20 | **Phase 5a**: (1) `sObject` -- all 17 vtable slots disassembled and named, the layout CORRECTED (+0x20..+0x2C are four ints, not a children vector -- F-053 was wrong); (2) the `.dtm` block B/C readers reconstructed with their entry structures (0x48 / 0x38 bytes) and the two global tables at 0x62F8A0 / 0x62F890; (3) `sSprite` reconstructed (19 slots, 0xDC bytes) and the SPRITE branch of the property dispatcher (8 property keys + the draw-callback logic).  Export `recon/phase5a_evidence.md`; evidence bundle `recon/phase5a_evidence.json.gz` | Phase 5a DONE; **await go-ahead for Phase 5b. Do not start it** |
 | 2026-10-19 | Phase 4b (cleanup, no reconstruction): **F-045 RETRACTED** — `DialogButtonPress`/`DialogButtonDepress` exist and live in the secondary `DialogListener` sub-vtable (`0x50b9d0`/`0x50ba20`, both `RET 0x8`, matching `sexy133/SexyAppBase.cpp:1016-1030` line for line); `sexy133` declares 92 `virtual`s = 90 own + 2 secondary ⇒ `7 + 90 = 97` primary slots; slots 79/80 = `ModalOpen`/`ModalClose` (5/5 hit on the `{}` prediction) ⇒ **one** framework fork delta remains (`Image` +4 virtuals). **Q11 answered**: WinMain's slot-17 call reads the `PUSH 0x1` flag and is the scalar deleting dtor ⇒ `delete gGameApp`. **F-049 high → medium-high** + `bass.dll`-only census. §0 headline, Phase 4 tracker row, F-045 (→RETRACTED), F-045b, F-045c, F-049, Q11, Q12, §9 and §10 updated; export `recon/phase4b_corrections.md`; clarifying comment added to `src/SexyPrelude.h` | Phase 4b DONE; **await go-ahead for Phase 5 (sXxx toolkit). Do not start it** |
