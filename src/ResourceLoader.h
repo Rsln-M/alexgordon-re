@@ -225,6 +225,62 @@ struct sMain : public sObject
 typedef char AlexGordon_sMainSize[sizeof(sMain) == 0xBC ? 1 : -1];
 
 //===========================================================================
+// Phase 5 placeholders.
+//
+// The factory at 0x4945F0 news each module object with a FIXED size and runs
+// the class's own constructor.  The sizes are known (F-055, cross-checked
+// against the file by tools/parse_dtm.py); the constructors are NOT -- the
+// classes themselves are Phase 5 work.
+//
+// The stubs below therefore reproduce the SIZE and the default constructor
+// only.  KNOWN DIFFERENCES from the original, all of them Phase 5 work:
+//   * the vtable is sObject's 17 slots, not the class's own table;
+//   * the constructor body is empty -- the original constructors (0x490330,
+//     0x497810, 0x494560, 0x494D00, 0x494D50, 0x494D90, 0x49D6E0, 0x494DD0,
+//     0x491220, 0x491A60, 0x492E40, 0x48FD70, 0x48FB40) are not reproduced;
+//   * the real base classes are unknown, so every stub derives from sObject.
+//
+// Namespaces come from the RTTI type descriptors (F-057): the base toolkit is
+// in the GLOBAL namespace, the specialised sprites are in namespace Sexy.
+//===========================================================================
+#define AlexGordon_Stub(name, size)                                          \
+	struct name : public sObject                                              \
+	{                                                                         \
+		name() {}                                                            \
+		BYTE mStubPad[(size) - sizeof(sObject)];                              \
+	};                                                                        \
+	typedef char AlexGordon_Size_##name[(sizeof(name) == (size)) ? 1 : -1]
+
+AlexGordon_Stub(sMenu,        0x60);
+AlexGordon_Stub(sDialog,      0x60);
+AlexGordon_Stub(sUnkn,        0x60);
+AlexGordon_Stub(sText,        0xB4);
+AlexGordon_Stub(sListBox,     0xB8);
+AlexGordon_Stub(sEditBox,     0xAC);
+AlexGordon_Stub(sSprite,      0xDC);
+AlexGordon_Stub(sObjButton,   0x10C);
+AlexGordon_Stub(sObjCheckbox, 0x110);
+AlexGordon_Stub(sObjectBar,   0x118);
+
+namespace Sexy
+{
+	AlexGordon_Stub(sSpriteEyes,       0xF4);
+	AlexGordon_Stub(sSpriteOblako,     0xF4);
+	AlexGordon_Stub(sSpriteCaustic,    0x15C);
+	AlexGordon_Stub(sSpriteWave,        0x120);
+	AlexGordon_Stub(sSpriteSkew,        0x198);
+	AlexGordon_Stub(sSpriteLeaf,        0x108);
+	AlexGordon_Stub(sSpriteWater,       0x10C);
+	AlexGordon_Stub(sSpriteHorde,       0x100);
+	AlexGordon_Stub(cParticleInterface, 0x100);
+	AlexGordon_Stub(cEmitterInterface,  0x27C);
+	AlexGordon_Stub(cFishArea,          0xE8);
+	AlexGordon_Stub(cMapArrow,          0xE4);
+	AlexGordon_Stub(cButtonGlow,        0x104);
+	AlexGordon_Stub(cAnimSprite,        0xE4);
+}
+
+//===========================================================================
 // Loader entry points.
 //===========================================================================
 
@@ -246,14 +302,16 @@ bool ReadBlockC();
 // 0x48d6d0 -- finds the block-A entry whose 24-byte name equals theName, reads
 // its blob and instantiates the module tree.
 //
-// theRootList is the CALLER's object list.  The original is a template: the
+// theRootList is the CALLER's object list.  The element type is a POINTER
+// (0x48e0f0 counts elements with `sar edx,2`, ev_54542bef).  The original is
+// a template: the
 // GameApp constructor passes `std::vector<sMain*>*` (&mMainModules,
 // this+0x684, ev_614bbff1) and CBaseMenu/CBaseDialog pass their own lists
 // (0x49f320 / 0x49e890).  Every object the loader creates is appended to that
 // list -- it is NOT sObject::mChildren, which this loader never touches.  For
 // a MAIN record the loader news an sMain itself and pushes it; for every other
 // type it calls BuildChild (ev_b5b30697).
-template <class T> bool LoadModuleByName(const std::string& theName, std::vector<T>* theRootList);
+template <class T> bool LoadModuleByName(const std::string& theName, std::vector<T*>* theRootList);
 
 // 0x48d3e0 -- copies a record's key/value pairs into theObject->mProperties
 // and returns the number of property bytes consumed.
@@ -263,12 +321,12 @@ size_t LoadProperties(sObject* theObject, const ResModuleRecord* theRecord);
 // dispatcher, calls vtable slot 2, appends the object to theRootList and then
 // recurses over the record's children.  Returns the number of bytes consumed
 // by the record and its whole subtree.
-size_t BuildChild(std::vector<sObject>* theRootList, sObject* theParent,
+size_t BuildChild(std::vector<sObject*>* theRootList, sObject* theParent,
 				  const ResModuleRecord* theRecord, const char* thePropsBase);
 
 // 0x48e0f0 -- theList->push_back(theObject) (inlined, register convention:
 // ESI = the list, EBX = the item).  Grows through 0x48e4a0 when full.
-template <class T> void PushChild(std::vector<T>* theList, sObject* theObject);
+template <class T> void PushChild(std::vector<T*>* theList, T* theObject);
 
 // 0x48dfe0 -- theObject->mProperties.push_back(theProp).
 void PushProperty(sObject* theObject, const ResProperty& theProp);

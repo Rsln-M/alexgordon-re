@@ -276,7 +276,7 @@ void PushProperty(sObject* theObject, const ResProperty& theProp)
 // -- i.e. the vector stores POINTERS -- reads _Myfirst/_Mylast/_Myend at +4/+8/
 // +0xC and calls 0x48e4a0 when full (ev_54542bef).
 template <class T>
-void PushChild(std::vector<T>* theList, sObject* theObject)
+void PushChild(std::vector<T*>* theList, T* theObject)
 {
 	theList->push_back(theObject);
 }
@@ -298,7 +298,7 @@ void PushChild(std::vector<T>* theList, sObject* theObject)
 // slot 13, BuildChild calls slot 2.  Phase 4's reconstruction called slot 2
 // from both places, which ran PostLoad twice and skipped slot 13.
 //---------------------------------------------------------------------------
-size_t BuildChild(std::vector<sObject>* theRootList, sObject* theParent,
+size_t BuildChild(std::vector<sObject*>* theRootList, sObject* theParent,
 				  const ResModuleRecord* theRecord, const char* thePropsBase)
 {
 	sObject* theObject = CreateModuleObject(theRecord);
@@ -343,7 +343,7 @@ size_t BuildChild(std::vector<sObject>* theRootList, sObject* theParent,
 // On a hit the blob is read and either handled inline (type 0 / MAIN) or
 // handed to BuildChild.  Evidence: ev_b5b30697.
 template <class T>
-bool LoadModuleByName(const std::string& theName, std::vector<T>* theRootList)
+bool LoadModuleByName(const std::string& theName, std::vector<T*>* theRootList)
 {
 	ResDtmHeader*  theHeader = (ResDtmHeader*) unk_0x62F240;
 	ResIndexRecord* theBlock = (ResIndexRecord*) unk_0x62F23C;
@@ -406,78 +406,84 @@ bool LoadModuleByName(const std::string& theName, std::vector<T>* theRootList)
 // The two instantiations the binary has: GameApp's std::vector<sMain*> list
 // (0x47f390) and the loader's own std::vector<sObject*> list used by
 // CBaseMenu/CBaseDialog (0x49f320 / 0x49e890 -- Phase 6).
-template bool LoadModuleByName<sMain>  (const std::string&, std::vector<sMain>*);
-template bool LoadModuleByName<sObject>(const std::string&, std::vector<sObject>*);
+template bool LoadModuleByName<sMain>  (const std::string&, std::vector<sMain*>*);
+template bool LoadModuleByName<sObject>(const std::string&, std::vector<sObject*>*);
 
-template void PushChild<sObject>(std::vector<sObject>*, sObject*);
-template void PushChild<sMain>  (std::vector<sMain>*,   sObject*);
+template void PushChild<sObject>(std::vector<sObject*>*, sObject*);
+template void PushChild<sMain>  (std::vector<sMain*>*,   sMain*);
 
 //---------------------------------------------------------------------------
 // 0x4945f0 -- the (type, subType) -> class factory.
 //
 // All 23 rows were cross-checked against the map derived from the file by
 // tools/parse_dtm.py; the two agree on every row, including every object size
-// (F-055, ev_b37cb623).  The classes themselves are Phase 5, so each row
-// allocates the recorded size and runs the real constructor through a function
-// pointer instead of `new T()`.
+// (F-055, ev_b37cb623).
+//
+// The original news each object with the size below and then runs the class's
+// own constructor.  Those constructors are Phase 5 work, so the sizes are
+// reproduced by the stub classes in ResourceLoader.h (each asserts its own
+// size at compile time) and the constructor bodies are NOT reproduced.  The
+// original constructor addresses are listed for the Phase 5 reconstruction:
+//   sMenu/sDialog/sUnkn  0x48fd70 (sObject::sObject)
+//   sMain                0x48fb40
+//   sObjectBar           0x490330
+//   sSpriteLeaf          0x497810
+//   sSpriteWater         0x497fc0
+//   sSpriteOblako/Horde/Caustic/Wave/Eyes, cFishArea, cMapArrow  0x494560
+//   cEmitterInterface    0x494d00
+//   cParticleInterface   0x494d50
+//   sSpriteSkew          0x494d90
+//   cButtonGlow          0x49d6e0
+//   sText                0x494dd0
+//   sObjButton/sObjCheckbox  0x491220
+//   sListBox             0x491a60
+//   sEditBox             0x492e40
 //---------------------------------------------------------------------------
-namespace
-{
-	template <class T>
-	T* MakeModule(size_t theSize, void* (*theCtor)(void*))
-	{
-		T* theObject = (T*) operator new(theSize);
-		if (theObject == 0)
-			return 0;
-		return (T*) theCtor(theObject);
-	}
-}
-
 sObject* CreateModuleObject(const ResModuleRecord* theRecord)
 {
 	// Original: 0x4945f0  Confidence: high  Verified: no
 	switch (theRecord->mType)
 	{
 	case RES_MODULE_MENU:                                             // 1
-		return MakeModule<sMenu>(0x60,   (void* (*)(void*)) 0x48fd70);
+		return new sMenu();
 
 	case RES_MODULE_DLG:                                              // 2
-		return MakeModule<sDialog>(0x60,  (void* (*)(void*)) 0x48fd70);
+		return new sDialog();
 
 	case RES_MODULE_SPRITE:                                           // 3
 		switch (theRecord->mSubTypeId)
 		{
-		case 1:  return MakeModule<Sexy::sObjectBar>(0x118,          (void* (*)(void*)) 0x490330);
-		case 2:  return MakeModule<Sexy::sSpriteLeaf>(0x108,         (void* (*)(void*)) 0x497810);
-		case 3:  return MakeModule<Sexy::sSpriteOblako>(0xF4,        (void* (*)(void*)) 0x494560);
-		case 4:  return MakeModule<Sexy::sSpriteWater>(0x10C,        (void* (*)(void*)) 0x497fc0);
-		case 5:  return MakeModule<Sexy::cEmitterInterface>(0x27C,   (void* (*)(void*)) 0x494d00);
-		case 6:  return MakeModule<Sexy::cParticleInterface>(0x100,  (void* (*)(void*)) 0x494d50);
-		case 7:  return MakeModule<Sexy::sSpriteHorde>(0x100,        (void* (*)(void*)) 0x494560);
-		case 8:  return MakeModule<Sexy::sSpriteCaustic>(0x15C,      (void* (*)(void*)) 0x494560);
-		case 9:  return MakeModule<Sexy::sSpriteWave>(0x120,          (void* (*)(void*)) 0x494560);
-		case 10: return MakeModule<Sexy::sSpriteSkew>(0x198,          (void* (*)(void*)) 0x494d90);
-		case 11: return MakeModule<Sexy::sSpriteEyes>(0xF4,           (void* (*)(void*)) 0x494560);
-		case 12: return MakeModule<Sexy::cFishArea>(0xE8,              (void* (*)(void*)) 0x494560);
-		case 13: return MakeModule<Sexy::cMapArrow>(0xE4,             (void* (*)(void*)) 0x494560);
-		case 14: return MakeModule<Sexy::cButtonGlow>(0x104,          (void* (*)(void*)) 0x49d6e0);
-		default: return MakeModule<sSprite>(0xDC,                      (void* (*)(void*)) 0x494560);
+		case 1:  return new Sexy::sObjectBar();
+		case 2:  return new Sexy::sSpriteLeaf();
+		case 3:  return new Sexy::sSpriteOblako();
+		case 4:  return new Sexy::sSpriteWater();
+		case 5:  return new Sexy::cEmitterInterface();
+		case 6:  return new Sexy::cParticleInterface();
+		case 7:  return new Sexy::sSpriteHorde();
+		case 8:  return new Sexy::sSpriteCaustic();
+		case 9:  return new Sexy::sSpriteWave();
+		case 10: return new Sexy::sSpriteSkew();
+		case 11: return new Sexy::sSpriteEyes();
+		case 12: return new Sexy::cFishArea();
+		case 13: return new Sexy::cMapArrow();
+		case 14: return new Sexy::cButtonGlow();
+		default: return new sSprite();
 		}
 
 	case RES_MODULE_TEXT:                                             // 4
-		return MakeModule<sText>(0xB4, (void* (*)(void*)) 0x494dd0);
+		return new sText();
 
 	case RES_MODULE_BTN:                                              // 5
 		if (theRecord->mSubTypeId == 1)
-			return MakeModule<sObjCheckbox>(0x110, (void* (*)(void*)) 0x491220);
-		return MakeModule<sObjButton>(0x10C, (void* (*)(void*)) 0x491220);
+			return new sObjCheckbox();
+		return new sObjButton();
 
 	case RES_MODULE_UNKN:                                             // 6
 		if (theRecord->mSubTypeId == 1)
-			return MakeModule<sListBox>(0xB8, (void* (*)(void*)) 0x491a60);
+			return new sListBox();
 		if (theRecord->mSubTypeId == 2)
-			return MakeModule<sEditBox>(0xAC, (void* (*)(void*)) 0x492e40);
-		return MakeModule<sUnkn>(0x60, (void* (*)(void*)) 0x48fd70);
+			return new sEditBox();
+		return new sUnkn();
 	}
 
 	return 0;   // type 0 is handled by LoadModuleByName

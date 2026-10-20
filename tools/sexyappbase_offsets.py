@@ -24,24 +24,26 @@ SIZES = {
     "BOOL": 4, "COLORREF": 4, "BOOL": 4,
     "float": 4, "size_t": 4, "intptr_t": 4,
     "double": 8, "int64": 8, "LONG64": 8,
-    # std containers / strings (Phase 4 evidence F-051, F-052)
+    # std containers / strings (Phase 4 evidence F-051, F-052; Phase 4d)
     "std::string": 0x1C, "SexyString": 0x1C, "std::wstring": 0x1C,
     "MSG": 0x1C,          # Win32 MSG = 7 dwords
-    "Buffer": 8,
-    "CritSect": 0x18,     # CRITICAL_SECTION (24 B) -- upper bound, see notes
-    # pointers (4) handled generically
-    "std::list": 0x10, "std::map": 0x10, "std::set": 0x10, "std::vector": 0x10,
+    "Buffer": 0x1C,       # ByteVector (0x10) + 3 ints
+    "Rect": 0x10,         # 4 ints
+    "Ratio": 0x08,        # 2 ints
+    "CritSect": 0x18,     # CRITICAL_SECTION (24 B)
+    # std containers / strings (Phase 4 evidence F-051, F-052; Phase 4d)
+    "std::list": 0x0C, "std::map": 0x0C, "std::set": 0x0C, "std::vector": 0x10,
     "int-array": 4,
 }
 
 # typedefs from SexyAppBase.h that are containers
 CONTAINER_TYPEDEFS = {
-    "WidgetSafeDeleteList": 0x10, "MemoryImageSet": 0x10, "DialogMap": 0x10,
-    "DialogList": 0x10, "WindowsMessageList": 0x10, "StringVector": 0x10,
-    "HandleToIntMap": 0x10, "SharedImageMap": 0x10, "StringSexyStringMap": 0x10,
-    "StringStringMap": 0x10, "StringWStringMap": 0x10, "StringBoolMap": 0x10,
-    "StringIntMap": 0x10, "StringDoubleMap": 0x10, "StringStringVectorMap": 0x10,
-    "StringList": 0x10, "StringVectorList": 0x10,
+    "WidgetSafeDeleteList": 0x0C, "MemoryImageSet": 0x0C, "DialogMap": 0x0C,
+    "DialogList": 0x0C, "WindowsMessageList": 0x0C, "StringVector": 0x10,
+    "HandleToIntMap": 0x0C, "SharedImageMap": 0x0C, "StringSexyStringMap": 0x0C,
+    "StringStringMap": 0x0C, "StringWStringMap": 0x0C, "StringBoolMap": 0x0C,
+    "StringIntMap": 0x0C, "StringDoubleMap": 0x0C, "StringStringVectorMap": 0x0C,
+    "StringList": 0x0C, "StringVectorList": 0x0C, "DemoMarkerList": 0x0C,
 }
 
 # string-like typedefs
@@ -96,7 +98,6 @@ def parse_members(path):
 
 ENUM_CONSTANTS = {"NUM_CURSORS": 13}
 
-
 def align_of(typename):
     t = typename.strip()
     if t.endswith("*"):
@@ -112,22 +113,6 @@ def size_of(typename, array):
     t = typename.strip()
     t = re.sub(r"\bconst\b", "", t).strip()
     t = re.sub(r"\bvolatile\b", "", t).strip()
-    if t.endswith("*"):
-        return 4
-    if t in CONTAINER_TYPEDEFS:
-        return CONTAINER_TYPEDEFS[t]
-    if t in STRING_TYPEDEFS:
-        return STRING_TYPEDEFS[t]
-    if t in SIZES:
-        base = SIZES[t]
-    elif t.startswith("std::") and ("<" in t):
-        # any other instantiation of a standard container
-        base = 0x10
-    elif t.startswith("Sexy::") or t[0].isupper():
-        # unknown framework class: pointer-sized class objects (alt. guess)
-        base = 4 if t not in ("Buffer", "CritSect") else SIZES[t]
-    else:
-        base = 4
     if array:
         n = array.strip("[]").strip()
         if n in ENUM_CONSTANTS:
@@ -137,8 +122,22 @@ def size_of(typename, array):
                 n = int(n)
             except ValueError:
                 n = 1
-        return base * n
-    return base
+        return size_of(t, None) * n
+    if t.endswith("*"):
+        return 4
+    if t in CONTAINER_TYPEDEFS:
+        return CONTAINER_TYPEDEFS[t]
+    if t in STRING_TYPEDEFS:
+        return STRING_TYPEDEFS[t]
+    if t in SIZES:
+        return SIZES[t]
+    if t.startswith("std::") and ("<" in t):
+        # any other instantiation of a standard container
+        return 0x10
+    if t.startswith("Sexy::") or t[0].isupper():
+        # unknown framework class: pointer-sized class objects (alt. guess)
+        return 4 if t not in ("Buffer", "CritSect") else SIZES[t]
+    return 4
 
 
 def main():
@@ -152,6 +151,13 @@ def main():
         a = align_of(typename)
         if a > 1 and off % a:
             off += a - (off % a)
+        # The binary carries ONE more 12-byte std::map member than the header,
+        # between mWindowAspect and mResourceManager (Phase 4d, F-058: six
+        # container interiors at +0x5E8/+0x5F4/+0x600/+0x60C/+0x618/+0x624).
+        if name == "mResourceManager":
+            rows.append((off, 0x0C, "std::map [SYNTHETIC]",
+                         "mUnk_Map (extra in the binary, name unknown)"))
+            off += 0x0C
         rows.append((off, n, typename, name))
         off += n
     size = off

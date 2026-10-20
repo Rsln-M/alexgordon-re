@@ -162,14 +162,27 @@ bool ResourceManager_Slot15(Sexy::ResourceManager* theRes, const std::string& th
 // Sexy::CFade (Phase 6) -- placeholder.
 //
 // Binary facts: sizeof 0x98 (operator new(0x98) @0x47f967), vtable 0x603b74
-// with 70 slots, RTTI `.?AVCFade@Sexy@@` (ev_4da91916) -> a Sexy::Widget
-// subclass.  GameApp::Init uses three members (+0x88, +0x8C, +0x90) and two
-// calls: vtable slot 40 and the function at 0x47ff60.
+// with 70 slots, RTTI `.?AVCFade@Sexy@@` (ev_4da91916).
+//
+// The base chain was read from the RTTI structures in Phase 4d:
+//   COL 0x6172EC  ->  pTypeDescriptor 0x629B88 (".?AVCFade@Sexy@@")
+//                      pClassHierarchyDescriptor 0x617300
+//   CHD 0x617300  ->  numBaseClasses = 3, pBaseClassArray 0x617310
+//   BCD[0] 0x617320  pTD 0x629B88  numContainedBases 2  mdisp 0   (CFade itself)
+//   BCD[1] 0x615F84  pTD 0x629510  numContainedBases 1  mdisp 0   (Sexy::Widget)
+//   BCD[2] 0x615FBC  pTD 0x6294B0  numContainedBases 0  mdisp 0   (Sexy::WidgetContainer)
+//   => CFade : public Sexy::Widget, Sexy::Widget : public Sexy::WidgetContainer
+//   (evidence ev_e5798358, ev_a2ae30a2, ev_b8d4e357, ev_b3ac7376, ev_2f28e283)
+//
+// GameApp::Init passes the CFade to WidgetManager vtable slot 3, which is
+// WidgetContainer::AddWidget(Widget*) (sexy133 WidgetContainer.h:52) -- so the
+// cast in GameApp::Init is a cast to Sexy::Widget*, the DIRECT base.
 //
 // This placeholder deliberately declares NO virtuals and does NOT derive from
-// Sexy::Widget: the real 70-slot table is Phase 6 work and faking it would
-// claim behaviour that was not observed.  GameApp::Init therefore calls the two
-// virtuals through free-function stubs and casts explicitly for AddWidget.
+// Sexy::Widget: the real 70-slot table and Sexy::Widget's own layout in this
+// build are not pinned, and faking them would claim behaviour that was not
+// observed.  The two virtual calls therefore go through free-function stubs
+// and the AddWidget call casts explicitly.
 //===========================================================================
 namespace Sexy
 {
@@ -189,7 +202,12 @@ void CFade_FadeTo(CFade* theFade, bool theFlag);                             // 
 } // namespace Sexy
 
 //===========================================================================
-// sXxx toolkit (Phase 5) -- declaration only.
+// sXxx toolkit (Phase 5).
+//
+// sObject, sMain and the module stubs (sMenu, sDialog, sText, sSprite,
+// sObjectBar, sObjButton, sObjCheckbox, sUnkn, sListBox, sEditBox and the
+// namespace-Sexy sprite variants) are DEFINED in ResourceLoader.h, because the
+// loader needs their sizes and their base class.
 //
 // Namespaces are read from the RTTI type descriptors, never assumed:
 //   `.?AUsObject@@`, `.?AUsMain@@`, `.?AUsSprite@@`, `.?AUsText@@`,
@@ -198,38 +216,8 @@ void CFade_FadeTo(CFade* theFade, bool theFlag);                             // 
 //   ev_794311c8, ev_f5861c7c).
 //   `.?AUsSpriteLeaf@Sexy@@`, `.?AUcEmitterInterface@Sexy@@`, ... -> namespace Sexy.
 //
-// sObject and sMain are declared in ResourceLoader.h because their layout is
-// known; the rest exist only so that the factory (0x4945F0) compiles.
+// The remaining toolkit classes (sListener, sButton) are not referenced by the
+// Phase 4 code and are not declared here yet.
 //===========================================================================
-struct sMenu;
-struct sDialog;
-struct sSprite;
-struct sText;
-struct sObjectBar;
-struct sObjButton;
-struct sObjCheckbox;
-struct sUnkn;
-struct sListBox;
-struct sEditBox;
-struct sListener;
-struct sButton;
-
-namespace Sexy
-{
-struct sSpriteLeaf;
-struct sSpriteOblako;
-struct sSpriteWater;
-struct sSpriteHorde;
-struct sSpriteCaustic;
-struct sSpriteWave;
-struct sSpriteSkew;
-struct sSpriteEyes;
-struct cEmitterInterface;
-struct cParticleInterface;
-struct cFishArea;
-struct cMapArrow;
-struct cButtonGlow;
-struct cAnimSprite;
-} // namespace Sexy
 
 #endif // ALEXGORDON_STUBS_H

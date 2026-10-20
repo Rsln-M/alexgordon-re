@@ -59,14 +59,20 @@ ResourceManager* ResourceManagerOf(SexyAppBase* theApp) { return *(ResourceManag
 // Original: 0x480850  Confidence: high  Verified: no
 // Calling convention observed: theOut in ESI, theSuffix in EDI, theBase at
 // [ESP+4].  Body:
-//     std::string tmp = theBase;              // 0x403990 assign(str,0,npos)
-//     tmp.assign(theSuffix, strlen(theSuffix));  // 0x480af0 assign(char*,size)
-//     theOut = tmp;                           // 0x403990 + free(tmp._Ptr)
+//     std::string tmp = theBase;                  // 0x403990 assign(str,0,npos)
+//     tmp.append(theSuffix, strlen(theSuffix));   // 0x480af0  APPEND, not assign!
+//     theOut = tmp;                               // 0x403990 + free(tmp._Ptr)
 // Evidence: ev_1f1443e6, ev_53e613da.
+//
+// 0x480AF0 is an APPEND, not an assign: it computes the new size as
+// _Size + theArg (0x480b5c/0x480b5f) and copies at the END of the string, with
+// an aliasing check at 0x480b0d for the self-overlap case.  Using assign()
+// here would have thrown away the base string and produced "<version>"
+// instead of "<prodName> - <version>".
 void ConcatWithSuffix(std::string& theOut, const char* theSuffix, const std::string& theBase)
 {
 	std::string tmp = theBase;
-	tmp.assign(theSuffix, strlen(theSuffix));
+	tmp.append(theSuffix, strlen(theSuffix));
 	theOut = tmp;
 }
 
@@ -253,8 +259,11 @@ void GameApp::Init()
 		CFade_Slot40(theFade, mWidth, mHeight, 0, 0);   // vtable slot 40
 
 	// 0x47f9cd: mWidgetManager->AddWidget(theFade).  WidgetManager's vtable
-	// slot 3 is WidgetContainer::AddWidget(Widget*) (sexy133 WidgetContainer.h:52);
-	// the CFade placeholder is not a Sexy::Widget, hence the explicit cast.
+	// slot 3 is WidgetContainer::AddWidget(Widget*) (sexy133
+	// WidgetContainer.h:52).  Sexy::CFade derives from Sexy::Widget (RTTI
+	// chain: CFade -> Widget -> WidgetContainer, stubs.h), so the cast is to
+	// the DIRECT base.  The CFade placeholder is not a Sexy::Widget, hence
+	// the explicit cast.
 	mWidgetManager->AddWidget((Widget*) theFade);
 
 	// 0x47fa04: SexyAppBase::LoadResourceManifest("data/data.xml").  The fork's
@@ -278,18 +287,26 @@ void GameApp::Init()
 		return;
 	}
 
-	// 0x47faa9..0x47fae6
+	// 0x47faa9..0x47fae6 -- the branch sense was re-read in Phase 4d:
+	//   0x47faaf: CMP dword ptr [0x00628b04], EBX   (EBX == 0)
+	//   0x47facf: JNZ 0x0047fadf
+	//   0x47fad1: MOV dword ptr [EAX + 0x90], 0x1    <- the byte is ZERO
+	//   0x47fadb: PUSH 0x1
+	//   0x47fadf: MOV dword ptr [EAX + 0x90], EBX    <- the byte is NONZERO
+	//   0x47fae5: PUSH EBX                            (pushes 0)
+	// => zero: +0x90 = 1 and the argument is 1;  nonzero: +0x90 = 0, argument 0.
+	// (F-050 had the byte's sense inverted; it is corrected in NOTES.md.)
 	mCFade->mFadeX = 0;                        // +0x88
 	mCFade->mFadeY = (DWORD) -1;               // +0x8C
 	if (unk_0x628B04 != 0)
 	{
 		mCFade->mFadeMode = 0;                 // +0x90
-		CFade_FadeTo(mCFade, true);            // 0x47ff60 with 1
+		CFade_FadeTo(mCFade, false);           // 0x47ff60, PUSH EBX (0)
 	}
 	else
 	{
 		mCFade->mFadeMode = 1;                 // +0x90
-		CFade_FadeTo(mCFade, false);           // 0x47ff60 with 0
+		CFade_FadeTo(mCFade, true);            // 0x47ff60, PUSH 0x1
 	}
 }
 
@@ -331,15 +348,22 @@ void GameApp::LoadingThreadProc()
 
 	void* theBar = unk_0x680;
 
-	// 0x47fb2d..0x47fb89: the identical block is emitted twice (ICF), with the
-	// constant 0x5FC9FC = 0.5f.
-	for (int pass = 0; pass < 2; pass++)
+	// 0x47fb2d..0x47fb5b and 0x47fb5d..0x47fb89: TWO IDENTICAL blocks, and
+	// BOTH are on the executed path -- the first is guarded by
+	//   0x47fb35: CMP EAX, EBX ; 0x47fb37: JZ 0x0047fb5d
+	// i.e. it is skipped only when the bar is NULL, and the second block then
+	// repeats the same test (0x47fb63/0x47fb65) and the same two calls.  So
+	// when the bar exists the pair of calls happens TWICE.
+	if (theBar)
 	{
-		if (theBar)
-		{
-			GameApp_BarSetProgress(theBar, 0.5f);   // image->vtable slot 21
-			GameApp_BarInvalidate(theBar);          // theBar->vtable slot 17
-		}
+		GameApp_BarSetProgress(theBar, 0.5f);   // image->vtable slot 21
+		GameApp_BarInvalidate(theBar);          // theBar->vtable slot 17
+	}
+
+	if (theBar)
+	{
+		GameApp_BarSetProgress(theBar, 0.5f);   // image->vtable slot 21
+		GameApp_BarInvalidate(theBar);          // theBar->vtable slot 17
 	}
 
 	std::string theGroup("Game", 4);
@@ -352,12 +376,18 @@ void GameApp::LoadingThreadProc()
 
 	bool theLoadingFailed = false;
 
+	// 0x47fc52..0x47fc7d: the loop body.  The byte test at +0x341 is
+	//   0x47fc61: CMP byte ptr [EDI + 0x341], BL
+	//   0x47fc7d: JNZ 0x0047fdf1
+	// and 0x47fdf1 is the function's EPILOGUE (the SEH restore, POPs and
+	// RET), so a set byte makes the function RETURN -- it does not break out
+	// of the loop and continue with the post-load work.
 	while (ResourceManager_Slot12(theRes))      // vtable offset 0x30
 	{
 		Unk_0x508((SexyAppBase*) this)++;
 
 		if (IsSet_0x341((SexyAppBase*) this))   // the byte at +0x341
-			break;
+			return;
 
 		if (theBar)
 		{

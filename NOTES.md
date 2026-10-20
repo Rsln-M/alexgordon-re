@@ -30,6 +30,8 @@ Framework reference: `sexy/` = **personal** SexyAppFramework repo (not upstream)
 | 2 | Framework diff against `sexy/` | DONE | 2026-10-19 | 49/49 Sexy classes checked: 47 match 1.33-generation framework, Image modified (+4 virtuals, fork), DDImage uses them; 8 1.34 discriminators verified in the binary (D1-D8), D9 unverified (no evidence ID), D10 a lower bound only → §3; evidence export `recon/phase2_evidence.md` |
 | 3 | Loose-file inventory + game formats (no .pak exists) | DONE | 2026-10-19 | 2,364 files/95.6 MiB inventoried; PAK path compiled but unused (falls back to `fopen`); formats documented: `.ini`, font `.txt`, `data.xml`, `Resources.dtm` (+`Resources.xml` source; full recursive module tree + type→class factory), `.map`, `.wrf`, `profile.dat`, `highscore.dat`, `record.dat`, `.dmo`, `vhw*.dat`, `data.txt` → §4, `recon/phase3_formats.md`, `recon/phase3_handoff.md` |
 | 4 | WinMain / GameApp / sMain / resource loader | DONE | 2026-10-19 | Entry 0x5c4f92 → `__tmainCRTStartup` 0x5c4db2 → **WinMain 0x481460** (109 B, 4 args) → `new GameApp` (`operator new(0x698)` = sizeof) → ctor 0x47f2f0 → slots 49/48/17. **GameApp overrides exactly 6 SexyAppBase virtuals: slots 16, 17, 22, 49, 81, 82**. Primary vtable = 7 `ButtonListener` + **90 own** = 97 slots = 92 declared virtuals − 2 `DialogListener` overrides, which live in the secondary sub-vtable (`0x6002cc` = `[0x50b9d0, 0x50ba20]`); F-045 retracted in Phase 4b. Slot 17 is the scalar deleting dtor ⇒ WinMain ends `delete gGameApp`. `mWantFMod` is never set → BASS (**medium-high**; game folder ships `bass.dll`, no `fmod.dll`). `sMain` = 0xBC B, strings at +0x68/+0x84/+0xA0, ints at +0x60/+0x64. Loader chain 0x48a5d0 / 0x48d670 / 0x48d6d0 / 0x48d3e0 / 0x48d5a0 / 0x48e0f0 / 0x48dfe0 / 0x4945f0 reconstructed into `src/`. Evidence: `recon/phase4_evidence.md`, `recon/phase4b_corrections.md` |
+| 4c | Fix-up of `src/` (defect list from the Phase 4 review) | DONE | 2026-10-19 | 9 defects fixed: loader root retyped (a LIST, not an sObject), `ResVector` deleted (real `std::vector`/`std::string` + size assertions), `mProdName` fixed, the two string helpers reconstructed with their real inputs, `delete theApp;`, globals renamed to `unk_<address>` and merged, compile errors fixed, the double `PostLoad` fixed (slot 13 vs slot 2), `mName` corrected to +0x04. `src/framework/` = a verbatim copy of `sexy133` (1.33) + the four fork virtuals in `Image.h`. Export `recon/phase4c_corrections.md` |
+| 4d | Verification round on `src/` (no new RE except where noted) | DONE | 2026-10-20 | The 0x628b04 branch sense settled (F-050 was inverted), `0x480af0` shown to be an APPEND, the +0x341 test shown to RETURN, vector element types retyped to pointers, the factory's hard-coded ctor addresses replaced by sized stub classes, the doubled bar block made explicit, `CFade`'s base chain read from the RTTI, the 0x800 scratch buffer proven sufficient, F-048 corrected, and F-058 written out in full (SexyAppBase layout: first divergence +0x5A8, `sizeof` 0x638). Export `recon/phase4d_corrections.md` |
 | 5 | sXxx toolkit (sObject, sSprite, sMenu, sDialog, sButton, sObj*, sEditBox, sListBox, sText, sObjectBar, sMain) | NOT STARTED | | |
 | 6 | Menus and dialogs (CBaseMenu, CBaseDialog, CMainMenu, CMapMenu, …, CFade, cGame) | NOT STARTED | | |
 | 7 | Map loader (`.map`/`.wrf`, cProto/cContext/cInstance tree) + remaining game classes in frequency order | NOT STARTED | | |
@@ -50,6 +52,8 @@ five-phase plan above. Phase numbering below is the revised one.
 | `src/ResourceLoader.h/.cpp` | `ResVector<T>`, `ResDtmHeader`, `ResIndexRecord`, `ResModuleRecord`, `ResProperty`, `sObject`, `sMain`, and the whole loader chain + factory | **reconstructed** (blocks B/C stubbed) |
 | `src/GameApp.h/.cpp` | `Sexy::GameApp`: ctor, dtor, and the 6 overrides | **reconstructed** (helpers stubbed) |
 | `src/Main.cpp` | `WinMain` | **reconstructed** |
+| `src/GameStubs.cpp` | the globals no other unit owns (0x62F223, 0x62F8BC, 0x62F8C0) | definitions only |
+| `src/framework/` | **verbatim copy of `sexy133/source/SexyAppFramework` + `PakLib` (b2daf5a, the 1.33 baseline)** + the four fork virtuals in `Image.h` (slots 17..20) + a TODO block in `DDImage.h`; `README.md` lists every edit | framework, not reconstruction |
 
 ## 2. Class table (Phase 1 — recovered from RTTI/vtables)
 
@@ -500,7 +504,17 @@ Format: `[F-nnn] claim (address / evidence ID) [confidence]`
 - [F-004] 30 classes have secondary vtables (multiple inheritance), e.g. CBaseDialog family: primary(78 slots) + ButtonListener@136(7) + sListener@336(5); cGame/CMapMenu: +sListener@136(5) + cContext@160(23); Sexy::Dialog: +ButtonListener@136(7); SexyAppBase/GameApp: +DialogListener@4(2); sListBox: +sListener@96(5) (L,V,R) [high]
 - [F-005] 10 classes have RTTI but no standalone vtable: PakInterfaceBase, Sexy::GraphicsState, cBaseStone, cHeroControls, cTransfer, cUnit, sButton, std::_Iosb<int>, std::codecvt_base, std::ctype_base (L,R) [high]
 - [F-006] Composition: Game 127, Sexy 49, Lib 31 (L + `sexy/` tree) [high]
-- [F-007] Game classes live inside namespace Sexy — same convention as the 1.34 demos (source: `sexy/source/demos/Demo3/Board.h`); framework vs game decided against the tree, not the namespace (source ref) [high]
+- [F-007] ~~Game classes live inside namespace Sexy~~ — **WRONG as a blanket statement,
+  corrected 2026-10-20 (Phase 4d, F-057)**: the RTTI type descriptors show that the sXxx
+  toolkit (`sObject`, `sMain`, `sSprite`, `sText`, `sMenu`, `sDialog`, `sButton`,
+  `sObjButton`, `sObjCheckbox`, `sObjectBar`, `sUnkn`, `sEditBox`, `sListBox`, `sListener`)
+  and the map classes (`cXxx`) are in the **GLOBAL** namespace and are declared as
+  `struct` (`.?AU…@@`), while only the derived sprite variants (`Sexy::sSpriteLeaf` …) and
+  the whole Widget layer (`Sexy::GameApp`, `Sexy::CFade`, `Sexy::CBaseMenu`,
+  `Sexy::CBaseDialog`, `Sexy::CDialog*`, `Sexy::CMainMenu` …) are inside `namespace Sexy`
+  and are `class` (`.?AV…@@`). The original observation (the 1.34 demos put their game
+  code in `namespace Sexy`, `sexy/source/demos/Demo3/Board.h`) is true of the demos but
+  not of this game [high]
 - [F-008] sXxx UI toolkit (sListener/sObject/sUnkn/sMain/sDialog/sMenu/sButton/sObj*/sEditBox/sListBox/sText/sSprite/sObjectBar) absent from 1.34 tree → game code (category confidence medium) [medium]
 - [F-009] `PakInterface`/`PakInterfaceBase` are global-namespace in the binary and in 1.34 `sexy/source/PakLib/PakInterface.h` (no namespace there) — layout matches (source ref) [high]
 - [F-010] Tables before the first labeled vtable (0x5ed3d4 45 addrs, 0x5ed490 7 addrs) are NOT class vtables: no COL pointer at table-4 (reads 0), targets are mid-function labels / 0x10-stride thunk ray; no hidden RTTI classes remain (V, ev_ec5bc3a3dfb5450fc9e255af04af037e4c924df50444747507d247e3c3dcfebf, ev_f58669b71bc38d87edceb3bf4b6b675d0395bac834a2f622864883a840a2b5ad, ev_063aa0e73c62e2f174b423355d4adb84b8ff8583c10a90200b6336d8ce5fd59d, L) [medium-high]
@@ -664,14 +678,21 @@ Full evidence: `recon/phase4_evidence.md`. Format as §5: `[F-nnn] claim (addres
   (ev_74631cb8, ev_589aad04, ev_2bb1e382) [high]
 - [F-047] `sizeof(GameApp) == 0x698` — the `operator new` immediate at 0x48147c and the
   highest member written by the ctor (`+0x690`) [high]
-- [F-048] `GameApp::GameApp` (0x47f2f0) configures **only**: screen size
+- [F-048] `GameApp::GameApp` (0x47f2f0) configures: screen size
   (`mWidth` +0xC0 ← `sMain+0x60`, `mHeight` +0xC4 ← `sMain+0x64`, = 800×600 with the
   shipped `.dtm`), product name (`mProdName` +0x44 ← `sMain+0x68`), version (string at
-  +0x398 ← `sMain+0x84`), bytes `+0x5A8`=0 and `+0x5C3`=1, a `std::vector<sMain*>` at
-  +0x688, a zeroed 0x44-byte block at +0x63C, `mCFade`=NULL at +0x638, `+0x680`=NULL, the
-  128-entry effect table at 0x62f318 (`0x526620`), and a read-only probe of `"test.map"`.
-  It does **not** touch windowed/fullscreen (+0x343), the title (+0x60), the registry key
-  (+0x7C) or any 3D flag (ev_614bbff1, ev_2ad3284d) [high]
+  +0x398 ← `sMain+0x84`), **the title** (`mTitle` +0x60 ← `mProdName` + " - " (0x5fffac) +
+  the version string, via 0x480850 then 0x480900), **the registry key**
+  (`mRegKey` +0x7C ← `mProdName`), bytes `+0x5A8`=0 and `+0x5C3`=1, a
+  `std::vector<sMain*>` at +0x684, a zeroed 0x44-byte block at +0x63C, `mCFade`=NULL at
+  +0x638, `+0x680`=NULL, the 128-entry effect table at 0x62f318 (`0x526620`), and a
+  read-only probe of `"test.map"` (which, if the file opens, also stores the name in the
+  global `std::string` at 0x628af0). It does **not** touch windowed/fullscreen (+0x343) or
+  any 3D flag.
+  **Corrected 2026-10-20 (Phase 4d)**: Phase 4's version of this finding claimed the
+  constructor "does not touch … the title (+0x60), the registry key (+0x7C)" — that was
+  **wrong**; the constructor writes both (0x47f402/0x47f42c and 0x47f47b).
+  Evidence: ev_614bbff1, ev_2ad3284d, ev_1f1443e6, ev_acb680db, ev_69d05978 [high]
 - [F-049] `mWantFMod` (`SexyAppBase+0xF1`) is **never set to true**: `sexy133` sets it
   false in the ctor and nothing else in the framework writes it, and a byte search for the
   common `mov byte ptr [reg+0xF1], imm8` encodings returned 0 hits. `mNoSoundNeeded` is
@@ -697,9 +718,16 @@ Full evidence: `recon/phase4_evidence.md`. Format as §5: `[F-nnn] claim (addres
   vtable 0x603b74) stored at +0x638 → CFade vtable slot 40 with (mWidth, mHeight, 0, 0)
   → `mWidgetManager` (+0x320) vtable slot 3 → `LoadResourceManifest("data/data.xml")`
   (0x516bf0, string at 0x5fffe4) → ResourceManager (+0x62c) vtable slot 15 with the group
-  name `"Loading"` (string at 0x5ffff4) → `0x483470` → CFade +0x88/0x8C/0x90 = 0/-1/(byte@0x628b04?1:0)
-  → `0x47ff60(byte@0x628b04==0)`. Failure path: `this+0x4fd = 1; ShowResourceError(true)`
+  name `"Loading"` (string at 0x5ffff4) → `0x483470` → CFade +0x88/0x8C/+0x90 =
+  0/-1/**0 if the byte at 0x628b04 is non-zero, else 1**, and the call `0x47ff60` receives
+  **1 if the byte is zero, else 0** → failure path: `this+0x4fd = 1; ShowResourceError(true)`
   (ev_0e30f9db, ev_2ad3284d) [high]
+  **Corrected 2026-10-20 (Phase 4d)**: this finding said
+  `CFade+0x90 = (byte@0x628b04?1:0)` and `0x47ff60(byte@0x628b04==0)`, i.e. the *opposite*
+  sense. The instructions are `0x47faaf: CMP dword ptr [0x00628b04], EBX` /
+  `0x47facf: JNZ 0x0047fadf`, and the two branches store `+0x90 = 1` and push `1` (byte == 0)
+  versus `+0x90 = 0` and push `0` (byte != 0) — the stored value and the argument always
+  agree, and both are the inverse of what was written here.
 - [F-051] MSVC 2005 `std::basic_string<char>` in this binary is **0x1C bytes**:
   4 unused bytes, `_Bx` at +0x04 (16 B), `_Size` at +0x14, `_Res` at +0x18 (15 = SSO).
   Proved by the out-of-line assign helpers 0x403ad0 / 0x403990 and by every string
@@ -708,7 +736,8 @@ Full evidence: `recon/phase4_evidence.md`. Format as §5: `[F-nnn] claim (addres
   `_Myfirst` is at **+4**, `_Mylast` at +8, `_Myend` at +0xC — confirmed three times
   (`GameApp+0x684`, `sObject+0x20`, `sObject+0x30`) from the inlined push_back bodies
   0x48e0f0 and 0x48dfe0 (ev_54542bef, ev_ad72d2fe, ev_6245b0e4, ev_614ae75d) [high]
-- [F-053] `sObject` layout: `+0x00` vptr, `+0x08` `std::string mName`, `+0x20` children
+- [F-053] **CORRECTED 2026-10-20 (Phase 4c)**: `sObject` layout: `+0x00` vptr,
+  **`+0x04` `std::string mName`** (NOT +0x08 — see below), `+0x20` children
   vector (first +0x24, last +0x28, end +0x2C), `+0x30` property vector (first +0x34,
   last +0x38, end +0x3C, element 0x38), `+0x40` `mType`, `+0x44` `mSubTypeId`, `+0x48`
   direct parent, `+0x4C` second parent slot (only reset when the parent is NULL), `+0x50`
@@ -738,7 +767,105 @@ Full evidence: `recon/phase4_evidence.md`. Format as §5: `[F-nnn] claim (addres
   `BuildChild`; every other type goes through `BuildChild` (0x48d5a0), which
   recurses through `mChildCount` and returns the total number of property bytes
   consumed. `LoadResourcesDtm` (0x48a5d0) opens `data\resources.dtm` (0x60130c) and its
-  **return value is discarded** by the GameApp constructor (ev_6245b0e4, ev_614ae75d) [high]
+## 5b. Phase 4c / 4d findings (source fix-up) — 2026-10-19/20
+
+Full evidence: `recon/phase4c_corrections.md` and `recon/phase4d_corrections.md`.
+Format as §5: `[F-nnn] claim (address / evidence ID) [confidence]`.
+
+- [F-057] **The namespaces of the game classes are NOT uniform — F-007 was wrong.**
+  The complete RTTI type-descriptor list (ev_f5861c7c, 207 names) shows MSVC's two
+  manglings: `.?AV` = `class`, `.?AU` = `struct`/`union`. The split is:
+  * **global namespace, `struct`**: the whole base toolkit — `sObject` (`.?AUsObject@@`,
+    ev_331ee30f), `sMain` (`.?AUsMain@@`, ev_bc7a2700), `sSprite`, `sText`, `sMenu`,
+    `sDialog`, `sButton`, `sObjButton`, `sObjCheckbox`, `sObjectBar`, `sUnkn`,
+    `sEditBox`, `sListBox`, `sListener` — and the map/world classes (`cXxx`, `cContext`),
+    plus `cTGAImage`/`cFileImage`; `PakInterface`/`PakInterfaceBase` are `.?AV` (`class`).
+  * **`namespace Sexy`, `struct`**: the specialised sprites and effects —
+    `Sexy::sSpriteLeaf/Oblako/Water/Horde/Caustic/Wave/Skew/Eyes`,
+    `Sexy::cEmitterInterface`, `Sexy::cParticleInterface`, `Sexy::cFishArea`,
+    `Sexy::cMapArrow`, `Sexy::cButtonGlow`, `Sexy::cAnimSprite`, `Sexy::cGame`,
+    `Sexy::cIntroSplash`.
+  * **`namespace Sexy`, `class`**: the Widget-derived game UI — `GameApp`
+    (`.?AVGameApp@Sexy@@`, ev_6fd7d8df), `CFade` (`.?AVCFade@Sexy@@`, ev_4da91916),
+    `CBaseMenu`, `CBaseDialog`, the eleven `CDialog*`, `CMainMenu`, `CMapMenu`,
+    `CShopMenu`, `CLoadLevel`, `CLoadingMenuGame`, `CFinalMenu`, `CSlideMenu`,
+    `CWinMenu`, `CGameOver`, `CLevelUp`.
+  ⇒ "game classes live inside namespace Sexy" is wrong as a blanket statement: the sXxx
+  toolkit is global, only its derived sprite variants and the whole Widget layer are in
+  `Sexy` [high]
+- [F-058] **`SexyAppBase`'s member layout in the binary vs the 1.33 header — full table.**
+  Method: `tools/sexyappbase_offsets.py` lays out the member list of
+  `sexy133/source/SexyAppFramework/SexyAppBase.h` (b2daf5a) with MSVC 2005 x86 rules;
+  `tools/sexyappbase_layout_diff.py` compares it with the 199 `[EDI+0xNN]` offsets the
+  constructor touches (`SexyAppBase::SexyAppBase` 0x508f10, ev_11854fef; the offsets are
+  saved in `recon/sexyappbase_ctor_offsets.txt` and the generated 182-row table in
+  `recon/sexyappbase_layout.md`).
+  *Type sizes that make the model work* (all measured in the binary, not assumed):
+  `std::string` 0x1C, `std::vector` 0x10 (`_Myfirst`+4, `_Mylast`+8, `_Myend`+0xC),
+  **`std::map`/`std::list`/`std::set` 0x0C** (sentinel-node pointer at +4, null at +8),
+  `Rect` 0x10, `Ratio` 0x08, `Buffer` 0x1C.
+  *Result*: the header's member list, order and count reproduce the binary **member for
+  member from +0x08 to +0x5A8** — 155 members at exactly the predicted offsets — and every
+  value the constructor writes matches the header's semantics (`mWidth`=640 @+0xC0,
+  `mHeight`=480 @+0xC4, `mFullscreenBits`=32 @+0xC8, `mIsWindowed`=1 @+0x343,
+  `mIsPhysWindowed`=1 @+0x344, `mIsScreenSaver`=0 @+0x358, `mAllowMonitorPowersave`=1
+  @+0x359, `mTabletPC`=1 @+0x36A, `mAlphaDisabled`=0 @+0x370, `mReadFromRegistry`=0 @+0x378,
+  13 cursor slots @+0x3B4, `mLoadingFailed` @+0x4FD, `mNumLoadingThreadTasks` @+0x504,
+  `mCompletedLoadingThreadTasks` @+0x508, `mDemoPrefix` @+0x510, `mDemoFileName` @+0x52C,
+  `mDemoBuffer` @+0x548, `mRecommendedVidMemory3D`=100 @+0x5AC, `mWidgetManager` new'd
+  @+0x320, `mResourceManager` new'd @+0x62C, `mZylomGameId` @+0x630, `mOldWndProc` @+0x634).
+  *FIRST DIVERGENCE: +0x5A8* — the binary has four byte-sized members there (0x5A8/0x5A9/
+  0x5AA/0x5AB, four separate `MOV byte` stores) where the header has three
+  (`mAutoEnable3D`, `mTest3D`, `mMinVidMemory3D` = DWORD); the total size coincides, so the
+  downstream offsets stay in step. A second difference follows at +0x5B4 (the binary writes
+  three dwords there and then five individual bytes, i.e. a 12-byte rectangle-like member
+  where the header has a 16-byte `Rect`).
+  *Third difference*: the binary has **four bytes between `mWindowAspect` (+0x5E4) and the
+  first property map (+0x5F0)** that the header does not have. The shape (two bools + two
+  padding bytes) is exactly what the personal fork added on 2009-08-21
+  (`mAspectCorrect`, `mAspectNoStretch`, commit 58aa461) — but the binary was linked in
+  **June 2008**, ten months earlier, so this is *not* that commit: it is an earlier PopCap
+  revision of the same shape, or an unrelated pair of members. Name: **unknown**.
+  *Net*: `sizeof(SexyAppBase) == 0x638` in the binary — and 0x638 is exactly the offset of
+  `GameApp`'s first own member (`mCFade`), which the binary confirms independently
+  (`operator new(0x98)` stored at this+0x638). The Phase 4c
+  `unk_SexyAppBaseTail[0x638 - sizeof(SexyAppBase)]` is therefore a **zero-length** pad.
+  *Verdict*: this is a **framework-revision difference** (the binary's framework predates
+  the 2009-08-10 1.33 snapshot), not a game-side fork change and not a compiler-flag
+  difference. The flags the data pins: 32-bit x86, `/Zp8` default packing (155 exact
+  offsets), MSVC 2005 with the **release** `_ITERATOR_DEBUG_LEVEL` (containers 12 bytes,
+  not the checked-iterator layout), the VC8 Dinkumware STL, static CRT. The one build
+  switch demonstrably different is **`ZYLOM`**: `mZylomGameId` sits inside `#ifdef ZYLOM`
+  (`SexyAppBase.h:323`) and the binary *has* that member at +0x630, so `ZYLOM` was defined
+  in the build. The only game-side fork change remains the `Image` +4 virtuals (F-016)
+  [high for the layout, medium for the cause]
+- [F-059] `SexyAppBase::mResourceManager` is at **+0x62C** and is allocated by
+  `SexyAppBase`'s own constructor (`CALL 0x4F55A0`, `MOV [ESI+0x62C], EAX` at 0x509E9A) —
+  it is a **base-class** member, not a GameApp one. `LoadResourceManifest` (0x516BF0) reads
+  the same offset. Phase 4 modelled +0x62C as a GameApp member [high]
+- [F-060] `SexyAppBase`'s constructor also initialises a `std::string` at **+0x398**
+  (0x50902B: `LEA ESI,[EDI+0x398]` + the empty-string pattern) — the string the GameApp
+  constructor overwrites with the module's version string. So +0x398 is a base member too,
+  not a GameApp one. The member's name is **unknown** (`mProductVersion` is a candidate —
+  inference only) [high for the fact, unknown for the name]
+- [F-061] `Sexy::CFade`'s base chain, from the RTTI: `CFade : public Sexy::Widget`,
+  `Sexy::Widget : public Sexy::WidgetContainer` (COL 0x6172EC → CHD 0x617300 → BCD
+  0x617320/0x615F84/0x615FBC, numBaseClasses 3, mdisp 0 for all three;
+  ev_e5798358, ev_a2ae30a2, ev_b8d4e357, ev_b3ac7376, ev_2f28e283). The
+  `mWidgetManager->AddWidget(theFade)` call (WidgetManager vtable slot 3 =
+  `WidgetContainer::AddWidget(Widget*)`) therefore casts to `Sexy::Widget*` [high]
+- [F-062] The `LoadProperties` scratch buffer (0x800 bytes, 0x48D3E0) cannot overflow on
+  the shipped data: the longest key+value pair is 38 bytes in block A (18 + 20), 47 in
+  block B (7 + 40) and 180 in block C (4 + 176), measured over the whole
+  `data\resources.dtm` [high]
+- [F-063] `0x480AF0` is `basic_string::append(const char*, size_type)`, not `assign` — the
+  new length is computed as `_Size + len` (0x480B5C/0x480B5F) and the copy lands at the end
+  of the string, with an aliasing check at 0x480B0D (ev_53e613da). Phase 4c's title assembly
+  used `assign` and would have produced `"<version>"` instead of
+  `"<prodName> - <version>"` [high]
+- [F-064] `GameApp::LoadingThreadProc`'s test of the byte at `this+0x341` **returns** from
+  the function (the `JNZ 0x47FDF1` target is the epilogue), it does not break out of the
+  loading loop (ev_94c2c943) [high]
 
 ## 6. Inferences (not yet verified)
 
@@ -799,21 +926,40 @@ Full evidence: `recon/phase4_evidence.md`. Format as §5: `[F-nnn] claim (addres
     as a side effect: nothing in the binary iterates `mDialogList` calling `Widget::ButtonPress`
     for this purpose — `DialogButtonPress` forwards straight to the `ButtonListener` slots.
     Q12 answered; F-045 retracted.
-13. **Phase 4**: names for `GameApp+0x398`, `+0x508`, `+0x5A8`, `+0x5C3`, `+0x678`,
-    `+0x680`; for the globals `0x6273A6/A7/AD`, `0x62F219`, `0x62F21A`, `0x62F222`,
-    `0x628B04`; and for the GameApp helpers `0x480850`, `0x480900`, `0x47EE30`,
-    `0x483470`, `0x47FF60`.
+13. **Partly answered (Phase 4c/4d)**. `+0x398` and `+0x62C` are **SexyAppBase
+    members**, not GameApp ones (F-059/F-060); their names are still unknown. `+0x508`,
+    `+0x5A8`, `+0x5C3`, `+0x4FD` are likewise base members. The globals are now named
+    `unk_<address>`. The helpers 0x480850/0x480900 are **reconstructed** (they build
+    `mProdName + " - " + version`); 0x47EE30, 0x483470, 0x47FF60 are still
+    declare-only stubs.
 14. **Phase 4**: `ResourceManager` vtable slot 15 (`0x4f9690`, called with the group name
     `"Loading"`) -- believed to be the eager group loader; the `sexy13` method name was
     not pinned (ev_3bf03d58). Likewise `CFade` vtable slot 40, called with
-    `(mWidth, mHeight, 0, 0)`.
-15. **Phase 4**: `sObject+0x20/+0x24/+0x28/+0x2C` is *believed* to be the children vector
-    (consistent with the inlined push_back at 0x48e0f0 and with the factory building a
-    tree), but no direct read of `this+0x20` as a child pointer was captured. **inference**
+    `(mWidth, mHeight, 0, 0)`. Phase 4d re-read the call: slot 15 takes **one**
+    argument (a `const std::string&`) and returns bool.
+15. **Partly answered (Phase 4c)**: `sObject+0x20` is a `std::vector<sObject*>` (the ctor
+    zeroes +0x24/+0x28/+0x2C), but the loader **never writes it** -- the created
+    objects go into the CALLER's list and the parent link is +0x48. What fills
+    `mChildren` is still unknown. **inference** for its purpose.
 16. **Phase 4**: the SPRITE / TEXT / BTN / UNKN branches of the property dispatcher
     0x48b4a0 were characterised only at key-length level; they are Phase 5 work. Blocks B
     and C of `Resources.dtm` (0x48a790 / 0x48d210) were not decompiled -- only their file
     layout is known (Phase 3).
+17. **Phase 4d**: the name of the **four extra bytes** in the binary's `SexyAppBase`
+    between `mWindowAspect` (+0x5E4) and the first property map (+0x5F0) — the shape
+    matches the personal fork's `mAspectCorrect`/`mAspectNoStretch`, but the binary
+    predates that commit by ten months (F-058).
+18. **Phase 4d**: the identity of the base members at +0x398 (a `std::string`), +0x4FD,
+    +0x508, +0x5A8, +0x5C3, and of the tail members the header has but the binary
+    spells differently (+0x5A8..+0x5C4) (F-058/F-060).
+19. **Still open**: `0x47F530` (`~GameApp`'s body), the seven unknown `sObject` vtable
+    slots (1, 3, 7, 8, 9, 14, 15), `ResourceManager` slot 15's name, `CFade` slot 40's
+    name, the literal at 0x60004C in `LoadingThreadProc`, and the base classes of the
+    Phase 5 module classes.
+20. **Never done**: nothing in `src/` has ever been compiled — there is no compiler on
+    this machine (`g++`, `gcc`, `clang++`, `cl`, `tcc`, `cc`, `i686-w64-mingw32-g++` all
+    absent). The compile-time layout assertions added in Phase 4c are therefore still
+    unevaluated. Phase 10 (Windows build) is where the first compile will happen.
 ## 8. Reconstruction conventions
 
 - Reconstructed code lives in `src/`, one `.cpp/.h` per class, named like the original class.
@@ -859,6 +1005,15 @@ Full evidence: `recon/phase4_evidence.md`. Format as §5: `[F-nnn] claim (addres
 | 2026-10-19 | WinMain slot 17 (Phase 4b) | Instruction read + target body shape (`TEST byte [ESP+8],1` / `operator delete`) | MATCH: scalar deleting dtor, flag pushed at 0x4814c1 ⇒ `delete gGameApp` | Q11 answered; ev_1f8af6aa (reproduced), ev_7a306c58, ev_b37d75ec |
 | 2026-10-19 | `LoadCursorA` label at 0x5ed350 (Phase 4b, side check) | `address_name` | MATCH: `PTR_LoadCursorA_005ed350`, called `(NULL, 0x7F00)` | F-044 confirmed; ev_fa2d8b76 |
 | 2026-10-19 | `bass.dll` vs `fmod.dll` census (Phase 4b) | Full-tree file census + string search of both backends | bass.dll present (only DLL), fmod.dll absent; both loaders compiled in | F-049 → medium-high; ev_5ebe8119, ev_443f39c4 |
+| 2026-10-19 | Loader root parameter type (Phase 4c) | Instruction read of 0x48d6d0/0x48d5a0/0x48e0f0 | The second parameter is a `std::vector<T*>*` (the caller's list), not an `sObject*`; the loader never writes `sObject::mChildren` | F-056; ev_b5b30697, ev_fadca85b, ev_54542bef |
+| 2026-10-19 | `sObject::mName` offset (Phase 4c) | Instruction read of the ctor 0x48fd70 vs the 0x1C-byte string layout | **+0x04**, not +0x08 (the three stores are `_Res`/`_Size`/`_Buf[0]` of a string based at +0x04) | F-053 corrected; ev_502a8be3 |
+| 2026-10-19 | `ApplyProperties` / `BuildChild` virtual calls (Phase 4c) | Instruction read of 0x48b4a0 and 0x48d5a0 | The dispatcher calls vtable **slot 13** with the literal 1; BuildChild separately calls **slot 2** — PostLoad is NOT called twice | F-053; ev_13395bd3, ev_4b14846e, ev_fadca85b |
+| 2026-10-20 | `SexyAppBase` member layout (Phase 4d) | 182-row model of the 1.33 header vs the 199 `[EDI+0xNN]` offsets the binary's ctor touches | 155 members at exactly the predicted offsets from +0x08 to +0x5A8; **first divergence +0x5A8**; 4 extra bytes at +0x5EC; `sizeof` 0x638 = GameApp's first own member | F-058; ev_11854fef; `recon/sexyappbase_layout.md` |
+| 2026-10-20 | 0x628B04 branch sense (Phase 4d) | Instruction read of 0x47faaf/0x47facf | byte == 0 → CFade+0x90 = 1 and the argument is 1; byte != 0 → +0x90 = 0 and the argument is 0 (F-050 was inverted) | F-050 corrected; ev_0e30f9db (reproduced) |
+| 2026-10-20 | `0x480AF0` semantics (Phase 4d) | Instruction read | `append(const char*, size)` (new size = `_Size + len`), NOT `assign` | F-063; ev_53e613da |
+| 2026-10-20 | `LoadingThreadProc` +0x341 test (Phase 4d) | Instruction read of the JNZ target | the target is the epilogue → the function RETURNS | F-064; ev_94c2c943 |
+| 2026-10-20 | `CFade` base chain (Phase 4d) | RTTI walk: COL 0x6172EC → CHD 0x617300 → BCA 0x617310 → 3 BCDs | `CFade : public Sexy::Widget : public Sexy::WidgetContainer` (mdisp 0) | F-061; ev_e5798358, ev_a2ae30a2, ev_b8d4e357 |
+| 2026-10-20 | `.dtm` key/value lengths (Phase 4d) | Full scan of the shipped `resources.dtm` (29 module records / 5 426 properties, 170×5, 290×2) | longest pair 38 / 47 / 180 bytes ≪ the 0x800 scratch buffer | F-062; filesystem + `tools/parse_dtm.py` |
 
 ## 10. Session log
 
@@ -874,4 +1029,6 @@ Full evidence: `recon/phase4_evidence.md`. Format as §5: `[F-nnn] claim (addres
 | 2026-10-19 | Session start: NOTES.md read; Phase 3 (loose files + formats) executed. Confirmed no `.pak` and the `fopen` fallback; documented `.ini`, font `.txt`, `data.xml`, `Resources.dtm`/`Resources.xml`, `.map`, `.wrf`, `profile.dat`, `highscore.dat`, `record.dat`, `.dmo`, `vhw*.dat`, `data.txt`; wrote `tools/parse_map.py`, `tools/parse_wrf.py`, `tools/parse_dtm.py` (incl. recursive block-A module tree + type→class factory 0x4945f0); export `recon/phase3_formats.md`; NOTES §4 rewritten, F-029…F-042 added; block-A module tree + type→class factory 0x4945f0 documented | Await go-ahead for Phase 4 (WinMain + app class); do not start it |
 | 2026-10-19 | Phase 3 close-out: corrected `.map` N2 semantics — records index the N1 prototype table (0..N1−1, 51/51); N2a/N2b are non-200/type-200 tallies (51/51, 41,867/269,182); recovered the full prototype-type→class factory table 0x40d460; regenerated `recon/map_parse.jsonl`; NOTES F-034 updated, F-043 added | Phase 3 DONE; await go-ahead for Phase 4 |
 | 2026-10-19 | Phase 4 (WinMain/GameApp/sMain/loader): pinned the full `SexyAppBase` 97-slot map (15 anchors), found **6 GameApp overrides** (slots 16, 17, 22, 49, 81, 82), established `sizeof(GameApp) == 0x698`, the MSVC2005 `std::string` layout (0x1C), the loader's 4-byte-prefix vector layout, `sObject`/`sMain` layouts and the property->field map, and the `.dtm` factory (23/23 rows agree with the file-derived map). Reconstructed `src/Main.cpp`, `src/GameApp.*`, `src/ResourceLoader.*`, `src/SexyPrelude.h`, `src/stubs.h`; export `recon/phase4_evidence.md`; NOTES section 4a + F-044...F-056, open questions 11-16 | Phase 4 DONE; await go-ahead for Phase 5 (sXxx toolkit). Do not start it |
+| 2026-10-19 | Phase 4c (fix-up of `src/`, no new RE except the re-reads): fixed the nine defects of the Phase 4 review — the loader's root parameter is the caller's `std::vector<T*>` list (not an `sObject*`; Phase 4 read past the end of `GameApp`), `ResVector` deleted in favour of the real `std::vector`/`std::string` with compile-time size assertions, `gProdName` → `SexyAppBase::mProdName`, the two constructor string helpers rebuilt from 0x480850/0x480900 with their real inputs, `delete theApp;` in `Main.cpp`, all guessed globals renamed to `unk_<address>` and de-duplicated, the three compile errors fixed, the double `PostLoad` resolved (slot 13 in the dispatcher, slot 2 in `BuildChild`), and `sObject::mName` corrected to +0x04. `src/SexyPrelude.h` deleted; `src/framework/` created as a verbatim copy of `sexy133` (1.33) with the four fork virtuals added to `Image.h`. **No compiler exists on this machine, so nothing was compiled.** Export `recon/phase4c_corrections.md`; new findings F-057..F-060 | Phase 4c DONE; await go-ahead |
+| 2026-10-20 | Phase 4d (verification round, no new RE except where noted): settled the 0x628B04 branch sense (F-050 was inverted), proved `0x480AF0` is an APPEND (the title would have lost the product name), proved the +0x341 test RETURNS, retyped every list to `std::vector<T*>`, replaced the factory's hard-coded constructor addresses with sized stub classes, made the doubled loading-bar block explicit, read `CFade`'s base chain from the RTTI, measured the `.dtm` key/value lengths (the 0x800 buffer is never at risk), corrected F-048, and wrote F-058 out in full (the `SexyAppBase` layout: 155 members match exactly, first divergence at +0x5A8, four extra bytes at +0x5EC, `sizeof` 0x638 = GameApp's first own member). **Still no compiler on this machine: nothing has ever been compiled.** Export `recon/phase4d_corrections.md`; `recon/sexyappbase_layout.md`; new tools `tools/sexyappbase_layout_diff.py` | Phase 4d DONE; **await go-ahead for Phase 5 (sXxx toolkit). Do not start it** |
 | 2026-10-19 | Phase 4b (cleanup, no reconstruction): **F-045 RETRACTED** — `DialogButtonPress`/`DialogButtonDepress` exist and live in the secondary `DialogListener` sub-vtable (`0x50b9d0`/`0x50ba20`, both `RET 0x8`, matching `sexy133/SexyAppBase.cpp:1016-1030` line for line); `sexy133` declares 92 `virtual`s = 90 own + 2 secondary ⇒ `7 + 90 = 97` primary slots; slots 79/80 = `ModalOpen`/`ModalClose` (5/5 hit on the `{}` prediction) ⇒ **one** framework fork delta remains (`Image` +4 virtuals). **Q11 answered**: WinMain's slot-17 call reads the `PUSH 0x1` flag and is the scalar deleting dtor ⇒ `delete gGameApp`. **F-049 high → medium-high** + `bass.dll`-only census. §0 headline, Phase 4 tracker row, F-045 (→RETRACTED), F-045b, F-045c, F-049, Q11, Q12, §9 and §10 updated; export `recon/phase4b_corrections.md`; clarifying comment added to `src/SexyPrelude.h` | Phase 4b DONE; **await go-ahead for Phase 5 (sXxx toolkit). Do not start it** |
