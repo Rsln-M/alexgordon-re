@@ -1,5 +1,19 @@
+*.dll
+*.exe
+*.gpr
+*.ilk
+*.lock
+*.lock~
+*.obj
+*.pak
+*.pdb
+*.pyc
+*.rep/
 AlexGordon.exe
+Thumbs.db
+__pycache__/
+data/
 extracted/
 sexy/
-master_prompt.txt
-phase*.txt
+sexy133/
+sexy133/          # a git worktree; adding it makes git treat it as a nested repo

@@ -1,0 +1,25 @@
+Sexy::ButtonWidget [55]=0x5226b0 [56]=0x521a60 [57]=0x5215c0
+Sexy::ActiveFontLayer [0]=0x4d9090
+Sexy::Buffer [0]=0x4f49a0
+Sexy::D3DTestImage [0]=0x4b5920
+Sexy::D3DTester [0]=0x4b6090
+Sexy::D3DTester::TestException [0]=0x4ac6a0 [1]=0x5c2e3e
+Sexy::DataElement [0]=0x4d5340 [1]=0x5c564e
+Sexy::SingleDataElement [1]=0x4d54a0
+Sexy::ListDataElement [1]=0x4d58e0
+Sexy::DescParser [0]=0x4fb400 [1]=0x4fb420 [2]=0x5c564e [3]=0x4fb340
+Sexy::FontData [2]=0x4d63d0
+Sexy::Font [0]=0x4d22e0 [7]=0x4d23a0
+Sexy::MusicInterface [0]=0x591020 [17]=0x5215c0
+Sexy::SoundManager [0]=0x58b640 [17]=0x5c564e
+Sexy::SoundInstance [0]=0x58b680 [11]=0x5c564e
+Sexy::DSoundInstance [0]=0x58d9e0 [11]=0x58dcf0
+Sexy::BASS_INSTANCE [0]=0x58e300
+Sexy::FMOD_INSTANCE [0]=0x58fae0
+Sexy::ResourceManagerException [0]=0x4ac6a0 [1]=0x5c2e3e
+Sexy::ResourceManager::BaseRes [0]=0x4f5290 [1]=0x50b9c0
+Sexy::ResourceManager::ImageRes [0]=0x4f51d0 [1]=0x4f5520
+Sexy::ResourceManager::SoundRes [0]=0x4f5290 [1]=0x4f5530
+Sexy::ResourceManager::FontRes [0]=0x4f52c0 [1]=0x4f5560
+Sexy::DialogButton [0]=0x521c30 [22]=0x5226f0 [26]=0x523890 [53]=0x522680 [70]=0x521d70 [71]=0x521d00 [72]=0x521d30
+Sexy::Dialog [60]=0x521010 [74]=0x523720 [75]=0x523730
