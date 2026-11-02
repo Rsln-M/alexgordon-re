@@ -1246,7 +1246,7 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | Phase | Objective / principal deliverable | Status | Date |
 |---|---|---|---|
 | B0 | Transition documentation and separate roadmap | DONE | 2026-11-02 |
-| B1 | Linux asset viewer: external loading_back.jpg, 800×600 viewport/input, codec/mask checks | NOT STARTED | |
+| B1 | Linux asset viewer: external loading_back.jpg, 800×600 viewport/input, codec/mask checks | BLOCKED — setup; implementation approved, no port code yet | 2026-11-02 |
 | B2 | Resource foundation: bounded DTM, INI, XML readers and lookup | NOT STARTED | |
 | B3 | map1-1 level viewer: required prototype/instance/layer decoding, camera, coverage ledger | NOT STARTED | |
 | B4 | Hero/collision slice: recovered timing, movement, animation and deterministic traces | NOT STARTED | |
@@ -1302,3 +1302,24 @@ remain an unchanged prefix; exactly AGENTS.md, NOTES.md, RESUME.md and the new
 transition report changed/appeared; the report has all ten required sections
 and its local links resolve; port/ does not exist. No build tests apply to this
 documentation-only unit. src/, prior reports and original inputs are untouched.
+
+### 11.6 B1b authorization and setup attempt — 2026-11-02
+
+The user approved the B1a plan with “Implement the plan”, including the pinned
+dependency installation and path-b1 branch. B0 is already checkpointed at
+7eceea9 on android-port-planning; the initial working tree was clean. This
+supersedes the earlier statement that B0 still needs a checkpoint.
+
+Completed unit: read-only setup recheck and approved setup attempts. Git still
+has a read-only metadata mount; path-b1 creation failed without changing any
+branch. APT simulation succeeded (131 new packages, no upgrades/removals).
+Installation failed first on sandbox `no new privileges`, then the required
+elevated retry failed because sudo needs interactive authentication. No software
+was installed. Detailed observations and the exact host installation command:
+[B1b setup attempt](recon/b1b_setup.md).
+
+B1 is BLOCKED at setup. No port/ implementation or build/test results exist.
+Restore Git metadata writes through the workspace policy and install the
+approved packages from an authenticated host terminal before resuming. Existing
+authorization persists. Visible GLES access remains unverified; do not claim B1
+completion or runtime equivalence. Stopped per the project blocked-work rule.

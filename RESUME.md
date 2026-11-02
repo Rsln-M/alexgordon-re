@@ -6,8 +6,12 @@ Path B was selected on 2026-11-02: behavior-equivalent portable C++17 with
 Android as the primary target and desktop Linux for development. Historical
 Phases 0–5a remain complete; B0 (documentation transition) is complete.
 Read AGENTS.md, NOTES.md, this file, then recon/path_b_transition.md.
-Next: B1 Linux asset viewer, after explicit phase authorization and separate
-approval for any dependency installation. No port/ implementation exists yet.
+Next: B1 Linux asset viewer. The user approved the B1a implementation plan,
+dependency installation and path-b1 branch on 2026-11-02. Setup is BLOCKED:
+.git remains mounted read-only and sudo requires interactive authentication.
+B0 is already checkpointed at 7eceea9 on android-port-planning. No port/
+implementation exists yet. Read recon/b1b_setup.md for the exact installation
+command and resume prerequisites; do not request the same authorization again.
 
 Key conclusions so far (details and evidence in NOTES.md):
 - The exe is a plain MSVC 2005 C++ build, not packed. Built June 2008.
