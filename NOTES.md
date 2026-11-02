@@ -1246,7 +1246,7 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | Phase | Objective / principal deliverable | Status | Date |
 |---|---|---|---|
 | B0 | Transition documentation and separate roadmap | DONE | 2026-11-02 |
-| B1 | Linux asset viewer: external loading_back.jpg, 800×600 viewport/input, codec/mask checks | BLOCKED — setup; implementation approved, no port code yet | 2026-11-02 |
+| B1 | Linux asset viewer: external loading_back.jpg, 800×600 viewport/input, codec/mask checks | DONE — local build/tests and user-reported normal WSLg X11 smoke PASS | 2026-11-02 |
 | B2 | Resource foundation: bounded DTM, INI, XML readers and lookup | NOT STARTED | |
 | B3 | map1-1 level viewer: required prototype/instance/layer decoding, camera, coverage ledger | NOT STARTED | |
 | B4 | Hero/collision slice: recovered timing, movement, animation and deterministic traces | NOT STARTED | |
@@ -1323,3 +1323,69 @@ Restore Git metadata writes through the workspace policy and install the
 approved packages from an authenticated host terminal before resuming. Existing
 authorization persists. Visible GLES access remains unverified; do not claim B1
 completion or runtime equivalence. Stopped per the project blocked-work rule.
+
+### 11.7 B1b implementation — 2026-11-02
+
+Unit 1: setup rechecked on clean path-b1 at a7cd2e8. GCC 15.2.0, CMake 4.2.3,
+Ninja 1.13.2, pkg-config, SDL2 2.32.10, SDL2_image 2.8.8, EGL and GLESv2 are
+available. External game root is readable on the read-only /mnt/c mount.
+No Git mutations, installation or host changes attempted (user handles Git).
+
+Unit 2: added portable asset/index, explicit JPEG/TGA/GIF decoding and mask
+composition, configuration, viewport/input calculations and CMake scaffolding
+under port/. Saved F-040/0x5892b0 and F-042/0x47f2f0/0x48b4a0 reports consulted;
+no fresh binary verification. Build/tests pending renderer and test harness.
+Explicit mask selection and mismatch rejection are portable viewer policy.
+
+Unit 3: added SDL/GLES textured-quad renderer with resize/HiDPI input mapping,
+click diagnostics and clean shutdown. Added bounded --smoke-test mode with
+resize, letterbox, decoded-pixel framebuffer and input-center checks. Added
+synthetic configuration/path/viewport/codec/mask/error tests and optional
+read-only full image/mask corpus test. Configuration/compilation now pending.
+
+Unit 4: Debug CMake/Ninja build passed without compiler warnings; CTest 2/2
+passed. Synthetic suite: 293 checks. External corpus: 2,364 indexed files,
+2,023 decoded images (950 JPG, 858 TGA, 215 GIF), 907 mask/base pairs across
+all five documented codec combinations, 2,934 checks. Logs under recon/b1b_*.
+These validate reader output and composition, not original runtime fidelity.
+Next unit: WSLg graphical smoke; stop on initialization failure.
+
+Unit 5: initial graphics launch selected SDL offscreen/Mesa llvmpipe; 800×600
+framebuffer check passed but a later resized sample failed (cause unknown).
+This is not visible WSLg verification. Final viewer rejects offscreen/dummy
+backends and prints numeric SDL_image versions; rebuild and 293 unit checks
+passed. Explicit SDL_VIDEODRIVER=x11 attempt exited 1: "x11 not available".
+Stopped graphics work without host changes or escalation. No B2 work begun.
+
+Session outcome: B1 remains BLOCKED on visible graphics acceptance, not setup
+or compilation. Full results, limitations, exact commands and persistent logs:
+[B1b results](recon/b1b_results.md). Actual resize/render/input display behavior
+needs a working visible backend; investigate any reproduced resize mismatch.
+Original runtime comparison remains unperformed/prohibited. Frozen src/ and
+framework references unchanged; user handles Git operations manually.
+
+### 11.8 B1 finalization — 2026-11-02
+
+Unit 1: reviewed current port source and reran configure/build/CTest on path-b1
+at a7cd2e8. Build PASS; tests 2/2 PASS (23.67 seconds), 293 synthetic checks
+and 2,934 corpus checks covering all 2,023 images and 907 mask pairs. No code
+changes. Source hashes and new logs are linked in [B1 completion](recon/b1_completion.md).
+
+Unit 2: accepted user-supplied external normal-WSL-terminal smoke result:
+SDL x11, GLES 3.2/Mesa 26.0.8, llvmpipe, image 800×600, max texture 16384;
+800×600, 1200×600, 600×900 and 1024×768 all PASS; graphical smoke PASS with
+clean exit. This was not rerun graphically by Codex. llvmpipe is software
+rendering; GPU acceleration and Android performance remain unverified.
+
+B1 DONE: scoped viewer acceptance is satisfied by local automated checks and
+the supplied external graphical pass. Preserve §11.6/11.7 and prior logs as
+history: offscreen resize sample failed, sandbox X11 initialization failed;
+the normal X11 smoke passed all sizes. Earlier failure causes remain unknown.
+Input conversion inside/outside and DPI scaling are tested automatically;
+manual click-event delivery and physical high-DPI behavior were not separately
+reported. No original runtime equivalence or fresh binary verification claimed.
+
+Unit 3: updated current tracker/RESUME and added completion report with B2 scope
+and proposed acceptance. B2 remains NOT STARTED, awaiting separate go-ahead.
+No protected files/assets, host configuration or Git metadata modified. The
+uncommitted-file inventory is in the completion report. Stop at B1 completion.

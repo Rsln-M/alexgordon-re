@@ -1,0 +1,6 @@
+[1/6] Building CXX object CMakeFiles/alexgordon_viewer.dir/src/main.cpp.o
+[2/6] Building CXX object CMakeFiles/viewer_core.dir/src/core.cpp.o
+[3/6] Linking CXX static library libviewer_core.a
+[4/6] Building CXX object CMakeFiles/viewer_tests.dir/tests/tests.cpp.o
+[5/6] Linking CXX executable alexgordon_viewer
+[6/6] Linking CXX executable viewer_tests

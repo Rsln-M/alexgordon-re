@@ -1,0 +1,6 @@
+DISPLAY=:0
+WAYLAND_DISPLAY=wayland-0
+XDG_RUNTIME_DIR=/run/user/1000
+SDL_VIDEODRIVER=x11
+SDL=2.32.10 SDL_image=2.8.8
+Viewer failure: SDL video: x11 not available

@@ -6,12 +6,21 @@ Path B was selected on 2026-11-02: behavior-equivalent portable C++17 with
 Android as the primary target and desktop Linux for development. Historical
 Phases 0–5a remain complete; B0 (documentation transition) is complete.
 Read AGENTS.md, NOTES.md, this file, then recon/path_b_transition.md.
-Next: B1 Linux asset viewer. The user approved the B1a implementation plan,
-dependency installation and path-b1 branch on 2026-11-02. Setup is BLOCKED:
-.git remains mounted read-only and sudo requires interactive authentication.
-B0 is already checkpointed at 7eceea9 on android-port-planning. No port/
-implementation exists yet. Read recon/b1b_setup.md for the exact installation
-command and resume prerequisites; do not request the same authorization again.
+B1 Linux asset viewer is DONE. Implementation is in port/ on path-b1 (started
+clean at a7cd2e8). Finalization configure/build passed; CTest 2/2 passed:
+293 synthetic checks and 2,934 corpus checks, including all 2,023 JPEG/TGA/GIF
+images and 907 mask pairs. The user reported normal WSLg X11 graphical smoke
+PASS at 800×600, 1200×600, 600×900 and 1024×768, with clean exit. GLES 3.2,
+Mesa 26.0.8, llvmpipe, max texture 16384. llvmpipe is software rendering;
+GPU acceleration is not established. This external pass resolves the visible
+acceptance blocker. Earlier offscreen resize and sandbox X11 failures remain
+historical evidence; causes unknown. Manual clicks/physical high-DPI display
+behavior were not separately reported; coordinate conversion is tested.
+Read recon/b1_completion.md (current authority), then recon/b1b_results.md for
+history. Next planned milestone: B2 resource foundation; proposed scope and
+acceptance are in the completion report. B2 is NOT STARTED and requires a new
+go-ahead. No installation, host changes, escalation, Git commits or branch
+changes are authorized inside Codex; the user handles Git manually.
 
 Key conclusions so far (details and evidence in NOTES.md):
 - The exe is a plain MSVC 2005 C++ build, not packed. Built June 2008.
@@ -61,9 +70,9 @@ See NOTES.md §11 and the transition report for the current interpretation.
 
 ## Tools and setup
 
-- Recheck installed tools first. At transition review Python was available;
-  usual C++ compiler, CMake, Ninja, pkg-config and Android tools were absent
-  from PATH. DISPLAY/WAYLAND_DISPLAY existed; GLES capability was not tested.
+- B1b verified GCC 15.2.0, CMake 4.2.3, Ninja 1.13.2, pkg-config 2.5.1,
+  SDL2 2.32.10, SDL2_image 2.8.8, EGL/GLES development packages. Original
+  game assets remain accessible on a read-only /mnt/c mount.
 - B1 needs a modern C++17 compiler, CMake, SDL2/SDL2_image and GLES development
   libraries. Audio/XML dependencies can be introduced at their milestones.
 - Present exact dependency versions and install commands for approval before
@@ -77,18 +86,19 @@ See NOTES.md §11 and the transition report for the current interpretation.
 ## How to restart
 
 1. Read the context and correction precedence above; inspect git status/diff.
-2. Preserve a local checkpoint and use branch path-b1 for authorized B1 work.
-   During B0, .git was read-only: branch/checkpoint creation failed. The clean
-   pre-edit HEAD was 011c1d8 on android-port-planning. Review and commit the
-   four B0 documentation files when normal Git writes are available; no push.
-3. Confirm B1 is authorized. Documentation approval alone does not start B1.
-4. Inspect host compiler/build dependencies and GLES availability. Request only
-   the dependency installations actually needed; do not bypass the sandbox.
-5. Implement B1 in port/: display data/images/menu/loading_back.jpg from the
-   external directory, preserve the logical viewport, map input, and test the
-   image codecs and alpha masks. No gameplay or Android project in B1.
-6. Record units and verification under recon/ and NOTES.md, update the B1
-   tracker, report unresolved questions, then STOP at phase completion.
+2. Inspect branch/status read-only; user handles checkpoint/branch operations.
+   Preserve existing B1b implementation and reports; no Git mutations in Codex.
+3. B1 is complete; do not reopen its old setup blocker as current work. Read
+   recon/b1_completion.md and retain the external-smoke provenance/limits.
+4. Await explicit B2 authorization. Proposed scope: bounded DTM tree/tables,
+   image/string lookup, CP1251, INI, data.xml manifest and Resources.xml
+   cross-check. No level/gameplay implementation or Android packaging in B2.
+5. If B2 is authorized, refine interfaces and dependency requirements using
+   saved formats and existing tools first. Do not install packages implicitly
+   or regenerate historical parser outputs. No Ghidra session by default.
+6. Keep B1 build/tests as regressions; record units and verification under
+   recon/ and NOTES.md. Stop at phase boundaries. No next phase starts merely
+   because the preceding phase is complete.
 
 ## Never commit
 
