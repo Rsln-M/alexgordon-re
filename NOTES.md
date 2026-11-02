@@ -1173,3 +1173,132 @@ Format as §5: `[F-nnn] claim (address / evidence ID) [confidence]`.
 | 2026-10-20 | **Phase 4e (Step 0)**: re-ran the layout diff with REGISTER ALIASING (844 instructions, `this` tracked in ECX/EDI/ESI/EAX and the stack slot EBP-0x154) -> 209 distinct offsets (was 199) and **123/156 confirmed below +0x5A8 (was 112)**; `mWidgetManager` (+0x320), `mTabletPC` (+0x36A) and `mResourceManager` (+0x62C) **do** show up.  Found the real divergence: the binary = the 1.33 header **+ four bytes at +0x564** (proven by six constructor constants) -- so the Phase-4d "width mismatch in +0x5A8..+0x5CC" and "4 extra bytes at +0x5EC" were both artefacts of the old tool and are **withdrawn**.  Rewrote F-058, retracted the ZYLOM claim (F-071), corrected the toolchain note (F-072), patched `src/framework/SexyAppFramework/SexyAppBase.h` (names kept, offsets shifted, `unk_0x564[4]`, tail reorder, 15 layout assertions) and re-based `src/GameApp.h/.cpp` on the real member names (F-073).  New tool version `tools/sexyappbase_layout_diff.py`; report `recon/sexyappbase_layout.md`; export `recon/phase4e_corrections.md` | Phase 4e DONE |
 | 2026-10-20 | **Phase 5a**: (1) `sObject` -- all 17 vtable slots disassembled and named, the layout CORRECTED (+0x20..+0x2C are four ints, not a children vector -- F-053 was wrong); (2) the `.dtm` block B/C readers reconstructed with their entry structures (0x48 / 0x38 bytes) and the two global tables at 0x62F8A0 / 0x62F890; (3) `sSprite` reconstructed (19 slots, 0xDC bytes) and the SPRITE branch of the property dispatcher (8 property keys + the draw-callback logic).  Export `recon/phase5a_evidence.md`; evidence bundle `recon/phase5a_evidence.json.gz` | Phase 5a DONE; **await go-ahead for Phase 5b. Do not start it** |
 | 2026-10-19 | Phase 4b (cleanup, no reconstruction): **F-045 RETRACTED** — `DialogButtonPress`/`DialogButtonDepress` exist and live in the secondary `DialogListener` sub-vtable (`0x50b9d0`/`0x50ba20`, both `RET 0x8`, matching `sexy133/SexyAppBase.cpp:1016-1030` line for line); `sexy133` declares 92 `virtual`s = 90 own + 2 secondary ⇒ `7 + 90 = 97` primary slots; slots 79/80 = `ModalOpen`/`ModalClose` (5/5 hit on the `{}` prediction) ⇒ **one** framework fork delta remains (`Image` +4 virtuals). **Q11 answered**: WinMain's slot-17 call reads the `PUSH 0x1` flag and is the scalar deleting dtor ⇒ `delete gGameApp`. **F-049 high → medium-high** + `bass.dll`-only census. §0 headline, Phase 4 tracker row, F-045 (→RETRACTED), F-045b, F-045c, F-049, Q11, Q12, §9 and §10 updated; export `recon/phase4b_corrections.md`; clarifying comment added to `src/SexyPrelude.h` | Phase 4b DONE; **await go-ahead for Phase 5 (sXxx toolkit). Do not start it** |
+
+
+## 11. Path B transition — 2026-11-02 (current direction)
+
+**User decision:** Path B, behavior-equivalent portable C++ with Android as the
+primary target and desktop Linux for development. This supersedes the former
+Path A/B question and old next-phase instructions. The user approved the
+transition documentation package with “Implement the plan”. B0 is complete;
+B1 implementation and dependency installation are separate authorizations.
+
+All material above this section is preserved as historical project memory.
+Phases 0–5a remain complete, and the old 5b–10 roadmap remains intact. New work
+uses the separate B tracker below; it does not renumber historical phases.
+The entire src/ tree (including framework/ and README.md) is frozen reference.
+No portable code or port/ directory has been created during B0.
+
+Full review, classification, architecture, milestone acceptance/risk/REA needs,
+and next-session instructions: [Path B transition](recon/path_b_transition.md).
+
+### 11.1 Current authority and reconstruction limits
+
+This section indexes existing corrections; it introduces no new binary facts
+or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
+
+- Phase 4b retracts F-045: the dialog callbacks exist at 0x50b9d0 / 0x50ba20.
+  F-049's BASS selection remains medium-high confidence.
+- Phase 4d corrects append at 0x480af0, fade branching in 0x47f7d0, and early
+  return in 0x47fb00. Its later layout explanation is superseded by Phase 4e.
+- Phase 4e/F-058/F-070 supersedes the width-mismatch / extra +0x5EC story;
+  constructor 0x508f10 supports a +4 shift in the demo region. Exact insertion
+  placement is inference; ZYLOM is not established (F-071).
+- Phase 5a/F-065 supersedes the sObject children-vector claim: constructor
+  0x48fd70 and dispatcher 0x48b4a0 support four geometry integers. F-067 completes
+  DTM B/C readers (0x48a790 / 0x48d210). Older open questions remain historical.
+- F-057 supersedes blanket namespace claims. RTTI/class/virtual-method knowledge
+  guides focused RE, not a mandatory portable class hierarchy.
+- Historical tables retain stale references to SexyPrelude.h and ResVector;
+  inspect current files rather than assuming those exist.
+- Nothing in src/ has been compiled. ResourceLoader is structural/behavioral
+  reference; image loading, sprite callbacks, factory classes and GameApp
+  collaborators contain stubs. No existing C++ is a verified port implementation.
+
+### 11.2 Reuse and portable defaults
+
+- Reuse parse_map.py, parse_wrf.py and parse_dtm.py as host-side development
+  oracles, and inventory/class tables for discovery. Map/WRF record-body and
+  collision semantics still require focused analysis. Inspect scripts before
+  running: several overwrite historical reports or use hard-coded paths.
+- DTM is runtime resource input. Resources.xml is a development cross-check
+  (editor-source role remains inference, F-033); data/data.xml is the separate
+  font/sound manifest (0x516bf0 / 0x4f8710).
+- Stack direction: C++17, SDL2, direct GLES 2.0, CMake; SDL2_image,
+  SDL2_mixer/Ogg and TinyXML2 introduced when needed. Android NDK/Gradle/SDL
+  activity wrapper arrives later. No full-framework port or new game engine.
+- Keep 800×600 logical coordinates and aspect ratio; transform input back into
+  that canvas. Simulation is independent of rendering. 100 Hz is a provisional
+  framework-reference shell default, not proven game timing; resolve before B4.
+- Preserve underscore-prefix alpha masks (0x5892b0, F-040), CP1251 resource text
+  and bitmap glyph semantics. Do not assume baseline fork differences are absent.
+- Use --asset-root pointing to the game root containing data/, falling back to
+  ALEXGORDON_ASSET_ROOT. Index case-insensitive paths to actual filenames.
+  Originals stay external and read-only; builds/saves/caches stay in ignored
+  workspace-local locations during desktop development.
+- User choices: new versioned portable saves, legacy import deferred; first
+  private Android assets supplied by local staging into app-private storage.
+- MSVC ABI, STL sizes, padding, vtable ordering, thunk shapes, WinMain/registry,
+  DirectDraw/D3D7 and Windows DLL setup are not portable implementation goals.
+
+### 11.3 Path B phase tracker
+
+| Phase | Objective / principal deliverable | Status | Date |
+|---|---|---|---|
+| B0 | Transition documentation and separate roadmap | DONE | 2026-11-02 |
+| B1 | Linux asset viewer: external loading_back.jpg, 800×600 viewport/input, codec/mask checks | NOT STARTED | |
+| B2 | Resource foundation: bounded DTM, INI, XML readers and lookup | NOT STARTED | |
+| B3 | map1-1 level viewer: required prototype/instance/layer decoding, camera, coverage ledger | NOT STARTED | |
+| B4 | Hero/collision slice: recovered timing, movement, animation and deterministic traces | NOT STARTED | |
+| B5 | Complete one level: required objects/enemies, death/restart/checkpoint/exit | NOT STARTED | |
+| B6 | Menus/HUD/fonts/audio/settings and portable saves | NOT STARTED | |
+| B7 | Private Android packaging, staged assets, touch and lifecycle verification | NOT STARTED | |
+| B8 | Remaining levels/object families/effects and cross-platform fidelity | NOT STARTED | |
+
+### 11.4 Portable verification and transition checks
+
+Keep implementation, compilation, tests, behavior comparison, provisional
+behavior and unknowns distinct. Portable tests do not upgrade historical
+Verified: no annotations or prove runtime equivalence. Use bounded-reader and
+malformed-input tests, corpus comparisons, viewport/input/mask/text checks,
+evidence-derived movement/collision expectations and input traces across render
+rates; later compare Linux/Android with explicit tolerances and device tests.
+Original execution remains prohibited. Without original runtime observations,
+claim evidence-based conformance only. Reverse engineer on demand using saved
+reports first; no database/project changes without approval.
+
+Local read-only checks during transition planning (not new Ghidra evidence):
+
+| Check | Result | Method / limit |
+|---|---|---|
+| Map containers | 51/51 exact EOF; N2 indices/count invariants hold | parse_map.py walk; bodies not behaviorally validated |
+| WRF containers | 51/51 satisfy 5 + 21 × count | Read-only size/count check; flags/fifth float unknown |
+| DTM | 92,650 bytes, 29 index records, 293 nodes; B=170×5 and C=290×2 exact | Imported parsing functions without executing the output-writing main |
+| Asset location | External data directory and loading_back.jpg exist; no case-folding collisions | Filesystem check, not display test |
+| Host tools | Python found; usual C++/CMake/Ninja/pkg-config/Android tools absent from PATH | PATH observation only; display variables set, GLES not tested |
+
+### 11.5 B0 session log and handoff
+
+| Date | Completed unit | Next / limitation |
+|---|---|---|
+| 2026-11-02 | Reviewed context, formats, corrections, parsers, frozen C++ and framework references; selected renderer/save/Android asset defaults with user; reproduced container checks read-only | No new binary analysis or implementation |
+| 2026-11-02 | Applied approved B0 package: AGENTS.md, this appended section, RESUME.md, new recon/path_b_transition.md | B0 DONE; await B1 go-ahead; installation remains separately approval-gated |
+
+Git checkpoint limitation: clean pre-edit HEAD was 011c1d8 on
+android-port-planning. Creating path-b-transition failed because .git is mounted
+read-only; the chained checkpoint commit did not run. No branch/history change
+or sandbox bypass occurred. Review/commit these four documentation files locally
+when normal Git writes are available; never push.
+
+Next session: read the four context/transition documents, inspect the diff and
+Git state, preserve the local checkpoint when allowed, and confirm B1 is
+authorized. Inspect dependencies/GLES before proposing any installation. B1
+creates only the Linux viewer in port/, not gameplay or an Android project.
+Record units/results and stop at phase completion. Do not resume historical 5b
+or open Ghidra merely because an old handoff says to do so.
+
+B0 documentation validation: git diff --check passed; original NOTES bytes
+remain an unchanged prefix; exactly AGENTS.md, NOTES.md, RESUME.md and the new
+transition report changed/appeared; the report has all ten required sections
+and its local links resolve; port/ does not exist. No build tests apply to this
+documentation-only unit. src/, prior reports and original inputs are untouched.
