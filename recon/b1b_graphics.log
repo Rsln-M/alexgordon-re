@@ -1,0 +1,10 @@
+Failed to create /home/user/.cache/mesa_shader_cache for shader cache (Read-only file system)---disabling.
+DISPLAY=:0
+WAYLAND_DISPLAY=wayland-0
+XDG_RUNTIME_DIR=/run/user/1000
+SDL_VIDEODRIVER=<unset>
+SDL=2.32.10 SDL_image=..
+video=offscreen GL_VERSION=OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3 vendor=Mesa renderer=llvmpipe (LLVM 21.1.8, 256 bits)
+GL_MAX_TEXTURE_SIZE=16384 image=800x600
+smoke window=800x600 drawable=800x600 viewport=0,0,800,600 PASS
+Viewer failure: Smoke framebuffer image sample differs from decoded pixel

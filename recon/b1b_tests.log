@@ -1,0 +1,38 @@
+UpdateCTestConfiguration  from :/home/user/re/alexgordon/port/build/DartConfiguration.tcl
+Parse Config file:/home/user/re/alexgordon/port/build/DartConfiguration.tcl
+Test project /home/user/re/alexgordon/port/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: viewer_unit
+
+1: Test command: /home/user/re/alexgordon/port/build/viewer_tests
+1: Working Directory: /home/user/re/alexgordon/port/build
+1: Test timeout computed to be: 1500
+1: PASS 293 checks
+1/2 Test #1: viewer_unit ......................   Passed    0.01 sec
+test 2
+    Start 2: viewer_corpus
+
+2: Test command: /home/user/re/alexgordon/port/build/viewer_tests "--corpus" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+2: Working Directory: /home/user/re/alexgordon/port/build
+2: Test timeout computed to be: 1500
+2: external indexed=2364 pairs=907
+2: decoded .gif=215
+2: decoded .jpg=950
+2: decoded .tga=858
+2: masks .gif over .gif=78
+2: masks .gif over .jpg=47
+2: masks .jpg over .jpg=1
+2: masks .tga over .jpg=762
+2: masks .tga over .tga=19
+2: PASS 2934 checks
+2/2 Test #2: viewer_corpus ....................   Passed   43.75 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =  43.76 sec
