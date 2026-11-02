@@ -1,0 +1,31 @@
+Phase 4 (WinMain, GameApp, sMain, resource loading). Revised plan: Phase 4
+WinMain/GameApp/sMain/loader; Phase 5 sXxx toolkit; Phase 6 menus/dialogs;
+Phase 7 map loader + game classes by frequency; Phase 8 hero/enemies;
+Phase 9 water/particles/saves; Phase 10 build + verify. Update the phase
+tracker in NOTES.md to this plan, and fix open question 1 ("all 10 tested"
+-> "8 verified, 1 unverified, 1 lower bound").
+
+Then:
+1. WinMain and process startup: from entry point 0x5c4f92 through WinMain to
+   the creation of the GameApp. Cite addresses. Skip CRT startup code.
+2. GameApp: ctor 0x47f2f0, Init 0x47f7d0, and every override of a
+   SexyAppBase virtual it defines (compare vtable 0x600144 against the
+   SexyAppBase vtable 0x609294 and list which slots differ). Record
+   member fields with offsets. Answer: who sets mWantFMod, and what
+   settings (resolution, fullscreen, title, registry key, 3D mode) does the
+   constructor configure?
+3. sMain (0x48fb40, 0xBC B) and the property dispatcher 0x48b4a0: member
+   layout with offsets, how Resources.dtm properties map to fields.
+4. The resource loader chain: 0x48a5d0, 0x48d6d0 (lookup by name),
+   0x48d5a0 (child build), and the factory 0x4945f0. Reconstruct these as
+   compilable C++ using sexy133/ as the skeleton.
+5. Reconstruct to src/: WinMain, GameApp, sMain, and the loader. Each
+   function gets the standard header comment (address, confidence,
+   verified). Mark struct fields you cannot name as unk_0xNN.
+6. Do not reconstruct the sXxx subclasses or any game classes yet; stub
+   them with declarations only. Use stubs where needed so the files are
+   self-consistent.
+7. Update NOTES.md (class table statuses, findings, open questions,
+   verification log, session log). Save exports under recon/.
+8. Stop. Give me a summary and the top unresolved questions. Do not start
+   Phase 5.

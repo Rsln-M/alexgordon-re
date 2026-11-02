@@ -1,0 +1,36 @@
+Resume Phase 2 (this is a continuation, not a restart). The previous session
+ran out of context. recon/phase2_handoff.md contains its summary; its
+decisions and findings are your starting point.
+
+STEP A: Re-verify (before any new work).
+Re-read these three facts with fresh REA reads and report match / mismatch:
+  (a) Image vtable at 0x60592c has 21 slots.
+  (b) PakInterface FRead at 0x58a6b0 XORs bytes with 0xF7.
+  (c) DDImage vtable slot 51 is 0x4b83a0 (LockSurface).
+If any mismatch, stop and tell me. Otherwise continue.
+
+STEP B: Finish the open work, in this order.
+1. Identify the 4 extra Image virtuals (slots 17..20 = 0x4d5300, 0x4d5310,
+   0x4d52e0, 0x4d5320). Make one serious attempt via the DDImage overrides
+   and wrapper functions; if still unresolved, record them as "unknown" and
+   move on. Do not spend more than that.
+2. Run the quick discriminators: Widget::ShowFinger body (1.30 NULL-check),
+   FGetS at 0x58a790 XOR byte, FModMusicInterface LoadSample slots 20/21,
+   XMLParser operator=.
+3. Resolve or record as open: the D3DENUM flag value 2 vs D3DENUM_NO_WHQL_LEVEL,
+   and the novtable hypothesis for cUnit, cTransfer, cBaseStone, cHeroControls,
+   sButton (label inference unless confirmed).
+
+STEP C: Write up in NOTES.md.
+- Section 3: a table covering all 49 Sexy classes with columns: class,
+  in sexy/ (yes/no/path), result (match/modified/absent), differences,
+  evidence (addresses or evidence IDs).
+- The framework version hypothesis with the supporting discriminators and
+  what remains uncertain.
+- Update the phase tracker (Phase 2 -> DONE), the findings list (new F-nnn
+  entries), open questions, and the session log.
+- Save any exports under recon/ (not /tmp).
+
+STEP D: Stop. Give me a summary (what matched, what differed, the version
+conclusion, the top unresolved questions) and wait for my go-ahead. Do not
+start Phase 3.

@@ -1,0 +1,46 @@
+If you run low on context, stop after the .ini, .xml, and .map formats.
+
+Phase 3 (file formats). There is no .pak in the game folder; the game ships
+2,364 loose files under data/ (read-only). Extension counts: tga 856+2,
+jpg 802+148, gif 198+17, ogg 146, ini 82, wrf 51, map 51, txt 8, xml 2,
+dtm 1.
+
+First apply these edits to NOTES.md: (1) in section 3.1 and F-014 replace
+"10/10 discriminators" with "8 verified in the binary (D1-D8), D9
+unverified (no evidence ID), D10 a lower bound only"; (2) replace the sXxx
+inference in section 6 with "likely an in-house UI layer built on Widget";
+(3) add a finding that InitD3D 0x4afbb0 uses the Direct3D 7 path and
+0x4e4c40 is only D3D8 adapter enumeration; (4) update open question 4: the
+default audio backend is BASS unless mWantFMod is set, and who sets it is a
+Phase 4 question; (5) record that no .pak exists, so the loose-file path is
+the real one; (6) note that data/credits holds credits_Alawar,
+credits_DayTerium and credits_Sands images, a probable (not confirmed) hint
+about publisher/developer.
+
+Then:
+1. Write recon/data_inventory.md: directory layout, counts and total size per
+   folder and extension, the 10 largest files. Do not reverse standard
+   formats (tga, jpg, gif, ogg).
+2. Confirm from the binary and from sexy133/ how the game resolves file
+   paths and falls back when no pak is present (PakInterface FOpen path vs
+   plain fopen), and the path convention used (backslash vs slash, relative
+   to what). Also confirm the alpha-mask convention: a file named
+   "_<name>.gif" loaded alongside "<name>.jpg". Cite addresses.
+3. Document the game-specific formats, simplest first. For each: find the
+   loader in the binary (cite addresses), describe the structure, and give
+   one example file. Order: data.xml (check its size first; if it is
+   unusually large, say what it contains and how it is parsed), the .ini
+   files (hero, rideables, story, char, epilog, splash param), the .txt
+   files, then .map, .wrf, .dtm, then profile.dat, highscore.dat,
+   record.dat, demo files and vhw.dat. Also determine what data.txt (in the
+   game root) is.
+4. For .wrf and .dtm, do not guess what they are from the extension. Identify
+   which loader opens them and describe what that loader does with the bytes.
+5. If a file is encrypted, compressed, or custom-packed, say so and identify
+   the decoding routine. Do not guess.
+6. Use Python scripts in tools/ for any parsing you do. Read the game folder
+   only; write outputs under ~/re/alexgordon/extracted/ or recon/.
+7. Update NOTES.md section 4, the findings list, open questions, the
+   verification log, and the session log. Save exports under recon/.
+8. Stop. Give me a summary and the top unresolved questions. Do not start
+   Phase 4.

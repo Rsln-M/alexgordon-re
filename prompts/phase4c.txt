@@ -1,0 +1,61 @@
+Phase 4c (fix-up of src/; no new reverse engineering unless stated).
+
+Review of the Phase 4 source found these defects. Fix each and record it in
+NOTES.md:
+1. LoadModuleByName's root parameter is a pointer to a vector container
+   (GameApp+0x684), not an sObject; GameApp passes a fake sObject cast and
+   the loader then reads theRoot->mChildren at +0x6A4, past sizeof(GameApp).
+   Retype the parameter correctly and fix both sides.
+2. ResVector::GetSize divides by 4 but the property vector's elements are
+   0x38 bytes, and ResVector<ResProperty> declares T** while the code
+   uses values. Remove ResVector entirely and use real std::vector /
+   std::string (the layouts match MSVC 2005 defaults: string 0x1C, vector
+   with a 4-byte proxy word). Assert sizeof for both.
+3. GameApp writes sMain+0x68 to a global gProdName; the evidence says it
+   goes into SexyAppBase+0x44 (mProdName). Fix.
+4. Remove the invented arguments GameAppSetStringA(0, 0) /
+   GameAppSetStringB(0, 0). Use the real inputs from the binary
+   (decompile 0x480850 / 0x480900 and their call sites in the constructor),
+   or leave a clearly marked TODO with the unknown inputs.
+5. Main.cpp: replace SexyAppBase_CallSlot17 with `delete theApp;` and
+   delete the stub declaration.
+6. Rename globals whose names were guessed (gMusicOn, gSfxOn) to
+   unk_<address> names, and merge the duplicate globals (gFullScreen vs
+   gFlagFullScreen, etc.).
+7. Fix compile errors: no explicit base-constructor call in a ctor body;
+   ResourceManager_LoadGroup return type; std::string has no
+   mUnknown_14.
+8. Check whether PostLoad runs twice (inside ApplyProperties and again in
+   BuildChild) against 0x48b4a0 and 0x48d5a0; fix to match the binary and
+   fix the "slot 13 / slot 2" comment.
+9. Verify whether sObject::mName starts at +0x04 or +0x08 using the
+   constructor 0x48fd70, and correct F-053 and the header comment.
+
+Structural change:
+10. Replace SexyPrelude.h with the real framework headers. Copy
+    sexy133/source/SexyAppFramework and PakLib into src/framework/ (do not
+    modify sexy133/ itself). Add the four extra Image virtuals (slots
+    17..20, arg counts 14/12/9/11 dwords, base stubs return 0) as
+    placeholders with a comment citing Phase 2 evidence. Make the game code
+    include the real SexyAppBase.h.
+11. Declare GameApp's members as real named members and add compile-time
+    offset assertions (typedef char array trick, since VS2005 has no
+    static_assert): sizeof(GameApp) == 0x698, and the offset of every
+    member the evidence pins (mVersion +0x398, mResourceManager +0x62C,
+    mCFade +0x638, etc.). Same for sObject (+0x20 children, +0x30
+    properties, +0x40..+0x50) and sMain (sizeof 0xBC, strings at
+    +0x68/+0x84/+0xA0). Check namespaces per class from the RTTI names:
+    Sexy::GameApp is in Sexy but sMain/sObject appear in the class table
+    without a prefix, so F-007's blanket "game classes live in namespace
+    Sexy" needs correcting.
+12. Change every "Verified: yes" in src/ to "Verified: no" unless the
+    function has been compiled and compared. Lower Confidence where bodies
+    are collapsed or stubbed (LoadingThreadProc, the ~GameApp body,
+    ReadBlockB/C).
+
+Rules for this session: do not guess missing behavior; mark it TODO with
+the address. If a compiler is available (check with: which g++ i686-w64-
+mingw32-g++ cl), try a syntax-only compile of src/ and report the errors;
+otherwise say plainly that nothing has been compiled. Update NOTES.md,
+the verification log, and the session log. Stop and report. Do not start
+Phase 5.

@@ -1,0 +1,63 @@
+PROJECT: Reconstruct compilable C++ source for AlexGordon.exe (PE32, MSVC 2005,
+PopCap SexyAppFramework, not packed, RTTI present). This is a study/preservation
+project on a copy I own.
+
+LAYOUT (working dir ~/re/alexgordon):
+  AlexGordon.exe          target binary (read-only, never modify)
+  sexy133/                framework baseline (commit b2daf5a); matches the
+                          binary. Use THIS for all comparisons.
+  sexy/                   framework repo at HEAD (post-1.34 patches); do NOT use
+                          for comparison except to look up history
+  NOTES.md                persistent project memory (you maintain it)
+  recon/                  recon report, evidence exports, handoff summaries
+  extracted/              assets pulled from archives, if any exist (Phase 3)
+  src/                    reconstructed game code (Phase 4+)
+  tools/                  scripts you write
+Game folder (read-only): /mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS
+  (data/ holds assets; no .pak file was found, so assets may be loose files)
+
+KNOWN FACTS (from earlier phases, see NOTES.md for evidence):
+  - Framework = 1.33-generation SexyAppFramework (pre-1.34), with 4 extra
+    virtuals added to Sexy::Image (slots 17..20, names unknown).
+  - 207 classes recovered from RTTI: Game 127, Sexy 49, Lib 31.
+  - Game classes live inside namespace Sexy. The sXxx widget toolkit is game code.
+
+RULES:
+1. At the start of every session, read NOTES.md and any recon/*handoff*.md
+   file. Update NOTES.md after each unit of work, not only at the end.
+   NOTES.md holds: phase status, class table, findings, open questions,
+   evidence IDs, session log.
+2. Use REA with the Ghidra provider for all binary facts. Cite function
+   addresses for every claim. Anything unsupported must be labeled
+   "inference" or "unknown". Never present a guess as fact.
+3. Evidence IDs from earlier sessions may not resolve in a new Ghidra
+   session. When you re-read something, record the new evidence ID next to
+   the old one, and flag any claim you cannot reproduce.
+4. Never store anything needed across sessions in /tmp. Save exports,
+   evidence bundles, and diffs under ~/re/alexgordon/recon/.
+5. Do NOT reverse engineer library code (CRT, STL, zlib, libpng, IJG JPEG).
+   Identify and label only.
+6. Framework code: compare against ./sexy133/ instead of reconstructing from
+   scratch. Record per class or function: match / modified / absent, with
+   concrete differences. "Match" requires equal vtable size AND at least one
+   method body that agrees. Never conclude "match" from names alone. Phase 2
+   only diffed about 15 framework files, so flag any deviation you notice
+   when working on a function.
+7. Game classes (cXxx, CXxx, sXxx) are game code, reconstructed from the
+   binary. Do not try to match them to a framework version.
+8. Work in small units (one class or one function group at a time). Record
+   each unit in NOTES.md before starting the next.
+9. Reconstructed code (Phase 4+) must be compilable C++ in Sexy style, with a
+   comment above each function:
+   // Original: 0xADDR  Confidence: high|medium|low  Verified: yes|no
+   Preserve original behavior. Do not modernize, fix, or add features.
+10. Do not assume files exist. If a file or archive the code refers to is
+    missing from the game folder, say so and work from what is there.
+11. Do not run AlexGordon.exe or modify anything outside ~/re/alexgordon
+    without asking me first.
+12. When a phase is done: update the phase tracker and session log in
+    NOTES.md, give me a short summary plus the top unresolved questions, then
+    STOP and wait for my go-ahead. Do not start the next phase on your own.
+
+Confirm you understand by reading NOTES.md and reporting the current phase
+status in five lines or fewer. Do nothing else yet.

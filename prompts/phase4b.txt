@@ -1,0 +1,26 @@
+Phase 4b (cleanup; small, no new reconstruction).
+
+1. Settle F-045. Disassemble the two entries of SexyAppBase's DialogListener
+   sub-vtable (and GameApp's at 0x6002cc). Report, for each entry: the
+   address, whether it is an adjustor thunk (adjusts this by -4 and jumps),
+   and the target function's argument count and behavior. Then decide:
+   (a) if they are thunks into two-argument functions, SexyAppBase::
+   DialogButtonPress/Depress exist, they live in the secondary vtable, and
+   the 97 primary slots = 7 ButtonListener + 90 own virtuals; explain that
+   the sexy133 header's 92 declared virtuals include these two secondary
+   overrides, reconcile with Phase 2's "92-virtual state matches baseline",
+   and downgrade F-045 to "not a deviation"; or (b) if they point at the
+   empty stub 0x5215c0, keep F-045 and say so. Also count the virtual
+   keywords in sexy133/source/SexyAppFramework/SexyAppBase.h and show the
+   arithmetic either way.
+2. Resolve open question 11. F-046 and the Phase 4 evidence table say
+   slot 17 is the scalar deleting destructor (0x47f4e0), so WinMain ends
+   with delete gGameApp. Mark the question answered and correct the claim
+   that slot 17 takes no stack arguments (it reads the flag pushed at
+   0x4814c5).
+3. Downgrade F-049 (mWantFMod never set) from high to medium-high, and add
+   the independent evidence that the game folder ships bass.dll and no
+   fmod.dll.
+4. Update the headline in NOTES.md line 16 and the Phase 4 tracker row to
+   match the outcome of step 1. Update the session log and verification log.
+5. Stop and report. Do not start Phase 5.
