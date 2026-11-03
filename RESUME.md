@@ -17,9 +17,19 @@ acceptance blocker. Earlier offscreen resize and sandbox X11 failures remain
 historical evidence; causes unknown. Manual clicks/physical high-DPI display
 behavior were not separately reported; coordinate conversion is tested.
 Read recon/b1_completion.md (current authority), then recon/b1b_results.md for
-history. Next planned milestone: B2 resource foundation; proposed scope and
-acceptance are in the completion report. B2 is NOT STARTED and requires a new
-go-ahead. No installation, host changes, escalation, Git commits or branch
+history. B2 resource foundation is DONE (2026-11-03), implemented in port/ on
+path-b2 at base cddcabb. Read recon/b2_completion.md for current resource
+interfaces, evidence limits, tests and missing-asset ledger. TinyXML2 11.0.0
+is installed (distribution 11.0.0+dfsg-1build1); no Codex installation occurred.
+B2 covers bounded DTM, CP1251, INI, manifest/XML comparison, cached images and
+headless inspection. Final build and CTest 5/5 PASS; full Python comparison
+agrees on 4,939 canonical records, and DTM/XML has zero differences.
+Two explicit image paths are missing: welcome_board and
+battons (full paths in completion report). Inspector --validate reports these
+and exits 1; corpus tests assert the exact ledger. Resource-backed visible
+smoke remains unverified: sandbox X11 initialization failed after decoding.
+B1's external graphical pass is unchanged. B3 is NOT STARTED and requires a
+new go-ahead. No installation, host changes, escalation, Git commits or branch
 changes are authorized inside Codex; the user handles Git manually.
 
 Key conclusions so far (details and evidence in NOTES.md):
@@ -88,15 +98,15 @@ See NOTES.md §11 and the transition report for the current interpretation.
 1. Read the context and correction precedence above; inspect git status/diff.
 2. Inspect branch/status read-only; user handles checkpoint/branch operations.
    Preserve existing B1b implementation and reports; no Git mutations in Codex.
-3. B1 is complete; do not reopen its old setup blocker as current work. Read
-   recon/b1_completion.md and retain the external-smoke provenance/limits.
-4. Await explicit B2 authorization. Proposed scope: bounded DTM tree/tables,
-   image/string lookup, CP1251, INI, data.xml manifest and Resources.xml
-   cross-check. No level/gameplay implementation or Android packaging in B2.
-5. If B2 is authorized, refine interfaces and dependency requirements using
-   saved formats and existing tools first. Do not install packages implicitly
-   or regenerate historical parser outputs. No Ghidra session by default.
-6. Keep B1 build/tests as regressions; record units and verification under
+3. B1 and B2 are complete. Read recon/b2_completion.md and retain B1 external
+   smoke provenance/limits. Build/test artifacts are ignored under port/build.
+4. Await explicit B3 authorization. Next scope: map1-1 viewer, required body/
+   layer/prototype decoding, camera and coverage ledger. B2 readers are available;
+   no level/gameplay implementation or Android packaging has started.
+5. Preserve the exact two-missing-image ledger. Do not silently substitute paths
+   or claim original absence handling. Consult saved reports before focused REA;
+   do not regenerate historical parser outputs or open Ghidra by default.
+6. Keep B1/B2 build/tests as regressions; record units and verification under
    recon/ and NOTES.md. Stop at phase boundaries. No next phase starts merely
    because the preceding phase is complete.
 

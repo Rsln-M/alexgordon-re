@@ -10,6 +10,7 @@ struct Options {
     std::filesystem::path root;
     std::string image = "data/images/menu/loading_back.jpg";
     std::string mask;
+    std::string resource_image;
     bool smoke = false;
     bool help = false;
 };

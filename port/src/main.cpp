@@ -1,4 +1,5 @@
 #include "alexgordon/viewer.hpp"
+#include "alexgordon/resources.hpp"
 #include <SDL.h>
 #include <SDL_image.h>
 #include <GLES2/gl2.h>
@@ -144,7 +145,7 @@ int main(int argc, char** argv) {
         const auto options = ag::parse_options(args, std::getenv("ALEXGORDON_ASSET_ROOT"));
         if (options.help) {
             std::cout << "Usage: alexgordon_viewer [--asset-root GAME_ROOT] [--image data/path.jpg] "
-                         "[--mask data/_path.tga] [--smoke-test]\n"; return 0;
+                         "[--mask data/_path.tga] [--resource-image KEY] [--smoke-test]\n"; return 0;
         }
         for (const char* name : {"DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "SDL_VIDEODRIVER"})
             std::cout << name << '=' << (std::getenv(name) ? std::getenv(name) : "<unset>") << '\n';
@@ -153,7 +154,15 @@ int main(int argc, char** argv) {
                   << '.' << static_cast<int>(IMG_Linked_Version()->patch) << '\n';
         const ag::AssetSource source(options.root);
         // Image decoding does not need an initialized video subsystem.
-        const auto image = ag::load_image(source, options.image, options.mask);
+        ag::Image image;
+        if (options.resource_image.empty()) image = ag::load_image(source, options.image, options.mask);
+        else {
+            const auto database = ag::read_dtm(source.read("data/Resources.dtm"));
+            ag::ResourceStore resources(source, database);
+            const auto paths = resources.image_paths(options.resource_image);
+            std::cout << "Resource=" << options.resource_image << " base=" << paths.base << " mask=" << paths.mask << '\n';
+            image = *resources.image(options.resource_image);
+        }
         Platform platform; platform.init();
         Renderer renderer; renderer.init(image);
         bool running = true;
