@@ -1,0 +1,8 @@
+[1/8] Building CXX object CMakeFiles/resource_core.dir/src/text.cpp.o
+[2/8] Building CXX object CMakeFiles/resource_core.dir/src/ini.cpp.o
+[3/8] Building CXX object CMakeFiles/resource_core.dir/src/xml.cpp.o
+[4/8] Linking CXX static library libresource_core.a
+[5/8] Linking CXX executable alexgordon_viewer
+[6/8] Linking CXX executable alexgordon_resources
+[7/8] Building CXX object CMakeFiles/resource_tests.dir/tests/resources.cpp.o
+[8/8] Linking CXX executable resource_tests

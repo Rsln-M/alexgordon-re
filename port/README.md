@@ -1,4 +1,4 @@
-# Linux asset viewer (B1)
+# Linux viewer and resources (B1–B2)
 
 C++17, SDL2, SDL2_image and direct OpenGL ES 2.0. No dependency downloads.
 Original assets stay outside this repository and are opened for reading only.
@@ -13,8 +13,7 @@ port/build/alexgordon_viewer --asset-root "/path/to/game root"
 `--asset-root` takes precedence over `ALEXGORDON_ASSET_ROOT`. The root must
 contain `data/`. Default image: `data/images/menu/loading_back.jpg`.
 Use `--image data/path/base.jpg --mask data/path/_base.tga` for an explicit
-pair. Mask selection is explicit in B1: resource-driven extension discovery
-is deferred. JPEG, TGA and GIF are supported; GIF uses its first image.
+pair. Mask selection is explicit in B1: resource-driven discovery uses `--resource-image KEY` (below). JPEG, TGA and GIF are supported; GIF uses its first image.
 Mask blue replaces base alpha, without premultiplication. Different dimensions
 are an error (portable policy). No suffix-mask fallback is implemented.
 
@@ -46,5 +45,80 @@ intended for local owned assets, not a hardened untrusted-image service.
 Evidence links: [formats](../recon/phase3_formats.md) §1.4 (`0x5892b0`, F-040)
 for mask composition; [NOTES](../NOTES.md) F-042 (`0x47f2f0`, `0x48b4a0`) for
 800×600. These are saved reports, not fresh binary verification. Passing builds
-and tests does not establish original runtime equivalence. No gameplay,
-resource database parser or Android packaging is included.
+and tests does not establish original runtime equivalence. No gameplay or Android packaging is included.
+
+
+## B2 resource foundation
+
+Requires installed TinyXML2 (tested 11.0.0, distribution packages
+11.0.0+dfsg-1build1). CMake never installs or downloads dependencies. With an
+external test root configured, Python 3 is also required for the development
+oracle; it is not a runtime dependency.
+
+```sh
+port/build/alexgordon_resources --asset-root "/path/to/game root" --summary
+port/build/alexgordon_resources --asset-root "/path/to/game root" --module Arcade
+port/build/alexgordon_resources --asset-root "/path/to/game root" --string lost_life
+port/build/alexgordon_resources --asset-root "/path/to/game root" --image loading_back
+port/build/alexgordon_resources --asset-root "/path/to/game root" --validate
+port/build/alexgordon_viewer --asset-root "/path/to/game root" --resource-image loading_back
+```
+
+The inspector needs no display. It accepts the same asset-root environment
+fallback as the viewer. Select one inspection command; the default is summary.
+`--dump` emits canonical tab-separated records with hex-encoded text for the
+Python oracle. Inspection succeeds with exit 0; usage/read/decode failures
+return 1. `--validate` reports all image and manifest path failures and returns
+1 for errors, XML differences or undefined DTM text bytes. In this corpus it
+returns 1 because two explicit DTM paths are absent:
+
+- `welcome_board`: `data/images/menu/welcome_board.gif`
+- `battons`: `data/images/map/battons.gif`
+
+The exact absence ledger is covered by corpus tests; the inspector does not
+suppress these failures. All other 168 image definitions decode; 110 use masks.
+No replacement file is inferred for either missing reference.
+
+`ResourceDatabase` exposes indexed modules, image/string definitions and raw
+ordered properties. Its source bytes, table preambles, type/subtype values and
+record extents are retained. Resource keys are case-sensitive byte strings;
+asset paths use the existing case-insensitive filesystem index. Lookups fail
+explicitly when missing or ambiguous. Duplicate indexed names and resource
+keys are rejected; duplicate raw module properties remain available. Typed
+property access rejects duplicates rather than choosing a value.
+
+CP1251 text exposes source bytes, UTF-8 and positions of undefined byte 0x98
+(replaced by U+FFFD). DTM diagnostics include source offsets. Original bytes
+remain available for later bitmap-font glyph mapping; no font rendering is
+implemented. INI preserves original line content, recognizes section/key
+whitespace and trims values without quote, escape or semicolon processing.
+Lookup uses the first matching section and first key; integer access accepts
+a signed decimal prefix, returns zero for no digits and rejects overflow.
+INI grammar outside saved evidence is provisional, including bracket handling
+in comment-like lines. UTF-8 manifest parsing preserves attributes and applies
+sequential path/ID defaults across groups, following the framework reference.
+Only Font/Sound entries are supported; extensionless sounds resolve as Ogg.
+
+`ResourceStore` returns shared immutable decoded images. The source/database
+must outlive the store and remain unchanged while it is used. Successful loads
+are cached until `clear()` or store destruction; failures are retried. External
+image handles remain valid after clearing. Explicit base extensions are kept;
+extensionless bases and underscore-prefix masks probe TGA, JPEG, GIF in order.
+Case collisions and mask-size differences are errors. Cross-codec mask probing,
+cache lifetime and lazy loading are portable policies; original preload timing
+is not implemented. Preload, columns and rows are retained as metadata.
+`--resource-image` cannot be combined with `--image` or `--mask`.
+
+Format-reader defaults are 16 MiB input, 65,536 nodes/objects, 1,000,000
+properties/lines and nesting depth 128. TinyXML2 also enforces its internal
+parsing limits before post-parse budgets are checked. DTM readers validate the
+observed header/block ordering and exact extents, including the root's own
+record versus recursive subtree. These are bounded local-asset readers, not
+a claim of complete compatibility with arbitrary historical file variants.
+
+The corpus oracle imports `tools/parse_dtm.py` without calling its report-writing
+main and compares every field/property and extent, not only totals. XML remains
+a development cross-check; DTM is the runtime database. See
+[completion and limitations](../recon/b2_completion.md) for results and saved
+evidence addresses. Compilation and format agreement do not establish original
+runtime equivalence.

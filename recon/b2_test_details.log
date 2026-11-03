@@ -1,0 +1,98 @@
+Start testing: Nov 03 10:38 +04
+----------------------------------------------------------
+1/5 Testing: resource_unit
+1/5 Test: resource_unit
+Command: "/home/user/re/alexgordon/port/build/resource_tests"
+Directory: /home/user/re/alexgordon/port/build
+"resource_unit" start time: Nov 03 10:38 +04
+Output:
+----------------------------------------------------------
+Resource checks PASS: 441
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"resource_unit" end time: Nov 03 10:38 +04
+"resource_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: viewer_unit
+2/5 Test: viewer_unit
+Command: "/home/user/re/alexgordon/port/build/viewer_tests"
+Directory: /home/user/re/alexgordon/port/build
+"viewer_unit" start time: Nov 03 10:38 +04
+Output:
+----------------------------------------------------------
+PASS 293 checks
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"viewer_unit" end time: Nov 03 10:38 +04
+"viewer_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/5 Testing: resource_oracle
+3/5 Test: resource_oracle
+Command: "/usr/bin/python3" "/home/user/re/alexgordon/port/../tools/check_port_resources.py" "/home/user/re/alexgordon/port/build/alexgordon_resources" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"resource_oracle" start time: Nov 03 10:38 +04
+Output:
+----------------------------------------------------------
+DTM oracle PASS: index=29 nodes=293 images=170 strings=290
+Compared 4939 canonical records: header, index, every node extent/type/subtype/property, table preambles and every image/string property.
+<end of output>
+Test time =   0.77 sec
+----------------------------------------------------------
+Test Passed.
+"resource_oracle" end time: Nov 03 10:38 +04
+"resource_oracle" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/5 Testing: resource_corpus
+4/5 Test: resource_corpus
+Command: "/home/user/re/alexgordon/port/build/resource_tests" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"resource_corpus" start time: Nov 03 10:38 +04
+Output:
+----------------------------------------------------------
+XML differences=0
+UNRESOLVED battons: Missing asset: data/images/map/battons.gif
+UNRESOLVED welcome_board: Missing asset: data/images/menu/welcome_board.gif
+Images decoded=168 masked=110
+INI files=82 lines=7701 fonts=8 sounds=135
+Resource checks PASS: 6953
+<end of output>
+Test time =   2.75 sec
+----------------------------------------------------------
+Test Passed.
+"resource_corpus" end time: Nov 03 10:38 +04
+"resource_corpus" time elapsed: 00:00:02
+----------------------------------------------------------
+
+5/5 Testing: viewer_corpus
+5/5 Test: viewer_corpus
+Command: "/home/user/re/alexgordon/port/build/viewer_tests" "--corpus" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"viewer_corpus" start time: Nov 03 10:38 +04
+Output:
+----------------------------------------------------------
+external indexed=2364 pairs=907
+decoded .gif=215
+decoded .jpg=950
+decoded .tga=858
+masks .gif over .gif=78
+masks .gif over .jpg=47
+masks .jpg over .jpg=1
+masks .tga over .jpg=762
+masks .tga over .tga=19
+PASS 2934 checks
+<end of output>
+Test time =  15.44 sec
+----------------------------------------------------------
+Test Passed.
+"viewer_corpus" end time: Nov 03 10:38 +04
+"viewer_corpus" time elapsed: 00:00:15
+----------------------------------------------------------
+
+End testing: Nov 03 10:38 +04

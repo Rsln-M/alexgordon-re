@@ -1247,7 +1247,7 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 |---|---|---|---|
 | B0 | Transition documentation and separate roadmap | DONE | 2026-11-02 |
 | B1 | Linux asset viewer: external loading_back.jpg, 800×600 viewport/input, codec/mask checks | DONE — local build/tests and user-reported normal WSLg X11 smoke PASS | 2026-11-02 |
-| B2 | Resource foundation: bounded DTM, INI, XML readers and lookup | NOT STARTED | |
+| B2 | Resource foundation: bounded DTM, INI, XML readers and lookup | DONE — readers/lookup, corpus/oracle pass; two missing paths recorded | 2026-11-03 |
 | B3 | map1-1 level viewer: required prototype/instance/layer decoding, camera, coverage ledger | NOT STARTED | |
 | B4 | Hero/collision slice: recovered timing, movement, animation and deterministic traces | NOT STARTED | |
 | B5 | Complete one level: required objects/enemies, death/restart/checkpoint/exit | NOT STARTED | |
@@ -1389,3 +1389,84 @@ Unit 3: updated current tracker/RESUME and added completion report with B2 scope
 and proposed acceptance. B2 remains NOT STARTED, awaiting separate go-ahead.
 No protected files/assets, host configuration or Git metadata modified. The
 uncommitted-file inventory is in the completion report. Stop at B1 completion.
+
+### 11.9 B2 authorization and prerequisite check — 2026-11-02
+
+The user approved the B2 implementation plan with “Implement the plan”. The
+selected dependency workflow is host installation first by the user. Unit 1:
+read-only setup check on clean path-b2 at cddcabb. TinyXML2 pkg-config lookup
+fails; dpkg-query finds neither libtinyxml2-dev nor libtinyxml2-11, and
+/usr/include/tinyxml2.h is absent. Local APT metadata offers both packages at
+11.0.0+dfsg-1build1. No installation, Git mutation or implementation attempted.
+
+B2 is BLOCKED pending the agreed host prerequisite:
+`sudo apt-get install libtinyxml2-dev=11.0.0+dfsg-1build1 libtinyxml2-11=11.0.0+dfsg-1build1`.
+After the user installs these, recheck pkg-config/CMake and continue the
+approved B2 plan without seeking a new phase authorization. No build/tests
+were run for this documentation-only setup result. Stop per the blocked-work
+rule; B1 remains complete.
+
+### 11.10 B2 implementation — 2026-11-03
+
+Unit 1: resumed authorized B2 on path-b2; prior setup documentation remains
+uncommitted. TinyXML2 pkg-config now reports 11.0.0. Setup blocker cleared;
+no installation, Git mutation or host changes performed. Consulted saved
+phase3_formats §1.4/3.1/3.3/3.4 and phase5a_evidence §2, plus parse_dtm.py
+without running its output-writing main. No fresh binary verification. Next:
+bounded DTM and text reader unit, then INI/XML and resource access.
+
+Unit 2: added DTM framing/tree/index/table readers, raw/UTF-8 text and CP1251
+undefined-byte positions, portable decimal-prefix conversion, lookup and
+canonical comparison output. Source bytes, unknown properties/subtypes and
+preambles retained; root own/subtree extents separated. Initial Debug build
+and resource_unit PASS (every truncation of synthetic fixture, header/range/
+count/extent errors and depth/node/property/byte budgets). One test formatting
+warning corrected before next unit. Corpus comparison pending inspector/oracle.
+Saved evidence addresses are linked in code; limits/rejection policies are
+portable choices, not original behavior. Logs: recon/b2_reader_tests.log.
+
+Unit 3: implemented ordered/raw INI entries, case-sensitive whitespace-tolerant
+lookup and decimal-prefix integers; TinyXML2 manifest groups/sequential defaults
+and attribute preservation; Resources.xml development comparison. Debug build
+PASS without warnings; resource_unit/resource_corpus 2/2 PASS. Corpus: 82 INI
+files, manifest 8 fonts/135 sounds with all file paths resolved; DTM/XML module,
+property/image/string comparison has zero differences. Initial synthetic test
+had an incorrect expected line count (7 instead of 6); corrected and rerun.
+INI edge grammar remains provisional where saved reports are incomplete;
+SetDefaults modeled against sexy133, not freshly binary-verified. Logs:
+recon/b2_resource_tests.log. Next: cached images and inspection/oracle.
+
+Unit 4: added ResourceStore immutable image cache, explicit-path/extensionless
+resolution, prefix mask probing, headless resource inspector and viewer
+--resource-image. Resource unit/corpus and Python oracle 3/3 PASS. Python check
+imports existing parser functions without writing historical outputs and
+compares full native canonical output (not counts/samples only). Image coverage:
+168/170 decode, 110 masked. Missing explicit paths are welcome_board ->
+data/images/menu/welcome_board.gif and battons -> data/images/map/battons.gif;
+no substitute paths inferred. Exact missing ledger tested; inspector --validate
+returns nonzero and reports both. Initial corpus test expected all paths to
+exist and failed; corrected to account explicitly for these observed absences.
+Logs: recon/b2_validation_initial.log, recon/b2_resource_tests.log. Next: final
+negative tests, B1 regressions, CLI/graphics smoke, documentation and handoff.
+
+Unit 5: completed inspector usage/docs, additional malformed table/duplicate
+resource tests, failed-decode retry and explicit-extension/suffix-mask checks.
+Final Debug configure/build PASS without warnings; CTest 5/5 PASS (18.98s):
+resource synthetic 441 checks, resource corpus run 6,953 checks (includes
+synthetic), B1 synthetic 293 and B1 corpus 2,934. Native/Python compare all
+4,939 canonical records. INI corpus 82 files/7,701 lines; manifest 8 fonts/135
+sounds all resolve. All 170 images accounted for: 168 decoded, 110 masks, exact
+two-missing-path ledger. Final logs/source hashes and evidence references:
+recon/b2_completion.md, recon/b2_tests.log, recon/b2_test_details.log,
+recon/b2_cli.log, recon/b2_sources.sha256.
+
+Visible resource-backed smoke attempted with SDL_VIDEODRIVER=x11: loading_back
+resolved/decoded before SDL failed "x11 not available" (exit 1). No graphics
+pass claimed; no escalation/host fix. Missing references are used by XML
+SPRITE_MODULE welcome and BTN_MODULE btnPlay (local XML observation); original
+runtime reachability/absence handling unknown. Cache/probing/budgets are
+portable policy; unusual INI grammar and reference-derived manifest defaults
+remain provisional. No gameplay/font/audio/Android work, fresh REA verification,
+original execution, frozen-tree edits, asset copies, dependency installation or
+Git mutation. /mnt/c remains read-only. Updated RESUME and added completion
+report. B2 DONE; B3 NOT STARTED and needs separate authorization. Stop here.

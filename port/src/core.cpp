@@ -36,19 +36,23 @@ void validate(const Image& image) {
 
 Options parse_options(const std::vector<std::string>& args, const char* environment_root) {
     Options out;
+    bool explicit_image = false;
     if (environment_root) out.root = environment_root;
     for (std::size_t i = 0; i < args.size(); ++i) {
         const auto& arg = args[i];
         if (arg == "--smoke-test") out.smoke = true;
         else if (arg == "--help") out.help = true;
-        else if (arg == "--asset-root" || arg == "--image" || arg == "--mask") {
+        else if (arg == "--asset-root" || arg == "--image" || arg == "--mask" || arg == "--resource-image") {
             if (++i == args.size() || args[i].empty() || args[i].rfind("--", 0) == 0)
                 throw std::runtime_error("Missing value for " + arg);
             if (arg == "--asset-root") out.root = args[i];
-            else if (arg == "--image") out.image = args[i];
+            else if (arg == "--image") { out.image = args[i]; explicit_image = true; }
+            else if (arg == "--resource-image") out.resource_image = args[i];
             else out.mask = args[i];
         } else throw std::runtime_error("Unknown option: " + arg);
     }
+    if (!out.resource_image.empty() && (explicit_image || !out.mask.empty()))
+        throw std::runtime_error("--resource-image cannot be combined with --image or --mask");
     if (!out.help && out.root.empty())
         throw std::runtime_error("Set --asset-root or ALEXGORDON_ASSET_ROOT to the game root containing data/");
     return out;
