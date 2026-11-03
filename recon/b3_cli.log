@@ -1,0 +1,7 @@
+Usage: alexgordon_level [--asset-root ROOT] [--map data/maps/map1-1.map]
+       [--inspect | --coverage | --smoke-test]
+Controls: arrows/WASD pan; +/- or wheel zoom; Home reset; F overview; Escape quit.
+Static study viewer: derived objects/effects skipped; draw ordering and lighting provisional.
+data/maps/map1-1.map 12800x3000 prototypes=128 instances=3524 layers=39 sprites=3053 records=3730 skipped_records=471
+Static geometry/parallax from evidence; batching, sampling and lighting provisional. See --coverage.
+data/maps/map1-1.wrf: records=124 framing=PASS (flag/fifth-float semantics unknown)

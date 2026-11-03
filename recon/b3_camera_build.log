@@ -1,0 +1,37 @@
+[1/6] Building CXX object CMakeFiles/camera_core.dir/src/camera.cpp.o
+[2/6] Linking CXX static library libcamera_core.a
+[3/6] Building CXX object CMakeFiles/camera_tests.dir/tests/camera.cpp.o
+FAILED: [code=1] CMakeFiles/camera_tests.dir/tests/camera.cpp.o 
+/usr/bin/c++  -I/home/user/re/alexgordon/port/include -isystem /usr/include/SDL2 -isystem /usr/include/libpng16 -isystem /usr/include/webp -g -std=c++17 -Wall -Wextra -Wpedantic -D_REENTRANT -MD -MT CMakeFiles/camera_tests.dir/tests/camera.cpp.o -MF CMakeFiles/camera_tests.dir/tests/camera.cpp.o.d -o CMakeFiles/camera_tests.dir/tests/camera.cpp.o -c /home/user/re/alexgordon/port/tests/camera.cpp
+/home/user/re/alexgordon/port/tests/camera.cpp: In function ‘int main()’:
+/home/user/re/alexgordon/port/tests/camera.cpp:50:65: error: too many initializers for ‘std::array<int, 4>’
+   50 |         for (const auto size: {std::array<int,4>{800,600,800,600},std::array<int,4>{1200,600,1200,600},
+      |                                                                 ^
+/home/user/re/alexgordon/port/tests/camera.cpp:50:102: error: too many initializers for ‘std::array<int, 4>’
+   50 |         for (const auto size: {std::array<int,4>{800,600,800,600},std::array<int,4>{1200,600,1200,600},
+      |                                                                                                      ^
+/home/user/re/alexgordon/port/tests/camera.cpp:51:66: error: too many initializers for ‘std::array<int, 4>’
+   51 |                               std::array<int,4>{600,900,1200,1800},std::array<int,4>{1024,768,2048,1536}}) {
+      |                                                                  ^
+/home/user/re/alexgordon/port/tests/camera.cpp:51:104: error: too many initializers for ‘std::array<int, 4>’
+   51 |                               std::array<int,4>{600,900,1200,1800},std::array<int,4>{1024,768,2048,1536}}) {
+      |                                                                                                        ^
+/home/user/re/alexgordon/port/tests/camera.cpp:51:105: error: unable to deduce ‘std::initializer_list<auto>&&’ from ‘{<expression error>, <expression error>, <expression error>, <expression error>}’
+   51 |                               std::array<int,4>{600,900,1200,1800},std::array<int,4>{1024,768,2048,1536}}) {
+      |                                                                                                         ^
+/home/user/re/alexgordon/port/tests/camera.cpp:52:99: error: ‘dw’ was not declared in this scope; did you mean ‘ww’?
+   52 |             const int ww=size[0],wh=size[1],dw=size[2],dh=size[3];const auto vp=ag::Viewport::fit(dw,dh);
+      |                                                                                                   ^~
+      |                                                                                                   ww
+/home/user/re/alexgordon/port/tests/camera.cpp:52:102: error: ‘dh’ was not declared in this scope
+   52 |             const int ww=size[0],wh=size[1],dw=size[2],dh=size[3];const auto vp=ag::Viewport::fit(dw,dh);
+      |                                                                                                      ^~
+/home/user/re/alexgordon/port/tests/camera.cpp:55:75: error: ‘wh’ was not declared in this scope; did you mean ‘ww’?
+   55 |                                             (vp.y+screen.y*vp.height/600)*wh/dh,ww,wh,dw,dh);
+      |                                                                           ^~
+      |                                                                           ww
+/home/user/re/alexgordon/port/tests/camera.cpp:57:23: error: inconsistent deduction for ‘auto’: ‘const ag::CameraPoint’ and then ‘<type error>’
+   57 |                 const auto expected=camera.screen_to_world(screen.x,screen.y),world=camera.screen_to_world(logical.x,logical.y);
+      |                       ^~~~
+[4/6] Building CXX object CMakeFiles/quad_renderer.dir/src/quad_renderer.cpp.o
+ninja: build stopped: subcommand failed.

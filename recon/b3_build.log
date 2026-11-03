@@ -1,0 +1,13 @@
+[1/13] Building CXX object CMakeFiles/quad_renderer.dir/src/quad_renderer.cpp.o
+[2/13] Building CXX object CMakeFiles/scene_core.dir/src/scene.cpp.o
+[3/13] Linking CXX static library libquad_renderer.a
+[4/13] Linking CXX static library libscene_core.a
+[5/13] Building CXX object CMakeFiles/scene_tests.dir/tests/scene.cpp.o
+[6/13] Linking CXX executable scene_tests
+[7/13] Building CXX object CMakeFiles/alexgordon_level.dir/src/quad_smoke.cpp.o
+[8/13] Building CXX object CMakeFiles/alexgordon_level.dir/src/level_main.cpp.o
+[9/13] Building CXX object CMakeFiles/level_scene.dir/src/level_scene.cpp.o
+[10/13] Linking CXX static library liblevel_scene.a
+[11/13] Building CXX object CMakeFiles/level_tests.dir/tests/level_scene.cpp.o
+[12/13] Linking CXX executable alexgordon_level
+[13/13] Linking CXX executable level_tests

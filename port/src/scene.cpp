@@ -1,0 +1,139 @@
+#include "alexgordon/scene.hpp"
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+#include <limits>
+#include <stdexcept>
+
+namespace ag {
+namespace {
+// Fresh parent REA evidence: recon/b3_map_evidence.md. Framing 0x40e6a0,
+// skip table 0x40e6f0, base header 0x408360, layer body 0x408880,
+// geometry dispatcher 0x408410 and parallax dispatcher 0x408910.
+// Budget, expected-encoding and finite-value rejection are portable policies.
+struct Body {
+    const std::vector<std::uint8_t>& b;
+    std::size_t pos, end;
+    [[noreturn]] void fail(const std::string& why) const {
+        throw std::runtime_error("Scene offset " + std::to_string(pos) + ": " + why);
+    }
+    void need(std::size_t n) const {
+        if (pos > end || n > end-pos) fail("Truncated body");
+    }
+    std::uint32_t number(std::size_t n) {
+        need(n); std::uint32_t out=0;
+        for (std::size_t i=0;i<n;++i) out|=static_cast<std::uint32_t>(b[pos++])<<(8*i);
+        return out;
+    }
+    std::string string(std::size_t limit) {
+        const auto start=pos;
+        while (pos<end && b[pos]) {
+            if (pos-start>=limit) fail("String budget exceeded");
+            ++pos;
+        }
+        need(1); std::string out(b.begin()+start,b.begin()+pos); ++pos; return out;
+    }
+};
+Body body(const MapFile& map,const MapRecord& record) {
+    if (record.size<6 || record.offset>map.source.size() || record.size>map.source.size()-record.offset)
+        throw std::runtime_error("Scene invalid record extent");
+    return {map.source,record.body_offset(),record.end()};
+}
+InstanceHeader header(Body& r) {
+    r.need(30); InstanceHeader out; out.parent_ref=static_cast<std::uint16_t>(r.number(2));
+    for (std::size_t i=0;i<4;++i) {
+        for (auto& c:out.color[i]) c=static_cast<std::uint8_t>(r.number(1));
+        for (auto& c:out.secondary_color[i]) c=static_cast<std::uint8_t>(r.number(1));
+    }
+    return out;
+}
+std::vector<SceneTag> tags(Body& r,const SceneLimits& limits,std::size_t& used) {
+    std::vector<SceneTag> out;
+    while (r.pos<r.end) {
+        if (used>=limits.tags) r.fail("Tag budget exceeded");
+        ++used; SceneTag t; t.offset=r.pos; t.id=static_cast<std::uint16_t>(r.number(2));
+        t.encoding=static_cast<std::uint8_t>(r.number(1)); t.payload_offset=r.pos;
+        switch(t.encoding) {
+        case 1:case 4:case 7:case 8:r.need(4);r.pos+=4;break;
+        case 2:case 5:r.need(2);r.pos+=2;break;
+        case 3:case 6:r.need(1);++r.pos;break;
+        case 9:r.string(limits.string_bytes);break;
+        default:r.fail("Unknown tag encoding " + std::to_string(t.encoding));
+        }
+        t.end=r.pos;t.payload.assign(r.b.begin()+t.payload_offset,r.b.begin()+t.end);out.push_back(std::move(t));
+    }
+    return out;
+}
+void expect(const SceneTag& t,std::uint8_t encoding) {
+    if (t.encoding!=encoding) throw std::runtime_error("Scene tag " + std::to_string(t.id) +
+        " offset " + std::to_string(t.offset) + ": Unexpected encoding");
+}
+void geometry(SceneInstance& instance) {
+    for (const auto& t:instance.tags) if (t.id>=39 && t.id<=45) {
+        expect(t,8); const auto value=t.float_value();
+        if (!std::isfinite(value)) throw std::runtime_error("Scene nonfinite geometry");
+        instance.geometry[t.id-39]=value;
+    }
+}
+}
+std::uint32_t SceneTag::unsigned_value() const {
+    if (encoding==9 || payload.empty() || payload.size()>4) throw std::runtime_error("Scene tag is not numeric");
+    std::uint32_t out=0;for (std::size_t i=0;i<payload.size();++i) out|=static_cast<std::uint32_t>(payload[i])<<(8*i);return out;
+}
+float SceneTag::float_value() const {
+    static_assert(sizeof(float)==4 && std::numeric_limits<float>::is_iec559,"IEEE binary32 required");
+    if ((encoding!=7 && encoding!=8) || payload.size()!=4) throw std::runtime_error("Scene tag is not float32");
+    const auto bits=unsigned_value();float out;std::memcpy(&out,&bits,4);return out;
+}
+std::string SceneTag::string_value() const {
+    if (encoding!=9 || payload.empty() || payload.back()) throw std::runtime_error("Scene tag is not a terminated string");
+    return {payload.begin(),payload.end()-1};
+}
+const SceneTag* scene_tag(const std::vector<SceneTag>& ts,std::uint16_t id) {
+    for (auto i=ts.rbegin();i!=ts.rend();++i) if (i->id==id) return &*i;
+    return nullptr;
+}
+SceneData decode_scene(const MapFile& map,const SceneLimits& limits) {
+    SceneData out;std::size_t used=0;
+    for (const auto& record:map.prototypes) {
+        ScenePrototype p;p.record=record;p.type=record.field;auto r=body(map,record);p.tags=tags(r,limits,used);
+        if (const auto* t=scene_tag(p.tags,12)) {expect(*t,9);p.image_path=t->string_value();}
+        out.coverage.push_back({"prototype",out.prototypes.size(),record.offset,true,"Tagged prototype decoded; rendering semantics remain separate"});
+        out.prototypes.push_back(std::move(p));
+    }
+    for (const auto& record:map.instances) {
+        SceneInstance i;i.record=record;i.prototype_index=record.field;
+        if (record.field>=out.prototypes.size()) throw std::runtime_error("Scene invalid prototype index");
+        i.type=out.prototypes[record.field].type;
+        if (i.type==200) {
+            auto r=body(map,record);i.header=header(r);i.tags=tags(r,limits,used);geometry(i);i.decoded=true;
+            i.reason="Plain instance body decoded; draw support evaluated separately";
+        } else i.reason="Derived instance body is opaque; type " + std::to_string(i.type);
+        out.coverage.push_back({"instance",out.instances.size(),record.offset,i.decoded,i.reason});out.instances.push_back(std::move(i));
+    }
+    for (const auto& records:map.layers) {
+        SceneLayer l;l.records=records;
+        if (records.metadata.field==1 && records.data.field==65535) {
+            auto p=body(map,records.metadata);l.prototype_tags=tags(p,limits,used);
+            auto r=body(map,records.data);l.header=header(r);l.name=r.string(limits.string_bytes);
+            const auto n=r.number(2);r.need(static_cast<std::size_t>(n)*2);
+            for (std::size_t k=0;k<n;++k) {
+                const auto member=r.number(2);
+                if (!member || member>map.instances.size()) r.fail("Invalid 1-based layer member");
+                l.members.push_back(member-1);
+            }
+            l.tags=tags(r,limits,used);
+            for (std::size_t j=0;j<2;++j) if (const auto* t=scene_tag(l.tags,static_cast<std::uint16_t>(49+j))) {
+                expect(*t,7);l.parallax[j]=t->float_value();
+                if (!std::isfinite(l.parallax[j])) throw std::runtime_error("Scene nonfinite parallax");
+            }
+            l.decoded=true;l.reason="Layer membership and parallax decoded; unknown tags retained";
+        } else l.reason="Unknown layer record kinds retained opaque";
+        const auto index=out.layers.size();
+        out.coverage.push_back({"layer_metadata",index,records.metadata.offset,l.decoded,l.reason});
+        out.coverage.push_back({"layer_data",index,records.data.offset,l.decoded,l.reason});
+        out.layers.push_back(std::move(l));
+    }
+    return out;
+}
+} // namespace ag

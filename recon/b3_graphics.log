@@ -1,0 +1,3 @@
+data/maps/map1-1.map 12800x3000 prototypes=128 instances=3524 layers=39 sprites=3053 records=3730 skipped_records=471
+Static geometry/parallax from evidence; batching, sampling and lighting provisional. See --coverage.
+SDL video: x11 not available

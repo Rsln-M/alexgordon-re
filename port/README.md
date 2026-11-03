@@ -122,3 +122,59 @@ a development cross-check; DTM is the runtime database. See
 [completion and limitations](../recon/b2_completion.md) for results and saved
 evidence addresses. Compilation and format agreement do not establish original
 runtime equivalence.
+
+## B3 static level viewer
+
+```sh
+port/build/alexgordon_level --asset-root "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+port/build/alexgordon_level --asset-root "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS" --inspect
+port/build/alexgordon_level --asset-root "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS" --coverage
+```
+
+The default map is `data/maps/map1-1.map`; `--map` selects another relative
+path, although body/render acceptance is scoped to map1-1. The environment
+fallback remains `ALEXGORDON_ASSET_ROOT`. Arrow keys/WASD pan, +/- or mouse
+wheel zoom, Home resets to the left-center inspection view, F shows the map
+overview, and Escape exits. Clicking prints camera-plane coordinates; other
+parallax layers have different world coordinates. These are inspection controls.
+
+The viewer prepares 3,053 plain static instances. Its coverage ledger accounts
+for all 3,730 records: 206 decoded metadata, 3,053 provisional draw candidates
+and 471 skipped instances (462 derived bodies and nine secondary-image paths).
+Secondary RGB lighting is omitted on 2,432 candidates; shader repetition is
+provisional on 1,807. Layer order/geometry/parallax have binary evidence;
+image batching, sampling, trig precision, lighting and wrap edge interpolation
+do not establish original visual fidelity. The viewer adds no gameplay.
+
+`--inspect` prints counts without initializing video; `--coverage` emits the
+complete TSV ledger to stdout. Unsupported records are expected and explicitly
+accounted for; these modes return success when inspection completes. Missing
+images appear as skipped records with their load errors; no automatic replacement
+assets are generated. Originals remain external and read-only.
+
+`alexgordon_maps --map PATH` or `--wrf PATH` inspects containers; `--dump` emits
+byte-preserving canonical records. `--dump-corpus` is the development oracle
+interface. MAP/WRF defaults are 64 MiB and 1,000,000 records. MAP accepts the
+observed version4, validates tallies/indices and exact EOF. Unknown WRF flags,
+first byte and float bits remain opaque. Decoding/framing is not collision.
+
+Map image resolution uses fresh 0x5892b0 evidence: basename TGA then JPEG,
+even for an explicit extension; GIF is additionally probed only for GIF or
+extensionless requests. Prefix masks use the same probing. PNG/J2K and
+mask-only image construction are outside this subset. B2's `ResourceStore`
+retains its explicit-extension policy. Its historical `welcome_board.gif` and
+`battons.gif` misses have existing JPG bases and GIF masks and resolve through
+the map loader; see [fresh corrections](../recon/b3_map_evidence.md).
+
+Run visible acceptance in a normal WSL terminal:
+
+```sh
+SDL_VIDEODRIVER=x11 port/build/alexgordon_level \
+  --asset-root "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS" --smoke-test
+```
+
+This checks synthetic framebuffer pixels for texture order, alpha, mirroring,
+tint, repetition, clipping, letterboxes and input transforms at four sizes,
+then draws the real scene at five camera positions and exits. It requires a
+visible backend. Automated unit/corpus tests do not run graphics. B3 remains
+blocked pending this pass; see [B3 results](../recon/b3_results.md).

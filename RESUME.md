@@ -28,9 +28,26 @@ Two explicit image paths are missing: welcome_board and
 battons (full paths in completion report). Inspector --validate reports these
 and exits 1; corpus tests assert the exact ledger. Resource-backed visible
 smoke remains unverified: sandbox X11 initialization failed after decoding.
-B1's external graphical pass is unchanged. B3 is NOT STARTED and requires a
-new go-ahead. No installation, host changes, escalation, Git commits or branch
+B1's external graphical pass is unchanged. B3 was approved and implemented on
+path-b3 at base e62c195 (2026-11-03). B3 is BLOCKED on visible graphics
+acceptance: Debug build and all 13 tests PASS; the level loads 3,053 static
+candidates, then explicit SDL x11 initialization fails "x11 not available".
+Read recon/b3_results.md, recon/b3_map_evidence.md and the full map1-1 coverage
+ledger. It accounts for all 3,730 records: 206 decoded metadata, 3,053
+provisional static candidates and 471 skipped instances (462 derived bodies
+and nine secondary-image paths). Layer geometry/parallax has fresh Ghidra
+evidence; lighting, batching, sampling and wrapping remain provisional.
+No installation, host changes, escalation, Git commits or branch
 changes are authorized inside Codex; the user handles Git manually.
+
+Fresh corrections F-074/F-075 supersede the earlier statements where relevant:
+0x5892b0 unconditionally probes basename TGA then JPEG, even with an explicit
+extension; the two historical B2 exact-path misses have existing JPG bases/GIF
+masks and resolve through this behavior. B2 ResourceStore keeps its explicit
+path policy; its test ledger is historical policy coverage, not proof of missing
+original runtime resources. 0x408880 layer names are variable NUL strings after
+the 30-byte prefix, not fixed32 fields. Full evidence: recon/b3_evidence_04.json.
+REA was closed without annotations or saved-database edits.
 
 Key conclusions so far (details and evidence in NOTES.md):
 - The exe is a plain MSVC 2005 C++ build, not packed. Built June 2008.
@@ -66,6 +83,8 @@ Phase 5a corrects sObject geometry and completes DTM B/C readers; Phase 4e
 supersedes Phase 4d's layout/ZYLOM claims; Phase 4b retracts the missing dialog
 callbacks. Historical NOTES summaries and old handoffs may retain stale claims.
 See NOTES.md §11 and the transition report for the current interpretation.
+For B3 map bodies and image probing, recon/b3_map_evidence.md takes precedence
+over phase3_formats §1.4/3.5 and earlier B2 absence interpretations.
 
 ## What is NOT in the repo (recreate locally)
 
@@ -98,17 +117,21 @@ See NOTES.md §11 and the transition report for the current interpretation.
 1. Read the context and correction precedence above; inspect git status/diff.
 2. Inspect branch/status read-only; user handles checkpoint/branch operations.
    Preserve existing B1b implementation and reports; no Git mutations in Codex.
-3. B1 and B2 are complete. Read recon/b2_completion.md and retain B1 external
-   smoke provenance/limits. Build/test artifacts are ignored under port/build.
-4. Await explicit B3 authorization. Next scope: map1-1 viewer, required body/
-   layer/prototype decoding, camera and coverage ledger. B2 readers are available;
-   no level/gameplay implementation or Android packaging has started.
-5. Preserve the exact two-missing-image ledger. Do not silently substitute paths
-   or claim original absence handling. Consult saved reports before focused REA;
-   do not regenerate historical parser outputs or open Ghidra by default.
-6. Keep B1/B2 build/tests as regressions; record units and verification under
-   recon/ and NOTES.md. Stop at phase boundaries. No next phase starts merely
-   because the preceding phase is complete.
+3. B1/B2 complete; B3 implementation and headless acceptance complete, visible
+   acceptance BLOCKED. Read recon/b3_results.md and fresh corrections. Preserve
+   prior reports and B1 external smoke provenance. Builds stay under port/build.
+4. Existing B3 authorization persists. The user can run the documented
+   SDL_VIDEODRIVER=x11 alexgordon_level --smoke-test command in a normal WSL
+   terminal, then check interactive pan/zoom/overview, resize and clicks.
+   Record user-reported results separately; do not mark B3 done before these
+   pass. If a code failure reproduces, fix it within B3; no host changes.
+5. Preserve B2 exact-path tests but use the fresh map image resolver for B3.
+   Do not confuse policy-specific misses with absent runtime resources. All
+   map1-1 candidate images currently resolve. Consult saved/new evidence before
+   focused REA; do not regenerate historical outputs or reopen Ghidra by default.
+6. Keep all 13 tests as regressions and record units under recon/ and NOTES.md.
+   On B3 acceptance update tracker/session log and STOP. B4 remains NOT STARTED
+   and requires separate authorization; gameplay/Android have not started.
 
 ## Never commit
 

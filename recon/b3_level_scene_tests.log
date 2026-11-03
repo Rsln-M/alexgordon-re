@@ -1,0 +1,43 @@
+map1-1 level sprites=15 decoded=206 provisional=15 skipped=3509
+camera origin visible=6
+skipped 93 Derived instance body is opaque; type 10
+skipped 1 Derived instance body is opaque; type 100
+skipped 1 Derived instance body is opaque; type 1001
+skipped 181 Derived instance body is opaque; type 1103
+skipped 3 Derived instance body is opaque; type 1104
+skipped 1 Derived instance body is opaque; type 1105
+skipped 1 Derived instance body is opaque; type 1106
+skipped 5 Derived instance body is opaque; type 1107
+skipped 2 Derived instance body is opaque; type 1127
+skipped 1 Derived instance body is opaque; type 201
+skipped 5 Derived instance body is opaque; type 202
+skipped 1 Derived instance body is opaque; type 203
+skipped 148 Derived instance body is opaque; type 204
+skipped 8 Derived instance body is opaque; type 207
+skipped 1 Derived instance body is opaque; type 212
+skipped 10 Derived instance body is opaque; type 213
+skipped 20 Image load failed: Resource image data/design1/decor/palm2.tga: Missing asset: data/design1/decor/palm2.tga
+skipped 77 Image load failed: Resource image data/design1/tiles/center2.tga: Missing asset: data/design1/tiles/center2.tga
+skipped 7 Image load failed: Resource image data/design1/tiles/diag1.tga: Missing asset: data/design1/tiles/diag1.tga
+skipped 5 Image load failed: Resource image data/design1/tiles/diag2.tga: Missing asset: data/design1/tiles/diag2.tga
+skipped 7 Image load failed: Resource image data/design1/tiles/down.tga: Missing asset: data/design1/tiles/down.tga
+skipped 9 Image load failed: Resource image data/design1/tiles/down2.tga: Missing asset: data/design1/tiles/down2.tga
+skipped 8 Image load failed: Resource image data/design1/tiles/down3.tga: Missing asset: data/design1/tiles/down3.tga
+skipped 2 Image load failed: Resource image data/design1/tiles/down_side.tga: Missing asset: data/design1/tiles/down_side.tga
+skipped 7 Image load failed: Resource image data/design1/tiles/platform_center.tga: Missing asset: data/design1/tiles/platform_center.tga
+skipped 13 Image load failed: Resource image data/design1/tiles/platform_side.tga: Missing asset: data/design1/tiles/platform_side.tga
+skipped 9 Image load failed: Resource image data/design1/tiles/side1.tga: Missing asset: data/design1/tiles/side1.tga
+skipped 11 Image load failed: Resource image data/design1/tiles/side2.tga: Missing asset: data/design1/tiles/side2.tga
+skipped 6 Image load failed: Resource image data/design1/tiles/side3.tga: Missing asset: data/design1/tiles/side3.tga
+skipped 10 Image load failed: Resource image data/design1/tiles/up1.tga: Missing asset: data/design1/tiles/up1.tga
+skipped 8 Image load failed: Resource image data/design1/tiles/up2.tga: Missing asset: data/design1/tiles/up2.tga
+skipped 12 Image load failed: Resource image data/design1/tiles/up3.tga: Missing asset: data/design1/tiles/up3.tga
+skipped 2 Image load failed: Resource image data/design1/tiles/up_side.tga: Missing asset: data/design1/tiles/up_side.tga
+skipped 1 Image load failed: Resource image data/design1/water/gredient.tga: Missing asset: data/design1/water/gredient.tga
+skipped 1 Image load failed: Resource image data/design3/decor/grass6.tga: Missing asset: data/design3/decor/grass6.tga
+skipped 1 Image load failed: Resource image data/design3/decor/plant1.tga: Missing asset: data/design3/decor/plant1.tga
+skipped 2 Image load failed: Resource image data/objects/other/sign_arrow.tga: Missing asset: data/objects/other/sign_arrow.tga
+skipped 9 Secondary prototype image unsupported
+skipped 1013 Secondary vertex lighting unsupported
+skipped 1807 World texture wrapping unsupported
+level scene checks=36 PASS
