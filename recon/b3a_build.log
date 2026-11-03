@@ -1,0 +1,22 @@
+[1/22] Building CXX object CMakeFiles/alexgordon_maps.dir/src/maps_inspect.cpp.o
+[2/22] Building CXX object CMakeFiles/map_core.dir/src/maps.cpp.o
+[3/22] Building CXX object CMakeFiles/resource_core.dir/src/text.cpp.o
+[4/22] Linking CXX static library libmap_core.a
+[5/22] Building CXX object CMakeFiles/resource_core.dir/src/ini.cpp.o
+[6/22] Building CXX object CMakeFiles/resource_core.dir/src/resources.cpp.o
+[7/22] Building CXX object CMakeFiles/alexgordon_resources.dir/src/inspect.cpp.o
+[8/22] Building CXX object CMakeFiles/map_tests.dir/tests/maps.cpp.o
+[9/22] Building CXX object CMakeFiles/resource_core.dir/src/dtm.cpp.o
+[10/22] Building CXX object CMakeFiles/resource_core.dir/src/xml.cpp.o
+[11/22] Building CXX object CMakeFiles/alexgordon_viewer.dir/src/main.cpp.o
+[12/22] Building CXX object CMakeFiles/viewer_core.dir/src/core.cpp.o
+[13/22] Linking CXX static library libviewer_core.a
+[14/22] Linking CXX static library libresource_core.a
+[15/22] Building CXX object CMakeFiles/viewer_tests.dir/tests/tests.cpp.o
+[16/22] Building CXX object CMakeFiles/resource_tests.dir/tests/resources.cpp.o
+[17/22] Linking CXX executable alexgordon_maps
+[18/22] Linking CXX executable map_tests
+[19/22] Linking CXX executable alexgordon_viewer
+[20/22] Linking CXX executable alexgordon_resources
+[21/22] Linking CXX executable viewer_tests
+[22/22] Linking CXX executable resource_tests

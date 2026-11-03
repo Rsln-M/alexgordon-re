@@ -1248,7 +1248,7 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B0 | Transition documentation and separate roadmap | DONE | 2026-11-02 |
 | B1 | Linux asset viewer: external loading_back.jpg, 800×600 viewport/input, codec/mask checks | DONE — local build/tests and user-reported normal WSLg X11 smoke PASS | 2026-11-02 |
 | B2 | Resource foundation: bounded DTM, INI, XML readers and lookup | DONE — readers/lookup, corpus/oracle pass; two missing paths recorded | 2026-11-03 |
-| B3 | map1-1 level viewer: required prototype/instance/layer decoding, camera, coverage ledger | NOT STARTED | |
+| B3 | map1-1 level viewer: required prototype/instance/layer decoding, camera, coverage ledger | BLOCKED — implementation and 13/13 tests pass; visible X11 acceptance pending | 2026-11-03 |
 | B4 | Hero/collision slice: recovered timing, movement, animation and deterministic traces | NOT STARTED | |
 | B5 | Complete one level: required objects/enemies, death/restart/checkpoint/exit | NOT STARTED | |
 | B6 | Menus/HUD/fonts/audio/settings and portable saves | NOT STARTED | |
@@ -1470,3 +1470,83 @@ remain provisional. No gameplay/font/audio/Android work, fresh REA verification,
 original execution, frozen-tree edits, asset copies, dependency installation or
 Git mutation. /mnt/c remains read-only. Updated RESUME and added completion
 report. B2 DONE; B3 NOT STARTED and needs separate authorization. Stop here.
+
+### 11.11 B3 implementation — 2026-11-03
+
+The user approved the B3 plan with “Approved”. Initial Git state: clean
+path-b3 at e62c195. Existing tools/libraries and map1-1 inputs are available;
+no installation, Git mutation, escalation or host changes authorized/performed.
+
+Unit 1 (B3a): added bounded MAP/WRF readers, raw record bodies/offsets,
+opaque headers/names and exact WRF float bits, a headless map inspector and
+full Python comparison. Debug build PASS without warnings; three new tests
+PASS: 331 synthetic checks, 631,858 corpus checks (including synthetic),
+51 maps/51 WRFs, 311,049 instances/8,534 WRF records. Independent comparison
+agrees on 329,110 canonical rows including every body and float bit.
+Logs: recon/b3a_configure.log, b3a_build_final.log, b3a_tests_final.log.
+Reviewed implementation/tests after delegated container unit. Saved evidence
+phase3_formats §§3.5/3.6 (0x40ab30/0x40b1d0/0x4045e0/0x404200) consulted;
+no fresh verification claimed for this unit. Version-4 support, strict EOF,
+tally and budget rejection are portable policies; unknown layer kinds,
+WRF first-byte/flags and nonfinite bits retained. No gameplay semantics proven.
+Next unit: focused read-only Ghidra evidence for required map body fields.
+
+Unit 2: focused Ghidra 12.1.4 static analysis opened the expected immutable
+target (matching SHA-256); no annotation/database edits or execution requested.
+New bundles recon/b3_evidence_01.json and b3_evidence_02.json preserve reads.
+0x40e6a0/0x40e6f0 establish tagged properties; 0x408360 fixed instance header;
+0x408410 geometry; 0x408880 variable NUL layer names and 1-based membership;
+0x408910 parallax. The historical fixed-32-byte name claim is superseded.
+New pure scene decoder preserves tags and leaves derived bodies opaque.
+Manual warning-free build and 97 scene checks PASS (recon/b3_scene_tests.log):
+map1-1 has 128 prototypes, 3,062 plain instances, 462 opaque derived instances,
+39 decoded layers and 3,523 memberships; all 3,730 source records accounted.
+Layer grouping/visibility and draw semantics still being traced before scene
+rendering; numeric decoding alone is not visual conformance.
+
+Unit 3: reusable multi-texture GLES quad renderer and pure free-camera API
+added; Debug build PASS without warnings. Camera tests 470 checks and B1
+synthetic 293 checks PASS (recon/b3_camera_tests.log). Camera controls/zoom,
+nearest sampling and renderer ownership are portable viewer choices. Renderer
+is compiled only; visible texture ordering/tint/alpha smoke remains pending.
+
+Unit 4: integrated static level scene and desktop viewer, map-specific image
+probing and wrapping UVs. Initial strict subset produced only 15 sprites;
+focused reads resolved the dominant path problem instead of guessing filenames.
+**F-074:** 0x5892b0 unconditionally probes basename+.tga then basename+.jpg,
+including explicit .TGA requests. The extension guards claimed in the old
+phase3_formats §1.4 do not reproduce; new assembly ev_a3dc9dbddb9f00ea001a7d540f9ce5f555fa0ed0a1df7b2643379088cf53859c
+supersedes that part of old ev_2cd51d19… . GIF/PNG/J2K conditions remain.
+Both B2 explicit-path misses have existing JPG bases and GIF prefix masks
+(local observation). B2's exact-path API/tests remain unchanged portable policy;
+these are not established missing original-runtime resources. New tests cover
+their resolution through the corrected map loader. **F-075:** 0x408880 reads
+variable NUL layer names at body offset30, not the historical fixed32 field.
+Details/confidence/new IDs: recon/b3_map_evidence.md; complete static reads in
+recon/b3_evidence_04.json. REA session closed without retaining database edits.
+
+LevelScene tests before final integration passed 49 checks. map1-1 coverage:
+3,053 provisional static candidates; 471 skipped instances (462 derived bodies,
+9 secondary-image paths); 206 decoded metadata records = 3,730 total records.
+All candidate images resolve; no substitute assets copied or renamed.
+Secondary RGB lighting is explicitly omitted; shader repetition, sampling,
+within-layer image batching and trig precision remain provisional. No hero,
+collision, gameplay, font/audio or Android work. Viewer supports pan/zoom,
+headless inspection/coverage, and bounded synthetic/level graphical smoke.
+Final build/tests and visible acceptance are pending below.
+
+Unit 5: final Debug build PASS without warnings; CTest 13/13 PASS (26.48s).
+Scene decoder 53 synthetic/97 corpus-inclusive checks; static scene 42/51;
+camera 470; MAP 331/631,858 and independent 329,110-row comparison. Existing
+B1/B2 five regressions all pass. CLI/headless counts/coverage pass; exact
+3,730-row ledger is recon/b3_map1-1_coverage.tsv. Final logs/hashes/commands
+and limits are indexed in recon/b3_results.md. Corrected image tests verify
+both historical B2 explicit-path misses resolve via JPG+GIF masks.
+
+Visible SDL_VIDEODRIVER=x11 level smoke loaded all 3,053 candidates then
+failed initialization with “x11 not available” (exit 1); recon/b3_graphics.log.
+No framebuffer/real-scene graphical pass claimed. No fallback, host change or
+escalation attempted. B3 remains BLOCKED pending normal-terminal external
+smoke plus interactive camera/resize/input acceptance; B4 NOT STARTED.
+Stop at this blocker. Existing B3 authorization persists after graphics results;
+user handles Git. No original execution/assets copies or protected-tree edits.

@@ -1,0 +1,20 @@
+map1-1 level sprites=3053 decoded=206 provisional=3053 skipped=471
+camera origin visible=86
+skipped 93 Derived instance body is opaque; type 10
+skipped 1 Derived instance body is opaque; type 100
+skipped 1 Derived instance body is opaque; type 1001
+skipped 181 Derived instance body is opaque; type 1103
+skipped 3 Derived instance body is opaque; type 1104
+skipped 1 Derived instance body is opaque; type 1105
+skipped 1 Derived instance body is opaque; type 1106
+skipped 5 Derived instance body is opaque; type 1107
+skipped 2 Derived instance body is opaque; type 1127
+skipped 1 Derived instance body is opaque; type 201
+skipped 5 Derived instance body is opaque; type 202
+skipped 1 Derived instance body is opaque; type 203
+skipped 148 Derived instance body is opaque; type 204
+skipped 8 Derived instance body is opaque; type 207
+skipped 1 Derived instance body is opaque; type 212
+skipped 10 Derived instance body is opaque; type 213
+skipped 9 Secondary prototype image unsupported
+level scene checks=49 PASS
