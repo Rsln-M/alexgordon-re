@@ -1,0 +1,5 @@
+hero_instance=42 layer=26 WRF_segments=124 spawn=-5831,-57 tick_ms=10
+Normal hero/static collision study slice. Other objects are static/skipped; camera, corner ordering and effects have documented limits.
+SDL video: x11 not available
+
+exit=1

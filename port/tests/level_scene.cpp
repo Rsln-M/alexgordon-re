@@ -91,6 +91,11 @@ void unit(){
     const auto qs=level.quads(ag::Camera{});
     check(close(qs[1].vertices[0].x,400)&&close(qs[2].vertices[0].x,450),"last layer creation order");
     check(level.quads(ag::Camera(10000,10000)).empty(),"offscreen culling");
+    ag::DrawQuad actor;actor.image=image;
+    const auto with_actor=level.quads(ag::Camera{},&actor,0);
+    check(with_actor.size()==4 && with_actor[1].image==image,"actor follows its layer before foreground");
+    const auto front=level.quads(ag::Camera{},&actor,1);
+    check(front.size()==4 && front.back().image==image,"actor in last layer follows static entries");
     check(level.coverage_dump().find("provisional")!=std::string::npos,"provisional status explicit");
     auto skipped=[&](const ag::SceneData& data,const std::string& reason){
         ag::LevelScene l(source,m,data);check(l.sprite_count()==0,"no candidates: "+reason);

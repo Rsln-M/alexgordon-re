@@ -33,10 +33,12 @@ public:
     LevelScene(const AssetSource&,const MapFile&,const SceneData&);
     const std::vector<LevelCoverage>& ledger() const {return ledger_;}
     std::size_t sprite_count() const {return sprites_.size();}
-    std::vector<DrawQuad> quads(const Camera&) const;
+    // Optional B4 actor follows static sprites in its original file-order layer.
+    std::vector<DrawQuad> quads(const Camera&,const DrawQuad* actor=nullptr,std::size_t actor_layer=0) const;
     std::string coverage_dump() const;
 private:
     std::vector<StaticSprite> sprites_;
+    std::vector<std::size_t> sprite_layers_;
     std::vector<LevelCoverage> ledger_;
 };
 } // namespace ag

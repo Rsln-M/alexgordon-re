@@ -1,0 +1,390 @@
+Start testing: Nov 03 15:31 +04
+----------------------------------------------------------
+1/20 Testing: collision_unit
+1/20 Test: collision_unit
+Command: "/home/user/re/alexgordon/port/build/collision_tests"
+Directory: /home/user/re/alexgordon/port/build
+"collision_unit" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+collision checks=38 PASS (static evidence-derived subset; ordering provisional)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"collision_unit" end time: Nov 03 15:31 +04
+"collision_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/20 Testing: hero_animation_unit
+2/20 Test: hero_animation_unit
+Command: "/home/user/re/alexgordon/port/build/hero_animation_tests"
+Directory: /home/user/re/alexgordon/port/build
+"hero_animation_unit" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+hero animation checks=206 PASS (evidence-derived subset)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"hero_animation_unit" end time: Nov 03 15:31 +04
+"hero_animation_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/20 Testing: hero_unit
+3/20 Test: hero_unit
+Command: "/home/user/re/alexgordon/port/build/hero_tests"
+Directory: /home/user/re/alexgordon/port/build
+"hero_unit" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+hero checks=35 PASS
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"hero_unit" end time: Nov 03 15:31 +04
+"hero_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/20 Testing: scene_unit
+4/20 Test: scene_unit
+Command: "/home/user/re/alexgordon/port/build/scene_tests"
+Directory: /home/user/re/alexgordon/port/build
+"scene_unit" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+scene checks=53 PASS
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"scene_unit" end time: Nov 03 15:31 +04
+"scene_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/20 Testing: level_unit
+5/20 Test: level_unit
+Command: "/home/user/re/alexgordon/port/build/level_tests"
+Directory: /home/user/re/alexgordon/port/build
+"level_unit" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+level scene checks=44 PASS
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"level_unit" end time: Nov 03 15:31 +04
+"level_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/20 Testing: camera_unit
+6/20 Test: camera_unit
+Command: "/home/user/re/alexgordon/port/build/camera_tests"
+Directory: /home/user/re/alexgordon/port/build
+"camera_unit" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+camera checks=470 PASS (portable viewer policy)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"camera_unit" end time: Nov 03 15:31 +04
+"camera_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/20 Testing: map_unit
+7/20 Test: map_unit
+Command: "/home/user/re/alexgordon/port/build/map_tests"
+Directory: /home/user/re/alexgordon/port/build
+"map_unit" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+map checks=331 PASS
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"map_unit" end time: Nov 03 15:31 +04
+"map_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/20 Testing: resource_unit
+8/20 Test: resource_unit
+Command: "/home/user/re/alexgordon/port/build/resource_tests"
+Directory: /home/user/re/alexgordon/port/build
+"resource_unit" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+Resource checks PASS: 441
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"resource_unit" end time: Nov 03 15:31 +04
+"resource_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/20 Testing: viewer_unit
+9/20 Test: viewer_unit
+Command: "/home/user/re/alexgordon/port/build/viewer_tests"
+Directory: /home/user/re/alexgordon/port/build
+"viewer_unit" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+PASS 293 checks
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"viewer_unit" end time: Nov 03 15:31 +04
+"viewer_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/20 Testing: collision_corpus
+10/20 Test: collision_corpus
+Command: "/home/user/re/alexgordon/port/build/collision_tests" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"collision_corpus" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+corpus files=51 segments=8534
+collision checks=265 PASS (static evidence-derived subset; ordering provisional)
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"collision_corpus" end time: Nov 03 15:31 +04
+"collision_corpus" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/20 Testing: hero_animation_corpus
+11/20 Test: hero_animation_corpus
+Command: "/home/user/re/alexgordon/port/build/hero_animation_tests" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"hero_animation_corpus" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+hero animation checks=8232 PASS (evidence-derived subset)
+<end of output>
+Test time =   1.85 sec
+----------------------------------------------------------
+Test Passed.
+"hero_animation_corpus" end time: Nov 03 15:31 +04
+"hero_animation_corpus" time elapsed: 00:00:01
+----------------------------------------------------------
+
+12/20 Testing: hero_corpus
+12/20 Test: hero_corpus
+Command: "/home/user/re/alexgordon/port/build/hero_tests" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"hero_corpus" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+hero checks=70 PASS
+<end of output>
+Test time =   1.39 sec
+----------------------------------------------------------
+Test Passed.
+"hero_corpus" end time: Nov 03 15:31 +04
+"hero_corpus" time elapsed: 00:00:01
+----------------------------------------------------------
+
+13/20 Testing: hero_trace_rates
+13/20 Test: hero_trace_rates
+Command: "/usr/bin/python3" "/home/user/re/alexgordon/port/../tools/check_port_hero.py" "/home/user/re/alexgordon/port/build/alexgordon_hero" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"hero_trace_rates" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+{
+  "status": "PASS",
+  "scope": "simulated render schedules; no GPU/original execution",
+  "results": [
+    {
+      "hz": 30,
+      "ticks": 1000,
+      "sha256": "22dd64dc3e0ad1d7e9d8faf3a3bb4aaa5270c93f663f7a3b2fe1b8f838fdb6ef"
+    },
+    {
+      "hz": 60,
+      "ticks": 1000,
+      "sha256": "22dd64dc3e0ad1d7e9d8faf3a3bb4aaa5270c93f663f7a3b2fe1b8f838fdb6ef"
+    },
+    {
+      "hz": 100,
+      "ticks": 1000,
+      "sha256": "22dd64dc3e0ad1d7e9d8faf3a3bb4aaa5270c93f663f7a3b2fe1b8f838fdb6ef"
+    },
+    {
+      "hz": 120,
+      "ticks": 1000,
+      "sha256": "22dd64dc3e0ad1d7e9d8faf3a3bb4aaa5270c93f663f7a3b2fe1b8f838fdb6ef"
+    },
+    {
+      "hz": 144,
+      "ticks": 1000,
+      "sha256": "22dd64dc3e0ad1d7e9d8faf3a3bb4aaa5270c93f663f7a3b2fe1b8f838fdb6ef"
+    }
+  ]
+}
+<end of output>
+Test time =   5.76 sec
+----------------------------------------------------------
+Test Passed.
+"hero_trace_rates" end time: Nov 03 15:31 +04
+"hero_trace_rates" time elapsed: 00:00:05
+----------------------------------------------------------
+
+14/20 Testing: scene_corpus
+14/20 Test: scene_corpus
+Command: "/home/user/re/alexgordon/port/build/scene_tests" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"scene_corpus" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+map1-1 scene prototypes=128 plain=3062 opaque=462 layers=39 memberships=3523
+scene checks=97 PASS
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"scene_corpus" end time: Nov 03 15:31 +04
+"scene_corpus" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/20 Testing: level_corpus
+15/20 Test: level_corpus
+Command: "/home/user/re/alexgordon/port/build/level_tests" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"level_corpus" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+map1-1 level sprites=3053 decoded=206 provisional=3053 skipped=471
+camera origin visible=86
+skipped 93 Derived instance body is opaque; type 10
+skipped 1 Derived instance body is opaque; type 100
+skipped 1 Derived instance body is opaque; type 1001
+skipped 181 Derived instance body is opaque; type 1103
+skipped 3 Derived instance body is opaque; type 1104
+skipped 1 Derived instance body is opaque; type 1105
+skipped 1 Derived instance body is opaque; type 1106
+skipped 5 Derived instance body is opaque; type 1107
+skipped 2 Derived instance body is opaque; type 1127
+skipped 1 Derived instance body is opaque; type 201
+skipped 5 Derived instance body is opaque; type 202
+skipped 1 Derived instance body is opaque; type 203
+skipped 148 Derived instance body is opaque; type 204
+skipped 8 Derived instance body is opaque; type 207
+skipped 1 Derived instance body is opaque; type 212
+skipped 10 Derived instance body is opaque; type 213
+skipped 9 Secondary prototype image unsupported
+level scene checks=53 PASS
+<end of output>
+Test time =   1.31 sec
+----------------------------------------------------------
+Test Passed.
+"level_corpus" end time: Nov 03 15:31 +04
+"level_corpus" time elapsed: 00:00:01
+----------------------------------------------------------
+
+16/20 Testing: map_corpus
+16/20 Test: map_corpus
+Command: "/home/user/re/alexgordon/port/build/map_tests" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"map_corpus" start time: Nov 03 15:31 +04
+Output:
+----------------------------------------------------------
+corpus maps=51 wrfs=51 instances=311049 segments=8534
+map checks=631858 PASS
+<end of output>
+Test time =   1.48 sec
+----------------------------------------------------------
+Test Passed.
+"map_corpus" end time: Nov 03 15:32 +04
+"map_corpus" time elapsed: 00:00:01
+----------------------------------------------------------
+
+17/20 Testing: map_oracle
+17/20 Test: map_oracle
+Command: "/usr/bin/python3" "/home/user/re/alexgordon/port/../tools/check_port_maps.py" "/home/user/re/alexgordon/port/build/alexgordon_maps" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"map_oracle" start time: Nov 03 15:32 +04
+Output:
+----------------------------------------------------------
+MAP/WRF full canonical oracle PASS: 51 maps, 51 WRFs, 329110 records; all raw bodies and float bits agree
+<end of output>
+Test time =   4.76 sec
+----------------------------------------------------------
+Test Passed.
+"map_oracle" end time: Nov 03 15:32 +04
+"map_oracle" time elapsed: 00:00:04
+----------------------------------------------------------
+
+18/20 Testing: resource_oracle
+18/20 Test: resource_oracle
+Command: "/usr/bin/python3" "/home/user/re/alexgordon/port/../tools/check_port_resources.py" "/home/user/re/alexgordon/port/build/alexgordon_resources" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"resource_oracle" start time: Nov 03 15:32 +04
+Output:
+----------------------------------------------------------
+DTM oracle PASS: index=29 nodes=293 images=170 strings=290
+Compared 4939 canonical records: header, index, every node extent/type/subtype/property, table preambles and every image/string property.
+<end of output>
+Test time =   1.39 sec
+----------------------------------------------------------
+Test Passed.
+"resource_oracle" end time: Nov 03 15:32 +04
+"resource_oracle" time elapsed: 00:00:01
+----------------------------------------------------------
+
+19/20 Testing: resource_corpus
+19/20 Test: resource_corpus
+Command: "/home/user/re/alexgordon/port/build/resource_tests" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"resource_corpus" start time: Nov 03 15:32 +04
+Output:
+----------------------------------------------------------
+XML differences=0
+UNRESOLVED battons: Missing asset: data/images/map/battons.gif
+UNRESOLVED welcome_board: Missing asset: data/images/menu/welcome_board.gif
+Images decoded=168 masked=110
+INI files=82 lines=7701 fonts=8 sounds=135
+Resource checks PASS: 6953
+<end of output>
+Test time =   4.12 sec
+----------------------------------------------------------
+Test Passed.
+"resource_corpus" end time: Nov 03 15:32 +04
+"resource_corpus" time elapsed: 00:00:04
+----------------------------------------------------------
+
+20/20 Testing: viewer_corpus
+20/20 Test: viewer_corpus
+Command: "/home/user/re/alexgordon/port/build/viewer_tests" "--corpus" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"viewer_corpus" start time: Nov 03 15:32 +04
+Output:
+----------------------------------------------------------
+external indexed=2364 pairs=907
+decoded .gif=215
+decoded .jpg=950
+decoded .tga=858
+masks .gif over .gif=78
+masks .gif over .jpg=47
+masks .jpg over .jpg=1
+masks .tga over .jpg=762
+masks .tga over .tga=19
+PASS 2934 checks
+<end of output>
+Test time =  24.40 sec
+----------------------------------------------------------
+Test Passed.
+"viewer_corpus" end time: Nov 03 15:32 +04
+"viewer_corpus" time elapsed: 00:00:24
+----------------------------------------------------------
+
+End testing: Nov 03 15:32 +04

@@ -177,17 +177,24 @@ LevelScene::LevelScene(const AssetSource& assets,const MapFile& map,const SceneD
             if(std::find(group_order.begin(),group_order.end(),image)==group_order.end())group_order.push_back(image);
         }
         for(const auto* image:group_order)for(std::size_t n=0;n<prepared.size();++n)
-            if(prepared[n] && layer_for[n]==l && prepared[n]->image.get()==image)sprites_.push_back(*prepared[n]);
+            if(prepared[n] && layer_for[n]==l && prepared[n]->image.get()==image) {
+                sprites_.push_back(*prepared[n]);sprite_layers_.push_back(l);
+            }
     }
 }
-std::vector<DrawQuad> LevelScene::quads(const Camera& camera) const {
-    std::vector<DrawQuad> out;
-    for(const auto& sprite:sprites_) {
+std::vector<DrawQuad> LevelScene::quads(const Camera& camera,const DrawQuad* actor,std::size_t actor_layer) const {
+    std::vector<DrawQuad> out;bool actor_added=false;
+    for(std::size_t i=0;i<sprites_.size();++i) {
+        if(actor && !actor_added && sprite_layers_[i]>actor_layer) {
+            out.push_back(*actor);actor_added=true;
+        }
+        const auto& sprite=sprites_[i];
         auto quad=make_static_quad(sprite,camera);
         float left=quad.vertices[0].x,right=left,top=quad.vertices[0].y,bottom=top;
         for(const auto& v:quad.vertices) {left=std::min(left,v.x);right=std::max(right,v.x);top=std::min(top,v.y);bottom=std::max(bottom,v.y);}
         if(right>0 && bottom>0 && left<800 && top<600)out.push_back(std::move(quad));
     }
+    if(actor && !actor_added)out.push_back(*actor);
     return out;
 }
 std::string LevelScene::coverage_dump() const {

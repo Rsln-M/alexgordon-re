@@ -1,0 +1,24 @@
+{
+  "phase": "B4 roll correction",
+  "status": "implemented-tested-awaiting-user-visual-recheck",
+  "branch": "path-b4",
+  "build": "Debug PASS, no warnings",
+  "tests": "focused5/5 PASS; full20/20 PASS,35.37s",
+  "baseline_comparison": "recon/b4_roll/baseline_comparison.json",
+  "source_sha256": {
+    "port/CMakeLists.txt": "ae884d3b1708b697a67ed9815234a5c6c6da92388e649e85083892d3b617dc08",
+    "port/include/alexgordon/hero.hpp": "7c09f713ef967487ab54478772f68c692c4683c6724ddc9a8187d1a74f32334b",
+    "port/include/alexgordon/hero_animation.hpp": "e5744f0d84299b38ad6ffae3e8e5dbe4fd61bd5ecec341970b0c43b981c1e7d9",
+    "port/src/hero.cpp": "a302d72d0383e76466f83b9596a7a5504842a82a2ba8f293b1358afe3be6edea",
+    "port/src/hero_animation.cpp": "2fb3eedbf42c624bf9df59047d9a347cef22744acc4b7c69ff0d4410aa905803",
+    "port/src/hero_level.cpp": "34ac3260a9ce89a1c2eecf994cd4fc9787d867c75ad4da66e99197880af72adb",
+    "port/src/hero_main.cpp": "5077ae05836e696e1b1429960adbbfc3b11e9193f60a09b6bd00380c509b56dd",
+    "port/tests/hero.cpp": "924cb7fda4f8588a8f6f574b21fde823e087001902f6381fd99729d9a49e2f05",
+    "port/tests/hero_animation.cpp": "e0bb22f3d5bfb397a26c4cd9c959d70b76866f42965cd11dc192353812df168d",
+    "port/build/alexgordon_hero": "11d0403f4b33fc8b7cc9511131e662f1103fdc39341a965d768f4e52e21a7466",
+    "recon/b4_roll_evidence_01.json": "5b5f7d637759d4b10f7c12bd39d50bb2bd7d9b4285dfb93212979f8c3adf98a5"
+  },
+  "frozen_src_diff": [],
+  "original_execution": false,
+  "git_mutations": false
+}

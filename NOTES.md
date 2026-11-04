@@ -1248,9 +1248,10 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B0 | Transition documentation and separate roadmap | DONE | 2026-11-02 |
 | B1 | Linux asset viewer: external loading_back.jpg, 800×600 viewport/input, codec/mask checks | DONE — local build/tests and user-reported normal WSLg X11 smoke PASS | 2026-11-02 |
 | B2 | Resource foundation: bounded DTM, INI, XML readers and lookup | DONE — readers/lookup, corpus/oracle pass; two missing paths recorded | 2026-11-03 |
-| B3 | map1-1 level viewer: required prototype/instance/layer decoding, camera, coverage ledger | BLOCKED — implementation and 13/13 tests pass; visible X11 acceptance pending | 2026-11-03 |
-| B4 | Hero/collision slice: recovered timing, movement, animation and deterministic traces | NOT STARTED | |
-| B5 | Complete one level: required objects/enemies, death/restart/checkpoint/exit | NOT STARTED | |
+| B3 | map1-1 level viewer: required prototype/instance/layer decoding, camera, coverage ledger | DONE — build and 13/13 tests pass; user-reported graphical smoke and controls PASS | 2026-11-03 |
+| B4 | Hero/collision slice: recovered timing, movement, animation and deterministic traces | DONE — prior build/full20/20 tests PASS; user accepts corrected double-jump animation | 2026-11-04 |
+| B5 | Complete one level: required objects/enemies, death/restart/checkpoint/exit | OPEN — B5a DONE; later gameplay implementation not authorized/started | 2026-11-04 |
+| B5a | map1-1 gameplay inventory and evidence-backed implementation sequence | DONE — all471 skipped identities reconciled;81 fresh Ghidra records; verification PASS | 2026-11-04 |
 | B6 | Menus/HUD/fonts/audio/settings and portable saves | NOT STARTED | |
 | B7 | Private Android packaging, staged assets, touch and lifecycle verification | NOT STARTED | |
 | B8 | Remaining levels/object families/effects and cross-platform fidelity | NOT STARTED | |
@@ -1550,3 +1551,258 @@ escalation attempted. B3 remains BLOCKED pending normal-terminal external
 smoke plus interactive camera/resize/input acceptance; B4 NOT STARTED.
 Stop at this blocker. Existing B3 authorization persists after graphics results;
 user handles Git. No original execution/assets copies or protected-tree edits.
+
+### 11.12 B3 visible acceptance and completion — 2026-11-03
+
+User reported “The test passed and controls work fine” after receiving the
+graphical smoke command and interactive checklist. Recorded as user-reported
+smoke/control acceptance, not a Codex-observed run; no detailed output or new
+renderer measurements supplied. This resolves the remaining B3 blocker.
+B3 DONE; current authority is recon/b3_completion.md. Prior sandbox failure,
+logs and provisional rendering limits remain preserved in recon/b3_results.md.
+No code changes or test reruns: prior Debug build and 13/13 tests remain the
+automated verification record. Initial Git state clean on path-b4 at f3057ea;
+no Git mutations, installation, host changes, original execution or asset copies.
+B4 NOT STARTED, requires separate authorization. Open dependencies: timing,
+WRF collision semantics, hero movement/animation and deterministic traces.
+Stop at phase completion.
+
+### 11.13 B4 authorization and timing recovery — 2026-11-03
+
+User approved the B4a–B4e plan with “go”. Initial branch path-b4 at
+f3057ea; pending B3 closeout changes in NOTES.md, RESUME.md and untracked
+recon/b3_completion.md preserved. Current handoff prohibits Codex Git
+mutations, installation, escalation and host changes; user handles Git.
+B4 starts with saved timing references and focused read-only REA/Ghidra
+queries. Target SHA-256 matches the required immutable executable.
+No original execution, annotations or saved-database edits authorized.
+Implementation and verification remain pending; 100 Hz is still provisional.
+
+B4a evidence unit: normal-slice fixed100Hz now supported by fresh constructor
+0x508f10, scheduler0x5161d0, cGame update0x47b020 explicit10ms timer and
+map dispatcher0x40acc0. Hero movement/pre-collision/collision/integration
+slots9/10/11/12 run in ordered passes; fractional callback is separate.
+Saved timing claims re-read with fresh IDs; relevant sexy133 control flow
+compared, no new whole-class match asserted. Full addresses, evidence IDs,
+bounded-search limits and unknowns in recon/b4_timing_evidence.md.
+Exports b4_evidence_01.json through06 are cumulative static-read snapshots.
+No portable code/tests yet. Next: required static WRF collision and hero
+normal movement/animation; independent supporting agent scopes use exported
+evidence because REA sessions are agent-local.
+
+B4b supporting implementation: static collision_core and hero_animation added
+under port/ with focused source-address/evidence reports. First Debug configure
+and build warning-clean; focused CTest collision_unit and hero_animation_unit
+PASS (38 collision, 204 animation synthetic checks at this point). Collision
+uses full body vs bottom8px strip by segment bit0, evidence-derived per-axis
+selection/response and later full projected-velocity integration. File-order
+candidate traversal replaces spatial-grid order (provisional at ties); dynamic
+object collision excluded. Animation reads eight cat.ini sections, fallback
+numeric defaults,10-bit fixed-point playback, vertical frame strips and mirror
+offsets. Supporting agent reports corpus8230 checks for animation; root full
+milestone tests pending. Fifth WRF float is preserved without gameplay meaning.
+Reports: recon/b4_collision_evidence.md and b4_animation_evidence.md.
+Normal hero movement implementation begun; numeric integration tests pending.
+
+B4c normal movement unit: hero_core implements recovered normal drag,
+acceleration/caps, gravity, floor grace, initial/double jump boost and post-WRF
+integration. Debug build passes; hero_unit35 checks and corpus including real
+spawn/bounds/truncated-header checks PASS. Physics traces match every tick at
+simulated30/60/100/120/144Hz rendering schedules. New HeroLevel integration
+adds animation/current bounds and decoded player layer; independent CLI traces
+of1000 map1-1 ticks match exactly at all five rates (recon/b4_trace_results.json).
+Fresh callback0x41c590 sets effect fields without direct movement-field writes;
+effect internals remain out of scope. Animation206 synthetic/8232 corpus and
+collision38 synthetic/265 corpus supporting checks pass. First full regression
+19/19 PASS before final trace/layer-placement additions; final milestone suite
+pending. Evidence/limits: recon/b4_movement_evidence.md. Next: final integration
+tests, visible smoke, documentation; no B5 work.
+
+B4d integration and B4e automated milestone: added alexgordon_hero CLI,
+keyboard movement/jump/double jump/walk/crouch, portable camera follow/reset/
+focus pause and actor insertion in the original player layer. Layer tests pass;
+trace emits physics bits plus animation phase/cycles. Final Debug configure/
+build warning-clean; CTest20/20 PASS(46.74s), including all13 old regressions.
+Logs: recon/b4_configure_final.log, b4_build_final.log, b4_tests_final.log,
+b4_test_detail.log. Hero35 synthetic/70 corpus checks PASS. CLI --inspect PASS:
+hero42/layer26/124 WRF segments/spawn(-5831,-57). Five1000-tick traces identical
+SHA25622dd64dc3e0ad1d7e9d8faf3a3bb4aaa5270c93f663f7a3b2fe1b8f838fdb6ef.
+
+Visible SDL_VIDEODRIVER=x11 smoke failed after decoding at SDL initialization:
+“x11 not available”(exit1), recon/b4_graphics.log. No frame/graphical pass
+claimed; no fallback/escalation/host changes. REA closed without annotations
+or retained-database edits. B4 BLOCKED pending normal-terminal external smoke
+and interactive acceptance; authorization persists. B5 NOT STARTED. Current
+handoff recon/b4_results.md; source/verification hashes b4_verification.json.
+Frozen src/, prompts/, sexy133/ and assets untouched; Git user-managed.
+Stop at this visible-acceptance blocker.
+
+### 11.14 B4 external smoke and correction plan — 2026-11-03
+
+User reports smoke PASS and interactive behavior working except the double-jump
+roll animation does not complete; double-jump movement itself works. This is
+user-reported portable acceptance, not an original-runtime comparison or a
+Codex-observed display run. Individual resize/focus cases were not enumerated.
+The sandbox X11 failure remains historical; general visible acceptance is no
+longer the blocker. B4 stays open for the reported animation defect.
+
+Next-phase skill invoked: plan only, then wait for approval. Proposed B4
+closeout units: reproduce with tick/frame traces; inspect saved hero state/draw
+evidence (focused read-only REA only if needed); correct the supported animation
+transition/draw behavior; verify focused regression, cross-rate traces and full
+suite; request external roll acceptance and close B4. Root cause unknown.
+Portable hero.cpp currently selects jump_down on positive airborne vertical
+velocity; whether this explains the report requires reproduction and evidence.
+Do not assume that holding the jump_double clip is the original behavior.
+B5 remains unstarted and requires separate authorization after B4 completion.
+Branch path-b4 has existing tracked/untracked B4 work; preserved, no Git
+mutations per current user-managed Git handoff. No code changes or tests in
+this planning unit; prior 20/20 result is unchanged.
+
+B4 roll correction, investigation unit: user approved with “go”. Saved
+REA/Ghidra bundle b4_evidence_13.json reread (not fresh binary verification).
+0x4126b0 assembly/pseudocode explicitly changes angle by facing-dependent
+8 degrees each tick while animation index10 is selected; 0x4146f0 has a
+centered rotated draw branch for that index. External cat.ini jump_double is
+one frame/400ms, so clip playback alone cannot produce the roll. Current
+make_hero_quad always emits an unrotated rectangle. This is a demonstrated
+portable omission; premature jump_down selection is not yet established as a
+separate defect. Next: resolve transform orientation from focused helpers,
+implement tick-driven rotation with unchanged physics/transition rules, and
+verify. Existing Git work preserved; no commits/branch changes.
+
+B4 roll correction, implementation unit: added angle state driven by the
+existing 100Hz movement update (+8 left/-8 right only during jump_double,
+zero in other states), passed it through HeroLevel, and emitted centered
+rotated frame corners with existing mirror UVs. Trace appends angle_bits.
+Focused regression covers direction changes, descent/reset, numeric quarter/
+half/full-turn quads, mirror/UV/pivot/zoom and actual map1-1 integration.
+Debug build PASS without warnings; focused tests pending at this unit boundary.
+Fresh immutable REA/Ghidra reads reproduced 0x4126b0/0x4146f0 pseudocode;
+new helper reads 0x401790/0x4017e0 establish matrix storage/application.
+Evidence exported to recon/b4_roll_evidence_01.json (6 records), then REA
+closed without annotations/database edits. No original execution. Physics
+arithmetic, collision bounds and existing animation transition rules unchanged.
+
+B4 roll correction, verification/handoff unit — 2026-11-04: resumed after
+interruption; prior completed test results inspected, no code changes or
+redundant test reruns. Final focused5/5 PASS; full CTest20/20 PASS(35.37s).
+Hero44 synthetic/192 corpus-inclusive checks and animation381/8407 PASS.
+The initial rendering test failure was an overly tight float32 pivot tolerance;
+its log is retained separately from the final passing run. All1000 old trace
+rows match every previous column exactly. New angle recurrence is checked and
+all five simulated render schedules match, SHA256
+11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957.
+Artifacts: recon/b4_roll/ logs/traces/baseline_comparison.json; current handoff
+recon/b4_roll_correction.md, fresh static export b4_roll_evidence_01.json.
+Historical reports/traces preserved. Phase tracker and RESUME.md reflect the
+implemented correction; user visual recheck of both facing directions and
+fall/landing/reset remains pending. B4 stays OPEN; B5 not authorized/started.
+No new original execution, REA session, host changes, dependency installation
+or Git mutation in this continuation. Frozen src/ and original assets untouched.
+
+B4 viewer launch report — 2026-11-04: user reports the rebuilt window does
+not open. Root cause unknown; requested terminal output and whether the process
+exits or keeps running. Headless --inspect with the external asset root PASS
+(hero42/layer26/124 segments); executable and relevant startup/render sources
+match the tested verification hashes. Linked libraries resolve; local DISPLAY
+and Wayland socket paths exist, which does not establish usable display access
+in the user's terminal. No GUI launch/escalation, host workaround or code change
+attempted. Earlier user smoke PASS is historical; current launch and roll
+visual acceptance remain unresolved. Next diagnostic: actual terminal error,
+then narrow the failing startup stage. B4 OPEN; B5 unstarted.
+
+B4 viewer launch investigation/implementation unit — 2026-11-04: user supplied
+normal launch output reaching video=x11/GLES3.2/llvmpipe and controls, without
+an error. Source inspection establishes SDL window/context and shader init
+completed before those messages. The interactive loop skipped all drawing
+until SDL_WINDOW_INPUT_FOCUS, including the first swap. This is a demonstrated
+portable startup weakness; whether it causes the reported invisible host
+window remains an inference. hero_main now submits an initial frame before
+the focus gate and continues rendering while unfocused with simulation paused;
+minimized windows still pause. Startup logs frame submission/drawable/flags.
+Build/regression verification pending at this unit boundary. No original RE,
+GUI launch, dependency installation, host change or Git mutation; existing
+user-managed Git instruction in RESUME followed. B4 remains OPEN.
+
+B4 viewer launch verification unit — 2026-11-04: Debug hero executable rebuilt
+without warnings (recon/b4_window_build.log). Focused CTest5/5 PASS in6.82s:
+hero animation, hero unit/corpus, camera, and deterministic cross-rate traces
+(recon/b4_window_tests.log). git diff --check PASS. These checks cover build
+and gameplay regressions, not SDL/host visibility. No GUI run attempted;
+external retry and new initial-frame/drawable/window-flags output needed if
+still invisible. Candidate fix remains unconfirmed; launch and roll acceptance
+remain pending. B4 OPEN; B5 unstarted. RESUME updated; no Git mutations.
+
+B4 WSLg diagnostic unit — 2026-11-04: user says window remains invisible and
+shows WARN:COPY MODE. Read-only Weston log inspection confirms shared-memory
+file open failed with Input/output error, then enable_copy_warning_title=1.
+WSLg1.0.73.2. Microsoft WSLg discussion312 explains RAIL/VAIL warning; issue1456
+reports matching invisible windows and shared-memory failures. Leading diagnosis
+is WSLg display transport failure; earlier focus correction did not resolve the
+report. Exact observations, links and next external restart step recorded in
+recon/b4_wslg_display_diagnostic.md. No host changes/shutdown/installation,
+GUI run, REA or Git mutations; no additional code edits or tests. B4 OPEN.
+
+### 11.15 B4 completion and B5a authorization — 2026-11-04
+
+Unit 1: user confirms the double-jump animation works correctly. B4 DONE,
+user-reported correction acceptance; earlier general smoke and automated
+20/20 pass retained, no new tests or original-runtime comparison claimed.
+Authority: recon/b4_completion.md, supplementing the original results and roll
+correction report. Historical window/WSLg diagnostics preserved.
+
+User approved the B4-closeout/B5a inventory plan with “Implement the plan.”
+B5a only: inventory all 461 opaque nonhero instances, distinguish the hero and
+nine secondary-image skips, inspect focused evidence and prepare independently
+testable gameplay subphases. No gameplay changes authorized. Start on path-b4
+with existing B4 changes preserved; Git is user-managed, no Git mutations.
+Next unit: reconcile corpus inventory with fresh factory/constructor evidence.
+
+B5a unit 2: tools/inventory_b5a.py produced recon/b5a_inventory.json and
+recon/b5a_instances.tsv. All 471 original skipped instance identities/offsets
+reconcile: hero1, nonhero461, secondary-image9; full map128 prototypes,3524
+instances,39 layers. Inventory retains tags, references, memberships, hashes
+and explicitly provisional derived geometry. Folder instance524/prototype39
+has no layer/position tags; no default location invented. Deterministic
+regeneration,11 malformed synthetic cases,4 malformed real-map cases and
+CLI fallback/missing-root/overwrite guards passed in the delegated inventory
+unit. No gameplay build/test required for this metadata tool. Fresh factory,
+constructor and reader evidence is retained cumulatively in b5a_evidence_01
+through05.json; report synthesis follows before phase completion.
+
+B5a unit 3: fresh REA/Ghidra factory0x40d460 +14 constructors establish all
+15 nonhero types. 181 cStaticCoin instances include177 coin-image variants,
+one ARMOR proxy and3 STAR proxies (corpus labels, not class names). Checkpoint
+callback0x459090 updates hero respawn coordinates once; entrance0x46fce0
+searches its folder for type1106. Raw parent_ref525 on entrance/flag resolves
+to folder instance524 using0x40b110/0x405670. Warrior variant7 selects turtle.ini
+at0x44a530. Hero0x41d250/0x4126b0 exposes damage/death/win controller dependencies;
+map water state0x414420/0x41ce50 prevents treating all water as visual-only.
+Detailed behavior remains partial and will be explicitly gated in the handoff.
+Final cumulative export b5a_evidence_07.json81 records; session closed without
+annotations, snapshot or retained database edits. New evidence index records
+prior IDs beside fresh IDs; no compared saved record failed reproduction.
+Next unit: dependency plan, independent artifact verification and closeout.
+
+B5a unit 4 / closeout: recon/b5a_results.md inventories all15 nonhero types
+and proposes B5b–B5f units with evidence gates, interfaces and acceptance.
+Remaining critical gaps: contact/update ordering and context binding; water/
+damage reachability and restart persistence; turtle contact/drop outcomes;
+exit eligibility/completion. Visual-only classifications remain provisional
+and cannot hide a later route blocker. Full menus/HUD/fonts/audio/saves stay
+B6, Android B7. No public gameplay API changes in this unit.
+
+Independent final verification PASS: JSON/TSV471 identities/offsets/partition,
+deterministic regeneration,11 synthetic malformed and4 real-map malformed
+rejections, nonspatial folder524, entrance/flag parent_ref525, CLI missing-root/
+environment/overwrite guards, all81 fresh Ghidra evidence IDs indexed. Artifact
+hashes and limits in recon/b5a_verification.json. git diff --check PASS. No C++
+build/tests rerun because this unit changes no gameplay/C++ code; prior B4
+results retained without claiming a fresh pass. Original assets/exe, frozen
+src/, sexy133/ and prompts/ untouched; no original or GUI run, dependency
+installation, host changes, Git mutations or pushes.
+
+B5a DONE; B5 remains OPEN, gameplay unstarted. Current handoff and RESUME
+updated. Next proposed authorization is B5b only; user handles checkpoint and
+path-b5. STOP at this completion and wait for go-ahead.

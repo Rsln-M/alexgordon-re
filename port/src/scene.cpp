@@ -93,6 +93,17 @@ const SceneTag* scene_tag(const std::vector<SceneTag>& ts,std::uint16_t id) {
     for (auto i=ts.rbegin();i!=ts.rend();++i) if (i->id==id) return &*i;
     return nullptr;
 }
+SceneInstance decode_hero_instance(const MapFile& map,std::size_t index,const SceneLimits& limits) {
+    if(index>=map.instances.size()) throw std::runtime_error("Hero instance index outside map");
+    const auto& record=map.instances[index];
+    if(record.field>=map.prototypes.size() || map.prototypes[record.field].field!=1001)
+        throw std::runtime_error("Expected hero type1001");
+    SceneInstance out;out.record=record;out.prototype_index=record.field;out.type=1001;
+    auto r=body(map,record);std::size_t used=0;
+    out.header=header(r);out.tags=tags(r,limits,used);geometry(out);out.decoded=true;
+    out.reason="Hero base header and geometry decoded; gameplay handled by B4 slice";
+    return out;
+}
 SceneData decode_scene(const MapFile& map,const SceneLimits& limits) {
     SceneData out;std::size_t used=0;
     for (const auto& record:map.prototypes) {

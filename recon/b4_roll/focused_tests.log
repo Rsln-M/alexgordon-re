@@ -1,0 +1,24 @@
+Test project /home/user/re/alexgordon/port/build
+    Start  2: hero_animation_unit
+1/5 Test  #2: hero_animation_unit ..............***Failed    0.00 sec
+FAIL: full turn retains pivot x
+
+    Start  3: hero_unit
+2/5 Test  #3: hero_unit ........................   Passed    0.02 sec
+    Start 11: hero_animation_corpus
+3/5 Test #11: hero_animation_corpus ............***Failed    0.00 sec
+FAIL: full turn retains pivot x
+
+    Start 12: hero_corpus
+4/5 Test #12: hero_corpus ......................   Passed    1.14 sec
+    Start 13: hero_trace_rates
+5/5 Test #13: hero_trace_rates .................   Passed    5.34 sec
+
+60% tests passed, 2 tests failed out of 5
+
+Total Test time (real) =   6.50 sec
+
+The following tests FAILED:
+	  2 - hero_animation_unit (Failed)
+	 11 - hero_animation_corpus (Failed)
+Errors while running CTest
