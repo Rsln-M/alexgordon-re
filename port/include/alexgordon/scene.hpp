@@ -62,4 +62,7 @@ struct SceneData {
 // Structural decoding only: plain type200 bodies and layer records. Other
 // instance bodies remain opaque and every record is represented in coverage.
 SceneData decode_scene(const MapFile&, const SceneLimits& = {});
+// B4 hero type1001 uses base instance header/tag reader (0x5fce14 slot4
+// 0x408360; slot0 0x41f3a0 jumps to0x408410). B3 coverage is unchanged.
+SceneInstance decode_hero_instance(const MapFile&,std::size_t instance_index,const SceneLimits& = {});
 } // namespace ag

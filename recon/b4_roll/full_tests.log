@@ -1,0 +1,240 @@
+UpdateCTestConfiguration  from :/home/user/re/alexgordon/port/build/DartConfiguration.tcl
+Parse Config file:/home/user/re/alexgordon/port/build/DartConfiguration.tcl
+Test project /home/user/re/alexgordon/port/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+      Start  1: collision_unit
+
+1: Test command: /home/user/re/alexgordon/port/build/collision_tests
+1: Working Directory: /home/user/re/alexgordon/port/build
+1: Test timeout computed to be: 1500
+1: collision checks=38 PASS (static evidence-derived subset; ordering provisional)
+ 1/20 Test  #1: collision_unit ...................   Passed    0.00 sec
+test 2
+      Start  2: hero_animation_unit
+
+2: Test command: /home/user/re/alexgordon/port/build/hero_animation_tests
+2: Working Directory: /home/user/re/alexgordon/port/build
+2: Test timeout computed to be: 1500
+2: hero animation checks=381 PASS (evidence-derived subset)
+ 2/20 Test  #2: hero_animation_unit ..............   Passed    0.00 sec
+test 3
+      Start  3: hero_unit
+
+3: Test command: /home/user/re/alexgordon/port/build/hero_tests
+3: Working Directory: /home/user/re/alexgordon/port/build
+3: Test timeout computed to be: 1500
+3: hero checks=44 PASS
+ 3/20 Test  #3: hero_unit ........................   Passed    0.02 sec
+test 4
+      Start  4: scene_unit
+
+4: Test command: /home/user/re/alexgordon/port/build/scene_tests
+4: Working Directory: /home/user/re/alexgordon/port/build
+4: Test timeout computed to be: 1500
+4: scene checks=53 PASS
+ 4/20 Test  #4: scene_unit .......................   Passed    0.00 sec
+test 5
+      Start  5: level_unit
+
+5: Test command: /home/user/re/alexgordon/port/build/level_tests
+5: Working Directory: /home/user/re/alexgordon/port/build
+5: Test timeout computed to be: 1500
+5: level scene checks=44 PASS
+ 5/20 Test  #5: level_unit .......................   Passed    0.01 sec
+test 6
+      Start  6: camera_unit
+
+6: Test command: /home/user/re/alexgordon/port/build/camera_tests
+6: Working Directory: /home/user/re/alexgordon/port/build
+6: Test timeout computed to be: 1500
+6: camera checks=470 PASS (portable viewer policy)
+ 6/20 Test  #6: camera_unit ......................   Passed    0.00 sec
+test 7
+      Start  7: map_unit
+
+7: Test command: /home/user/re/alexgordon/port/build/map_tests
+7: Working Directory: /home/user/re/alexgordon/port/build
+7: Test timeout computed to be: 1500
+7: map checks=331 PASS
+ 7/20 Test  #7: map_unit .........................   Passed    0.01 sec
+test 8
+      Start  8: resource_unit
+
+8: Test command: /home/user/re/alexgordon/port/build/resource_tests
+8: Working Directory: /home/user/re/alexgordon/port/build
+8: Test timeout computed to be: 1500
+8: Resource checks PASS: 441
+ 8/20 Test  #8: resource_unit ....................   Passed    0.01 sec
+test 9
+      Start  9: viewer_unit
+
+9: Test command: /home/user/re/alexgordon/port/build/viewer_tests
+9: Working Directory: /home/user/re/alexgordon/port/build
+9: Test timeout computed to be: 1500
+9: PASS 293 checks
+ 9/20 Test  #9: viewer_unit ......................   Passed    0.01 sec
+test 10
+      Start 10: collision_corpus
+
+10: Test command: /home/user/re/alexgordon/port/build/collision_tests "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+10: Working Directory: /home/user/re/alexgordon/port/build
+10: Test timeout computed to be: 1500
+10: corpus files=51 segments=8534
+10: collision checks=265 PASS (static evidence-derived subset; ordering provisional)
+10/20 Test #10: collision_corpus .................   Passed    0.10 sec
+test 11
+      Start 11: hero_animation_corpus
+
+11: Test command: /home/user/re/alexgordon/port/build/hero_animation_tests "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+11: Working Directory: /home/user/re/alexgordon/port/build
+11: Test timeout computed to be: 1500
+11: hero animation checks=8407 PASS (evidence-derived subset)
+11/20 Test #11: hero_animation_corpus ............   Passed    1.17 sec
+test 12
+      Start 12: hero_corpus
+
+12: Test command: /home/user/re/alexgordon/port/build/hero_tests "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+12: Working Directory: /home/user/re/alexgordon/port/build
+12: Test timeout computed to be: 1500
+12: hero checks=192 PASS
+12/20 Test #12: hero_corpus ......................   Passed    1.09 sec
+test 13
+      Start 13: hero_trace_rates
+
+13: Test command: /usr/bin/python3 "/home/user/re/alexgordon/port/../tools/check_port_hero.py" "/home/user/re/alexgordon/port/build/alexgordon_hero" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+13: Working Directory: /home/user/re/alexgordon/port/build
+13: Test timeout computed to be: 1500
+13: {
+13:   "status": "PASS",
+13:   "scope": "simulated render schedules; no GPU/original execution",
+13:   "results": [
+13:     {
+13:       "hz": 30,
+13:       "ticks": 1000,
+13:       "sha256": "11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957"
+13:     },
+13:     {
+13:       "hz": 60,
+13:       "ticks": 1000,
+13:       "sha256": "11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957"
+13:     },
+13:     {
+13:       "hz": 100,
+13:       "ticks": 1000,
+13:       "sha256": "11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957"
+13:     },
+13:     {
+13:       "hz": 120,
+13:       "ticks": 1000,
+13:       "sha256": "11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957"
+13:     },
+13:     {
+13:       "hz": 144,
+13:       "ticks": 1000,
+13:       "sha256": "11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957"
+13:     }
+13:   ]
+13: }
+13/20 Test #13: hero_trace_rates .................   Passed    4.98 sec
+test 14
+      Start 14: scene_corpus
+
+14: Test command: /home/user/re/alexgordon/port/build/scene_tests "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+14: Working Directory: /home/user/re/alexgordon/port/build
+14: Test timeout computed to be: 1500
+14: map1-1 scene prototypes=128 plain=3062 opaque=462 layers=39 memberships=3523
+14: scene checks=97 PASS
+14/20 Test #14: scene_corpus .....................   Passed    0.05 sec
+test 15
+      Start 15: level_corpus
+
+15: Test command: /home/user/re/alexgordon/port/build/level_tests "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+15: Working Directory: /home/user/re/alexgordon/port/build
+15: Test timeout computed to be: 1500
+15: map1-1 level sprites=3053 decoded=206 provisional=3053 skipped=471
+15: camera origin visible=86
+15: skipped 93 Derived instance body is opaque; type 10
+15: skipped 1 Derived instance body is opaque; type 100
+15: skipped 1 Derived instance body is opaque; type 1001
+15: skipped 181 Derived instance body is opaque; type 1103
+15: skipped 3 Derived instance body is opaque; type 1104
+15: skipped 1 Derived instance body is opaque; type 1105
+15: skipped 1 Derived instance body is opaque; type 1106
+15: skipped 5 Derived instance body is opaque; type 1107
+15: skipped 2 Derived instance body is opaque; type 1127
+15: skipped 1 Derived instance body is opaque; type 201
+15: skipped 5 Derived instance body is opaque; type 202
+15: skipped 1 Derived instance body is opaque; type 203
+15: skipped 148 Derived instance body is opaque; type 204
+15: skipped 8 Derived instance body is opaque; type 207
+15: skipped 1 Derived instance body is opaque; type 212
+15: skipped 10 Derived instance body is opaque; type 213
+15: skipped 9 Secondary prototype image unsupported
+15: level scene checks=53 PASS
+15/20 Test #15: level_corpus .....................   Passed    1.18 sec
+test 16
+      Start 16: map_corpus
+
+16: Test command: /home/user/re/alexgordon/port/build/map_tests "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+16: Working Directory: /home/user/re/alexgordon/port/build
+16: Test timeout computed to be: 1500
+16: corpus maps=51 wrfs=51 instances=311049 segments=8534
+16: map checks=631858 PASS
+16/20 Test #16: map_corpus .......................   Passed    1.43 sec
+test 17
+      Start 17: map_oracle
+
+17: Test command: /usr/bin/python3 "/home/user/re/alexgordon/port/../tools/check_port_maps.py" "/home/user/re/alexgordon/port/build/alexgordon_maps" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+17: Working Directory: /home/user/re/alexgordon/port/build
+17: Test timeout computed to be: 1500
+17: MAP/WRF full canonical oracle PASS: 51 maps, 51 WRFs, 329110 records; all raw bodies and float bits agree
+17/20 Test #17: map_oracle .......................   Passed    4.04 sec
+test 18
+      Start 18: resource_oracle
+
+18: Test command: /usr/bin/python3 "/home/user/re/alexgordon/port/../tools/check_port_resources.py" "/home/user/re/alexgordon/port/build/alexgordon_resources" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+18: Working Directory: /home/user/re/alexgordon/port/build
+18: Test timeout computed to be: 1500
+18: DTM oracle PASS: index=29 nodes=293 images=170 strings=290
+18: Compared 4939 canonical records: header, index, every node extent/type/subtype/property, table preambles and every image/string property.
+18/20 Test #18: resource_oracle ..................   Passed    0.87 sec
+test 19
+      Start 19: resource_corpus
+
+19: Test command: /home/user/re/alexgordon/port/build/resource_tests "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+19: Working Directory: /home/user/re/alexgordon/port/build
+19: Test timeout computed to be: 1500
+19: XML differences=0
+19: UNRESOLVED battons: Missing asset: data/images/map/battons.gif
+19: UNRESOLVED welcome_board: Missing asset: data/images/menu/welcome_board.gif
+19: Images decoded=168 masked=110
+19: INI files=82 lines=7701 fonts=8 sounds=135
+19: Resource checks PASS: 6953
+19/20 Test #19: resource_corpus ..................   Passed    3.10 sec
+test 20
+      Start 20: viewer_corpus
+
+20: Test command: /home/user/re/alexgordon/port/build/viewer_tests "--corpus" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+20: Working Directory: /home/user/re/alexgordon/port/build
+20: Test timeout computed to be: 1500
+20: external indexed=2364 pairs=907
+20: decoded .gif=215
+20: decoded .jpg=950
+20: decoded .tga=858
+20: masks .gif over .gif=78
+20: masks .gif over .jpg=47
+20: masks .jpg over .jpg=1
+20: masks .tga over .jpg=762
+20: masks .tga over .tga=19
+20: PASS 2934 checks
+20/20 Test #20: viewer_corpus ....................   Passed   17.30 sec
+
+100% tests passed, 0 tests failed out of 20
+
+Total Test time (real) =  35.37 sec

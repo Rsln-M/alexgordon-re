@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "scope": "simulated render schedules; no GPU/original execution",
+  "results": [
+    {
+      "hz": 30,
+      "ticks": 1000,
+      "sha256": "22dd64dc3e0ad1d7e9d8faf3a3bb4aaa5270c93f663f7a3b2fe1b8f838fdb6ef"
+    },
+    {
+      "hz": 60,
+      "ticks": 1000,
+      "sha256": "22dd64dc3e0ad1d7e9d8faf3a3bb4aaa5270c93f663f7a3b2fe1b8f838fdb6ef"
+    },
+    {
+      "hz": 100,
+      "ticks": 1000,
+      "sha256": "22dd64dc3e0ad1d7e9d8faf3a3bb4aaa5270c93f663f7a3b2fe1b8f838fdb6ef"
+    },
+    {
+      "hz": 120,
+      "ticks": 1000,
+      "sha256": "22dd64dc3e0ad1d7e9d8faf3a3bb4aaa5270c93f663f7a3b2fe1b8f838fdb6ef"
+    },
+    {
+      "hz": 144,
+      "ticks": 1000,
+      "sha256": "22dd64dc3e0ad1d7e9d8faf3a3bb4aaa5270c93f663f7a3b2fe1b8f838fdb6ef"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+Test project /home/user/re/alexgordon/port/build
+      Start  1: collision_unit
+ 1/20 Test  #1: collision_unit ...................   Passed    0.00 sec
+      Start  2: hero_animation_unit
+ 2/20 Test  #2: hero_animation_unit ..............   Passed    0.01 sec
+      Start  3: hero_unit
+ 3/20 Test  #3: hero_unit ........................   Passed    0.02 sec
+      Start  4: scene_unit
+ 4/20 Test  #4: scene_unit .......................   Passed    0.00 sec
+      Start  5: level_unit
+ 5/20 Test  #5: level_unit .......................   Passed    0.01 sec
+      Start  6: camera_unit
+ 6/20 Test  #6: camera_unit ......................   Passed    0.01 sec
+      Start  7: map_unit
+ 7/20 Test  #7: map_unit .........................   Passed    0.01 sec
+      Start  8: resource_unit
+ 8/20 Test  #8: resource_unit ....................   Passed    0.01 sec
+      Start  9: viewer_unit
+ 9/20 Test  #9: viewer_unit ......................   Passed    0.01 sec
+      Start 10: collision_corpus
+10/20 Test #10: collision_corpus .................   Passed    0.15 sec
+      Start 11: hero_animation_corpus
+11/20 Test #11: hero_animation_corpus ............   Passed    1.85 sec
+      Start 12: hero_corpus
+12/20 Test #12: hero_corpus ......................   Passed    1.39 sec
+      Start 13: hero_trace_rates
+13/20 Test #13: hero_trace_rates .................   Passed    5.76 sec
+      Start 14: scene_corpus
+14/20 Test #14: scene_corpus .....................   Passed    0.04 sec
+      Start 15: level_corpus
+15/20 Test #15: level_corpus .....................   Passed    1.31 sec
+      Start 16: map_corpus
+16/20 Test #16: map_corpus .......................   Passed    1.48 sec
+      Start 17: map_oracle
+17/20 Test #17: map_oracle .......................   Passed    4.76 sec
+      Start 18: resource_oracle
+18/20 Test #18: resource_oracle ..................   Passed    1.39 sec
+      Start 19: resource_corpus
+19/20 Test #19: resource_corpus ..................   Passed    4.12 sec
+      Start 20: viewer_corpus
+20/20 Test #20: viewer_corpus ....................   Passed   24.40 sec
+
+100% tests passed, 0 tests failed out of 20
+
+Total Test time (real) =  46.74 sec

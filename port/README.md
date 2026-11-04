@@ -176,5 +176,47 @@ SDL_VIDEODRIVER=x11 port/build/alexgordon_level \
 This checks synthetic framebuffer pixels for texture order, alpha, mirroring,
 tint, repetition, clipping, letterboxes and input transforms at four sizes,
 then draws the real scene at five camera positions and exits. It requires a
-visible backend. Automated unit/corpus tests do not run graphics. B3 remains
-blocked pending this pass; see [B3 results](../recon/b3_results.md).
+visible backend. Automated unit/corpus tests do not run graphics. B3 acceptance
+was subsequently user-reported; see [B3 completion](../recon/b3_completion.md).
+
+## B4 hero/static collision slice
+
+Build also produces `alexgordon_hero`. Assets remain external and read-only;
+the same `--asset-root` / `ALEXGORDON_ASSET_ROOT` configuration applies.
+
+```sh
+port/build/alexgordon_hero --asset-root "$ALEXGORDON_ASSET_ROOT" --inspect
+port/build/alexgordon_hero --asset-root "$ALEXGORDON_ASSET_ROOT"
+```
+
+Left/right or A/D move; Space/Up/W jump; press again after the double-jump
+gate to jump again; Shift walks, Ctrl crouches, R resets, Escape exits.
+These bindings and simultaneous-key policy are portable choices. Resizing
+retains the800×600 logical canvas. The camera follows with a portable vertical
+offset; original smoothing/deadzones remain unimplemented. Losing focus pauses
+simulation; host stalls above250ms are discarded. Simulation uses10ms ticks.
+The viewer submits its first frame before checking focus and keeps drawing
+while unfocused. Startup prints `initial_frame`, drawable size and window flags
+to distinguish frame submission from desktop visibility; `swapped` alone does
+not prove the window is visible on the host.
+
+`--smoke-test` runs existing synthetic pixel checks then120 actor ticks/draws.
+User reports general smoke PASS. The subsequent double-jump correction adds
+the missing tick-driven rotation and centered pivot; visual recheck is pending.
+Use the normal terminal command in [roll correction](../recon/b4_roll_correction.md).
+
+`--trace --ticks 1000 --render-hz 60` emits tick-indexed physics float bits,
+state flags, animation frame/phase, cycles and roll angle bits. This uses a deterministic
+built-in input sequence and simulated rendering schedule, without video.
+`tools/check_port_hero.py` compares all tick rows at30/60/100/120/144Hz;
+optional `--output-dir recon/b4_roll` persists traces and a hash report. CTest runs
+this comparison when the external corpus root is configured.
+
+The implemented scope is normal keyboard movement/jumping and static WRF
+segments, required animation and actor placement in its decoded layer. Other
+derived objects remain static/skipped. Dynamic collision, water/rope states,
+damage/death/progression, detailed idle/brake selection, sounds, particles and
+run bob are outside this slice. Collision corner ordering, original rendering
+and x87 precision remain provisional. Tests establish evidence-based subset
+conformance and determinism, not original-runtime equivalence. See the four
+B4 evidence reports linked from [results](../recon/b4_results.md).

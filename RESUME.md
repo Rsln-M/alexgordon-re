@@ -2,6 +2,24 @@
 
 ## Where things stand
 
+Current authority (2026-11-04): B4 is DONE. User confirmed the corrected
+double-jump animation works; see recon/b4_completion.md. Earlier B4 OPEN /
+visual-recheck instructions below are historical and superseded. The user
+approved B5a inventory/investigation only, not B5 gameplay implementation.
+B5a is now DONE: recon/b5a_results.md is the current handoff, with the proposed
+B5b–B5f implementation units and explicit unresolved evidence gates. Inventory
+accounts for all471 B3 skips:1 hero,461 nonhero derived,9 secondary-image plain
+instances. Fresh factory/constructors identify all15 nonhero types; prefix
+reads verified but detailed geometry/interaction semantics remain partial.
+Final cumulative binary export: recon/b5a_evidence_07.json81 records; old/fresh
+ID index: recon/b5a_evidence_index.md. Session closed without annotations or
+saved-database edits. Artifact checks PASS in recon/b5a_verification.json;
+no C++ changes/build/tests or graphical/original run for B5a.
+Git remains user-managed; path-b4 has pending work. No Git mutations, installs,
+host changes or escalation. Next proposed unit is B5b (derived decoding,
+folder links and interaction-dispatch evidence), requiring separate approval.
+User supplies checkpoint/path-b5 before gameplay work. Stop at B5a completion.
+
 Path B was selected on 2026-11-02: behavior-equivalent portable C++17 with
 Android as the primary target and desktop Linux for development. Historical
 Phases 0–5a remain complete; B0 (documentation transition) is complete.
@@ -29,16 +47,59 @@ battons (full paths in completion report). Inspector --validate reports these
 and exits 1; corpus tests assert the exact ledger. Resource-backed visible
 smoke remains unverified: sandbox X11 initialization failed after decoding.
 B1's external graphical pass is unchanged. B3 was approved and implemented on
-path-b3 at base e62c195 (2026-11-03). B3 is BLOCKED on visible graphics
-acceptance: Debug build and all 13 tests PASS; the level loads 3,053 static
-candidates, then explicit SDL x11 initialization fails "x11 not available".
-Read recon/b3_results.md, recon/b3_map_evidence.md and the full map1-1 coverage
+path-b3 at base e62c195 (2026-11-03). B3 is DONE: Debug build and all 13 tests
+PASS; user subsequently reported the graphical smoke test passed and controls
+work fine. This is user-reported acceptance, not a Codex-observed graphical run.
+The earlier sandbox "x11 not available" failure remains historical evidence.
+Read recon/b3_completion.md (current authority), recon/b3_results.md,
+recon/b3_map_evidence.md and the full map1-1 coverage
 ledger. It accounts for all 3,730 records: 206 decoded metadata, 3,053
 provisional static candidates and 471 skipped instances (462 derived bodies
 and nine secondary-image paths). Layer geometry/parallax has fresh Ghidra
 evidence; lighting, batching, sampling and wrapping remain provisional.
 No installation, host changes, escalation, Git commits or branch
 changes are authorized inside Codex; the user handles Git manually.
+
+B4 was authorized with “go” and implemented on path-b4 (2026-11-03).
+Final Debug configure/build PASS without warnings; full CTest20/20 PASS.
+Original B4 authority: recon/b4_results.md plus b4_timing_evidence.md,
+b4_collision_evidence.md, b4_animation_evidence.md and b4_movement_evidence.md.
+port/build/alexgordon_hero provides the normal hero/static-WRF map1-1 slice,
+keyboard movement/jump/double jump, eight clips, player-layer insertion and
+portable follow camera. Fixed100Hz normal simulation is now evidence-supported.
+Per-tick physics and animation traces match at simulated30/60/100/120/144Hz
+render schedules; these are not GPU measurements. Static contact ordering,
+camera, detailed state/effect behavior and x87 precision have documented limits.
+B4 visible smoke failed in sandbox with “x11 not available” (historical).
+User subsequently reports smoke PASS and interactive behavior working except
+the double-jump roll animation does not complete; double-jump movement works.
+B4 remains OPEN for correction acceptance, not general display acceptance.
+User approved the correction plan with “go”. The missing tick-driven rotation
+and centered pivot are now implemented; see recon/b4_roll_correction.md (latest
+handoff) and NOTES.md §11.14. Focused5/5 and full20/20 tests PASS. All old
+1000-tick trace columns are unchanged; new angle traces agree at five simulated
+render rates. User visual recheck of the rebuilt roll remains required before
+closing B4. Existing B4 authorization persists; no B5 work authorized.
+Fresh REA export b4_roll_evidence_01.json retained; session closed without
+annotations or retained edits.
+
+Latest user report (2026-11-04): viewer window does not open; terminal output
+reaches X11/GLES context creation and controls without an error. Source review
+found the first draw/swap was gated on keyboard focus. hero_main now presents
+before checking focus and keeps drawing while unfocused with gameplay paused.
+Rebuilt without warnings; focused5/5 regressions PASS, including cross-rate
+traces (recon/b4_window_build.log, b4_window_tests.log). This is a candidate
+fix; host visibility remains unverified. Retry the same normal terminal command
+and capture the new initial-frame/drawable/flags lines if still invisible.
+No GUI launch/host changes attempted; historical sandbox X11 failure is distinct.
+
+Follow-up: user reports no visible window and WARN:COPY MODE. Local Weston log
+confirms shared-memory open Input/output error and copy-warning enabled;
+WSLg1.0.73.2. Leading diagnosis is WSLg transport failure (Microsoft WSLg
+issue1456/discussion312); see recon/b4_wslg_display_diagnostic.md. Suggested
+external step: save WSL work, `wsl --shutdown` from Windows PowerShell, reopen
+Ubuntu, retry. No shutdown or host changes performed. If persistent, obtain
+WSL version and new startup output, then recheck logs; no guaranteed fix claimed.
 
 Fresh corrections F-074/F-075 supersede the earlier statements where relevant:
 0x5892b0 unconditionally probes basename TGA then JPEG, even with an explicit
@@ -117,21 +178,23 @@ over phase3_formats §1.4/3.5 and earlier B2 absence interpretations.
 1. Read the context and correction precedence above; inspect git status/diff.
 2. Inspect branch/status read-only; user handles checkpoint/branch operations.
    Preserve existing B1b implementation and reports; no Git mutations in Codex.
-3. B1/B2 complete; B3 implementation and headless acceptance complete, visible
-   acceptance BLOCKED. Read recon/b3_results.md and fresh corrections. Preserve
-   prior reports and B1 external smoke provenance. Builds stay under port/build.
-4. Existing B3 authorization persists. The user can run the documented
-   SDL_VIDEODRIVER=x11 alexgordon_level --smoke-test command in a normal WSL
-   terminal, then check interactive pan/zoom/overview, resize and clicks.
-   Record user-reported results separately; do not mark B3 done before these
-   pass. If a code failure reproduces, fix it within B3; no host changes.
+3. B1/B2/B3 complete. Read recon/b3_completion.md and fresh corrections.
+   Preserve prior reports and external smoke provenance. Builds stay under
+   port/build. B3 visible acceptance is user-reported; original runtime
+   equivalence and renderer-specific measurements are not established.
+4. B4 is DONE; user accepts the corrected roll. Read recon/b4_completion.md
+   and NOTES.md §11.15, then recon/b5a_results.md for the completed B5a inventory
+   and next proposed work. Do not repeat timing/hero/collision reconstruction
+   or WSLg diagnosis. Preserve all cumulative bundles and historical traces.
+   B5b/later gameplay implementation requires separate approval.
 5. Preserve B2 exact-path tests but use the fresh map image resolver for B3.
    Do not confuse policy-specific misses with absent runtime resources. All
    map1-1 candidate images currently resolve. Consult saved/new evidence before
    focused REA; do not regenerate historical outputs or reopen Ghidra by default.
-6. Keep all 13 tests as regressions and record units under recon/ and NOTES.md.
-   On B3 acceptance update tracker/session log and STOP. B4 remains NOT STARTED
-   and requires separate authorization; gameplay/Android have not started.
+6. Keep the existing13 tests and B4 additions as regressions. B5a only added
+   tooling/metadata/docs; see recon/b5a_verification.json for its checks. User
+   handles Git. Stop at B5a completion; approve the next bounded unit before
+   implementing it. Android packaging and complete-level gameplay remain unstarted.
 
 ## Never commit
 

@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "date": "2026-11-04",
+  "checks": {
+    "deterministic_inventory_regeneration": true,
+    "tsv_json_indices_offsets": 471,
+    "categories": {
+      "nonhero_opaque": 461,
+      "hero": 1,
+      "secondary_image": 9
+    },
+    "candidate_tag_framing_exact_eof": 471,
+    "synthetic_malformed_rejections": [
+      "record short header",
+      "record size below header",
+      "record payload truncated",
+      "tag header truncated",
+      "tag payload truncated",
+      "tag unknown encoding",
+      "tag string unterminated",
+      "MAP header truncated",
+      "MAP tail truncated",
+      "MAP trailing byte",
+      "MAP bad magic"
+    ],
+    "corpus_malformed_rejections": [
+      "header truncation",
+      "final-byte truncation",
+      "bad magic",
+      "trailing byte"
+    ],
+    "nonspatial_folder": 524,
+    "exit_and_flag_parent_ref": 525,
+    "cli_overwrite_guard": true,
+    "cli_missing_root": true,
+    "cli_environment_fallback": true,
+    "fresh_ghidra_records_indexed": 81
+  },
+  "artifact_sha256": {
+    "recon/b5a_inventory.json": "4cade1e1b85ea02398352261d78724dce787013667c6748c557a52aa4451db83",
+    "recon/b5a_instances.tsv": "a491f1823aa38b762e14653baf13cff35e6f96fbd8eaa9398455274602782ea8",
+    "tools/inventory_b5a.py": "a8c5a9c72683f2a86ceb10a35e1d4e74e2897b5580f8b74a943eba1f509ce4c0",
+    "recon/b5a_results.md": "3a5618c22a6262310debdb143d102cb8d9ed98bca560ca05ce774ef57b5e5971",
+    "recon/b5a_evidence_index.md": "58af922749e0592cadca527a06a8f6934287382ab0fe27471199f06bdc430c21",
+    "recon/b5a_evidence_07.json": "9daf726fbfab31bf2e233d2e3b9d17a769d9e618d57d9614b5dcc34359ab9565",
+    "recon/b4_completion.md": "7547bf656e6ce7573d15ad9e1e49bb364cca839efa31d22fe9957f66aa7cc3f2"
+  },
+  "limits": [
+    "No gameplay code changed; no C++ build/tests rerun.",
+    "Inventory framing is not behavior validation.",
+    "No original execution, graphical run or Android comparison."
+  ]
+}
