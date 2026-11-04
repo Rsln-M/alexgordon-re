@@ -73,6 +73,7 @@ void geometry(SceneInstance& instance) {
         expect(t,8); const auto value=t.float_value();
         if (!std::isfinite(value)) throw std::runtime_error("Scene nonfinite geometry");
         instance.geometry[t.id-39]=value;
+        instance.geometry_present|=static_cast<std::uint8_t>(1U<<(t.id-39));
     }
 }
 }
@@ -98,13 +99,22 @@ SceneInstance decode_hero_instance(const MapFile& map,std::size_t index,const Sc
     const auto& record=map.instances[index];
     if(record.field>=map.prototypes.size() || map.prototypes[record.field].field!=1001)
         throw std::runtime_error("Expected hero type1001");
-    SceneInstance out;out.record=record;out.prototype_index=record.field;out.type=1001;
+    SceneInstance out;out.original_index=index;out.record=record;out.prototype_index=record.field;out.type=1001;
     auto r=body(map,record);std::size_t used=0;
     out.header=header(r);out.tags=tags(r,limits,used);geometry(out);out.decoded=true;
     out.reason="Hero base header and geometry decoded; gameplay handled by B4 slice";
     return out;
 }
-SceneData decode_scene(const MapFile& map,const SceneLimits& limits) {
+namespace {
+bool known_object(std::uint16_t type) {
+    // Factory0x40d460, vtable Read slot4 and property slot0 verified in B5b.
+    switch(type) {
+    case 10:case 100:case 201:case 202:case 203:case 204:case 207:case 212:case 213:
+    case 1001:case 1103:case 1104:case 1105:case 1106:case 1107:case 1127:return true;
+    default:return false;
+    }
+}
+SceneData decode_scene_impl(const MapFile& map,const SceneLimits& limits,bool objects) {
     SceneData out;std::size_t used=0;
     for (const auto& record:map.prototypes) {
         ScenePrototype p;p.record=record;p.type=record.field;auto r=body(map,record);p.tags=tags(r,limits,used);
@@ -113,12 +123,13 @@ SceneData decode_scene(const MapFile& map,const SceneLimits& limits) {
         out.prototypes.push_back(std::move(p));
     }
     for (const auto& record:map.instances) {
-        SceneInstance i;i.record=record;i.prototype_index=record.field;
+        SceneInstance i;i.original_index=out.instances.size();i.record=record;i.prototype_index=record.field;
         if (record.field>=out.prototypes.size()) throw std::runtime_error("Scene invalid prototype index");
         i.type=out.prototypes[record.field].type;
-        if (i.type==200) {
+        if (i.type==200 || (objects && known_object(i.type))) {
             auto r=body(map,record);i.header=header(r);i.tags=tags(r,limits,used);geometry(i);i.decoded=true;
-            i.reason="Plain instance body decoded; draw support evaluated separately";
+            i.reason=i.type==200?"Plain instance body decoded; draw support evaluated separately":
+                "Derived header/tags decoded; initialization, drawing and interactions not implemented";
         } else i.reason="Derived instance body is opaque; type " + std::to_string(i.type);
         out.coverage.push_back({"instance",out.instances.size(),record.offset,i.decoded,i.reason});out.instances.push_back(std::move(i));
     }
@@ -144,6 +155,55 @@ SceneData decode_scene(const MapFile& map,const SceneLimits& limits) {
         out.coverage.push_back({"layer_metadata",index,records.metadata.offset,l.decoded,l.reason});
         out.coverage.push_back({"layer_data",index,records.data.offset,l.decoded,l.reason});
         out.layers.push_back(std::move(l));
+    }
+    return out;
+}
+}
+SceneData decode_scene(const MapFile& map,const SceneLimits& limits) {
+    return decode_scene_impl(map,limits,false);
+}
+std::uint16_t scene_prototype_flags(const ScenePrototype& p) {
+    // 0x40cc00 jump tables and0x40ca90: default zero, sequential set/clear.
+    // Expected binary byte encoding is a portable safety policy.
+    constexpr std::array<std::pair<std::uint16_t,std::uint16_t>,16> flags{{
+        {1,4},{2,2},{3,8},{4,1},{5,0x10},{6,0x20},{7,0x40},{8,0x80},{9,0x100},
+        {71,0x200},{73,0x400},{74,0x800},{76,0x1000},{77,0x2000},{78,0x4000},{98,0x8000}}};
+    std::uint16_t value=0;
+    for(const auto& t:p.tags) for(const auto& flag:flags) if(t.id==flag.first) {
+        expect(t,6);
+        if(t.unsigned_value())value|=flag.second;
+        else value&=static_cast<std::uint16_t>(~flag.second);
+    }
+    return value;
+}
+ObjectScene decode_object_scene(const MapFile& map,const SceneLimits& limits) {
+    ObjectScene out;out.scene=decode_scene_impl(map,limits,true);
+    for(const auto& p:out.scene.prototypes)out.prototype_flags.push_back(scene_prototype_flags(p));
+    auto& instances=out.scene.instances;out.links.resize(instances.size());
+    for(std::size_t l=0;l<out.scene.layers.size();++l) if(out.scene.layers[l].decoded)
+        for(const auto n:out.scene.layers[l].members)out.links[n].layer=l;
+    for(std::size_t n=0;n<instances.size();++n) {
+        const auto& i=instances[n];if(!i.header || !i.header->parent_ref)continue;
+        const std::size_t parent=i.header->parent_ref-1;
+        const auto error="Scene instance "+std::to_string(n)+" offset "+std::to_string(i.record.offset)+": ";
+        if(parent>=instances.size())throw std::runtime_error(error+"Parent reference outside map");
+        if(parent==n)throw std::runtime_error(error+"Self parent reference");
+        // 0x40b110 queries virtual+0x3c; only type100's capability is implemented.
+        if(instances[parent].type!=100 || !instances[parent].decoded) {
+            out.links[n].diagnostic="Parent lacks verified folder capability; raw reference retained";
+            continue;
+        }
+        out.links[n].parent=parent;out.links[parent].children.push_back(n);
+    }
+    // Iterative, linear graph validation: no recursive stack growth on hostile files.
+    std::vector<std::uint8_t> state(instances.size(),0);
+    for(std::size_t n=0;n<instances.size();++n) {
+        if(state[n])continue;
+        std::optional<std::size_t> at=n;
+        while(at && !state[*at]) {state[*at]=1;at=out.links[*at].parent;}
+        if(at && state[*at]==1)throw std::runtime_error("Scene cyclic folder parent references at instance "+std::to_string(*at));
+        at=n;
+        while(at && state[*at]==1) {state[*at]=2;at=out.links[*at].parent;}
     }
     return out;
 }

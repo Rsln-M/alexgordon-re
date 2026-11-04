@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "comparison": "byte-for-byte B4 accepted roll trace vs B5b, all1000 tick columns including angle",
+  "baseline": "recon/b4_roll/b4_trace_100.tsv",
+  "baseline_sha256": "11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957",
+  "current": "recon/b5b_trace_100.tsv",
+  "current_sha256": "11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957",
+  "limitations": "simulated100Hz render schedule; no GPU or original execution"
+}

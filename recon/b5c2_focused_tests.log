@@ -1,0 +1,19 @@
+Test project /home/user/re/alexgordon/port/build
+    Start  1: checkpoint_unit
+1/7 Test  #1: checkpoint_unit ..................   Passed    0.00 sec
+    Start  2: object_contact_unit
+2/7 Test  #2: object_contact_unit ..............   Passed    0.00 sec
+    Start  3: pickup_unit
+3/7 Test  #3: pickup_unit ......................   Passed    0.00 sec
+    Start  4: session_unit
+4/7 Test  #4: session_unit .....................   Passed    0.00 sec
+    Start 15: checkpoint_corpus
+5/7 Test #15: checkpoint_corpus ................   Passed    6.69 sec
+    Start 16: pickup_corpus
+6/7 Test #16: pickup_corpus ....................   Passed    1.06 sec
+    Start 17: session_corpus
+7/7 Test #17: session_corpus ...................   Passed    6.99 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =  14.76 sec

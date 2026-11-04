@@ -1,0 +1,16 @@
+[1/8] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[2/8] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[3/8] Building CXX object CMakeFiles/pickup_core.dir/src/pickups.cpp.o
+[4/8] Linking CXX static library libpickup_core.a
+[5/8] Linking CXX static library liblevel_session.a
+[6/8] Linking CXX executable session_tests
+[7/8] Building CXX object CMakeFiles/pickup_tests.dir/tests/pickups.cpp.o
+/home/user/re/alexgordon/port/tests/pickups.cpp: In function ‘void {anonymous}::unit()’:
+/home/user/re/alexgordon/port/tests/pickups.cpp:58:20: warning: loop variable ‘t’ creates a copy from type ‘const ag::SceneTag’ [-Wrange-loop-construct]
+   58 |     for(const auto t:{tag(75,5,{1,0}),tag(75,6,{}),tag(157,6,{1}),tag(157,5,{1}),tag(75,6,{2})}) {
+      |                    ^
+/home/user/re/alexgordon/port/tests/pickups.cpp:58:20: note: use reference type to prevent copying
+   58 |     for(const auto t:{tag(75,5,{1,0}),tag(75,6,{}),tag(157,6,{1}),tag(157,5,{1}),tag(75,6,{2})}) {
+      |                    ^
+      |                    &
+[8/8] Linking CXX executable pickup_tests

@@ -1,0 +1,13 @@
+[1/6] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+FAILED: [code=1] CMakeFiles/session_tests.dir/tests/level_session.cpp.o 
+/usr/bin/c++  -I/home/user/re/alexgordon/port/include -isystem /usr/include/SDL2 -isystem /usr/include/libpng16 -isystem /usr/include/webp -g -std=c++17 -Wall -Wextra -Wpedantic -D_REENTRANT -MD -MT CMakeFiles/session_tests.dir/tests/level_session.cpp.o -MF CMakeFiles/session_tests.dir/tests/level_session.cpp.o.d -o CMakeFiles/session_tests.dir/tests/level_session.cpp.o -c /home/user/re/alexgordon/port/tests/level_session.cpp
+/home/user/re/alexgordon/port/tests/level_session.cpp: In function ‘void {anonymous}::corpus(const char*)’:
+/home/user/re/alexgordon/port/tests/level_session.cpp:97:28: error: ‘nextafter’ is not a member of ‘std’
+   97 |     first.geometry[0]=std::nextafter(touching_x,-std::numeric_limits<float>::infinity());
+      |                            ^~~~~~~~~
+/home/user/re/alexgordon/port/tests/level_session.cpp:100:28: error: ‘nextafter’ is not a member of ‘std’
+  100 |     first.geometry[0]=std::nextafter(touching_x,std::numeric_limits<float>::infinity());
+      |                            ^~~~~~~~~
+[2/6] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[3/6] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+ninja: build stopped: subcommand failed.

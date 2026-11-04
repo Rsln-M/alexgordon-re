@@ -202,7 +202,7 @@ not prove the window is visible on the host.
 
 `--smoke-test` runs existing synthetic pixel checks then120 actor ticks/draws.
 User reports general smoke PASS. The subsequent double-jump correction adds
-the missing tick-driven rotation and centered pivot; visual recheck is pending.
+the missing tick-driven rotation and centered pivot; the user accepted the correction.
 Use the normal terminal command in [roll correction](../recon/b4_roll_correction.md).
 
 `--trace --ticks 1000 --render-hz 60` emits tick-indexed physics float bits,
@@ -220,3 +220,83 @@ run bob are outside this slice. Collision corner ordering, original rendering
 and x87 precision remain provisional. Tests establish evidence-based subset
 conformance and determinism, not original-runtime equivalence. See the four
 B4 evidence reports linked from [results](../recon/b4_results.md).
+
+## B5b structural object definitions
+
+`decode_object_scene` adds bounded decoding for the16 verified map1-1 derived
+types. Definitions keep original file indices, raw tags and geometry-presence
+bits; `position()` distinguishes missing x/y from explicit zero. Relationship
+metadata resolves folder parents and last-assigned layers without applying
+transforms or spawning actors. Folder524 has no position or layer; entrance487
+and flag488 link to it. Unknown types/capabilities remain explicit, and unsafe
+parents/tag streams are diagnosed. Raw prototype flags are separate from
+runtime activity and interaction masks.
+
+The B5b milestone consumed these definitions while retaining the B4
+hero/static-collision behavior. B5c1 below adds the first nonhero interactions.
+Secondary images remain unimplemented. Default `decode_scene` and the B3 coverage ledger retain
+their historical scope. New `object_scene_unit` and `object_scene_corpus` tests
+check framing, malformed inputs, stable IDs, links and all471 historical skips.
+See [B5b results](../recon/b5b_results.md) for fresh addresses, evidence and gates
+that were resolved for B5c1 pickups. No new dependency is required.
+
+## B5c1 pickups and portable level session
+
+The normal `alexgordon_hero` launch now includes map1-1's181 animated pickups:
+148 small coins,29 big coins, one health pickup and three stars. Small/big
+coins add10/50 points; health adds1 (initial4, maximum5); stars increment a
+counter and preserve their independent identities. Collected pickups disappear
+and fire once. Collection feedback is printed in the terminal; HUD/audio remain
+B6 work. R starts a fresh portable session, restoring pickups/counters. It does
+not implement the original death/checkpoint restart flow.
+
+```sh
+port/build/alexgordon_hero --asset-root "$ALEXGORDON_ASSET_ROOT" --session-trace --ticks 1000 --render-hz 100
+```
+
+`--session-trace` is headless and adds score/health/star values, every pickup's
+phase/lifecycle flags, registration order and current-tick event IDs to the
+legacy hero columns. `--trace` retains its original schema; the new session's
+hero projection matches the accepted B4 trace byte-for-byte. The fixed test
+route collects four pickups for80 points; it is not a start-to-exit route.
+
+The supported interaction projection uses source identities, normal-mode
+initialization, serialized activity bounds, a51×12 unit-parallax grid,
+y-major/x-major discovery, per-cell source order and dedup. Contacts use
+animation collision bounds and run before static-WRF solving/integration;
+per-hero queue capacity64, stable depth/time sorting and once-only callback
+state follow fresh static evidence. Inactive pickup animations freeze/resume.
+Other actor families remain unimplemented and can affect future full-map
+contact ordering. Unsupported parent/rotation/parallax, one-sided/physical
+response or special pickup-spawn map modes are rejected explicitly.
+
+The B4 follow camera and rendering/batching/lighting limits remain portable
+policies. Tests establish evidence-based subset conformance, not original
+runtime equivalence. No new graphical acceptance or Android/GPU measurements
+are claimed. See [B5c1 results](../recon/b5c1_results.md),
+[contact evidence](../recon/b5c1_contact_evidence.md) and the definition index.
+
+## B5c2 checkpoints
+
+Normal play includes all three animated checkpoint actors. Hero contact wakes
+each once and stores its position as the latest respawn point; activation prints
+the checkpoint identity and coordinates in the terminal. Activated checkpoints
+stay activated when leaving and reentering the viewport. R creates a fresh
+session, clearing checkpoint activation and restoring the initial hero spawn.
+Death/respawn integration remains B5d2.
+
+Sleep/wake/idle clips use recovered tick transitions. Idle selection uses the
+recovered game-code formula with an explicit deterministic subset seed1;
+the original shared seed and other consumers remain unknown. Activity/grid
+registration use authored bounds, contacts use larger INI bounds, and pickups
+and checkpoints share per-cell source order and the first64 contact limit.
+`--session-trace` appends latest checkpoint, respawn float bits, checkpoint
+animation/lifecycle state, RNG and per-tick checkpoint event IDs. `--trace`
+retains its hero-only schema. `tools/check_port_session.py` checks full session
+traces at five simulated render schedules and compares the hero projection
+against a supplied baseline; its output prefix must be new.
+
+Checkpoint presentation is implemented and tested numerically; graphical
+acceptance remains pending. No original runtime equivalence is claimed.
+See [B5c2 results](../recon/b5c2_results.md) and
+[checkpoint evidence](../recon/b5c2_checkpoint_evidence.md).

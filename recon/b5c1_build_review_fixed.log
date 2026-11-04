@@ -1,0 +1,4 @@
+[1/4] Linking CXX static library liblevel_session.a
+[2/4] Linking CXX executable alexgordon_hero
+[3/4] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[4/4] Linking CXX executable session_tests

@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "scope": "B5c2 checkpoint subset; static evidence and portable tests, not original runtime equivalence",
+  "checkpoint": "path-b5 at6f5310d, pending prior work preserved; Git user-managed",
+  "build": "Debug configure/build PASS without warnings",
+  "focused_ctest": "7/7 PASS",
+  "full_ctest": "29/29 PASS",
+  "checkpoint_checks": {
+    "unit": 24,
+    "corpus_including_unit": 101
+  },
+  "fresh_queries": 53,
+  "saved_exact_queries_reproduced": 30,
+  "original_sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b",
+  "prior_artifacts_unchanged": [
+    "port/include/alexgordon/object_contacts.hpp",
+    "port/include/alexgordon/pickups.hpp",
+    "port/include/alexgordon/scene.hpp",
+    "port/src/object_contacts.cpp",
+    "port/src/pickups.cpp",
+    "port/src/scene.cpp",
+    "port/tests/hero.cpp",
+    "port/tests/level_session.cpp",
+    "recon/b5c1_build_cli.log",
+    "recon/b5c1_build_final.log",
+    "recon/b5c1_build_final2.log",
+    "recon/b5c1_build_initial.log",
+    "recon/b5c1_build_integration.log",
+    "recon/b5c1_build_review.log",
+    "recon/b5c1_build_review_fixed.log",
+    "recon/b5c1_build_session.log",
+    "recon/b5c1_configure.log",
+    "recon/b5c1_configure_final.log",
+    "recon/b5c1_contact_evidence.md",
+    "recon/b5c1_contact_evidence_index.md",
+    "recon/b5c1_contacts_01.json",
+    "recon/b5c1_contacts_02.json",
+    "recon/b5c1_contacts_03.json",
+    "recon/b5c1_contacts_04.json",
+    "recon/b5c1_contacts_05.json",
+    "recon/b5c1_contacts_06.json",
+    "recon/b5c1_definition_index.md",
+    "recon/b5c1_evidence_01.json",
+    "recon/b5c1_evidence_02.json",
+    "recon/b5c1_evidence_03.json",
+    "recon/b5c1_evidence_reproduction.json",
+    "recon/b5c1_focused_tests.log",
+    "recon/b5c1_initial_tests.log",
+    "recon/b5c1_results.md",
+    "recon/b5c1_session_final2.log",
+    "recon/b5c1_session_tests.log",
+    "recon/b5c1_tests_final.log",
+    "recon/b5c1_trace_100.tsv",
+    "recon/b5c1_trace_comparison.json"
+  ],
+  "cli_trace_comparison": {
+    "status": "PASS",
+    "scope": "simulated render schedules, no original/GPU execution",
+    "hero_baseline": "recon/b5b_trace_100.tsv",
+    "results": [
+      {
+        "hz": 100,
+        "ticks": 1000,
+        "sha256": "bf835336a7694064242cf0147472f1300c82c9573e84b6ae93f8d25b755f2041",
+        "hero_projection_identical": true
+      },
+      {
+        "hz": 30,
+        "ticks": 1000,
+        "sha256": "bf835336a7694064242cf0147472f1300c82c9573e84b6ae93f8d25b755f2041",
+        "hero_projection_identical": true
+      },
+      {
+        "hz": 60,
+        "ticks": 1000,
+        "sha256": "bf835336a7694064242cf0147472f1300c82c9573e84b6ae93f8d25b755f2041",
+        "hero_projection_identical": true
+      },
+      {
+        "hz": 120,
+        "ticks": 1000,
+        "sha256": "bf835336a7694064242cf0147472f1300c82c9573e84b6ae93f8d25b755f2041",
+        "hero_projection_identical": true
+      },
+      {
+        "hz": 144,
+        "ticks": 1000,
+        "sha256": "bf835336a7694064242cf0147472f1300c82c9573e84b6ae93f8d25b755f2041",
+        "hero_projection_identical": true
+      }
+    ],
+    "final": {
+      "score": "80",
+      "collected": "4",
+      "checkpoint": "",
+      "checkpoints": "796:0:0:0:sleep:0:0:1,798:0:0:0:sleep:0:0:1,799:0:0:0:sleep:0:0:1,",
+      "checkpoint_rng": "1"
+    }
+  },
+  "activated_fixture_trace": "600 ticks at simulated30/60/100/120/144Hz match, including checkpoint RNG; checkpoint_corpus",
+  "remaining_limits": [
+    "Graphical pickup/checkpoint acceptance pending",
+    "Original shared RNG seed/other consumers unknown; portable subset seed1",
+    "Original camera/full-map excluded actors",
+    "Actual death/lives/restart and respawn application B5d2",
+    "No original execution, Android or GPU measurement"
+  ],
+  "artifacts": {
+    "NOTES.md": "8a822200ee89b099ce747a70556e39f33d2a54fccff603b4a95ce289a0a83b4b",
+    "RESUME.md": "a97b8311a1a42507f7b764267ec28b03ad6376574428aac5a81398709edf7d72",
+    "port/CMakeLists.txt": "965b6d965c05f4e31b503c21912d21785c21bd8f79efe7daeb2e4dc4d23fe5a9",
+    "port/README.md": "45395ef5c5878090edfba012cce481619ef5b7ad955a4ff3e7afdb2be2a09908",
+    "port/include/alexgordon/checkpoints.hpp": "2caa78daa714904df98d5846711cbf507b11add7d9ec6b252da8649b9e08f467",
+    "port/src/checkpoints.cpp": "3f641db9d0519a4f617bc2b8b4a0b7a3eaeb8397b0804b277552bb86cd0df72d",
+    "port/include/alexgordon/level_session.hpp": "946dc339464519757f5bcaa9d1ca5b9a747b7561de3f2922b29d98dc44e65cab",
+    "port/src/level_session.cpp": "fca71c2518b1d495d88551671b4f33b5f4fa1e7da1a86a47f3fdfbe0da2f8c42",
+    "port/src/hero_main.cpp": "3ce9254eeebe4acdb97efaf75b700d85dd45f61ec895d53e2e034b9543344e81",
+    "port/tests/checkpoints.cpp": "b53d33769e2722cb60356fa37fee7623d2427dacee9efc1a22455d91f7eb765e",
+    "tools/check_port_session.py": "300d07002d61f0a51425425f9720895375d5cd7b2b6b1aed2b1e05bddf93d179",
+    "recon/b5c2_build_final.log": "7cd237b90f67ad2f1b0db602ad8c0fd0d6321888179c12243a4dab73d663b280",
+    "recon/b5c2_build_initial.log": "3d53f1869a8bc452244b9272e6e597d6f51d8700dd011b3d69c4a4b2e2326d00",
+    "recon/b5c2_build_review.log": "29f04eaf8929d78cd1f27973e34cdb529cde85c5c73be24b56ebdbff449864d6",
+    "recon/b5c2_build_tests.log": "8e098105eb0895122227e5563526d1f5e82faf36dd434b4e59016e105219f09d",
+    "recon/b5c2_build_tests2.log": "29f04eaf8929d78cd1f27973e34cdb529cde85c5c73be24b56ebdbff449864d6",
+    "recon/b5c2_checkpoint_evidence.md": "08e32a82403ff71ddbe56071704b5c5683aa2f2b9892eb3594d27e008c8087c3",
+    "recon/b5c2_checkpoint_tests2.log": "d53dc41992e44ba3d97cef2fa3baf9a913ab027ec76c557d6ca8acfe9da6408c",
+    "recon/b5c2_checkpoint_tests_initial.log": "b941037dc69258b71588a3f814c019f9f4f111f9dce29494fc2c1ac577a49414",
+    "recon/b5c2_configure_final.log": "fc1274668dc1223719716867402269485de5d18ea442cd75487f31f7241571dd",
+    "recon/b5c2_evidence_01.json": "ef2887e13928aa9aa9551cab31389805e6e28d14b51c7810666953f649ea0728",
+    "recon/b5c2_evidence_02.json": "c4bd1af7fc7ad9d25e500b21c7d674e0d6d43b5e380cbde9d60999c3f2290237",
+    "recon/b5c2_evidence_03.json": "9e58003019bd1ec4636bafd0fabe6f2bbc096fe68d58534a45df511b5bab6dcd",
+    "recon/b5c2_evidence_04.json": "1651f3cc0028ae9b1d47ae50448527402835bd9440fa716247841fc9624929dc",
+    "recon/b5c2_evidence_index.md": "14c61b4344b9b8f3bd0a4f4a4d2f2a84f0ac32c8d56f10294db7785f7ec1141a",
+    "recon/b5c2_focused_tests.log": "32fad1dc84e140ede0936deece4524968369b582917104ab828e4adc0e8efd9f",
+    "recon/b5c2_git_status.txt": "ef6d981154809717fe4a8e9fdf4f3ba5bf16d8c345ad739355af40cefadf67c0",
+    "recon/b5c2_initial_tests.log": "6e570307cfc8d3e65645fce75fb034e1cfc7155d6cb549925942bbe613ee481c",
+    "recon/b5c2_results.md": "5a9689d6934c5360e116d79a2c11c7bd6be615fbe645b45b3d7ea64a1c04365d",
+    "recon/b5c2_tests_final.log": "3d8d101b2a3a080645c22528c73a55c045277129f712dc5828409a1cc77e0aaa",
+    "recon/b5c2_trace_100.tsv": "bf835336a7694064242cf0147472f1300c82c9573e84b6ae93f8d25b755f2041",
+    "recon/b5c2_trace_check.log": "7dc499187a96e3048e4bdf68ac9cc299bfe41bc2abea1380b42a97a141ca30e4",
+    "recon/b5c2_trace_comparison.json": "7dc499187a96e3048e4bdf68ac9cc299bfe41bc2abea1380b42a97a141ca30e4"
+  }
+}

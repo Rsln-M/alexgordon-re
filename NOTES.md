@@ -1250,8 +1250,11 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B2 | Resource foundation: bounded DTM, INI, XML readers and lookup | DONE — readers/lookup, corpus/oracle pass; two missing paths recorded | 2026-11-03 |
 | B3 | map1-1 level viewer: required prototype/instance/layer decoding, camera, coverage ledger | DONE — build and 13/13 tests pass; user-reported graphical smoke and controls PASS | 2026-11-03 |
 | B4 | Hero/collision slice: recovered timing, movement, animation and deterministic traces | DONE — prior build/full20/20 tests PASS; user accepts corrected double-jump animation | 2026-11-04 |
-| B5 | Complete one level: required objects/enemies, death/restart/checkpoint/exit | OPEN — B5a DONE; later gameplay implementation not authorized/started | 2026-11-04 |
+| B5 | Complete one level: required objects/enemies, death/restart/checkpoint/exit | OPEN — B5a/B5b/B5c1/B5c2 DONE; B5d1/later gameplay not authorized/started | 2026-11-04 |
 | B5a | map1-1 gameplay inventory and evidence-backed implementation sequence | DONE — all471 skipped identities reconciled;81 fresh Ghidra records; verification PASS | 2026-11-04 |
+| B5b | Derived definitions, stable identities, folder links and dispatch evidence | DONE — 471 historical skips reconciled; 80 fresh records; build/full22 tests and strengthened object tests PASS | 2026-11-04 |
+| B5c1 | Mixed static pickups, contact dispatch and portable level session | DONE — all181 pickups; build/full27 tests and deterministic session traces PASS | 2026-11-04 |
+| B5c2 | Three checkpoints, activation and stored respawn position | DONE — fresh evidence, build/full29 tests, checkpoint/RNG traces and preserved hero baseline PASS | 2026-11-04 |
 | B6 | Menus/HUD/fonts/audio/settings and portable saves | NOT STARTED | |
 | B7 | Private Android packaging, staged assets, touch and lifecycle verification | NOT STARTED | |
 | B8 | Remaining levels/object families/effects and cross-platform fidelity | NOT STARTED | |
@@ -1806,3 +1809,188 @@ installation, host changes, Git mutations or pushes.
 B5a DONE; B5 remains OPEN, gameplay unstarted. Current handoff and RESUME
 updated. Next proposed authorization is B5b only; user handles checkpoint and
 path-b5. STOP at this completion and wait for go-ahead.
+
+### 11.16 B5b authorization and prerequisite check — 2026-11-04
+
+User approved the proposed B5b-only plan with “go”: focused dispatch/tag
+evidence, bounded derived decoding, stable identities/folder links and tests.
+Initial Git state is clean path-b5 at6f5310d (B4/B5a checkpoint supplied).
+No Git mutations are needed or authorized. Saved B5a handoff/index and the
+existing scene/HeroLevel interfaces reviewed. Focused read-only REA/Ghidra
+session opened on the expected original SHA-256; no annotations or original
+execution. First query targets map loader0x40b1d0. No C++ changes/tests yet.
+
+B5b evidence unit: fresh prefix/vtable and custom forwarding reads cover all
+15 nonhero types plus hero. Base geometry tags39–45 forward through custom
+handlers; folder slots4/15 use0x4059c0/0x406020 (assembly returns this).
+Loader0x40b1d0 links parents after all layer reads and before instance init.
+0x428f10 is initialization, not a tick/contact dispatcher. Actual map tick
+0x40acc0 uses instance state+0x30 bits1/2, paired slots9/10, collision0x439ed0,
+then separate slots11/12 passes. Registration0x40a300 uses prototype+6 bit8,
+and bit0x1000 selects a separate list. Collision callback ordering and bounded
+dedup/sorting recovered from0x439ed0/0x43ac00/0x43ac90; no interaction runtime
+implemented. Cumulative export recon/b5b_evidence_04.json75 records so far.
+Two mistaken selectors0x408f30/0x4595a0 resolved containing unrelated drawing
+routines; these are retained but excluded from claims. Fresh reads support
+structural decoding, not full runtime bounds/defaults or active flag emulation.
+Next: additive object-scene API and tests; preserve default B3 decoder/ledger.
+
+B5b implementation unit: added decode_object_scene as an opt-in extension of
+the shared bounded scene reader. Known derived definitions carry original file
+indices, ordered raw tags and an explicit geometry-presence mask; unknown types
+stay opaque. Folder metadata links are separate from spatial placement and
+runtime ordering; parent capability gaps get diagnostics, invalid/cyclic refs
+are rejected as portable safety policy. Prototype flags are raw definitions,
+not runtime active state. Hero CLI consumes the new scene without spawning
+another hero or nonhero actors. Default B3 decode/ledger remains unchanged.
+Debug configure/build PASS without warnings; focused11/11 tests PASS including
+new synthetic/corpus tests and hero cross-rate traces. No graphical/original
+run. Next: review, independent evidence/index checks, milestone regressions and
+bounded B5b closeout (no B5c gameplay).
+
+B5b verification/closeout: final immutable-source Ghidra export
+recon/b5b_evidence_05.json80 records;33 exact prior queries reproduce with
+identical normalized results, all new/old IDs indexed in b5b_evidence_index.md.
+REA closed without annotations, snapshot or retained database edits. New
+recon/b5b_results.md records source/vtable addresses, raw-vs-initialized geometry,
+prototype-vs-active flags, registration and callback ordering, exclusions and
+remaining per-class interaction gates. No original runtime comparison claimed.
+
+Final Debug configure/build PASS without warnings. Full regression22/22 PASS;
+strengthened object tests2/2 PASS include identity/offset reconciliation of all
+471 historical skips and10000-folder chain/cycle safety. B4 fallback and new
+object definitions produce equal200-tick hero traces/reset. CLI traces agree at
+five simulated render rates; new1000-tick trace is byte-identical to accepted
+B4 roll baseline including angle (b5b_trace_comparison.json). No new GUI run.
+Immutable history/evidence index/artifact checks PASS in b5b_verification.json;
+git diff --check PASS. Updated tracker, README and RESUME. Original assets/exe,
+frozen src/, prompts/, baseline reports and traces unchanged. No dependencies,
+host changes, escalation, Git mutations or pushes. B5b DONE; B5 remains OPEN.
+Next proposed authorization is B5c1 only; STOP and wait for go-ahead.
+
+### 11.17 B5c1 authorization and pickup evidence — 2026-11-04
+
+User approved B5c1-only plan with “go”. Pending B5b files on path-b5 at
+6f5310d are preserved; Git remains user-managed. No checkpoint/branch mutation,
+installation, original execution or host changes. B5c1 starts with fresh
+read-only REA/Ghidra on the expected SHA-256, ephemeral immutable import.
+
+Evidence unit in progress: 0x45b650 assembly assigns tag75 to byte+0x234 and
+tag157 to ushort+0x23c; 0x45b4d0 selects the context definition table at
++0x9c with stride0x104 and copies its animation. 0x4101c0 assembly binds all19
+kind/section names; 0x45b370 loads bonus.ini score and animation. Map constructor
+0x409930 stores its supplied context at+0x170; 0x478a90 supplies the game+a0
+context and vtable0x5ffe34, whose+0x44 targets0x47dc60. 0x410980 adds score,
+increments collected count, adds health for kind13 and a star for kind18;
+0x4108d0 clamps health to0..maximum. Fresh bundle b5c1_evidence_02.json retains
+39 records, including exact reproduced historical IDs. Remaining contact/list
+gates are being resolved separately. No gameplay implementation accepted yet.
+One exploratory selector0x403990 resolved an STL string routine; identified
+as library code and excluded from gameplay claims, with no further RE of it.
+
+B5c1 definition/numeric unit: pickup_core reads four required bonus.ini kinds
+and decodes type1103 spawns, byte/ushort tags and original identities. Synthetic
+and corpus pickup tests plus numeric session test PASS3/3. All181 spawns
+classify148 small/29 big/1 health/3 stars, star identities0/1/2, defined score
+total2930. Numeric callback uses health4/max5 (0x47d9a0), clamped float health
+(0x4108d0), unsigned score/count and static-star bits (0x47dc60 assembly).
+The latter assembly resolves misleading decompiler branches: kind18 DOES set
+the star identity bit. Full parent bundle b5c1_evidence_03.json44 records;
+parent REA session closed without annotations or saved-database edits.
+Contact work established a critical stage boundary: object collision precedes
+hero static WRF solver and final integration (0x40acc0 slots9/10, collision,
+slot11, slot12). Pickup registration uses spatial grid visibility, not a
+filtered source-order list; this gate remains under focused investigation.
+No interaction integration accepted yet. Logs b5c1_configure.log,
+b5c1_build_initial.log and b5c1_initial_tests.log.
+
+B5c1 contact/session integration unit: fresh contact exports05/06 resolve
+pre-WRF contact placement, hero/pickup masks, axis-aligned animation bounds,
+serialized activity bounds, zero grace, spatial registration and activation.
+Grid51x12 uses identified standard ceil/floor wrappers (identification only;
+no library reconstruction), visible y/x traversal and registration-bit dedup.
+Portable follow camera remains B4 policy; other actors are excluded from this
+hero/pickup projection and may affect later full-map ordering/capacity.
+LevelSession now owns one hero,181 pickup lifecycles, score/health/star state,
+fresh-session reset and tick events; CLI draws animated pickups and prints
+collection feedback. --session-trace includes all actor phases, flags, list
+order and event IDs; --trace retains the B4 schema. R starts a fresh portable
+session, not the unimplemented original death/restart flow.
+Focused definition, numeric and contact tests PASS; integrated session tests
+PASS2/2, including all181 pickups once over64/64/53 callbacks, spatial versus
+source order, multi-cell dedup, strict authored viewport edge/nextafter,
+inactive retention/removal, reentry phase resume and no collected respawn.
+Real-map1000-tick full-session traces agree at30/60/100/120/144 simulatedHz.
+Independent source review found rounding precision gaps, corrected to explicit
+nearest/even center conversion and float-stored bounds/viewport edges.
+One review-test build lacked <cmath>; corrected, clean rebuild and tests PASS.
+Current tests: b5c1_session_tests.log; build b5c1_build_review_fixed.log.
+Milestone regressions, CLI baseline comparison and closeout remain pending.
+
+B5c1 verification/closeout: final Debug configure/build PASS without warnings;
+full27/27 CTest PASS (b5c1_tests_final.log), then strengthened exact half-cell
+rounding regression rebuilt and session2/2 PASS (b5c1_session_final2.log).
+CLI1000-tick session trace collects IDs604/609/610/605, count4/score80; hero
+projection is byte-identical to accepted B4/B5b roll trace including angle.
+Parent/contact exports contain149 distinct queries;35 exact saved queries
+reproduce with identical normalized results (b5c1_evidence_reproduction.json).
+Contact follow-up06 resolves activation as fixed-position restore only and
+inactive animation freeze/resume; session closed without edits/snapshot.
+All evidence sessions closed. No original or graphical execution, dependency
+installation, host changes, escalation, Git mutations or pushes. Prior binary,
+frozen trees, historical artifacts/traces and pending B5b decoder/tests unchanged.
+New authority b5c1_results.md, contact evidence/index and b5c1_verification.json.
+Updated tracker/RESUME/README. B5c1 DONE; B5 remains OPEN. Original camera,
+other actor families/full-map contact ordering, restart persistence and visual
+pickup acceptance remain unresolved/outside this unit. Next proposed bounded
+unit B5c2 checkpoints needs separate approval; STOP here.
+
+### 11.18 B5c2 authorization and checkpoint investigation — 2026-11-04
+
+User approved B5c2-only plan with “go”: three checkpoint actors, activation,
+stored respawn coordinates, presentation and deterministic checks. Death/lives/
+restart remains B5d2. Pending B5b/B5c1 changes on path-b5 at6f5310d are
+preserved; Git remains user-managed. No installation, host changes, original
+execution or Git mutation authorized. Saved B5a checkpoint evidence and current
+session/contact interfaces reviewed; focused immutable Ghidra import started.
+
+B5c2 evidence/definition unit: final cumulative b5c2_evidence_04.json53
+records, index links reproduced old queries and new IDs. Ghidra session closed
+without annotations/snapshots/saved changes. 0x458f60 seeds looping sleep;
+0x459090 hero-only one-shot activation selects nonloop wake_up and stores x/y
+to context hero (0x4103d0/0x40b180). 0x458fe0 assembly resolves endpoint idle
+selection among six clips and shared game RNG update/selection; original seed
+and other consumers unknown. Explicit deterministic portable subset seed1.
+Authored117x99 activity differs from INI160x300 interaction. Full contract in
+b5c2_checkpoint_evidence.md. Checkpoint core and mixed source-order session
+registration implemented; initial build and existing focused5/5 PASS. New
+checkpoint acceptance tests and closeout remain pending. No restart implemented.
+
+B5c2 integration/test unit: checkpoint actors share grid insertion/source order,
+activity, pre-WRF contact stage and layer-aware rendering with pickups. Added
+latest checkpoint/respawn state, per-tick activation events and appended session
+trace columns; legacy hero trace schema retained. New checkpoint tests cover
+all three real coordinates, hero-only/repeated contact, wake and sleep fixed
+steps, idle draw sequence/unchanged endpoint behavior, authored versus interaction
+bounds, strict edge/nextafter, offscreen freeze/reentry, reset and mixed first64
+capacity (checkpoint callbacks delayed to third tick after128 pickups). Focused
+7/7 PASS, including new checkpoint tests and five-rate activated idle/RNG traces.
+Final build/full regression and baseline comparison remain pending.
+
+B5c2 verification/closeout: final Debug configure/build PASS without warnings;
+full29/29 CTest PASS (b5c2_tests_final.log); focused7/7 PASS. Checkpoint unit24
+and corpus101 checks cover numeric definitions, lifecycle/contact/animation,
+mixed-family capacity and draw placement. Activated fixture600-tick complete
+session/RNG traces agree at five simulated render schedules; real-map CLI1000
+ticks also agree and hero projection is byte-identical to accepted B5b/B4 roll
+baseline. Real route collects4/80 points but reaches no checkpoint; fixture
+placement is not a gameplay route. Artifacts b5c2_trace_100.tsv and comparison.
+39 selected prior C1-recorded artifacts retain hashes; original exe remains
+expected SHA-256; frozen src/, prompts/, assets and Git unchanged. Fresh evidence
+53 queries,30 exact old queries reproduced identically; REA closed without edits.
+No GUI/original execution, installation, host change, escalation or Git mutation.
+Current authority b5c2_results.md, checkpoint evidence/index and verification.
+Tracker/RESUME/README updated; B5c2 DONE, B5 OPEN. Graphical checkpoint/pickup
+acceptance, original shared RNG seed/consumers, camera and actual death/respawn
+persistence remain unresolved. Next proposed unit B5d1 water/fall/damage needs
+separate approval. STOP here.

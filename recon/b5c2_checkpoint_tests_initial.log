@@ -1,0 +1,18 @@
+Test project /home/user/re/alexgordon/port/build
+    Start  1: checkpoint_unit
+1/2 Test  #1: checkpoint_unit ..................***Failed    0.00 sec
+malformed number rejected
+
+    Start 15: checkpoint_corpus
+2/2 Test #15: checkpoint_corpus ................***Failed    0.00 sec
+malformed number rejected
+
+
+0% tests passed, 2 tests failed out of 2
+
+Total Test time (real) =   0.01 sec
+
+The following tests FAILED:
+	  1 - checkpoint_unit (Failed)
+	 15 - checkpoint_corpus (Failed)
+Errors while running CTest

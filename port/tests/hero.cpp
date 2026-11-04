@@ -111,9 +111,14 @@ void corpus(const std::string& root) {
     }
     near(hero.state().position.x,-5831,"map1-1 static settle x");near(hero.state().position.y,-33,"map1-1 static settle y");
     ag::HeroLevel level(source,map,ag::decode_scene(map),"data/maps/map1-1.map");
+    const auto objects=ag::decode_object_scene(map);
+    ag::HeroLevel with_definitions(source,map,objects.scene,"data/maps/map1-1.map");
+    check(with_definitions.instance_index()==level.instance_index(),"B5b reuses original hero identity");
     unsigned roll_ticks=0;bool fell_after_roll=false;
     for(unsigned tick=0;tick<200;++tick) {
         level.tick(ag::demonstration_input(tick));const auto& state=level.state();
+        with_definitions.tick(ag::demonstration_input(tick));
+        check(with_definitions.trace_row()==level.trace_row(),"B5b definitions preserve B4 tick/animation state");
         if(state.animation=="jump_double") {
             ++roll_ticks;
             near(state.angle_degrees,-8.f*roll_ticks,"real-map roll angle advances independently of one-frame clip");
@@ -130,6 +135,7 @@ void corpus(const std::string& root) {
     }
     check(roll_ticks==36 && fell_after_roll,"real-map demo retains existing36-tick roll interval");
     level.reset();near(level.state().angle_degrees,0,"HeroLevel reset clears rotation");
+    with_definitions.reset();check(with_definitions.trace_row()==level.trace_row(),"B5b definition reset preserves B4 state");
     // Every proper prefix of actual hero body must reject its bounded reads.
     for(std::size_t n=0;n<30;++n) {
         auto truncated=map;truncated.instances[index].size=static_cast<std::uint32_t>(6+n);

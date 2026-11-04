@@ -1,0 +1,9 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/user/re/alexgordon/port/build
+[1/6] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[2/6] Linking CXX static library liblevel_session.a
+[3/6] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[4/6] Linking CXX executable session_tests
+[5/6] Linking CXX executable alexgordon_hero

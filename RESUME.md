@@ -2,23 +2,60 @@
 
 ## Where things stand
 
-Current authority (2026-11-04): B4 is DONE. User confirmed the corrected
-double-jump animation works; see recon/b4_completion.md. Earlier B4 OPEN /
-visual-recheck instructions below are historical and superseded. The user
-approved B5a inventory/investigation only, not B5 gameplay implementation.
-B5a is now DONE: recon/b5a_results.md is the current handoff, with the proposed
-B5b–B5f implementation units and explicit unresolved evidence gates. Inventory
-accounts for all471 B3 skips:1 hero,461 nonhero derived,9 secondary-image plain
-instances. Fresh factory/constructors identify all15 nonhero types; prefix
-reads verified but detailed geometry/interaction semantics remain partial.
-Final cumulative binary export: recon/b5a_evidence_07.json81 records; old/fresh
-ID index: recon/b5a_evidence_index.md. Session closed without annotations or
-saved-database edits. Artifact checks PASS in recon/b5a_verification.json;
-no C++ changes/build/tests or graphical/original run for B5a.
-Git remains user-managed; path-b4 has pending work. No Git mutations, installs,
-host changes or escalation. Next proposed unit is B5b (derived decoding,
-folder links and interaction-dispatch evidence), requiring separate approval.
-User supplies checkpoint/path-b5 before gameplay work. Stop at B5a completion.
+Current authority (2026-11-04): B4, B5a, B5b, B5c1 and B5c2 are DONE; B5 OPEN.
+User approved B5c2 with “go”. Current handoff: recon/b5c2_results.md and
+b5c2_checkpoint_evidence.md / b5c2_evidence_index.md. B5a remains later-unit
+sequence authority. Git remains user-managed on path-b5 at6f5310d with pending
+B5b/B5c1/B5c2 files preserved; no Git mutations authorized.
+
+B5c2 adds three animated checkpoints (IDs796/798/799), hero-only once activation,
+latest checkpoint and stored respawn coordinates, mixed source-order registration,
+terminal notices, drawing and appended --session-trace columns. Sleep/wake/idle
+transitions use fresh evidence; random idle uses recovered arithmetic with explicit
+portable subset seed1 (original shared seed/other consumers unknown). Reentry
+preserves activation/phase. R still creates a fresh session, not death/restart.
+Final Debug build and full29/29 tests PASS; focused7/7 PASS. Checkpoint corpus101
+checks cover all authored coordinates, endpoint numbers, repeated/ordered contacts,
+strict bounds, offscreen/reentry/reset, mixed first64 capacity and draw placement.
+Activated fixture600-tick session/RNG traces agree at five simulated rates; CLI
+1000-tick real-map traces agree and preserve accepted hero projection exactly.
+That demonstration collects4/80 points but reaches no checkpoint. Fresh Ghidra
+bundle b5c2_evidence_04.json53 queries,30 exact saved queries reproduce; session
+closed without edits. No graphical/original run, installation/host/Git changes.
+Graphical pickups/checkpoints, original RNG/camera and death/respawn persistence
+remain unresolved. Next proposed unit B5d1 water/fall/damage needs separate
+approval. Death/restart is B5d2; HUD/audio/saves B6 and Android B7 unstarted.
+Stop at B5c2 completion.
+
+Previous B5c1 handoff (historical): B4, B5a, B5b and B5c1 are DONE. B5 remains
+OPEN. User approved B5c1 with “go”; pending B5b work on path-b5 at6f5310d
+was preserved. Git remains user-managed; no Git mutations are authorized.
+Current handoff: recon/b5c1_results.md, plus b5c1_contact_evidence.md and
+b5c1_definition_index.md. B5a remains the later-unit sequence authority.
+
+B5c1 adds181 animated static pickups (148 small,29 big,1 health,3 stars),
+a portable LevelSession with one hero, score/health/star state, source-indexed
+collection events, spatial registration/activity and once-only lifecycle.
+Hero object contacts run before static WRF solving/integration. Serialized
+bounds feed grid/activity; bonus.ini animation bounds feed interaction.
+Normal parallax1 grid51x12 visits y/x cells with source order per cell and dedup.
+Camera remains the B4 portable follow policy; all other actors are excluded
+from this supported projection. R starts a fresh session, not death/restart.
+CLI --trace preserves B4 columns; --session-trace includes actor phase/flags,
+registration and event IDs. Normal CLI draws pickups and prints collection totals.
+
+Final Debug build and full27/27 tests PASS; focused session tests cover181
+once-only collections over64/64/53 contacts, all numeric effects, authored
+viewport edge/nextafter, grid order/dedup, offscreen freeze/removal and reentry,
+no respawn, and explicit nearest/even conversion. Full session traces agree at
+five simulated render schedules. CLI1000 ticks collect4 pickups/80 points;
+hero projection is byte-identical to accepted B4/B5b baseline including roll.
+Fresh evidence: parent b5c1_evidence_03.json44 records, contact exports05/06
+98+11 records. Both Ghidra sessions closed without annotations or saved edits.
+No original/graphical run, installation, host changes, escalation or Git changes.
+Graphical pickup presentation is implemented but not visually accepted yet.
+Verification and limitations: recon/b5c1_verification.json and b5c1_results.md.
+Next proposed unit: B5c2 checkpoints, requiring separate approval. Stop here.
 
 Path B was selected on 2026-11-02: behavior-equivalent portable C++17 with
 Android as the primary target and desktop Linux for development. Historical
@@ -182,19 +219,17 @@ over phase3_formats §1.4/3.5 and earlier B2 absence interpretations.
    Preserve prior reports and external smoke provenance. Builds stay under
    port/build. B3 visible acceptance is user-reported; original runtime
    equivalence and renderer-specific measurements are not established.
-4. B4 is DONE; user accepts the corrected roll. Read recon/b4_completion.md
-   and NOTES.md §11.15, then recon/b5a_results.md for the completed B5a inventory
-   and next proposed work. Do not repeat timing/hero/collision reconstruction
-   or WSLg diagnosis. Preserve all cumulative bundles and historical traces.
-   B5b/later gameplay implementation requires separate approval.
+4. B4, B5a, B5b, B5c1 and B5c2 are DONE. Read NOTES.md §11.18 and recon/b5c2_results.md;
+   consult b5a_results.md for inventory and later units. Do not repeat completed
+   timing/hero/collision reconstruction or WSLg diagnosis. Preserve cumulative
+   bundles and historical traces. B5d1/later gameplay requires separate approval.
 5. Preserve B2 exact-path tests but use the fresh map image resolver for B3.
    Do not confuse policy-specific misses with absent runtime resources. All
    map1-1 candidate images currently resolve. Consult saved/new evidence before
    focused REA; do not regenerate historical outputs or reopen Ghidra by default.
-6. Keep the existing13 tests and B4 additions as regressions. B5a only added
-   tooling/metadata/docs; see recon/b5a_verification.json for its checks. User
-   handles Git. Stop at B5a completion; approve the next bounded unit before
-   implementing it. Android packaging and complete-level gameplay remain unstarted.
+6. Keep all29 CTest entries as regressions, including object, pickup, checkpoint and session tests.
+   User handles Git. Stop at B5c2 completion; approve the next bounded unit
+   before implementation. Android and complete-level gameplay remain unstarted.
 
 ## Never commit
 

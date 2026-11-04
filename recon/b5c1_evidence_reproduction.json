@@ -1,0 +1,359 @@
+{
+  "status": "PASS",
+  "unique_records": 149,
+  "unique_queries": 149,
+  "reproductions": [
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x47dc60"
+      },
+      "old_file": "b5a_evidence_07.json",
+      "old_id": "ev_17ebd39ab418e3a9d36b6f16bd314361fa3e4953065275b88142dca024fbcbb6",
+      "new_file": "b5c1_evidence_03.json",
+      "new_id": "ev_17ebd39ab418e3a9d36b6f16bd314361fa3e4953065275b88142dca024fbcbb6"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x408030"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_26de65815d789c2f4f562e8f3f0133d00524ea5d214dce1ead194fad9a49ea34",
+      "new_file": "b5c1_evidence_03.json",
+      "new_id": "ev_26de65815d789c2f4f562e8f3f0133d00524ea5d214dce1ead194fad9a49ea34"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x45b570"
+      },
+      "old_file": "b5a_evidence_07.json",
+      "old_id": "ev_3d478a30b03639a7332cec4feb1b9e3b9b1393a034105c0f1f4780d8844535d2",
+      "new_file": "b5c1_evidence_03.json",
+      "new_id": "ev_3d478a30b03639a7332cec4feb1b9e3b9b1393a034105c0f1f4780d8844535d2"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x45b450"
+      },
+      "old_file": "b5a_evidence_07.json",
+      "old_id": "ev_3e5461a9adab05da13f3608978efa04dca1872cc9320971f461c1748288ebb84",
+      "new_file": "b5c1_evidence_03.json",
+      "new_id": "ev_3e5461a9adab05da13f3608978efa04dca1872cc9320971f461c1748288ebb84"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x439ed0"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_79e7a3a7d5bacdf870f068ae176f2c82e870f6dac8bfaf73129a32314405e584",
+      "new_file": "b5c1_evidence_03.json",
+      "new_id": "ev_79e7a3a7d5bacdf870f068ae176f2c82e870f6dac8bfaf73129a32314405e584"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x410980"
+      },
+      "old_file": "b5a_evidence_07.json",
+      "old_id": "ev_9b2823cef5998ff30730a1788cee9dc09ac3d607fa3434e08cb07caa11ccf853",
+      "new_file": "b5c1_evidence_03.json",
+      "new_id": "ev_9b2823cef5998ff30730a1788cee9dc09ac3d607fa3434e08cb07caa11ccf853"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x45b650"
+      },
+      "old_file": "b5a_evidence_07.json",
+      "old_id": "ev_9f3938f54aadd427f7ba8a4142bf94427863370d612a2e0d60a1ef8944180477",
+      "new_file": "b5c1_evidence_03.json",
+      "new_id": "ev_9f3938f54aadd427f7ba8a4142bf94427863370d612a2e0d60a1ef8944180477"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x4376e0"
+      },
+      "old_file": "b5a_evidence_07.json",
+      "old_id": "ev_a1aa9bf13f21cf51cc71afb7519a8f2f32acf2cc0b4a1f6cdf3465a6e80903be",
+      "new_file": "b5c1_evidence_03.json",
+      "new_id": "ev_a1aa9bf13f21cf51cc71afb7519a8f2f32acf2cc0b4a1f6cdf3465a6e80903be"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x47db80"
+      },
+      "old_file": "b5a_evidence_07.json",
+      "old_id": "ev_b7eb71cb5d32236816a701accbfb7ac5d93138da8ed9a3a9251196d3976a4690",
+      "new_file": "b5c1_evidence_03.json",
+      "new_id": "ev_b7eb71cb5d32236816a701accbfb7ac5d93138da8ed9a3a9251196d3976a4690"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x45b4d0"
+      },
+      "old_file": "b5a_evidence_07.json",
+      "old_id": "ev_bb0d328c2d406b02543800062682b42d2e1c8a93c7c746ff98b8a6300f7586f8",
+      "new_file": "b5c1_evidence_03.json",
+      "new_id": "ev_bb0d328c2d406b02543800062682b42d2e1c8a93c7c746ff98b8a6300f7586f8"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x4291a0"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_02bc60c5e20264ddc69b14716e5a736c980ca157d07fa4a9680a0d6c31dd7c03",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_02bc60c5e20264ddc69b14716e5a736c980ca157d07fa4a9680a0d6c31dd7c03"
+    },
+    {
+      "operation": "procedure_assembly",
+      "parameters": {
+        "procedure": "0x406020"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_0e90ea0879cdbe3b108e1661f7e124d7ac627324d664e09f8c95ed21147803c2",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_0e90ea0879cdbe3b108e1661f7e124d7ac627324d664e09f8c95ed21147803c2"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x41f3a0"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_1543e5501342ee4d21fdbc7ecd32f28cda8a6d064a572815fec2dba3a089c668",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_1543e5501342ee4d21fdbc7ecd32f28cda8a6d064a572815fec2dba3a089c668"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x40acc0"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_15ce6949b61f16bd20b9300dbd4db4cbd4f3a61fd04dfe7e2c170777e2a2eae3",
+      "new_file": "b5c1_contacts_06.json",
+      "new_id": "ev_15ce6949b61f16bd20b9300dbd4db4cbd4f3a61fd04dfe7e2c170777e2a2eae3"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x40a300"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_1c6c87a8e306310458bcaad0341f48704496246a7f27ce8e55e63b0a53ce7c5e",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_1c6c87a8e306310458bcaad0341f48704496246a7f27ce8e55e63b0a53ce7c5e"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x408360"
+      },
+      "old_file": "b5a_evidence_07.json",
+      "old_id": "ev_2d90c40efcbe9a3b1fcda22338f2cb1526e0b166f31be520cf075b04470c2d1d",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_2d90c40efcbe9a3b1fcda22338f2cb1526e0b166f31be520cf075b04470c2d1d"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x43ac90"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_423c123dbb36ba36ddcc2756d7e454f979ddd454498c5ee634567098e4c70751",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_423c123dbb36ba36ddcc2756d7e454f979ddd454498c5ee634567098e4c70751"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x407ea0"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_679bb2a2d4fa09327d7fe9b77d42cee4c1e0c8df0f5e92de516e3604b3d86c74",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_679bb2a2d4fa09327d7fe9b77d42cee4c1e0c8df0f5e92de516e3604b3d86c74"
+    },
+    {
+      "operation": "procedure_assembly",
+      "parameters": {
+        "procedure": "0x43ac00"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_856f4a202e3bb5c163e114e6abd6a48f55dac34dbcaaa53c626cc81c88d91730",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_856f4a202e3bb5c163e114e6abd6a48f55dac34dbcaaa53c626cc81c88d91730"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x43ac00"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_8b2db2e53f2aeb5abe827c0baac937755ec9e20bda852d5bc99af31fefb90e3b",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_8b2db2e53f2aeb5abe827c0baac937755ec9e20bda852d5bc99af31fefb90e3b"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x428f10"
+      },
+      "old_file": "b5a_evidence_07.json",
+      "old_id": "ev_9796b507acc5281eb87cb1cd67c580cc632ed58fc61d51c918f09b5cce8a47a1",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_9796b507acc5281eb87cb1cd67c580cc632ed58fc61d51c918f09b5cce8a47a1"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x408410"
+      },
+      "old_file": "b5a_evidence_07.json",
+      "old_id": "ev_98429c54d99ffcc82334cff510ee59043856deeece37547c62ba7f5e58c8470f",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_98429c54d99ffcc82334cff510ee59043856deeece37547c62ba7f5e58c8470f"
+    },
+    {
+      "operation": "read_bytes",
+      "parameters": {
+        "address": "0x5fce14",
+        "length": 168
+      },
+      "old_file": "b5a_evidence_07.json",
+      "old_id": "ev_9fc81b5b45cd76c9c0e9b74401de7e11a732ea441a5c96c095df7d9e6d83de95",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_9fc81b5b45cd76c9c0e9b74401de7e11a732ea441a5c96c095df7d9e6d83de95"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x40a5d0"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_a2e4c8f06b0ab9ab3f5cf2f19b4c58d6f92bc5da5dd6978bdad29780e63e54d1",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_a2e4c8f06b0ab9ab3f5cf2f19b4c58d6f92bc5da5dd6978bdad29780e63e54d1"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x405520"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_a30ad546b260c276e0cadcd588e4af9da3efb6a656d29decfb73d4f4a55b5e34",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_a30ad546b260c276e0cadcd588e4af9da3efb6a656d29decfb73d4f4a55b5e34"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x428f30"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_c0c486fa0836ec8c4492354922b5185389d5be23c21e8812f9316fc89434450c",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_c0c486fa0836ec8c4492354922b5185389d5be23c21e8812f9316fc89434450c"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x428ec0"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_c6af7244332f45ecd6bfd38291b9141b30f4031ccf5181840e999969e1ca41d4",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_c6af7244332f45ecd6bfd38291b9141b30f4031ccf5181840e999969e1ca41d4"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x429200"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_cf60824c19e4bc4b568e7799ad978f7aafa0b2f2f0473858643d0fb957841b67",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_cf60824c19e4bc4b568e7799ad978f7aafa0b2f2f0473858643d0fb957841b67"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x4057f0"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_d06a84dbfeb1eff40e98f5cc5fbf710361d32f108c0ed627a9858e2b658e6656",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_d06a84dbfeb1eff40e98f5cc5fbf710361d32f108c0ed627a9858e2b658e6656"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x408560"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_d1e021f7cfe5aa790f3c284e50d0bc1f0b2e5382e2c8347b2b183d69ef2a2e74",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_d1e021f7cfe5aa790f3c284e50d0bc1f0b2e5382e2c8347b2b183d69ef2a2e74"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x406310"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_deee1470ef8b29c536be8659d3ddca32f53f740cfa9b0c2ecbc4cbc20fe0976d",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_deee1470ef8b29c536be8659d3ddca32f53f740cfa9b0c2ecbc4cbc20fe0976d"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x406020"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_e79a15d7b4e6be913baa221806f1a7f6ae7d22647a036ebf6d0046f72c57f835",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_e79a15d7b4e6be913baa221806f1a7f6ae7d22647a036ebf6d0046f72c57f835"
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x45b5d0"
+      },
+      "old_file": "b5a_evidence_07.json",
+      "old_id": "ev_e7a49ebf603fe980b99a819f68d7c99ea4e4956190f645c88c0c99a98e5301ea",
+      "new_file": "b5c1_contacts_06.json",
+      "new_id": "ev_e7a49ebf603fe980b99a819f68d7c99ea4e4956190f645c88c0c99a98e5301ea"
+    },
+    {
+      "operation": "procedure_assembly",
+      "parameters": {
+        "procedure": "0x439ed0"
+      },
+      "old_file": "b5b_evidence_05.json",
+      "old_id": "ev_f54a9e8cc8318f27cc294bf4d349ae110e328f28b16bc8e377537fa640f31b3d",
+      "new_file": "b5c1_contacts_05.json",
+      "new_id": "ev_f54a9e8cc8318f27cc294bf4d349ae110e328f28b16bc8e377537fa640f31b3d"
+    },
+    {
+      "operation": "read_bytes",
+      "parameters": {
+        "address": "0x5fecfc",
+        "length": 164
+      },
+      "old_file": "b5a_evidence_07.json",
+      "old_id": "ev_d33bbdde2cb9ca9004b87cee6ecb7d454061e2021efe1fb18c7146f17ad53c62",
+      "new_file": "b5c1_contacts_06.json",
+      "new_id": "ev_d33bbdde2cb9ca9004b87cee6ecb7d454061e2021efe1fb18c7146f17ad53c62"
+    }
+  ]
+}

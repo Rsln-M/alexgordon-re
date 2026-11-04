@@ -22,7 +22,9 @@ HeroLevel::HeroLevel(const AssetSource& assets,const MapFile& map,const SceneDat
         instance_=i;
     }
     if(instance_==map.instances.size())throw std::runtime_error("No hero spawn in map");
-    const auto hero=decode_hero_instance(map,instance_);
+    if(scene.instances.size()!=map.instances.size())throw std::runtime_error("Hero scene/map count mismatch");
+    const auto hero=scene.instances[instance_].decoded?scene.instances[instance_]:decode_hero_instance(map,instance_);
+    if(hero.type!=1001 || hero.original_index!=instance_)throw std::runtime_error("Hero definition identity mismatch");
     spawn_={hero.geometry[0],hero.geometry[1]};
     layer_=scene.layers.size();
     for(std::size_t i=0;i<scene.layers.size();++i) {
@@ -38,12 +40,13 @@ HeroLevel::HeroLevel(const AssetSource& assets,const MapFile& map,const SceneDat
 void HeroLevel::reset() {
     simulation_.reset(spawn_);player_.select(animations_.clip("stand"),true,false,true);
 }
-void HeroLevel::tick(const HeroInput& input) {
+void HeroLevel::tick(const HeroInput& input,const ObjectContactStage& contacts) {
     player_.tick();simulation_.movement(input);
     const auto& section=simulation_.state().animation;
     const bool loop=section!="jump_up" && section!="jump_down" && section!="jump_double";
     player_.select(animations_.clip(section),loop);
     const auto& c=player_.clip();
+    if(contacts)contacts(simulation_.state(),c);
     simulation_.collide_and_integrate(world_,{static_cast<float>(c.bounds_x),static_cast<float>(c.bounds_y),
         static_cast<float>(c.bounds_width),static_cast<float>(c.bounds_height)});
 }

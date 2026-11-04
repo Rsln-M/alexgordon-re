@@ -11,20 +11,6 @@ std::string key(std::string path) {
     for(auto& c:path) {if(c=='\\')c='/';else if(c>='A'&&c<='Z')c=static_cast<char>(c-'A'+'a');}
     return path;
 }
-std::uint16_t flags(const ScenePrototype& p) {
-    // Fresh Ghidra 0x40cc00 dispatch and jump tables, recon/b3_map_evidence.md.
-    const std::map<std::uint16_t,std::uint16_t> masks{
-        {1,4},{2,2},{3,8},{4,1},{5,0x10},{6,0x20},{7,0x40},{8,0x80},{9,0x100},
-        {71,0x200},{73,0x400},{74,0x800},{76,0x1000},{77,0x2000},{78,0x4000},{98,0x8000}};
-    std::uint16_t out=0;
-    for(const auto& t:p.tags) {
-        const auto m=masks.find(t.id);if(m==masks.end())continue;
-        if(t.encoding!=6)throw std::runtime_error("Unexpected encoding for prototype flag " + std::to_string(t.id));
-        if(t.unsigned_value())out=static_cast<std::uint16_t>(out|m->second);
-        else out=static_cast<std::uint16_t>(out&~m->second);
-    }
-    return out;
-}
 std::string safe(std::string text) {
     for(auto& c:text)if(c=='\n'||c=='\r'||c=='\t')c=' ';
     return text;
@@ -124,7 +110,7 @@ LevelScene::LevelScene(const AssetSource& assets,const MapFile& map,const SceneD
         else if(!layer_for[n])reason="No decoded layer membership";
         else if(instance.header->parent_ref)reason="Parent/folder transform unsupported";
         else {
-            const auto& prototype=scene.prototypes[instance.prototype_index];const auto f=flags(prototype);
+            const auto& prototype=scene.prototypes[instance.prototype_index];const auto f=scene_prototype_flags(prototype);
             if(prototype.image_path.empty())reason="No prototype image path";
             else if(f&4)reason="Prototype flag 0x4 suppresses image loading";
             else if(f&0x10)reason="Additive blending unsupported";
@@ -183,10 +169,18 @@ LevelScene::LevelScene(const AssetSource& assets,const MapFile& map,const SceneD
     }
 }
 std::vector<DrawQuad> LevelScene::quads(const Camera& camera,const DrawQuad* actor,std::size_t actor_layer) const {
-    std::vector<DrawQuad> out;bool actor_added=false;
+    std::vector<SceneActorQuad> actors;
+    if(actor)actors.push_back({*actor,actor_layer,0});
+    return quads(camera,std::move(actors));
+}
+std::vector<DrawQuad> LevelScene::quads(const Camera& camera,std::vector<SceneActorQuad> actors) const {
+    std::stable_sort(actors.begin(),actors.end(),[](const auto& a,const auto& b){
+        return a.layer<b.layer || (a.layer==b.layer && a.original_index<b.original_index);
+    });
+    std::vector<DrawQuad> out;std::size_t next=0;
     for(std::size_t i=0;i<sprites_.size();++i) {
-        if(actor && !actor_added && sprite_layers_[i]>actor_layer) {
-            out.push_back(*actor);actor_added=true;
+        while(next<actors.size() && sprite_layers_[i]>actors[next].layer) {
+            out.push_back(std::move(actors[next++].quad));
         }
         const auto& sprite=sprites_[i];
         auto quad=make_static_quad(sprite,camera);
@@ -194,7 +188,7 @@ std::vector<DrawQuad> LevelScene::quads(const Camera& camera,const DrawQuad* act
         for(const auto& v:quad.vertices) {left=std::min(left,v.x);right=std::max(right,v.x);top=std::min(top,v.y);bottom=std::max(bottom,v.y);}
         if(right>0 && bottom>0 && left<800 && top<600)out.push_back(std::move(quad));
     }
-    if(actor && !actor_added)out.push_back(*actor);
+    while(next<actors.size())out.push_back(std::move(actors[next++].quad));
     return out;
 }
 std::string LevelScene::coverage_dump() const {

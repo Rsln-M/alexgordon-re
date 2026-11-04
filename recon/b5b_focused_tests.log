@@ -1,0 +1,27 @@
+Test project /home/user/re/alexgordon/port/build
+      Start  1: object_scene_unit
+ 1/11 Test  #1: object_scene_unit ................   Passed    0.01 sec
+      Start  3: hero_animation_unit
+ 2/11 Test  #3: hero_animation_unit ..............   Passed    0.01 sec
+      Start  4: hero_unit
+ 3/11 Test  #4: hero_unit ........................   Passed    0.02 sec
+      Start  5: scene_unit
+ 4/11 Test  #5: scene_unit .......................   Passed    0.00 sec
+      Start  6: level_unit
+ 5/11 Test  #6: level_unit .......................   Passed    0.01 sec
+      Start 11: object_scene_corpus
+ 6/11 Test #11: object_scene_corpus ..............   Passed    0.12 sec
+      Start 13: hero_animation_corpus
+ 7/11 Test #13: hero_animation_corpus ............   Passed    1.23 sec
+      Start 14: hero_corpus
+ 8/11 Test #14: hero_corpus ......................   Passed    1.26 sec
+      Start 15: hero_trace_rates
+ 9/11 Test #15: hero_trace_rates .................   Passed    5.96 sec
+      Start 16: scene_corpus
+10/11 Test #16: scene_corpus .....................   Passed    0.05 sec
+      Start 17: level_corpus
+11/11 Test #17: level_corpus .....................   Passed    1.78 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Total Test time (real) =  10.43 sec

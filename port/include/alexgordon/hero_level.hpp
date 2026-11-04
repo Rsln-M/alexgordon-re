@@ -2,15 +2,19 @@
 #include "alexgordon/hero.hpp"
 #include "alexgordon/hero_animation.hpp"
 #include "alexgordon/scene.hpp"
+#include <functional>
 
 namespace ag {
-// B4 assembly of the normal hero/static-WRF slice. Other derived map objects
-// remain B3 skips. See recon/b4_movement_evidence.md for conformance limits.
+// B4 assembly of the normal hero/static-WRF slice. B5b object-scene definitions
+// are accepted without spawning other actors. See recon/b4_movement_evidence.md
+// and recon/b5b_results.md for conformance limits.
 class HeroLevel {
 public:
     HeroLevel(const AssetSource&,const MapFile&,const SceneData&,const std::string& map_path);
     void reset();
-    void tick(const HeroInput&);
+    // 0x40acc0: movement/animation, object contacts, static WRF, integration.
+    using ObjectContactStage=std::function<void(const HeroState&,const HeroAnimationClip&)>;
+    void tick(const HeroInput&,const ObjectContactStage& = {});
     const HeroState& state() const {return simulation_.state();}
     const HeroAnimationPlayer& animation() const {return player_;}
     std::size_t layer_index() const {return layer_;}

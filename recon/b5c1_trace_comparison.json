@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "CLI1000-tick session trace; hero projection compared byte-for-byte to accepted B5b/B4 baseline",
+  "rows": 1000,
+  "hero_projection_matches_baseline": true,
+  "trace_sha256": "b96065c1f8c658f5131659fe9e900aaf098ba9c073e3f4fec407194db36e2583",
+  "hero_sha256": "11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957",
+  "collected": 4,
+  "score": 80,
+  "health_bits": "40800000",
+  "stars": 0,
+  "star_bits": 0,
+  "collected_source_indices": [
+    604,
+    609,
+    610,
+    605
+  ]
+}

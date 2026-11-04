@@ -1,0 +1,98 @@
+## path-b5
+ M NOTES.md
+ M RESUME.md
+ M port/CMakeLists.txt
+ M port/README.md
+ M port/include/alexgordon/hero_level.hpp
+ M port/include/alexgordon/level_scene.hpp
+ M port/include/alexgordon/scene.hpp
+ M port/src/hero_level.cpp
+ M port/src/hero_main.cpp
+ M port/src/level_scene.cpp
+ M port/src/scene.cpp
+ M port/tests/hero.cpp
+?? port/include/alexgordon/checkpoints.hpp
+?? port/include/alexgordon/level_session.hpp
+?? port/include/alexgordon/object_contacts.hpp
+?? port/include/alexgordon/pickups.hpp
+?? port/src/checkpoints.cpp
+?? port/src/level_session.cpp
+?? port/src/object_contacts.cpp
+?? port/src/pickups.cpp
+?? port/tests/checkpoints.cpp
+?? port/tests/level_session.cpp
+?? port/tests/object_contacts.cpp
+?? port/tests/object_scene.cpp
+?? port/tests/pickups.cpp
+?? recon/b5b_build.log
+?? recon/b5b_build_final.log
+?? recon/b5b_configure.log
+?? recon/b5b_configure_final.log
+?? recon/b5b_evidence_01.json
+?? recon/b5b_evidence_02.json
+?? recon/b5b_evidence_03.json
+?? recon/b5b_evidence_04.json
+?? recon/b5b_evidence_05.json
+?? recon/b5b_evidence_index.md
+?? recon/b5b_focused_tests.log
+?? recon/b5b_objects_final.log
+?? recon/b5b_results.md
+?? recon/b5b_tests_final.log
+?? recon/b5b_trace_100.tsv
+?? recon/b5b_trace_comparison.json
+?? recon/b5b_verification.json
+?? recon/b5c1_build_cli.log
+?? recon/b5c1_build_final.log
+?? recon/b5c1_build_final2.log
+?? recon/b5c1_build_initial.log
+?? recon/b5c1_build_integration.log
+?? recon/b5c1_build_review.log
+?? recon/b5c1_build_review_fixed.log
+?? recon/b5c1_build_session.log
+?? recon/b5c1_configure.log
+?? recon/b5c1_configure_final.log
+?? recon/b5c1_contact_evidence.md
+?? recon/b5c1_contact_evidence_index.md
+?? recon/b5c1_contacts_01.json
+?? recon/b5c1_contacts_02.json
+?? recon/b5c1_contacts_03.json
+?? recon/b5c1_contacts_04.json
+?? recon/b5c1_contacts_05.json
+?? recon/b5c1_contacts_06.json
+?? recon/b5c1_definition_index.md
+?? recon/b5c1_evidence_01.json
+?? recon/b5c1_evidence_02.json
+?? recon/b5c1_evidence_03.json
+?? recon/b5c1_evidence_reproduction.json
+?? recon/b5c1_focused_tests.log
+?? recon/b5c1_initial_tests.log
+?? recon/b5c1_results.md
+?? recon/b5c1_session_final2.log
+?? recon/b5c1_session_tests.log
+?? recon/b5c1_tests_final.log
+?? recon/b5c1_trace_100.tsv
+?? recon/b5c1_trace_comparison.json
+?? recon/b5c1_verification.json
+?? recon/b5c2_build_final.log
+?? recon/b5c2_build_initial.log
+?? recon/b5c2_build_review.log
+?? recon/b5c2_build_tests.log
+?? recon/b5c2_build_tests2.log
+?? recon/b5c2_checkpoint_evidence.md
+?? recon/b5c2_checkpoint_tests2.log
+?? recon/b5c2_checkpoint_tests_initial.log
+?? recon/b5c2_configure_final.log
+?? recon/b5c2_evidence_01.json
+?? recon/b5c2_evidence_02.json
+?? recon/b5c2_evidence_03.json
+?? recon/b5c2_evidence_04.json
+?? recon/b5c2_evidence_index.md
+?? recon/b5c2_focused_tests.log
+?? recon/b5c2_git_status.txt
+?? recon/b5c2_initial_tests.log
+?? recon/b5c2_results.md
+?? recon/b5c2_tests_final.log
+?? recon/b5c2_trace_100.tsv
+?? recon/b5c2_trace_check.log
+?? recon/b5c2_trace_comparison.json
+?? tools/check_port_session.py

@@ -16,7 +16,7 @@ struct SceneTag {
 };
 const SceneTag* scene_tag(const std::vector<SceneTag>&, std::uint16_t id); // Last value wins.
 struct InstanceHeader {
-    std::uint16_t parent_ref = 0; // 1-based reference; folder behavior remains out of scope.
+    std::uint16_t parent_ref = 0; // 1-based original instance reference; zero means none.
     std::array<std::array<std::uint8_t,4>,4> color{};
     std::array<std::array<std::uint8_t,3>,4> secondary_color{};
 };
@@ -26,13 +26,21 @@ struct ScenePrototype {
     std::vector<SceneTag> tags;
     std::string image_path;
 };
+std::uint16_t scene_prototype_flags(const ScenePrototype&); // cProto+6; sequential set/clear.
 struct SceneInstance {
+    std::size_t original_index = 0; // Stable zero-based file index, never a filtered actor index.
     MapRecord record;
     std::uint16_t prototype_index = 0, type = 0;
     std::optional<InstanceHeader> header;
     std::vector<SceneTag> tags;
-    // tags39..45: x,y,local_x,local_y,width,height,rotation_degrees.
+    // Serialized tags39..45: x,y,local_x,local_y,width,height,rotation_degrees.
+    // These precede class initialization; they are not final interaction bounds.
     std::array<float,7> geometry{};
+    std::uint8_t geometry_present = 0; // Bit n means tag39+n was present, including explicit zero.
+    std::optional<std::array<float,2>> position() const {
+        if ((geometry_present & 3) != 3) return std::nullopt;
+        return std::array<float,2>{geometry[0],geometry[1]};
+    }
     bool decoded = false;
     std::string reason;
 };
@@ -65,4 +73,21 @@ SceneData decode_scene(const MapFile&, const SceneLimits& = {});
 // B4 hero type1001 uses base instance header/tag reader (0x5fce14 slot4
 // 0x408360; slot0 0x41f3a0 jumps to0x408410). B3 coverage is unchanged.
 SceneInstance decode_hero_instance(const MapFile&,std::size_t instance_index,const SceneLimits& = {});
+
+struct SceneObjectLinks {
+    std::optional<std::size_t> parent, layer; // Zero based; layer follows last assignment.
+    std::vector<std::size_t> children; // Source order, NOT runtime folder sorting/update order.
+    std::string diagnostic; // Non-folder/unknown parent capability remains unresolved.
+};
+struct ObjectScene {
+    SceneData scene;
+    std::vector<SceneObjectLinks> links; // Exactly one entry per original instance.
+    std::vector<std::uint16_t> prototype_flags; // Raw cProto+6 bits, NOT runtime active state.
+};
+// B5b opt-in structural definitions for the 16 derived types verified on map1-1.
+// Unknown types stay opaque. No actors, transforms, initialization or interactions
+// are executed. See recon/b5b_results.md for addresses, confidence and limits.
+// Bad extents/tags, out-of-range parents and cyclic folder links throw as a
+// portable reader safety policy; original malformed-input behavior is not reproduced.
+ObjectScene decode_object_scene(const MapFile&,const SceneLimits& = {});
 } // namespace ag

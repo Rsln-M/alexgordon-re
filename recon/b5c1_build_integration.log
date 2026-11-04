@@ -1,0 +1,27 @@
+[1/27] Building CXX object CMakeFiles/hero_animation.dir/src/hero_animation.cpp.o
+[2/27] Building CXX object CMakeFiles/hero_level.dir/src/hero_level.cpp.o
+[3/27] Building CXX object CMakeFiles/pickup_core.dir/src/pickups.cpp.o
+[4/27] Building CXX object CMakeFiles/object_contacts.dir/src/object_contacts.cpp.o
+[5/27] Linking CXX static library libobject_contacts.a
+[6/27] Building CXX object CMakeFiles/level_scene.dir/src/level_scene.cpp.o
+[7/27] Linking CXX static library liblevel_scene.a
+[8/27] Linking CXX static library libhero_animation.a
+[9/27] Linking CXX static library libhero_level.a
+[10/27] Linking CXX static library libpickup_core.a
+[11/27] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[12/27] Linking CXX static library liblevel_session.a
+[13/27] Building CXX object CMakeFiles/object_contact_tests.dir/tests/object_contacts.cpp.o
+[14/27] Building CXX object CMakeFiles/alexgordon_level.dir/src/level_main.cpp.o
+[15/27] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[16/27] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[17/27] Linking CXX executable alexgordon_level
+[18/27] Building CXX object CMakeFiles/hero_tests.dir/tests/hero.cpp.o
+[19/27] Linking CXX executable alexgordon_hero
+[20/27] Linking CXX executable object_contact_tests
+[21/27] Building CXX object CMakeFiles/pickup_tests.dir/tests/pickups.cpp.o
+[22/27] Linking CXX executable session_tests
+[23/27] Linking CXX executable hero_animation_tests
+[24/27] Linking CXX executable pickup_tests
+[25/27] Linking CXX executable hero_tests
+[26/27] Building CXX object CMakeFiles/level_tests.dir/tests/level_scene.cpp.o
+[27/27] Linking CXX executable level_tests
