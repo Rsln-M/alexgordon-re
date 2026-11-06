@@ -626,5 +626,57 @@ Corrupt/unsupported/incompatible saves leave menus usable with a Russian error
 notice; detailed errors go to stderr. Save files are bounded to64KiB with a
 version, map/WRF fingerprint, checksum and source-identity validation. Fingerprints
 detect accidental changes, not hostile tampering. Tests include a separate
-executable process reload; graphical Save/quit/relaunch/Continue is pending
-user review. Contract: [B6d1](../recon/b6d1_save_contract.md).
+executable process reload; user reports Save/quit/relaunch/Continue works. Contract: [B6d1](../recon/b6d1_save_contract.md).
+
+## B6e settings / B6f audio implementation (2026-11-06)
+
+Normal hero launch offers **Настройки** from the main and pause menus. Up/down
+select, left/right adjust volumes by10; clicking the left/right half of a volume
+row decreases/increases it. Enter toggles fullscreen or increases the selected
+volume. **Применить** switches desktop fullscreen and saves; **Отмена** / Escape
+restores committed levels and returns to the originating menu. Gameplay stays
+paused. Display changes preserve the800×600 logical viewport.
+
+Settings are separate from progress: versioned8-byte `settings.agc` under the
+same ignored workspace-local directory selected by `--save-dir`. Missing files
+use windowed mode/music100/effects100; malformed files show a Russian notice
+and use defaults. Apply failure leaves the panel open and attempts display
+rollback. Stale `settings.agc.tmp` blocks replacement while preserving the prior
+file; inspect/remove only with the application closed. Settings storage has the
+same no-symlinks/workspace restriction and concurrent-writer/directory power-loss
+limitations as portable saves. Headless inspect/trace and smoke modes bypass it.
+
+SDL2_mixer is detected with pkg-config at configure time, with no implicit
+installation/download. If absent, the build remains usable and settings reports
+**Звук недоступен.** After user-managed installation, run:
+
+```bash
+cmake -S port -B port/build
+cmake --build port/build -j 4
+ctest --test-dir port/build -R '^audio_' --output-on-failure
+```
+
+Mixer-enabled builds read the original external Ogg files directly. Music and
+effects levels are independent (0=mute). Main menu uses menu.ogg; this supported
+level uses theme1.ogg as explicit portable selection. Focus loss and gameplay
+pause suspend playback. Opening settings clears transient effects and permits
+volume preview while focused; Apply/Cancel restores the originating flow.
+Restart/retry/Continue clear transient channels. Missing device/configuration/
+clip errors are nonfatal, print details in stderr and mark sound unavailable in
+settings. The dummy-driver decode test, registered only with SDL2_mixer present,
+checks135 effect clips and7 music tracks without a GUI or physical device.
+
+2026-11-06 continuation: SDL2_mixer2.8.1 is available and the enabled backend
+builds. Dummy-device tests now also inspect actual channel/music gains,
+active-voice mute, pause/resume, the32-channel limit, clearing and cleanup/reopen.
+Missing device, sound key and music file are nonfatal; valid music still starts
+after a missing-file failure. This verifies135 effect decodes and7 music
+loads/starts, not full streaming-file decoding or audible playback quality.
+Current continuation results: `recon/b6f_mixer_results.md`.
+
+Event evidence, fidelity limits and provenance: `recon/b6f_audio_evidence.md`.
+The silent test backend checks fixed-tick cue ordering across five render rates;
+these tests do not prove audible output, original mixing or runtime equivalence.
+Original spatial attenuation, shared audio RNG/music playlist/fades, continuous
+water sounds, exact feedback phase and some object/animation sounds remain
+incomplete. Android audio-focus/device lifecycle wiring remains B7.

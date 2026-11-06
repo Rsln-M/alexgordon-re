@@ -1,0 +1,55 @@
+{
+  "status": "PARTIAL \u2014 SDL2_mixer compilation/decode and graphical/audible acceptance pending",
+  "scope": "B6e settings and B6f audio foundation; B6 remains OPEN",
+  "build": {
+    "log": "recon/b6ef_build_final.log",
+    "warnings": false,
+    "mixer_found": false,
+    "mixer_branch_compiled": false
+  },
+  "focused": {
+    "passed": 8,
+    "total": 8,
+    "seconds": 45.75,
+    "log": "recon/b6ef_focused_final.log"
+  },
+  "ctest": {
+    "status": "PASS",
+    "passed": 59,
+    "total": 59,
+    "seconds": 690.84,
+    "log": "recon/b6ef_tests_full.log"
+  },
+  "simulation_trace_comparisons": 30,
+  "immutable_hashes": 233,
+  "trace_report": "recon/b6ef_trace_comparison.json",
+  "binary_evidence": {
+    "bundle": "recon/b6f_evidence_03.json",
+    "records": 66,
+    "provider": "Ghidra12.1.4",
+    "original_executed": false,
+    "root_session_closed": true
+  },
+  "audio_dependency": {
+    "package": "libsdl2-mixer-dev",
+    "candidate": "2.8.1+dfsg-5",
+    "installed": false,
+    "codex_installation": false
+  },
+  "gui_observed": false,
+  "audible_output_verified": false,
+  "executable_sha256": "c2cbb9687434aeaa17b8b7661e9771d6e864cb94ed97f7495a2a487349d61d28",
+  "source_sha256": {
+    "port/include/alexgordon/audio.hpp": "a2d9991f2bd8238ec88a64ea4c6818cccb2ca0c2cf98db35b55ee7e78d1ae5db",
+    "port/include/alexgordon/gameplay_audio.hpp": "faae66b69ef8ab43eb7762fc27b563d86e1999ca30ca4d6587e34fb8278682d8",
+    "port/include/alexgordon/settings.hpp": "d10048170d7918d714554aa0301b0c56a854f5e05dcf11c6b28910b2f0f999e9",
+    "port/src/audio.cpp": "1c75e8de99a418172ace584334d9042bb0d4ef486db87c24287b00d725a06a18",
+    "port/src/flow_menu.cpp": "3c6eb3d1556b9ba2cb441d97ff4b618cade4f72bf0c60090c588b8b633363539",
+    "port/src/gameplay_audio.cpp": "842197af1a9ec59c1dba75bdef4dd61433d4965d30b172c5223763ad6e6608b2",
+    "port/src/hero_main.cpp": "6defd629d7013e1b218b6bdef756e66a94627c61ea4daf81bc5a96aed94bcfe1",
+    "port/src/player_flow.cpp": "24c9b6bdc60d91bd6e611d81dd2194000a8c5773afc4f1c194a82fd99e025702",
+    "port/src/settings.cpp": "128ef1df9da023e612104a54a8b72839b30c194e11db3d2f49819236137ffd89"
+  },
+  "prior_tests_retained": true,
+  "prior_test_count": 56
+}

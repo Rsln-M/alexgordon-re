@@ -1262,14 +1262,16 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B5e3 | Turtle sight-response audit and life pickup feedback correction | DONE — fresh11 Ghidra records support preset patrol/contact; life label corrected, full37 tests PASS | 2026-11-05 |
 | B5f1 | Folder-linked entrance/flag, win progression and portable completion | DONE; visual correction tested — full39 tests PASS; user accepts overall animation, detailed fidelity differences remain | 2026-11-05 |
 | B5f2 | Full-level route, required guidance/visibility and B5 milestone acceptance | DONE — full43/43 tests PASS; real-spawn/recovery five-rate routes PASS; user graphical acceptance | 2026-11-05 |
-| B6 | Menus/HUD/fonts/audio/settings and portable saves | OPEN — B6a/B6b accepted; B6c visual recheck pending; B6d saves implemented/tested pending graphical review; settings/audio unstarted | 2026-11-06 |
+| B6 | Menus/HUD/fonts/audio/settings and portable saves | DONE — full61/61 PASS; user graphical/audible acceptance; documented audio fidelity gaps deferred to B8 by user | 2026-11-06 |
 | B6a | External bitmap fonts, Russian text, HUD and tutorial presentation | DONE — automated checks PASS; user reports latest additions work, no new HUD/text issue reported | 2026-11-06 |
 | B6b | Main menu, pause/modal flow, life retry/completion and desktop navigation | DONE — automated checks PASS; user reports menus work (not a separately itemized manual checklist) | 2026-11-06 |
-| B6c | Focused pickup, exit-detail and water presentation corrections | IMPLEMENTED/TESTED — build/full54/54, focused6/6 and30 gameplay trace comparisons PASS; user visual recheck pending | 2026-11-06 |
+| B6c | Focused pickup, exit-detail and water presentation corrections | DONE — automated checks PASS; user visual recheck passes | 2026-11-06 |
 | B6d1 | Portable checkpoint-save contract | DONE — versioned checkpoint continuation, state boundaries and storage/error policies documented | 2026-11-06 |
-| B6d2 | Portable save storage, session continuation and Continue/menu integration | IMPLEMENTED/TESTED — full56/56 and final focused5/5 PASS; user graphical review pending | 2026-11-06 |
+| B6d2 | Portable save storage, session continuation and Continue/menu integration | DONE — full56/56 and final focused5/5 PASS; user reports saves work | 2026-11-06 |
+| B6e | Persistent portable settings and Russian main/pause settings flow | DONE — full61/61 PASS; user settings/fullscreen/persistence review passes | 2026-11-06 |
+| B6f | Audio catalog, event projection and SDL2_mixer backend | DONE at accepted scope — mixer enabled;135 effect decodes/7 music starts, full61/61 PASS; user audible review passes; fidelity gaps deferred to B8 | 2026-11-06 |
 | B7 | Private Android packaging, staged assets, touch and lifecycle verification | NOT STARTED | |
-| B8 | Remaining levels/object families/effects and cross-platform fidelity | NOT STARTED | |
+| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | NOT STARTED | |
 
 ### 11.4 Portable verification and transition checks
 
@@ -2792,3 +2794,106 @@ pending; B6 OPEN. Top limits: checkpoint rather than active snapshot, discarded
 uncollected temporary drops, only live map1-1 saves, no directory power-loss/
 concurrent-writer guarantees; Android root unimplemented. Settings/audio remain
 unstarted; English required at B8. Commit commands in report. STOP here.
+
+### 11.35 B6d acceptance and B6e–B6f authorization — 2026-11-06
+
+User reports “Saves work” and authorizes the settings/audio plan with
+“continue”. B6d2 DONE by user-reported acceptance; B6c visual recheck remains
+pending; B6 OPEN. Git clean on user-managed path-b6 at192be6a; no Git mutation.
+Settings: separate versioned workspace-local storage, Russian main/pause screen,
+fullscreen and independent music/effects levels, Apply/Cancel with audio preview.
+Audio: focused evidence for supported map1-1 events, SDL2_mixer plus silent
+test backend, pause/focus/reset integration, no gameplay/RNG changes. SDL2_mixer
+is absent (Ubuntu candidate2.8.1+dfsg-5); user asked to install explicitly in
+normal terminal per AGENTS restrictions. No dependency installation by Codex.
+Android/English/additional levels remain later phases. Implementation in progress.
+
+B6e1 storage unit: separate8-byte versioned settings.agc format, bounded
+fullscreen/volume values, defaults for missing settings, invalid-file errors,
+workspace-root/symlink checks and exclusive-temp/fsync/rename persistence.
+settings_unit PASS including codec bounds/truncation, separate-process reopen,
+stale-temp preservation, invalid write, symlink and rename failures. Initial
+build PASS. Portable policy only; no original behavior claim. B6e2 in progress.
+
+B6e2 integration unit: Russian settings from main/pause, draft fullscreen and
+music/effects controls, keyboard left/right and half-row mouse adjustment,
+Apply waiting for host persistence success, Cancel/Escape restoring committed
+values and original menu. Fullscreen failure/write failure keeps settings open
+and attempts display rollback. Six focused settings/menu/save tests PASS13.68s;
+rebuild without warnings. No GUI run claimed. Audio preview hooks/backend next.
+
+B6f evidence/catalog unit: root fresh66-record Ghidra export in
+b6f_evidence_03.json, index and audio contract report saved. Two selected old
+selectors reproduce identical IDs. Sound requests for hero/pickup/checkpoint/
+turtle/exit recovered; exact music shared RNG/fades/feedback phase and spatial
+mixing remain limits.135 external manifest clips resolve (139 loose sound
+Oggs); audio_unit/audio_corpus PASS8.58s. Catalog variants use independent RNG;
+SDL2_mixer backend source added but cannot yet compile/decode that branch until
+user installs dependency. Session closed without annotations/snapshot. No GUI,
+original execution, asset copies/writes, installs or Git mutation. Integration next.
+
+B6f2 projection/integration unit: read-only tick snapshots dispatch recovered
+hero/pickup/checkpoint/turtle/exit requests; authored pickup sound keys loaded
+from bonus.ini, including unexpected lucky_star=BONUS_SLEEP. Feedback cadence
+uses authored periods with independent tick clocks; tutorial speech once per
+prompt after cooldown, centered mixing and theme1 gameplay music are explicit
+portable limitations. Synthetic event ordering/edge/cadence/reset tests and
+1000-tick five-render-rate audio traces PASS; audio2/2 PASS17.62s. Normal GUI
+wiring previews volumes, pauses on focus/pause, clears channels on settings/
+restart/load/retry and reports unavailable audio in settings. No audio device
+verification yet: SDL2_mixer still absent. Full regression/frozen hash/30 trace
+checks in progress; no original/GUI run.
+
+B6e–B6f checkpoint: final no-mixer build without warnings; full59/59 CTest
+PASS690.84s retaining all56 previous tests; final focused8/8 PASS45.75s.
+All30 six-schema/five-rate gameplay comparisons and233 frozen hashes PASS.
+Results and aggregate hashes: recon/b6ef_results.md / b6ef_verification.json;
+repeatable comparison script tools/verify_b6ef.py. git diff --check PASS; settings
+ignored. No original/GUI execution, audio-device/decode verification, installs,
+asset writes/copies, host/Git mutations or push. B6e implemented/tested pending
+visual/fullscreen acceptance; B6f PARTIAL because SDL2_mixer remains absent:
+its backend source has not been compiled/decoded. Remaining authorized work
+resumes after user-managed installation, then mixer build/dummy decode135 clips/
+7 music tracks, unavailable-device checks and user playback acceptance. B6 OPEN;
+B6c visual review and documented audio fidelity limits remain unresolved. B7/B8
+unstarted. Current handoff and optional checkpoint commit commands saved; stop
+at the dependency gate without marking the settings/audio phase complete.
+
+### 11.36 B6 mixer verification continuation — 2026-11-06
+
+User approves next-phase plan with “go”. SDL2_mixer2.8.1 now resolves via
+pkg-config; no installation by Codex. User-managed path-b6 at192be6a retains
+the prior uncommitted settings/audio work. No Git mutations. Next-phase plan
+resumes remaining B6 verification; B7 remains outside this unit.
+
+Mixer compilation unit: first enabled build failed because audio.cpp included
+SDL_mixer.h without SDL.h initialization declarations. Added explicit SDL.h;
+enabled mixer backend now compiles/links without warnings. Added device-level
+checks for independent gains, active-voice mute, pause/resume, bounded channel
+exhaustion, transient clearing, seven music starts, missing-file recovery and
+device teardown/reopen. Dummy-driver/corpus verification in progress; no audible
+or graphical acceptance claimed. Logs use new recon/b6f_mixer_* names.
+
+Mixer device verification unit: initial audio4/4 PASS54.33s; strengthened
+dummy-device/unavailable-device2/2 PASS18.80s.135 actual effect decodes and all7
+music loads/starts pass; active channel/music gains, mute, pause/resume,32-voice
+cap, clearing, missing-key/missing-music nonfatal failure, valid-track recovery,
+reopen and complete device/subsystem cleanup pass. Dummy output proves backend
+operation, not audible quality or complete streaming-file decode. Full61-test
+regression and30 accepted gameplay comparisons/frozen hashes now running.
+User asked for visible/audible review while independent checks continue.
+
+B6 verification/closeout: full61/61 CTest PASS217.19s retaining all59 prior
+tests; all30 accepted six-schema/five-rate gameplay comparisons and233 frozen
+hashes PASS. No further implementation changes after the tested build. New
+reports/logs/aggregate hashes: recon/b6f_mixer_results.md,
+b6f_mixer_tests_full.log, b6f_mixer_trace_comparison.json and
+b6f_mixer_verification.json. git diff --check PASS. User answers “pass” to the
+audible/settings/fullscreen/persistence and B6c visual review, then explicitly
+selects “Defer these gaps to B8” for distance attenuation, playlist/fades,
+continuous water and remaining animation cues. B6c/B6e/B6f and B6 DONE at this
+accepted scope; detailed fidelity limits remain documented, not solved.
+No original execution or runtime-equivalence claim. No Codex GUI run, installs,
+asset copies/changes, Ghidra session, Git mutations or push. User-managed commit
+commands in continuation report. B7 Android is next but unstarted; English
+option remains final B8 requirement. STOP at B6 completion and await go-ahead.

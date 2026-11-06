@@ -1,0 +1,13 @@
+Test project /home/user/re/alexgordon/port/build
+    Start  1: audio_unit
+1/4 Test  #1: audio_unit .......................   Passed    0.02 sec
+    Start 30: audio_corpus
+2/4 Test #30: audio_corpus .....................   Passed   34.29 sec
+    Start 31: audio_decode_corpus
+3/4 Test #31: audio_decode_corpus ..............   Passed   14.28 sec
+    Start 32: audio_unavailable_device
+4/4 Test #32: audio_unavailable_device .........   Passed    5.74 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  54.33 sec

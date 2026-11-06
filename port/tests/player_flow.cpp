@@ -22,8 +22,8 @@ void units() {
     check(f.dispatch(Action::Resume)==Effect::None&&f.screen()==Screen::Main,"hidden resume rejected");
     check(f.dispatch(Action::Retry)==Effect::None&&f.screen()==Screen::Main,"hidden retry rejected");
     check(f.dispatch(Action::Accept)==Effect::None&&f.screen()==Screen::Main,"unprompted confirmation rejected");
-    f.navigate(-1);check(f.selection()==1,"up wraps to last main entry");
-    f.navigate(3);check(f.selection()==0,"large positive navigation wraps");
+    f.navigate(-1);check(f.selection()==2,"up wraps to last main entry");
+    f.navigate(4);check(f.selection()==0,"large positive navigation wraps");
     start(f);
     check(f.buttons().size()==1&&f.buttons().front().action==Action::Pause,"playing exposes explicit pause control");
     check(!f.allow_input(true)&&!f.allow_input(true),"held launch input stays blocked");

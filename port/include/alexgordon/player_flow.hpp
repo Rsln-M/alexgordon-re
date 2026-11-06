@@ -1,14 +1,16 @@
 #pragma once
 #include "alexgordon/level_session.hpp"
+#include "alexgordon/settings.hpp"
 #include <vector>
 
 namespace ag {
 // Portable B6b navigation/host policy, not a reconstruction of the original
 // widget hierarchy. Evidence and differences: recon/b6b_menu_evidence.md.
-enum class FlowScreen { Main, Playing, Paused, Retry, GameOver, Completed, Confirm };
-enum class FlowAction { Start, Continue, Save, Resume, Pause, Retry, Restart, Menu, Quit, Accept, Cancel };
-enum class FlowEffect { None, Reset, Retry, Load, Save, Quit };
-struct FlowButton { FlowAction action; const char* label; double x,y,w,h; };
+enum class FlowScreen { Main, Playing, Paused, Retry, GameOver, Completed, Confirm, Settings };
+enum class FlowAction { Start, Continue, Save, Resume, Pause, Retry, Restart, Menu, Quit, Accept, Cancel,
+    Settings, Fullscreen, MusicVolume, EffectsVolume, ApplySettings, CancelSettings };
+enum class FlowEffect { None, Reset, Retry, Load, Save, Quit, PreviewSettings, ApplySettings, CancelSettings };
+struct FlowButton { FlowAction action; std::string label; double x,y,w,h; };
 class PlayerFlow {
 public:
     const std::string& notice() const {return notice_;}
@@ -22,6 +24,16 @@ public:
     std::vector<FlowButton> buttons() const;
     unsigned selection() const { return selection_; }
     void navigate(int delta);
+    FlowEffect adjust(int delta);
+    void set_settings(Settings s) {settings_=draft_=s;}
+    const Settings& settings() const {return settings_;}
+    const Settings& draft_settings() const {return draft_;}
+    void settings_applied();
+    bool menu_context() const {return screen_==FlowScreen::Main||
+        (screen_==FlowScreen::Settings&&settings_return_==FlowScreen::Main)||
+        (screen_==FlowScreen::Confirm&&return_==FlowScreen::Main);}
+    void audio_available(bool available) {audio_available_=available;}
+    bool audio_available() const {return audio_available_;}
     FlowEffect activate();
     FlowEffect click(Point logical);
     FlowEffect escape();
@@ -34,10 +46,13 @@ public:
     bool allow_input(bool any_gameplay_key);
 private:
     FlowScreen screen_=FlowScreen::Main,return_=FlowScreen::Main;
+    FlowScreen settings_return_=FlowScreen::Main;
+    Settings settings_,draft_;
     FlowAction pending_=FlowAction::Quit;
     std::string notice_;
     unsigned selection_=0;
     bool barrier_=true,release_=true,continue_=false;
+    bool audio_available_=true;
     SimulationClock clock_;
     void set(FlowScreen);
 };

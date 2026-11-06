@@ -1,0 +1,27 @@
+Test project /home/user/re/alexgordon/port/build
+    Start  1: audio_unit
+1/8 Test  #1: audio_unit .......................   Passed    0.01 sec
+    Start  2: settings_unit
+2/8 Test  #2: settings_unit ....................   Passed    0.04 sec
+    Start  3: portable_save_unit
+3/8 Test  #3: portable_save_unit ...............   Passed    0.03 sec
+    Start  6: player_flow_unit
+4/8 Test  #6: player_flow_unit .................   Passed    0.01 sec
+    Start 30: audio_corpus
+5/8 Test #30: audio_corpus .....................***Failed    8.94 sec
+ordered damage/death/pickup/checkpoint cues
+
+    Start 33: player_flow_corpus
+6/8 Test #33: player_flow_corpus ...............   Passed   15.06 sec
+    Start 34: flow_menu_corpus
+7/8 Test #34: flow_menu_corpus .................   Passed    6.55 sec
+    Start 42: portable_save_corpus
+8/8 Test #42: portable_save_corpus .............   Passed   29.10 sec
+
+88% tests passed, 1 tests failed out of 8
+
+Total Test time (real) =  59.75 sec
+
+The following tests FAILED:
+	 30 - audio_corpus (Failed)
+Errors while running CTest

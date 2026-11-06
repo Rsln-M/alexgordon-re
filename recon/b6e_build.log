@@ -1,0 +1,16 @@
+[1/16] Building CXX object CMakeFiles/player_flow.dir/src/player_flow.cpp.o
+[2/16] Building CXX object CMakeFiles/settings_tests.dir/tests/settings.cpp.o
+[3/16] Linking CXX static library libplayer_flow.a
+[4/16] Building CXX object CMakeFiles/flow_menu.dir/src/flow_menu.cpp.o
+[5/16] Linking CXX static library libflow_menu.a
+[6/16] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[7/16] Building CXX object CMakeFiles/pickup_effect_tests.dir/tests/pickup_effects.cpp.o
+[8/16] Building CXX object CMakeFiles/player_flow_tests.dir/tests/player_flow.cpp.o
+[9/16] Building CXX object CMakeFiles/portable_save_tests.dir/tests/portable_save.cpp.o
+[10/16] Linking CXX executable settings_tests
+[11/16] Linking CXX executable alexgordon_hero
+[12/16] Linking CXX executable portable_save_tests
+[13/16] Linking CXX executable pickup_effect_tests
+[14/16] Linking CXX executable player_flow_tests
+[15/16] Building CXX object CMakeFiles/flow_menu_tests.dir/tests/flow_menu.cpp.o
+[16/16] Linking CXX executable flow_menu_tests

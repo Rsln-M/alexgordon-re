@@ -1,5 +1,75 @@
 # RESUME.md
 
+## Current B6 completion handoff — 2026-11-06
+
+User approved next-phase continuation with “go”. SDL2_mixer2.8.1 is now present
+(pkg-config); no dependency installed by Codex. Mixer backend compilation fixed
+with explicit SDL.h include. Enabled build succeeds without warnings. Initial
+audio4/4 PASS54.33s; strengthened dummy-device/unavailable2/2 PASS18.80s:
+135 actual effect decodes,7 music loads/starts, independent gains, active mute,
+pause/resume,32-channel bound, clear, nonfatal errors/recovery and cleanup/reopen.
+Music test does not decode entire streaming files. Full61/61 regression
+PASS217.19s; all59 prior tests retained. All30 accepted gameplay comparisons
+and233 frozen hashes PASS. Read NOTES.md §11.36 and
+recon/b6f_mixer_results.md / b6f_mixer_verification.json.
+
+User answers “pass” to audible/settings/fullscreen/persistence and B6c visual
+review and explicitly selects “Defer these gaps to B8” for the documented
+distance attenuation, playlist/fades, continuous water and remaining animation
+cue gaps. B6c/B6e/B6f and B6 DONE at accepted scope. Remaining approximations
+remain documented; runtime equivalence is not established. B7 Android is next
+but unstarted; English option remains final B8 requirement. STOP at B6
+completion and await go-ahead. User-managed
+path-b6 at192be6a with prior uncommitted settings/audio work preserved; no Git
+mutations/push, installs, original execution, asset changes/copies or Ghidra
+session. Continuation logs/reports use recon/b6f_mixer_* and preserve earlier
+reports. Commit commands in continuation report. B6 completion does not
+authorize B7 implementation or dependency installation.
+Earlier handoffs below are historical, including the old missing-mixer gate.
+
+## Current B6e–B6f settings/audio progress handoff — 2026-11-06
+
+User reports “Saves work”: B6d2 accepted. User authorized settings/audio plan
+with “continue”. B6e settings implemented/tested; graphical/fullscreen acceptance
+pending. B6f catalog/silent event projection implemented/tested; **SDL2_mixer is
+absent, mixer backend source is not compiled/decoded and current build has no
+audible output. B6 remains OPEN.** B6c visual recheck remains pending.
+
+Read NOTES.md §11.35 and recon/b6ef_results.md. Final focused8/8 PASS45.75s;
+30 accepted gameplay trace comparisons and233 frozen hashes PASS. Full59/59 regression
+PASS690.84s in recon/b6ef_tests_full.log, retaining all56 prior entries. Aggregate: recon/b6ef_verification.json. Final no-mixer build
+without warnings. No original/GUI execution, installs, original asset changes/
+copies, host/Git mutation or push. User-managed path-b6, base192be6a.
+
+Settings from main/pause: fullscreen, music/effects0..100, Apply/Cancel, left/right
+or half-row mouse clicks. Separate ignored port/saves/settings.agc under existing
+--save-dir policy. Defaults windowed/100/100; invalid files show notice/defaults;
+failed writes keep old settings. Screen displays “Звук недоступен” without mixer.
+Settings preview hooks and pause/focus/reset/load audio integration are wired.
+
+Remaining prerequisite: user-managed `sudo apt install
+libsdl2-mixer-dev=2.8.1+dfsg-5` (Ubuntu26.04 candidate, not installed by Codex).
+AGENTS forbids dependency installation without approval and sandbox bypass.
+After installation, reconfigure/build and run audio tests including newly
+registered dummy-driver135-effect/7-music decode and unavailable-device tests.
+Fix any mixer-branch compilation/decoder/backend failures before user playback
+review; then full regression as justified by those changes. Do not require new
+permission for already-authorized remaining B6e/B6f implementation/verification.
+
+Audio evidence: recon/b6f_audio_evidence.md / b6f_evidence_index.md; cumulative
+66-record fresh read-only Ghidra export b6f_evidence_03.json. Root session closed
+without annotations/snapshot. Two old selectors reproduce exact IDs.135 manifest
+sounds (139 loose sound Ogg files); lucky_star deliberately follows authored
+BONUS_SLEEP. Independent variant RNG, centered mixing, theme1 gameplay track,
+fixed feedback clocks, provisional secret mapping and once-per-prompt tutorial
+speech remain explicit fidelity limits. Continuous water sounds/full original
+attenuation/playlist/fades and other animation sounds remain incomplete.
+
+Graphical/audible review and existing B6c recheck follow dependency verification.
+Android remains B7, English B8. Commit commands in b6ef_results.md. Earlier
+handoffs below are historical.
+
+
 ## Current B6d1–B6d2 saves handoff — 2026-11-06
 
 User authorized with “go”. Portable checkpoint saves and Russian pause Save /

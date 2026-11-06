@@ -1,0 +1,9 @@
+Test project /home/user/re/alexgordon/port/build
+    Start  1: audio_unit
+1/2 Test  #1: audio_unit .......................   Passed    0.01 sec
+    Start 30: audio_corpus
+2/2 Test #30: audio_corpus .....................   Passed   17.61 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =  17.62 sec

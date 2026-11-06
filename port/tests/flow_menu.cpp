@@ -49,6 +49,7 @@ void corpus(const char* root) {
     f.dispatch(ag::FlowAction::Start);frame(menu,f);
     const auto play=menu.frame(f);check(play.front().vertices[0].x==686&&play.front().vertices[0].y==0&&play.front().vertices[2].x==800&&play.front().vertices[2].y==57,"playing renders original pause plate without modal backing");
     f.dispatch(ag::FlowAction::Pause);frame(menu,f);
+    f.dispatch(ag::FlowAction::Settings);frame(menu,f);f.dispatch(ag::FlowAction::CancelSettings);frame(menu,f);
     f.dispatch(ag::FlowAction::Restart);frame(menu,f);
     f.dispatch(ag::FlowAction::Cancel);frame(menu,f);
     f.dispatch(ag::FlowAction::Resume);

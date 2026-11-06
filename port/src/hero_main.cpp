@@ -7,6 +7,7 @@
 #include "alexgordon/flow_menu.hpp"
 #include "alexgordon/pickup_effects.hpp"
 #include "alexgordon/water.hpp"
+#include "alexgordon/gameplay_audio.hpp"
 #include <SDL.h>
 #include <GLES2/gl2.h>
 #include <algorithm>
@@ -178,6 +179,31 @@ int main(int argc,char** argv) {
             std::cout<<"B5e1 graphical smoke PASS (portable draw; original runtime unobserved)\n";return 0;
         }
         const ag::FlowMenu menu(assets);ag::PlayerFlow flow;
+        auto audio=ag::make_audio(assets);
+        std::unique_ptr<ag::GameplayAudio> gameplay_audio;
+        std::string audio_config_status;
+        try {gameplay_audio=std::make_unique<ag::GameplayAudio>(assets);gameplay_audio->reset(ag::audio_tick(session));}
+        catch(const std::exception& e){audio_config_status=e.what();std::cerr<<"Audio configuration: "<<e.what()<<'\n';}
+        std::unique_ptr<ag::SettingsStore> settings_store;
+        auto fullscreen=[&](bool enabled) {
+            if(SDL_SetWindowFullscreen(platform.window,enabled?SDL_WINDOW_FULLSCREEN_DESKTOP:0)!=0)
+                throw std::runtime_error(std::string("Fullscreen: ")+SDL_GetError());
+        };
+        try {
+            settings_store=std::make_unique<ag::SettingsStore>(o.save_dir,AG_SAVE_ROOT);
+            const auto settings=settings_store->load();
+            flow.set_settings(settings);
+            fullscreen(settings.fullscreen);
+        } catch(const std::exception& e) {
+            flow.set_settings({});
+            SDL_SetWindowFullscreen(platform.window,0);
+            std::cerr<<"Settings: "<<e.what()<<'\n';
+            flow.notify("Настройки недоступны. Используются начальные значения.");
+        }
+        audio->volumes(flow.settings());audio->music("data/music/menu.ogg");
+        std::string audio_status=audio->status();
+        flow.audio_available(audio_status.empty()&&audio_config_status.empty());
+        if(!audio_status.empty())std::cerr<<"Audio unavailable: "<<audio_status<<'\n';
         std::unique_ptr<ag::SaveStore> saves;
         try {
             saves=std::make_unique<ag::SaveStore>(o.save_dir,AG_SAVE_ROOT);
@@ -201,7 +227,26 @@ int main(int argc,char** argv) {
         bool running=true;int last_direction=1;auto previous=SDL_GetTicks64();
         std::string last_prompt;
         auto apply=[&](ag::FlowEffect effect) {
-            if(effect==ag::FlowEffect::Reset) {session.reset();pickup_effects.reset();oxygen_ticks=0;last_direction=1;last_prompt.clear();}
+            if(effect==ag::FlowEffect::PreviewSettings) {
+                audio->volumes(flow.draft_settings());
+            }
+            else if(effect==ag::FlowEffect::CancelSettings)audio->volumes(flow.settings());
+            else if(effect==ag::FlowEffect::ApplySettings) {
+                const auto previous_settings=flow.settings();
+                try {
+                    if(!settings_store)throw std::runtime_error("Settings storage unavailable");
+                    fullscreen(flow.draft_settings().fullscreen);
+                    settings_store->write(flow.draft_settings());
+                    audio->volumes(flow.draft_settings());
+                    flow.settings_applied();flow.notify("Настройки сохранены.");
+                } catch(const std::exception& e) {
+                    std::cerr<<"Settings apply: "<<e.what()<<'\n';
+                    if(SDL_SetWindowFullscreen(platform.window,previous_settings.fullscreen?SDL_WINDOW_FULLSCREEN_DESKTOP:0)!=0)
+                        std::cerr<<"Fullscreen rollback: "<<SDL_GetError()<<'\n';
+                    flow.notify("Не удалось применить настройки.");
+                }
+            }
+            else if(effect==ag::FlowEffect::Reset) {session.reset();pickup_effects.reset();oxygen_ticks=0;last_direction=1;last_prompt.clear();audio->clear();if(gameplay_audio)gameplay_audio->reset(ag::audio_tick(session));}
             else if(effect==ag::FlowEffect::Save||effect==ag::FlowEffect::Load) {
                 try {
                     if(!saves)throw std::runtime_error("Save storage unavailable");
@@ -212,6 +257,7 @@ int main(int argc,char** argv) {
                     } else {
                         session.restore_progress(saves->load());pickup_effects.reset();oxygen_ticks=0;
                         last_direction=1;last_prompt.clear();flow.loaded();
+                        audio->clear();if(gameplay_audio)gameplay_audio->reset(ag::audio_tick(session));
                     }
                 } catch(const std::exception& e) {
                     std::cerr<<"Portable save: "<<e.what()<<'\n';
@@ -219,12 +265,13 @@ int main(int argc,char** argv) {
                     flow.notify(effect==ag::FlowEffect::Load?"Не удалось загрузить сохранение.":"Не удалось сохранить игру.");
                 }
             }
-            else if(effect==ag::FlowEffect::Retry)session.request_retry();
+            else if(effect==ag::FlowEffect::Retry){audio->clear();session.request_retry();}
             else if(effect==ag::FlowEffect::Quit)running=false;
         };
         while(running) {
             SDL_Event event;
             while(SDL_PollEvent(&event)) {
+                const auto screen_before=flow.screen();
                 if(event.type==SDL_QUIT)apply(flow.dispatch(ag::FlowAction::Quit));
                 if(event.type==SDL_WINDOWEVENT&&
                    (event.window.event==SDL_WINDOWEVENT_FOCUS_LOST||event.window.event==SDL_WINDOWEVENT_MINIMIZED))flow.focus_lost();
@@ -239,18 +286,33 @@ int main(int argc,char** argv) {
                     else if(!flow.playing()) {
                         if(key==SDLK_UP)flow.navigate(-1);
                         else if(key==SDLK_DOWN||key==SDLK_TAB)flow.navigate(1);
+                        else if(key==SDLK_LEFT)apply(flow.adjust(-1));
+                        else if(key==SDLK_RIGHT)apply(flow.adjust(1));
                         else if(key==SDLK_RETURN||key==SDLK_KP_ENTER||key==SDLK_SPACE)apply(flow.activate());
                     } else {
                         if(key==SDLK_LEFT || key==SDLK_a)last_direction=-1;
                         if(key==SDLK_RIGHT || key==SDLK_d)last_direction=1;
                     }
                 }
+                if(flow.screen()==ag::FlowScreen::Settings&&screen_before!=flow.screen())audio->clear();
+                if((event.type==SDL_MOUSEBUTTONDOWN&&event.button.button==SDL_BUTTON_LEFT)||
+                   (event.type==SDL_KEYDOWN&&!event.key.repeat&&(event.key.keysym.sym==SDLK_RETURN||event.key.keysym.sym==SDLK_KP_ENTER||event.key.keysym.sym==SDLK_SPACE||
+                       (flow.screen()==ag::FlowScreen::Settings&&(event.key.keysym.sym==SDLK_LEFT||event.key.keysym.sym==SDLK_RIGHT))))) {
+                    if(screen_before!=ag::FlowScreen::Playing||!flow.playing())audio->effect("BUTTON");
+                }
+                if(flow.menu_context()&&screen_before!=flow.screen())audio->clear();
             }
             const auto now=SDL_GetTicks64(),elapsed=now-previous;previous=now;
             if(!running)break;
             const auto window_flags=SDL_GetWindowFlags(platform.window);
             const bool focused=(window_flags&SDL_WINDOW_INPUT_FOCUS)&&!(window_flags&SDL_WINDOW_MINIMIZED);
             if(!focused)flow.focus_lost();
+            audio->music(flow.menu_context()?"data/music/menu.ogg":"data/music/theme1.ogg");
+            audio->paused(!focused||(!flow.playing()&&flow.screen()!=ag::FlowScreen::Settings&&!flow.menu_context()));
+            if(audio_status!=audio->status()) {
+                audio_status=audio->status();flow.audio_available(audio_status.empty()&&audio_config_status.empty());
+                if(!audio_status.empty())std::cerr<<"Audio: "<<audio_status<<'\n';
+            }
             if(window_flags&SDL_WINDOW_MINIMIZED) {
                 flow.ticks(elapsed*1000000ULL,false);SDL_Delay(16);continue;
             }
@@ -269,6 +331,7 @@ int main(int argc,char** argv) {
             while(count-- && flow.playing()) {
                 const auto previous_damage=hero.state().damage_count;
                 session.tick(input);
+                if(gameplay_audio)for(const auto& cue:gameplay_audio->advance(ag::audio_tick(session)))audio->effect(cue);
                 pickup_effects.collect(session,camera);pickup_effects.tick();
                 oxygen_ticks=ag::advance_oxygen_fade(oxygen_ticks,hero.state().swimming);
                 const auto* prompt=session.guidance().prompt();
