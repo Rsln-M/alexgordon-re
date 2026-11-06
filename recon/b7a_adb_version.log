@@ -1,0 +1,1 @@
+11-06 16:30:27.816     3     3 F adb     : adb_utils.cpp:315 Cannot mkdir '/home/user/.android': Read-only file system

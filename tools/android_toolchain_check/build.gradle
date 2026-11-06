@@ -1,0 +1,11 @@
+plugins {
+    id 'com.android.library' version '8.9.2' apply false
+}
+
+tasks.register('checkAgp') {
+    doLast {
+        def version = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION
+        if (version != '8.9.2') throw new GradleException("Unexpected AGP: ${version}")
+        println "B7a AGP ${version} loaded under Java ${System.getProperty('java.version')}"
+    }
+}

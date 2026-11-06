@@ -1270,7 +1270,8 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B6d2 | Portable save storage, session continuation and Continue/menu integration | DONE — full56/56 and final focused5/5 PASS; user reports saves work | 2026-11-06 |
 | B6e | Persistent portable settings and Russian main/pause settings flow | DONE — full61/61 PASS; user settings/fullscreen/persistence review passes | 2026-11-06 |
 | B6f | Audio catalog, event projection and SDL2_mixer backend | DONE at accepted scope — mixer enabled;135 effect decodes/7 music starts, full61/61 PASS; user audible review passes; fidelity gaps deferred to B8 | 2026-11-06 |
-| B7 | Private Android packaging, staged assets, touch and lifecycle verification | NOT STARTED | |
+| B7 | Private Android packaging, staged assets, touch and lifecycle verification | IN PROGRESS — B7a toolchain DONE; Android wrapper/device work unstarted | 2026-11-06 |
+| B7a | Device baseline, approved workspace-local SDK/NDK/dependencies and native build probe | DONE — 5 SDK packages; AGP load PASS; 6 AArch64 shared libraries and 16KiB ELF alignment PASS; ADB host setup remains device-work dependency | 2026-11-06 |
 | B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | NOT STARTED | |
 
 ### 11.4 Portable verification and transition checks
@@ -2897,3 +2898,122 @@ No original execution or runtime-equivalence claim. No Codex GUI run, installs,
 asset copies/changes, Ghidra session, Git mutations or push. User-managed commit
 commands in continuation report. B7 Android is next but unstarted; English
 option remains final B8 requirement. STOP at B6 completion and await go-ahead.
+
+### 11.37 B7 next-phase planning — 2026-11-06
+
+User invokes `$next-phase`; planning only. Reviewed current B6 completion
+handoff, tracker, roadmap Android scope and desktop CMake entry. B6 is DONE
+at accepted scope; B7 is next and remains NOT STARTED. Git read-only check:
+clean user-managed path-b6 at9191ebd (completed settings/audio checkpoint).
+CMake/Ninja/C++/Java/javac resolve on PATH; gradle/adb/sdkmanager/avdmanager
+do not. JAVA_HOME points to Java21; Android SDK/NDK environment variables
+are unset. These checks do not establish absence of SDKs elsewhere.
+
+Proposed independently checked units: B7a device/API/ABI and exact dependency/
+toolchain inventory and setup proposal; B7b Android SDLActivity/JNI/Gradle/CMake
+wrapper with pinned dependencies and asset-free APK; B7c explicit local asset
+staging and app-private saves/settings; B7d landscape multi-touch controls and
+800x600 viewport transforms; B7e suspend/resume, focus/audio, graphics recovery,
+Linux/Android deterministic traces and private device acceptance. B7a must
+resolve device availability and build-host/SDK location before choosing pins.
+Installation, outside-project staging/device operations and SDK license actions
+need explicit authorization as applicable; no downloads or installs performed.
+Keep all61 desktop regressions and accepted trace/frozen checks; test each
+unit before proceeding and record device-only checks separately. English and
+accepted B6 audio fidelity deferrals remain B8. No implementation, binary
+session, Git mutation or original asset operation. STOP for plan approval.
+
+### 11.38 B7a authorization and prerequisite inventory — 2026-11-06
+
+User says “go” to begin B7a. Confirmed user-managed path-b6 at9191ebd; only
+prior planning NOTES change pending. Standard-path read-only inventory finds
+no SDK/Gradle/ADB; no device queried. Java21, CMake4.2.3/Ninja1.13.2 and all
+four host libraries remain available. Report and reviewable SDK setup commands:
+recon/b7a_setup_proposal.md. Proposed workspace-local SDK/cache, AGP8.9.2 /
+Gradle8.11.1 / SDK35 / build-tools35.0.0 / NDK28.2.13676358 / CMake3.22.1;
+arm64/minSdk26 provisional pending user's actual device. Official docs/release
+pages checked for compatibility; this does not prove Android compilation.
+Current host pkg-config executable build, compiled workspace save root and
+keyboard/mouse loop identified as Android integration work. Preserve61 tests.
+No tests rerun for documentation only. B7a remains open pending device/SDK
+answer and setup approval required by AGENTS rule10. No downloads, installs,
+external/device writes, game asset copies, Git mutation or Ghidra session.
+
+### 11.39 B7a installation authorization — 2026-11-06
+
+User supplies Xiaomi12Lite / Android14, no existing SDK, and explicitly approves
+Codex installing proposed tooling/native dependencies. Target remains arm64-v8a,
+minSdk26, compile/target35; actual device ABI/page-size query remains pending.
+Workspace-local downloads begun; initial sandbox DNS failure required tool
+network approval, which was granted. Bootstrap15859902 publisher SHA256 PASS;
+CLI reports22.0 (sdkmanager deprecation notice). Gradle8.11.1 publisher hash
+PASS, runs on existing Java21. All four native archives downloaded/unpacked;
+SHA256 manifest recon/b7a_download_manifest.json distinguishes publisher-checked
+tools from locally hashed native archives. Sources/cache remain ignored.
+SDK installer waiting at android-sdk-license; license acceptance requested
+asynchronously, honoring setup proposal's user license-review reservation.
+Toolchain compile/link and AGP-load probes prepared under tools/; no game
+implementation changed and no APK/device operation performed. Continue approved
+installation after license answer; do not request installation approval again.
+
+Installation unit verification: all6 archive hashes locked; native sources
+unpacked without original asset operations. AGP8.9.2 load PASS under Gradle8.11.1 /
+existing Java21 (63s); sandbox socket failure retained separately, approved
+network execution succeeds. bash syntax and source-preparation rerun PASS;
+git diff --check PASS. No Android package installed yet: installer37107 awaits
+android-sdk-license acceptance requested asynchronously under the proposal's
+user-review reservation. Exact agreement saved in recon/b7a_android_sdk_license.txt.
+Cross-compile probe prepared but NOT RUN. Current continuation/report:
+recon/b7a_install_progress.md. B7a remains OPEN; no original/runtime/device
+verification or desktop implementation changes. User's dependency installation
+approval persists; only license response is pending.
+
+### 11.40 B7a SDK license acceptance and installation — 2026-11-06
+
+User replies “accept” to the saved Android SDK agreement. Sent one interactive
+`y` to installer37107; approved SDK package installation resumed. No blanket
+license acceptance or new dependency request. Existing Gradle/native-source
+downloads and cache reused. Target Xiaomi12Lite / Android14, proposed arm64-v8a;
+actual device queries remain later device work. Installation/native probe
+verification in progress; no B7a completion or Android runtime claim yet.
+
+SDK installation continuation: platform-tools37.0.1, CMake3.22.1 and
+NDK28.2.13676358 installed before a transient TLS handshake failure at
+build-tools35.0.0. Retrying remaining approved packages with accepted license
+reused; log recon/b7a_sdk_install_retry.log. Native probe configuration starts
+using installed NDK/CMake while SDK platform/build-tools download proceeds.
+ADB37 version initialization attempts host ~/.android despite ANDROID_USER_HOME;
+sandbox blocks creation. ANDROID_SDK_HOME trial did not help and was removed.
+Do not create outside-project directories or repurpose HOME; device/ADB setup
+remains unresolved. No ADB server/device action performed.
+
+SDK install retry PASS: all5 requested packages present; --list_installed PASS
+in recon/b7a_sdk_installed.log. Platform35 revision2; build-tools35.0.0;
+NDK28.2.13676358; CMake3.22.1; platform-tools37.0.1. First native configure
+failed because SDL_mixer defaults also enable WavPack. Disabled that unused
+codec in our probe (no upstream-source modification or added dependency).
+Original configure failure retained; final configure/build verification next.
+
+B7a completion: final configure PASS; all316 native build steps PASS with one
+upstream SDL sensor deprecation warning (no source edits). SDL2/image/mixer/XML
+and C++17 filesystem/GLES/EGL probe link using approved local sources. All6
+shared libraries, including libc++_shared, are AArch64 with16384-byte LOAD
+alignment/congruence; all5 SDK packages verified. Aggregate package/artifact
+hashes: recon/b7a_toolchain_verification.json; raw ELF/logs and completion report
+recon/b7a_results.md. Prior AGP8.9.2/Gradle8.11.1 load PASS retained. bash syntax,
+archive-lock preparation rerun and git diff --check PASS. Desktop61 tests/code
+untouched; no unnecessary rerun. B7a DONE at toolchain scope; B7 OPEN, B7b-e
+unstarted. ADB host ~/.android initialization, device ABI/page-size/connection,
+APK/ZIP alignment and runtime verification remain unresolved. No APK/original
+execution, asset operation, outside-project installation, Ghidra or Git mutation.
+User-managed checkpoint commands in completion report. STOP for B7b go-ahead.
+
+### 11.41 B7a requested Git checkpoint — 2026-11-06
+
+User explicitly requests “commit”, authorizing the local checkpoint. Initial
+branch creation failed because sandbox .git is read-only; requested tool
+permission was granted and path-b7 created from9191ebd. Stage only the B7a
+reports/probes/helpers and NOTES/RESUME, review staged paths/diff, then commit.
+Downloaded tools/native sources/builds remain ignored; frozen-src/assets excluded.
+No push or B7b implementation authorized. This explicit checkpoint request
+supersedes the earlier user-managed-only Git restriction for this commit.

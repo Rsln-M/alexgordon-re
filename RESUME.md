@@ -1,5 +1,78 @@
 # RESUME.md
 
+## Current B7a toolchain completion handoff — 2026-11-06
+
+User approves tools/native dependencies and replies “accept” to SDK agreement.
+B7a DONE at toolchain scope; B7 OPEN; B7b Android wrapper unstarted. Read
+recon/b7a_results.md and b7a_toolchain_verification.json, NOTES §11.40.
+All5 SDK packages installed under ignored port/build-android-tools: API35rev2,
+build-tools35.0.0, NDK28.2.13676358 (Clang19.0.1), CMake3.22.1, platform-tools37.0.1.
+Existing Java21 plus Gradle8.11.1/AGP8.9.2 verified; approved native sources
+SDL2 2.32.10/image2.8.8/mixer2.8.1/XML11.0.0 available locally. No reinstall
+or new dependency/license approval needed. SDK TLS retry succeeded.
+
+Final Android configure/build probe PASS316 steps; all6 shared libraries are
+AArch64 with16KiB LOAD alignment, including libc++_shared. Probe links C++17
+filesystem/SDL/image/mixer/XML/GLES/EGL; no Android runtime claim. Initial unused
+WavPack failure corrected by disabling that codec in probe; upstream unchanged.
+One upstream SDL sensor deprecation warning. Source/hash preparation, bash
+syntax, diff checks PASS. No game source change or desktop61-test rerun.
+
+User target Xiaomi12Lite / Android14; arm64/minSdk26/compile-target35 build
+baseline. Actual phone ABI/page-size/connection unverified. ADB37 version startup
+tries host ~/.android, blocked by sandbox despite ANDROID_USER_HOME; do not
+override HOME or create outside directories without approval. No ADB server or
+device operation. Host/ADB setup remains a device-work dependency. Wrapper/APK,
+ZIP alignment, assets, touch/lifecycle/audio/GLES recovery remain B7b-e.
+
+User subsequently requests “commit”; local B7a checkpoint explicitly authorized.
+path-b7 created from9191ebd after sandbox .git write permission was granted;
+checkpoint contains B7a documentation/probes/helpers only (see git log for hash).
+No frozen-src/asset changes, original/Ghidra run, outside-project installation
+or push. STOP at B7a completion;
+B7b requires go-ahead. Earlier license-pending handoffs below are historical.
+
+## Current B7a approved installation handoff — 2026-11-06
+
+User: Xiaomi12Lite / Android14, no SDK, “Approved. You install them”. Dependency
+installation is explicitly authorized; do not ask again. B7a remains OPEN.
+Read recon/b7a_install_progress.md, NOTES §11.39 and download manifest.
+Bootstrap15859902 and Gradle8.11.1 publisher SHA256 PASS; all4 pinned native
+sources downloaded/unpacked under ignored port/build-android-tools. AGP8.9.2
+load PASS63s on existing Java21. Workspace environment wrapper and native
+compile/link probe prepared; no game implementation/APK/device work.
+
+SDK packages NOT installed: sdkmanager PTY37107 waits at android-sdk-license
+Accept?(y/N). Asked asynchronously whether user accepts, honoring the setup
+proposal's user license-review reservation. Exact text:
+recon/b7a_android_sdk_license.txt. No response yet; no acceptance inferred.
+After acceptance, resume installer or rerun command in progress report; reuse
+all downloads/cache. Then inventory installed versions, cross-compile probe,
+inspect AArch64/16KiB alignment, record results before claiming B7a done.
+Native probe has NOT run. Git remains user-managed path-b6 at9191ebd; no Git
+mutations. Initial sandbox DNS/Gradle sockets failed; explicit tool network
+approval allowed downloads/AGP probe. No outside-project installation/config,
+original game execution/assets operations or Ghidra session. Earlier approval
+pending language below is historical; license response alone remains pending.
+
+## Current B7a prerequisite handoff — 2026-11-06
+
+User approves B7a with “go” after next-phase plan. B7 IN PROGRESS; B7a
+inventory/proposal prepared, actual device/API/ABI and setup approval pending.
+Read NOTES.md §11.38 and recon/b7a_setup_proposal.md for exact candidate pins,
+official sources, inventory and SDK setup commands (not executed). Asked user
+for test device model/Android version and any existing Windows/Linux SDK.
+No SDK found in checked usual paths; Android/Gradle tools absent from PATH.
+Existing Java21 and desktop tools/libs available. Proposed workspace-local SDK
+and caches, arm64/minSdk26 provisionally; no installation or license acceptance
+authorized by “go”. AGENTS rule10 requires explicit dependency approval.
+Only documentation changed; no regression rerun. B7a is not DONE and no APK
+compiled. Next resolve user answer/setup approval before dependent build work.
+Git remains user-managed path-b6 at9191ebd with planning notes/reports pending;
+checkpoint/branch commands in report. No external writes/downloads, asset copies,
+original execution or Ghidra session. Earlier B6 stop text below is historical;
+B6 accepted scope and B8 fidelity/English deferrals remain unchanged.
+
 ## Current B6 completion handoff — 2026-11-06
 
 User approved next-phase continuation with “go”. SDL2_mixer2.8.1 is now present

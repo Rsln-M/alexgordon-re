@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "packages": {
+    "platforms/android-35": {
+      "Pkg.Desc": "Android SDK Platform 15",
+      "Pkg.UserSrc": "false",
+      "Platform.Version": "15",
+      "Platform.CodeName": "",
+      "Pkg.Revision": "2",
+      "AndroidVersion.ApiLevel": "35",
+      "AndroidVersion.ExtensionLevel": "13",
+      "AndroidVersion.IsBaseSdk": "true",
+      "Layoutlib.Api": "15",
+      "Layoutlib.Revision": "1",
+      "Platform.MinToolsRev": "22"
+    },
+    "build-tools/35.0.0": {
+      "Pkg.UserSrc": "false",
+      "Pkg.Revision": "35.0.0"
+    },
+    "ndk/28.2.13676358": {
+      "Pkg.Desc": "Android NDK",
+      "Pkg.Revision": "28.2.13676358",
+      "Pkg.BaseRevision": "28.2.13676358",
+      "Pkg.ReleaseName": "r28c"
+    },
+    "cmake/3.22.1": {
+      "Pkg.Revision": "3.22.1",
+      "Pkg.Path": "cmake;3.22.1",
+      "Pkg.Desc": "CMake 3.22.1"
+    },
+    "platform-tools": {
+      "Pkg.UserSrc": "false",
+      "Pkg.Revision": "37.0.1"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "port/build-android-tools/native-check/image/libSDL2_image.so",
+      "sha256": "504b929b6e1d7f80928a15b20b7e9118a936a6125cf6dc68de77b0012d930204",
+      "machine": "AArch64",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libSDL2.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "path": "port/build-android-tools/native-check/libb7a_probe.so",
+      "sha256": "c831ecebb0c210869d06a2a8314fbf4a42498e418a666f3ca129f761d4f159bb",
+      "machine": "AArch64",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libSDL2_image.so",
+        "libSDL2_mixer.so",
+        "libtinyxml2.so",
+        "libGLESv2.so",
+        "libEGL.so",
+        "liblog.so",
+        "libSDL2.so",
+        "libm.so",
+        "libc++_shared.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "path": "port/build-android-tools/native-check/mixer/libSDL2_mixer.so",
+      "sha256": "0324dc897325d6d2b2d01e3600d1be2d4e2591d28d4f17084584a361f2217780",
+      "machine": "AArch64",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libSDL2.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "path": "port/build-android-tools/native-check/sdl/libSDL2.so",
+      "sha256": "39d002fe0b6869ff3f158388b68c2c3b6b53c0a128b9536a643673442f0a9865",
+      "machine": "AArch64",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libm.so",
+        "libOpenSLES.so",
+        "libdl.so",
+        "liblog.so",
+        "libandroid.so",
+        "libGLESv1_CM.so",
+        "libGLESv2.so",
+        "libc++_shared.so",
+        "libc.so"
+      ]
+    },
+    {
+      "path": "port/build-android-tools/native-check/xml/libtinyxml2.so",
+      "sha256": "7dc58efb5fdeac0da130952d3dc5de60ed75f6b247a8dc5b58bf5fb42b9f93cc",
+      "machine": "AArch64",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libm.so",
+        "libc++_shared.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "path": "port/build-android-tools/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so",
+      "sha256": "ab4e6c71b96b851de45a8a9bd86369e7dbc2130a44b3b4520564be94847910f2",
+      "machine": "AArch64",
+      "load_alignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    }
+  ],
+  "checks": {
+    "package_pins": "PASS",
+    "aarch64": "PASS",
+    "elf_16k_load_alignment": "PASS"
+  },
+  "limits": [
+    "Build/link inspection only; probe not executed on Android",
+    "No APK ZIP alignment or device ABI/page-size verification",
+    "ADB version initialization blocked by host ~/.android creation"
+  ]
+}

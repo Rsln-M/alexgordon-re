@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "artifacts": [
+    {
+      "file": "SDL2-2.32.10.tar.gz",
+      "url": "https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/SDL2-2.32.10.tar.gz",
+      "sha256": "5f5993c530f084535c65a6879e9b26ad441169b3e25d789d83287040a9ca5165",
+      "publisher_checksum_verified": false
+    },
+    {
+      "file": "SDL2_image-2.8.8.tar.gz",
+      "url": "https://github.com/libsdl-org/SDL_image/releases/download/release-2.8.8/SDL2_image-2.8.8.tar.gz",
+      "sha256": "2213b56fdaff2220d0e38c8e420cbe1a83c87374190cba8c70af2156097ce30a",
+      "publisher_checksum_verified": false
+    },
+    {
+      "file": "SDL2_mixer-2.8.1.tar.gz",
+      "url": "https://github.com/libsdl-org/SDL_mixer/releases/download/release-2.8.1/SDL2_mixer-2.8.1.tar.gz",
+      "sha256": "cb760211b056bfe44f4a1e180cc7cb201137e4d1572f2002cc1be728efd22660",
+      "publisher_checksum_verified": false
+    },
+    {
+      "file": "tinyxml2-11.0.0.tar.gz",
+      "url": "https://github.com/leethomason/tinyxml2/archive/refs/tags/11.0.0.tar.gz",
+      "sha256": "5556deb5081fb246ee92afae73efd943c889cef0cafea92b0b82422d6a18f289",
+      "publisher_checksum_verified": false
+    },
+    {
+      "file": "commandlinetools-linux-15859902_latest.zip",
+      "sha256": "4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583",
+      "publisher_checksum_verified": true
+    },
+    {
+      "file": "gradle-8.11.1-bin.zip",
+      "sha256": "f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6",
+      "publisher_checksum_verified": true
+    }
+  ]
+}
