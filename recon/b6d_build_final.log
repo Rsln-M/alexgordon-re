@@ -1,0 +1,4 @@
+[1/4] Building CXX object CMakeFiles/flow_menu_tests.dir/tests/flow_menu.cpp.o
+[2/4] Linking CXX executable flow_menu_tests
+[3/4] Building CXX object CMakeFiles/portable_save_tests.dir/tests/portable_save.cpp.o
+[4/4] Linking CXX executable portable_save_tests

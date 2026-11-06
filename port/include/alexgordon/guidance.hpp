@@ -30,6 +30,7 @@ class GuidanceSystem {
 public:
     GuidanceSystem(const AssetSource&,const ObjectScene&);
     void reset();
+    void restore_secrets(const std::vector<std::uint32_t>&); // Validated source IDs, portable saves.
     void clear_events() {secret_events_.clear();}
     void tick(CollisionVec hero,CollisionBounds,const Camera&);
     const std::vector<TutorialActor>& tutorials() const {return tutorials_;}

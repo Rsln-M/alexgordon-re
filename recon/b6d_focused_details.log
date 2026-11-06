@@ -1,0 +1,84 @@
+Start testing: Nov 06 12:31 +04
+----------------------------------------------------------
+1/56 Testing: portable_save_unit
+1/56 Test: portable_save_unit
+Command: "/home/user/re/alexgordon/port/build/portable_save_tests"
+Directory: /home/user/re/alexgordon/port/build
+"portable_save_unit" start time: Nov 06 12:31 +04
+Output:
+----------------------------------------------------------
+portable save PASS 241 checks
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"portable_save_unit" end time: Nov 06 12:31 +04
+"portable_save_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/56 Testing: player_flow_unit
+4/56 Test: player_flow_unit
+Command: "/home/user/re/alexgordon/port/build/player_flow_tests"
+Directory: /home/user/re/alexgordon/port/build
+"player_flow_unit" start time: Nov 06 12:31 +04
+Output:
+----------------------------------------------------------
+player flow PASS 143 checks
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"player_flow_unit" end time: Nov 06 12:31 +04
+"player_flow_unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+30/56 Testing: player_flow_corpus
+30/56 Test: player_flow_corpus
+Command: "/home/user/re/alexgordon/port/build/player_flow_tests" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"player_flow_corpus" start time: Nov 06 12:31 +04
+Output:
+----------------------------------------------------------
+player flow PASS 379 checks
+<end of output>
+Test time =   4.10 sec
+----------------------------------------------------------
+Test Passed.
+"player_flow_corpus" end time: Nov 06 12:31 +04
+"player_flow_corpus" time elapsed: 00:00:04
+----------------------------------------------------------
+
+31/56 Testing: flow_menu_corpus
+31/56 Test: flow_menu_corpus
+Command: "/home/user/re/alexgordon/port/build/flow_menu_tests" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"flow_menu_corpus" start time: Nov 06 12:31 +04
+Output:
+----------------------------------------------------------
+flow menu PASS 19565 checks
+<end of output>
+Test time =   1.13 sec
+----------------------------------------------------------
+Test Passed.
+"flow_menu_corpus" end time: Nov 06 12:31 +04
+"flow_menu_corpus" time elapsed: 00:00:01
+----------------------------------------------------------
+
+39/56 Testing: portable_save_corpus
+39/56 Test: portable_save_corpus
+Command: "/home/user/re/alexgordon/port/build/portable_save_tests" "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+Directory: /home/user/re/alexgordon/port/build
+"portable_save_corpus" start time: Nov 06 12:31 +04
+Output:
+----------------------------------------------------------
+process reload PASS
+portable save PASS 272 checks
+<end of output>
+Test time =  13.45 sec
+----------------------------------------------------------
+Test Passed.
+"portable_save_corpus" end time: Nov 06 12:31 +04
+"portable_save_corpus" time elapsed: 00:00:13
+----------------------------------------------------------
+
+End testing: Nov 06 12:31 +04

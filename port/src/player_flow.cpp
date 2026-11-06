@@ -4,7 +4,7 @@
 
 namespace ag {
 void PlayerFlow::set(FlowScreen s) {
-    screen_=s;selection_=0;barrier_=true;release_=true;clock_.clear();
+    notice_.clear();screen_=s;selection_=0;barrier_=true;release_=true;clock_.clear();
 }
 const char* PlayerFlow::title() const {
     switch(screen_) {
@@ -20,11 +20,11 @@ const char* PlayerFlow::title() const {
 }
 std::vector<FlowButton> PlayerFlow::buttons() const {
     std::vector<FlowButton> out;
-    auto add=[&](FlowAction a,const char* label){out.push_back({a,label,220,230+60.0*out.size(),360,48});};
+    auto add=[&](FlowAction a,const char* label){out.push_back({a,label,220,220+54.0*out.size(),360,48});};
     switch(screen_) {
     case FlowScreen::Playing:out.push_back({FlowAction::Pause,"Меню",706,9,94,35});break;
-    case FlowScreen::Main:add(FlowAction::Start,"Новая игра");add(FlowAction::Quit,"Выход");break;
-    case FlowScreen::Paused:add(FlowAction::Resume,"Продолжить");add(FlowAction::Restart,"Начать заново");add(FlowAction::Menu,"Главное меню");add(FlowAction::Quit,"Выход");break;
+    case FlowScreen::Main:if(continue_)add(FlowAction::Continue,"Продолжить");add(FlowAction::Start,"Новая игра");add(FlowAction::Quit,"Выход");break;
+    case FlowScreen::Paused:add(FlowAction::Resume,"Продолжить");add(FlowAction::Save,"Сохранить");add(FlowAction::Restart,"Начать заново");add(FlowAction::Menu,"Главное меню");add(FlowAction::Quit,"Выход");break;
     case FlowScreen::Retry:add(FlowAction::Retry,"Повторить");add(FlowAction::Menu,"Главное меню");break;
     case FlowScreen::GameOver:case FlowScreen::Completed:add(FlowAction::Restart,"Новая игра");add(FlowAction::Menu,"Главное меню");break;
     case FlowScreen::Confirm:add(FlowAction::Cancel,"Отмена");add(FlowAction::Accept,"Да");break;
@@ -62,6 +62,8 @@ FlowEffect PlayerFlow::dispatch(FlowAction a) {
     const auto b=buttons();
     if(std::none_of(b.begin(),b.end(),[&](const auto& v){return v.action==a;}))return FlowEffect::None;
     switch(a) {
+    case FlowAction::Continue:return FlowEffect::Load;
+    case FlowAction::Save:return FlowEffect::Save;
     case FlowAction::Start:set(FlowScreen::Playing);return FlowEffect::Reset;
     case FlowAction::Resume:set(FlowScreen::Playing);break;
     case FlowAction::Retry:set(FlowScreen::Playing);return FlowEffect::Retry;

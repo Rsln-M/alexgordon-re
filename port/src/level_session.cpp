@@ -4,6 +4,7 @@
 #include <cmath>
 #include <stdexcept>
 #include <cstring>
+#include <filesystem>
 #include <iomanip>
 #include <sstream>
 
@@ -38,6 +39,10 @@ void apply_pickup(LevelSessionState& state,const PickupDefinition& definition,st
 }
 LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const ObjectScene& objects,const std::string& path)
     :definitions_(assets),checkpoint_definitions_(assets),turtle_definitions_(assets),hero_(assets,map,objects.scene,path),width_(map.width),height_(map.height) {
+    save_supported_=path=="data/maps/map1-1.map";
+    auto content=assets.read(path);const auto wrf=assets.read(std::filesystem::path(path).replace_extension(".wrf").generic_string());
+    const auto map_size=content.size();for(unsigned n=0;n<8;++n)content.push_back(static_cast<std::uint8_t>(std::uint64_t(map_size)>>(8*n)));
+    content.insert(content.end(),wrf.begin(),wrf.end());save_content_=save_fingerprint(content);
     combat_parameters_=read_turtle_combat(read_ini(assets.read("data/objects/turtle/turtle.ini")));
     instance_count_=objects.scene.instances.size();map_flags_=map.header[0];
     // 0x40a580: special maps disable static pickups and use a different spawn
@@ -181,6 +186,54 @@ void LevelSession::reset() {
         std::uint32_t scratch=1;p.simulation.reset(p.spawn,turtle_definitions_,construction_world,scratch);
         p.position=p.spawn.position;
     }
+    discover(camera());
+}
+// Portable checkpoint continuation; original save semantics are not asserted.
+PortableSave LevelSession::save_progress() const {
+    if(!save_supported_||state_.phase!=SessionPhase::Playing||hero_.state().death_requested||state_.health<=0||!state_.lives)
+        throw std::runtime_error("Save requires a living normal map1-1 session");
+    PortableSave s;s.content=save_content_;s.score=state_.score;s.collected=state_.collected;
+    s.stars=state_.stars;s.star_bits=state_.star_bits;s.lives=state_.lives;s.health=state_.health;
+    if(state_.checkpoint)s.checkpoint=static_cast<std::uint32_t>(*state_.checkpoint);
+    for(const auto& p:pickups_)if(!p.enabled)s.pickups.push_back(static_cast<std::uint32_t>(p.original_index));
+    for(const auto& p:checkpoints_)if(p.activated)s.checkpoints.push_back(static_cast<std::uint32_t>(p.original_index));
+    for(const auto& t:turtles_)if(!t.enabled||t.simulation.state().phase==TurtlePhase::Defeated)s.turtles.push_back(static_cast<std::uint32_t>(t.original_index));
+    for(const auto& a:guidance_->secrets())if(!a.enabled)s.secrets.push_back(static_cast<std::uint32_t>(a.spawn.original_index));
+    validate_progress(s);return s;
+}
+void LevelSession::validate_progress(const PortableSave& s) const {
+    if(!save_supported_||s.content!=save_content_)throw std::runtime_error("Save belongs to different map/WRF content");
+    (void)encode_save(s); // Shared scalar/list invariants, even for in-memory callers.
+    const auto identities=[](const auto& ids,const auto& actors,const auto& identity) {
+        for(auto id:ids)if(std::none_of(actors.begin(),actors.end(),[&](const auto& a){return identity(a)==id;}))
+            throw std::runtime_error("Save identity does not belong to expected actor family");
+    };
+    const auto actor_id=[](const auto& p){return p.original_index;};
+    identities(s.pickups,pickups_,actor_id);identities(s.checkpoints,checkpoints_,actor_id);identities(s.turtles,turtles_,actor_id);
+    identities(s.secrets,guidance_->secrets(),[](const auto& a){return a.spawn.original_index;});
+    if(s.collected<s.pickups.size())throw std::runtime_error("Save pickup total is inconsistent");
+    if(s.checkpoint==UINT32_MAX&&!s.checkpoints.empty())throw std::runtime_error("Save lacks latest activated checkpoint");
+}
+void LevelSession::restore_progress(const PortableSave& s) {
+    validate_progress(s); // All untrusted-data rejection precedes mutation.
+    reset();
+    state_.score=s.score;state_.collected=s.collected;state_.stars=s.stars;state_.star_bits=s.star_bits;state_.lives=s.lives;
+    for(auto& p:pickups_)if(std::binary_search(s.pickups.begin(),s.pickups.end(),p.original_index))p.enabled=false;
+    for(auto& p:checkpoints_)if(std::binary_search(s.checkpoints.begin(),s.checkpoints.end(),p.original_index)) {
+        p.activated=true;p.animation.select(checkpoint_definitions_.clip(2),false,false,true);
+        if(p.original_index==s.checkpoint){state_.checkpoint=p.original_index;state_.respawn_position=p.position;}
+    }
+    for(auto& t:turtles_)if(std::binary_search(s.turtles.begin(),s.turtles.end(),t.original_index)) {
+        t.simulation.defeat();t.enabled=false;
+    }
+    guidance_->restore_secrets(s.secrets);
+    hero_.respawn(state_.respawn_position,state_);state_.health=s.health;
+    // Rebuild registration at the resume location without constructor-camera residue.
+    registered_={hero_.instance_index()};
+    for(auto& p:pickups_){p.active=false;p.registered=false;}
+    for(auto& p:checkpoints_){p.active=false;p.registered=false;}
+    for(auto& t:turtles_){t.active=false;t.registered=false;}
+    for(auto& e:entrances_){e.door.active=e.flag.active=false;e.door.registered=e.flag.registered=false;}
     discover(camera());
 }
 bool LevelSession::request_retry() {

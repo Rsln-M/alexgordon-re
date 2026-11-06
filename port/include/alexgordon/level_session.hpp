@@ -1,5 +1,6 @@
 #pragma once
 #include "alexgordon/hero_level.hpp"
+#include "alexgordon/portable_save.hpp"
 #include "alexgordon/pickups.hpp"
 #include "alexgordon/checkpoints.hpp"
 #include "alexgordon/turtles.hpp"
@@ -60,6 +61,9 @@ public:
     LevelSession(const AssetSource&,const MapFile&,const ObjectScene&,const std::string& map_path);
     LevelSession(const LevelSession&)=delete;
     LevelSession& operator=(const LevelSession&)=delete;
+    PortableSave save_progress() const;
+    void validate_progress(const PortableSave&) const;
+    void restore_progress(const PortableSave&);
     void reset(); // Fresh portable session/debug reset, not death/restart.
     bool request_retry(); // Queue confirmation only while AwaitingRetry; Enter host policy.
     void tick(const HeroInput&);
@@ -117,6 +121,8 @@ private:
     std::vector<PickupEvent> events_;
     std::vector<LifecycleEvent> lifecycle_events_;
     bool retry_requested_=false;
+    std::uint64_t save_content_=0;
+    bool save_supported_=false;
     std::uint32_t width_=0,height_=0;
     int columns_=0,rows_=0,half_x_=0,half_y_=0;
     int cell(double coordinate,bool horizontal) const;

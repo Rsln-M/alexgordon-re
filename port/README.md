@@ -597,3 +597,34 @@ required. Original shared random phases/activity, interpolation/rasterization
 and some finer exit effects are provisional or omitted. See
 `../recon/b6c_results.md` and its focused evidence reports. No original runtime
 equivalence is claimed; saving/settings/audio and Android remain later work.
+
+## B6d portable saves
+
+In the hero app, Escape → **Сохранить** writes one portable checkpoint save.
+Quit normally and relaunch; **Продолжить** appears on the main menu when the
+save validates. Save does not resume gameplay; choose **Продолжить** in pause
+to resume. Saving is supported while alive in normal map1-1. There is no
+autosave; starting a new game keeps the previous slot until a successful Save.
+
+Continue restores score, lives, health, stars, removed static pickups, activated
+checkpoints, defeated-enemy tombstones and secrets at the last checkpoint, or
+the original spawn. Movement, clocks, effects and uncollected temporary drops
+reset. Undefeated enemies restart. Completion/death cannot be saved. This is an
+explicit portable policy; legacy data.txt/profile.dat are never imported.
+
+Default slot is workspace-local `port/saves/continue.ags` (ignored). Optional
+`--save-dir` must stay below `port/saves`; symlink paths are rejected. Inspect,
+trace and smoke modes do not access save storage. A temporary slot is flushed
+and atomically renamed; pre-rename errors retain the previous slot. A stale
+`continue.ags.tmp` from an interrupted write blocks later writes safely; with
+the app closed, inspect/remove that temporary file before trying Save again.
+The old `continue.ags` remains usable. Directory power-loss durability and
+concurrent writers are outside this unit. Storage uses POSIX file operations
+for Linux/Android; Android storage-root wiring remains B7.
+
+Corrupt/unsupported/incompatible saves leave menus usable with a Russian error
+notice; detailed errors go to stderr. Save files are bounded to64KiB with a
+version, map/WRF fingerprint, checksum and source-identity validation. Fingerprints
+detect accidental changes, not hostile tampering. Tests include a separate
+executable process reload; graphical Save/quit/relaunch/Continue is pending
+user review. Contract: [B6d1](../recon/b6d1_save_contract.md).

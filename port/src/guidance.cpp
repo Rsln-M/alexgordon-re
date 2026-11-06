@@ -63,6 +63,12 @@ void GuidanceSystem::reset() {
     for(auto& a:tutorials_){a.visible=false;a.clip=0;a.animation.select(clips_[0],true,false,true);}
     for(auto& a:secrets_)a.enabled=true;
 }
+void GuidanceSystem::restore_secrets(const std::vector<std::uint32_t>& ids) {
+    for(auto id:ids)if(std::none_of(secrets_.begin(),secrets_.end(),[&](const auto& a){return a.spawn.original_index==id;}))
+        throw std::runtime_error("Unknown saved secret");
+    for(auto& a:secrets_)a.enabled=!std::binary_search(ids.begin(),ids.end(),a.spawn.original_index);
+    secret_count_=static_cast<unsigned>(ids.size());secret_events_.clear();
+}
 const GuidanceSpawn* GuidanceSystem::prompt() const {return prompt_?&tutorials_.at(*prompt_).spawn:nullptr;}
 void GuidanceSystem::tick(CollisionVec p,CollisionBounds b,const Camera& view) {
     secret_events_.clear();std::optional<std::size_t> pending;

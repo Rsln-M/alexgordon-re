@@ -47,6 +47,9 @@ std::vector<DrawQuad> FlowMenu::frame(const PlayerFlow& flow) const {
             std::array<std::uint8_t,4>{80,110,150,255}:std::array<std::uint8_t,4>{35,52,78,255}));
         text(b.label,b.y+(b.h-font_.line_height())/2,b.w-20,{255,255,255,255});
     }
+    if(!flow.notice().empty())text(flow.notice().c_str(),510,740,{255,230,130,255});
+    else if(flow.screen()==FlowScreen::Paused)
+        text("Сохранение: контрольная точка. Временные предметы сбрасываются.",510,740,{230,230,230,255});
     text("Стрелки: выбор   Enter: принять   Esc: назад",540,740,{230,230,230,255});
     if(flow.screen()==FlowScreen::Main)
         text("Движение: A/D   Прыжок: пробел   Пауза: Esc",570,740,{230,230,230,255});

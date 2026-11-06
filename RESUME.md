@@ -1,5 +1,37 @@
 # RESUME.md
 
+## Current B6d1–B6d2 saves handoff — 2026-11-06
+
+User authorized with “go”. Portable checkpoint saves and Russian pause Save /
+main-menu Continue implemented and tested. B6d1 DONE; B6d2 graphical acceptance
+pending. B6 remains OPEN; B6c visual recheck still pending. Settings/audio and
+Android remain unstarted; English remains final B8 requirement.
+
+Read NOTES.md §11.34 and recon/b6d_results.md; save policy/format in
+recon/b6d1_save_contract.md. Builds without warnings; full56/56 PASS198.76s,
+final focused5/5 PASS18.71s (including new separate-process reload/menu-feedback
+checks),30 accepted-baseline trace comparisons and233 frozen hashes PASS.
+Aggregate hashes/results: recon/b6d_verification.json. No GUI/original execution.
+
+```bash
+/home/user/re/alexgordon/port/build/alexgordon_hero --asset-root "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+```
+
+Review: play/collect/activate checkpoint → Escape → Сохранить → quit → relaunch
+→ Продолжить. Retain score/lives/health/stars and pickup/checkpoint/defeated-enemy/
+secret ledgers; resume at checkpoint or spawn. Motion/effects/uncollected dynamic
+drops reset and surviving enemies restart (portable policy). No autosave; new
+game retains old slot until successful Save. Live normal map1-1 only. Default
+ignored slot port/saves/continue.ags; --save-dir restricted below port/saves.
+Stale continue.ags.tmp blocks writes safely; remove only with app closed after
+inspection. Old slot remains loadable. Corrupt/unsupported/incompatible saves
+leave usable menus with Russian status. Legacy import deferred; Android save-root
+wiring/concurrent writes/directory power-loss guarantees remain outside this unit.
+Also recheck B6c pickup flights/exit detail/water. STOP for graphical review;
+settings/audio need separate authorization. User-managed path-b6 started clean
+at18a147e; commit commands in b6d_results.md. No Git mutation/install/asset copies.
+Earlier handoffs below are historical.
+
 ## Current B6c implementation handoff — 2026-11-06
 
 User authorized with “go”. Pickup flights/arrival bursts, irregular exit mesh/

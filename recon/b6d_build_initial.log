@@ -1,0 +1,71 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.9s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/user/re/alexgordon/port/build
+[1/47] Building CXX object CMakeFiles/portable_save.dir/src/portable_save.cpp.o
+/home/user/re/alexgordon/port/src/portable_save.cpp: In function ‘std::vector<unsigned char> ag::encode_save(const PortableSave&)’:
+/home/user/re/alexgordon/port/src/portable_save.cpp:45:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   45 |     if(out.size()>limit)throw std::runtime_error("Portable save exceeds byte limit");return out;
+      |     ^~
+/home/user/re/alexgordon/port/src/portable_save.cpp:45:86: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   45 |     if(out.size()>limit)throw std::runtime_error("Portable save exceeds byte limit");return out;
+      |                                                                                      ^~~~~~
+/home/user/re/alexgordon/port/src/portable_save.cpp: In function ‘ag::PortableSave ag::decode_save(const std::vector<unsigned char>&)’:
+/home/user/re/alexgordon/port/src/portable_save.cpp:61:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   61 |     if(p.pos!=payload.size())throw std::runtime_error("Portable save trailing payload");validate(s);return s;
+      |     ^~
+/home/user/re/alexgordon/port/src/portable_save.cpp:61:89: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   61 |     if(p.pos!=payload.size())throw std::runtime_error("Portable save trailing payload");validate(s);return s;
+      |                                                                                         ^~~~~~~~
+/home/user/re/alexgordon/port/src/portable_save.cpp: In member function ‘void ag::SaveStore::write(const ag::PortableSave&) const’:
+/home/user/re/alexgordon/port/src/portable_save.cpp:92:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   92 |             if(n<=0)throw std::runtime_error("Cannot write portable save");offset+=static_cast<std::size_t>(n);
+      |             ^~
+/home/user/re/alexgordon/port/src/portable_save.cpp:92:76: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   92 |             if(n<=0)throw std::runtime_error("Cannot write portable save");offset+=static_cast<std::size_t>(n);
+      |                                                                            ^~~~~~
+[2/47] Linking CXX static library libportable_save.a
+[3/47] Building CXX object CMakeFiles/guidance_core.dir/src/guidance.cpp.o
+[4/47] Linking CXX static library libguidance_core.a
+[5/47] Building CXX object CMakeFiles/entrance_core.dir/src/entrance.cpp.o
+[6/47] Linking CXX static library libentrance_core.a
+[7/47] Building CXX object CMakeFiles/player_flow.dir/src/player_flow.cpp.o
+[8/47] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[9/47] Building CXX object CMakeFiles/flow_menu.dir/src/flow_menu.cpp.o
+[10/47] Linking CXX static library liblevel_session.a
+[11/47] Linking CXX static library libplayer_flow.a
+[12/47] Building CXX object CMakeFiles/pickup_effects.dir/src/pickup_effects.cpp.o
+[13/47] Linking CXX static library libflow_menu.a
+[14/47] Linking CXX static library libpickup_effects.a
+[15/47] Building CXX object CMakeFiles/gameplay_hud.dir/src/gameplay_hud.cpp.o
+[16/47] Linking CXX static library libgameplay_hud.a
+[17/47] Building CXX object CMakeFiles/pickup_effect_tests.dir/tests/pickup_effects.cpp.o
+[18/47] Building CXX object CMakeFiles/alexgordon_hero.dir/src/quad_smoke.cpp.o
+[19/47] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[20/47] Building CXX object CMakeFiles/player_flow_tests.dir/tests/player_flow.cpp.o
+[21/47] Building CXX object CMakeFiles/flow_menu_tests.dir/tests/flow_menu.cpp.o
+[22/47] Building CXX object CMakeFiles/gameplay_hud_tests.dir/tests/gameplay_hud.cpp.o
+[23/47] Building CXX object CMakeFiles/level_route_tests.dir/tests/level_route.cpp.o
+[24/47] Building CXX object CMakeFiles/guidance_tests.dir/tests/guidance.cpp.o
+[25/47] Building CXX object CMakeFiles/turtle_combat_tests.dir/tests/turtle_combat.cpp.o
+[26/47] Building CXX object CMakeFiles/entrance_tests.dir/tests/entrance.cpp.o
+[27/47] Building CXX object CMakeFiles/turtle_tests.dir/tests/turtles.cpp.o
+[28/47] Building CXX object CMakeFiles/hero_lifecycle_tests.dir/tests/hero_lifecycle.cpp.o
+[29/47] Building CXX object CMakeFiles/hero_hazard_tests.dir/tests/hero_hazards.cpp.o
+[30/47] Linking CXX executable alexgordon_hero
+[31/47] Linking CXX executable pickup_effect_tests
+[32/47] Building CXX object CMakeFiles/checkpoint_tests.dir/tests/checkpoints.cpp.o
+[33/47] Linking CXX executable player_flow_tests
+[34/47] Linking CXX executable flow_menu_tests
+[35/47] Linking CXX executable gameplay_hud_tests
+[36/47] Linking CXX executable guidance_overlay_tests
+[37/47] Linking CXX executable guidance_tests
+[38/47] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[39/47] Linking CXX executable level_route_tests
+[40/47] Linking CXX executable entrance_tests
+[41/47] Linking CXX executable turtle_combat_tests
+[42/47] Linking CXX executable turtle_tests
+[43/47] Linking CXX executable hero_lifecycle_tests
+[44/47] Linking CXX executable hero_hazard_tests
+[45/47] Linking CXX executable checkpoint_tests
+[46/47] Linking CXX executable session_tests

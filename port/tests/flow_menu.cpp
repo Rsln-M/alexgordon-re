@@ -60,6 +60,11 @@ void corpus(const char* root) {
     f.dispatch(ag::FlowAction::Menu);frame(menu,f);
     f.dispatch(ag::FlowAction::Accept);frame(menu,f);
     f.dispatch(ag::FlowAction::Quit);frame(menu,f);
+    ag::PlayerFlow saved;saved.set_continue(true);frame(menu,saved);
+    saved.dispatch(ag::FlowAction::Continue);saved.loaded();saved.dispatch(ag::FlowAction::Pause);
+    saved.notify("Сохранено. Продолжение с контрольной точки.");frame(menu,saved);
+    saved.notify("Не удалось сохранить игру.");frame(menu,saved);
+    saved.load_failed();saved.notify("Не удалось загрузить сохранение.");frame(menu,saved);
 }
 }
 int main(int argc,char** argv) {

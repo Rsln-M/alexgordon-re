@@ -1262,10 +1262,12 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B5e3 | Turtle sight-response audit and life pickup feedback correction | DONE — fresh11 Ghidra records support preset patrol/contact; life label corrected, full37 tests PASS | 2026-11-05 |
 | B5f1 | Folder-linked entrance/flag, win progression and portable completion | DONE; visual correction tested — full39 tests PASS; user accepts overall animation, detailed fidelity differences remain | 2026-11-05 |
 | B5f2 | Full-level route, required guidance/visibility and B5 milestone acceptance | DONE — full43/43 tests PASS; real-spawn/recovery five-rate routes PASS; user graphical acceptance | 2026-11-05 |
-| B6 | Menus/HUD/fonts/audio/settings and portable saves | OPEN — B6a/B6b accepted; B6c implemented/tested pending visual recheck; saves/settings/audio unstarted | 2026-11-06 |
+| B6 | Menus/HUD/fonts/audio/settings and portable saves | OPEN — B6a/B6b accepted; B6c visual recheck pending; B6d saves implemented/tested pending graphical review; settings/audio unstarted | 2026-11-06 |
 | B6a | External bitmap fonts, Russian text, HUD and tutorial presentation | DONE — automated checks PASS; user reports latest additions work, no new HUD/text issue reported | 2026-11-06 |
 | B6b | Main menu, pause/modal flow, life retry/completion and desktop navigation | DONE — automated checks PASS; user reports menus work (not a separately itemized manual checklist) | 2026-11-06 |
 | B6c | Focused pickup, exit-detail and water presentation corrections | IMPLEMENTED/TESTED — build/full54/54, focused6/6 and30 gameplay trace comparisons PASS; user visual recheck pending | 2026-11-06 |
+| B6d1 | Portable checkpoint-save contract | DONE — versioned checkpoint continuation, state boundaries and storage/error policies documented | 2026-11-06 |
+| B6d2 | Portable save storage, session continuation and Continue/menu integration | IMPLEMENTED/TESTED — full56/56 and final focused5/5 PASS; user graphical review pending | 2026-11-06 |
 | B7 | Private Android packaging, staged assets, touch and lifecycle verification | NOT STARTED | |
 | B8 | Remaining levels/object families/effects and cross-platform fidelity | NOT STARTED | |
 
@@ -2748,3 +2750,45 @@ Top remaining questions: original visual RNG/activity phases, interpolation/
 rasterization, omitted initial exit ground plumes/blink/lighting/shake/sound.
 Russian unchanged; English remains final-project requirement. Saves/settings/
 audio/Android unstarted. Commit commands provided in report/final. STOP here.
+
+### 11.34 B6d1–B6d2 authorization — 2026-11-06
+
+User authorizes the proposed portable-save contract and implementation with
+“go”. B6c visual review remains pending; B6e settings/B6f audio/B7 Android
+remain outside this unit. Git clean on user-managed path-b6 at18a147e; no Git
+mutation. Implement versioned, bounded checkpoint continuation, not legacy
+import or an exact active-session snapshot. Retain score/lives/health and
+source-identified pickup/checkpoint/defeated-enemy/secret progress; reset
+transient movement/effects and uncollected temporary drops. Resume location is
+the last checkpoint, otherwise original spawn. Validate before session mutation.
+Use explicit pause Save and main-menu Continue with visible error feedback;
+atomic replacement preserves the last save on pre-replacement failure. All
+writes confined to ignored workspace-local port/saves. No dependency setup
+or binary session needed for this portable policy unit. Implementation pending.
+
+B6d1 contract unit complete: recon/b6d1_save_contract.md defines checkpoint
+continuation, persisted totals and source-ID ledgers, explicitly discarded
+transients, bounded v1 encoding, content binding and workspace-only atomic
+replacement. This is portable policy; no new binary-behavior claim or fresh
+REA verification. B6d2 implementation now includes codec/storage, validated
+LevelSession export/restore, secret ledger restoration and Russian Save/Continue
+flow. First focused5/5 PASS15.33s, including fresh-instance corpus continuation,
+malformed data and save failure preservation. Final review/regression pending.
+
+B6d2 closeout: living map1-1 progress export/restore and Russian pause Save /
+main Continue implemented. Save validates scalars, canonical IDs and map/WRF
+fingerprint before mutation. Workspace-only ignored POSIX storage uses bounded
+v1 codec and atomic replacement; stale temporary files fail safely, with old
+slot retained. Reset/transient-loss policy remains explicit. Final production/
+test builds without warnings; full56/56 PASS198.76s retains54 prior entries.
+After test-only additions, focused5/5 PASS18.71s includes241 unit/272 corpus
+save checks and independent executable-process reload; menu19565 geometry/
+feedback checks PASS. All30 prior-schema/five-rate comparisons and233 frozen
+hashes PASS. Reports: b6d_results.md / b6d_verification.json. git diff --check
+PASS; saves ignored. No GUI/original execution, REA, installs, original asset
+changes/copies, host/Git mutations or pushes. B6d1 DONE; B6d2 implemented/tested
+pending graphical Save/quit/relaunch/Continue review. B6c visual recheck remains
+pending; B6 OPEN. Top limits: checkpoint rather than active snapshot, discarded
+uncollected temporary drops, only live map1-1 saves, no directory power-loss/
+concurrent-writer guarantees; Android root unimplemented. Settings/audio remain
+unstarted; English required at B8. Commit commands in report. STOP here.

@@ -16,7 +16,7 @@
 
 namespace {
 struct Options {
-    std::string root,map="data/maps/map1-1.map";
+    std::string root,map="data/maps/map1-1.map",save_dir=AG_SAVE_ROOT;
     bool inspect=false,trace=false,session_trace=false,turtle_trace=false,combat_trace=false,completion_trace=false,guidance_trace=false,smoke=false,help=false;
     unsigned ticks=1000,hz=60;
 };
@@ -50,9 +50,10 @@ Options options(int argc,char** argv) {
         else if(arg=="--completion-trace"){o.trace=true;o.completion_trace=true;}
         else if(arg=="--guidance-trace"){o.trace=true;o.guidance_trace=true;}
         else if(arg=="--smoke-test")o.smoke=true;
-        else if(arg=="--asset-root" || arg=="--map" || arg=="--ticks" || arg=="--render-hz") {
+        else if(arg=="--save-dir" || arg=="--asset-root" || arg=="--map" || arg=="--ticks" || arg=="--render-hz") {
             if(++i==argc)throw std::runtime_error("Missing value: "+arg);
-            if(arg=="--asset-root")o.root=argv[i];
+            if(arg=="--save-dir")o.save_dir=argv[i];
+            else if(arg=="--asset-root")o.root=argv[i];
             else if(arg=="--map")o.map=argv[i];
             else if(arg=="--ticks")o.ticks=number(argv[i],1000000);
             else o.hz=number(argv[i],1000);
@@ -140,7 +141,7 @@ int main(int argc,char** argv) {
     try {
         const auto o=options(argc,argv);
         if(o.help) {
-            std::cout<<"Usage: alexgordon_hero [--asset-root ROOT] [--map data/maps/map1-1.map]\n"
+            std::cout<<"Usage: alexgordon_hero [--asset-root ROOT] [--map data/maps/map1-1.map] [--save-dir DIR]\n"
                 "       [--inspect | --trace | --session-trace | --turtle-trace | --combat-trace | --completion-trace | --guidance-trace | --smoke-test] [--ticks N] [--render-hz N]\n"
                 "Left/right or A/D move; Space/Up/W jump; Shift walk; Ctrl crouch; Enter selects/retries; Escape pauses or goes back. Menu supports mouse and arrow keys.\n";
             return 0;
@@ -177,6 +178,14 @@ int main(int argc,char** argv) {
             std::cout<<"B5e1 graphical smoke PASS (portable draw; original runtime unobserved)\n";return 0;
         }
         const ag::FlowMenu menu(assets);ag::PlayerFlow flow;
+        std::unique_ptr<ag::SaveStore> saves;
+        try {
+            saves=std::make_unique<ag::SaveStore>(o.save_dir,AG_SAVE_ROOT);
+            if(saves->exists()) {session.validate_progress(saves->load());flow.set_continue(true);}
+        } catch(const std::exception& e) {
+            std::cerr<<"Save unavailable: "<<e.what()<<'\n';
+            flow.notify("Сохранение недоступно. Можно начать новую игру.");
+        }
         // Present before checking focus: desktop activation must not be a
         // prerequisite for submitting the window's first frame.
         std::cout<<"Presenting initial frame..."<<std::endl;
@@ -193,6 +202,23 @@ int main(int argc,char** argv) {
         std::string last_prompt;
         auto apply=[&](ag::FlowEffect effect) {
             if(effect==ag::FlowEffect::Reset) {session.reset();pickup_effects.reset();oxygen_ticks=0;last_direction=1;last_prompt.clear();}
+            else if(effect==ag::FlowEffect::Save||effect==ag::FlowEffect::Load) {
+                try {
+                    if(!saves)throw std::runtime_error("Save storage unavailable");
+                    if(effect==ag::FlowEffect::Save) {
+                        saves->write(session.save_progress());flow.set_continue(true);
+                        flow.notify("Сохранено. Продолжение с контрольной точки.");
+                        std::cout<<"Saved "<<saves->path()<<'\n';
+                    } else {
+                        session.restore_progress(saves->load());pickup_effects.reset();oxygen_ticks=0;
+                        last_direction=1;last_prompt.clear();flow.loaded();
+                    }
+                } catch(const std::exception& e) {
+                    std::cerr<<"Portable save: "<<e.what()<<'\n';
+                    if(effect==ag::FlowEffect::Load)flow.load_failed();
+                    flow.notify(effect==ag::FlowEffect::Load?"Не удалось загрузить сохранение.":"Не удалось сохранить игру.");
+                }
+            }
             else if(effect==ag::FlowEffect::Retry)session.request_retry();
             else if(effect==ag::FlowEffect::Quit)running=false;
         };

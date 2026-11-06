@@ -1,0 +1,15 @@
+Test project /home/user/re/alexgordon/port/build
+    Start  1: portable_save_unit
+1/5 Test  #1: portable_save_unit ...............   Passed    0.02 sec
+    Start  4: player_flow_unit
+2/5 Test  #4: player_flow_unit .................   Passed    0.00 sec
+    Start 30: player_flow_corpus
+3/5 Test #30: player_flow_corpus ...............   Passed    4.06 sec
+    Start 31: flow_menu_corpus
+4/5 Test #31: flow_menu_corpus .................   Passed    1.65 sec
+    Start 39: portable_save_corpus
+5/5 Test #39: portable_save_corpus .............   Passed    9.60 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  15.33 sec

@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "scope": "B6d1 contract / B6d2 portable checkpoint saves and Continue; graphical acceptance pending",
+  "build": {
+    "log": "recon/b6d_build_final.log",
+    "warnings": false
+  },
+  "ctest": {
+    "passed": 56,
+    "total": 56,
+    "seconds": 198.76,
+    "log": "recon/b6d_tests_final.log"
+  },
+  "focused": {
+    "passed": 5,
+    "total": 5,
+    "seconds": 18.71,
+    "log": "recon/b6d_focused_final.log",
+    "details": "recon/b6d_focused_details.log",
+    "note": "Final focused rerun after test-only additions for executable-process reload and menu feedback geometry; production code unchanged from full suite."
+  },
+  "simulation_trace_comparisons": 30,
+  "immutable_hashes": 233,
+  "trace_report": "recon/b6d_trace_comparison.json",
+  "executable_sha256": "63b54d75ba9909ac6bcaac75eba476a5cfa3e5768068a53fab5236de6a4a2bbf",
+  "source_sha256": {
+    "port/src/portable_save.cpp": "7c0917aaf8f91b1735ca91f00d9beda6d7dc507fe5e78bc0ebb133ff229d9c6a",
+    "port/include/alexgordon/portable_save.hpp": "f9cca7cd5ecd6dd13b8b0d710b71ab928eede09072792df9567d46f3d27ca343",
+    "port/src/level_session.cpp": "29cc3dabe96f81ee03e3c3a775b17012ec1308730cce64e4b5054fefab44bf84",
+    "port/src/hero_main.cpp": "0dca66a8f462d2919ccee5d39538e413ff12858bd7b7fcb2e3c7ca7db4be0360",
+    "port/src/player_flow.cpp": "99d2bf851faaaa34fe6e4d989334812bce20e734dbaac9b758b169c9081c0d9a",
+    "port/src/flow_menu.cpp": "91597a043955e66e151a813e93c7dd4186fac85deef680d671ebca05f82566b9",
+    "port/src/guidance.cpp": "6d85ede1ccc7704d2a0ad7232a72746698a6876795da88f7edb2c543bf028318",
+    "port/tests/portable_save.cpp": "9f97b572c91b0b65c8ebf8f4ab917c289de884b460708b6a6515adee6fcb6383",
+    "port/tests/flow_menu.cpp": "30d0ff4c8ee01abffe0a24d514a40ccb5ec49b64c2bd4b256a59aa8e6eaf1d5e",
+    "port/CMakeLists.txt": "97c2b575308fce8f2ccf48be379e8b0688ff39f83ae4bf61fe96192a202736b1"
+  },
+  "limitations": [
+    "User graphical Save/quit/relaunch/Continue acceptance pending; B6c visual recheck still pending.",
+    "Checkpoint continuation is portable policy, not original runtime/save equivalence; legacy import deferred.",
+    "Transient motion, effects and uncollected temporary drops reset; surviving enemies restart.",
+    "Only living normal map1-1 sessions are savable; completion/death and next-level progression are outside this unit.",
+    "Map/WRF fingerprint binds those bytes only; not other external configs. FNV is not an authenticity mechanism.",
+    "Fixed stale temporary file blocks saves safely until removed with app closed; concurrent writers and directory power-loss durability not promised.",
+    "POSIX storage tested on Linux; Android root/lifecycle integration remains B7. Settings/audio unstarted."
+  ]
+}
