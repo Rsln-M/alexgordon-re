@@ -581,3 +581,19 @@ cancel/confirm at wide/tall window sizes. Automated checks cover the flow and
 external-font geometry; graphical acceptance still requires user observation.
 Headless inspect/trace modes and prior smoke mode bypass menus. Save/settings,
 audio and Android remain separately authorized units.
+
+## B6c collection, exit detail and water correction
+
+The normal hero view retains collected sprites as screen-space flights to the
+original score/life/star HUD targets and emits additive arrival glow/sparks.
+The door breaks into irregular shared cells with rock, dust, spark and blue-ray
+effects; the final crystal doorway remains. All seven authored water objects
+now supply original external textures/masks and animated meshes in their layers.
+Pause freezes effects/water; a fresh game resets them; retry retains the clock.
+Russian remains the current language; an English option is planned at closeout.
+
+Full54/54 tests and30 gameplay trace comparisons pass; visual recheck remains
+required. Original shared random phases/activity, interpolation/rasterization
+and some finer exit effects are provisional or omitted. See
+`../recon/b6c_results.md` and its focused evidence reports. No original runtime
+equivalence is claimed; saving/settings/audio and Android remain later work.

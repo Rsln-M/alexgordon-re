@@ -1,0 +1,65 @@
+{
+  "scope": "Selected external assets read only; no bytes copied",
+  "assets": {
+    "data/fx/rocks1.gif": {
+      "size": 1979,
+      "sha256": "80f24eb5cb63a31ee23baa623d39936cce4b3252062aadd57d0d9a9f14940eef"
+    },
+    "data/fx/rocks2.gif": {
+      "size": 1976,
+      "sha256": "e16aaa3c3544764639372b05309a5df2b5257499bfe8eb420ef36219e8055f3f"
+    },
+    "data/fx/rocks3.gif": {
+      "size": 1931,
+      "sha256": "59060eed0ebf39e5b7b65b396220c838d601122a039883f527b38a285ba6db37"
+    },
+    "data/fx/rocks4.gif": {
+      "size": 1896,
+      "sha256": "3684ea2df074ce5764416f20bad4c3d8e2d1ed77a39c80b1c32d9c614f2dcea6"
+    },
+    "data/fx/rocks5.gif": {
+      "size": 1883,
+      "sha256": "ffe05141ab74c51d43cea5e99c72e3c9a3d66960e2a8b0fff9a1858ab6f27408"
+    },
+    "data/fx/bomb_dust.gif": {
+      "size": 196,
+      "sha256": "f854d4c01b39ec31f371597f0ea25cdba3726fff6743ba543b6f788943c5c09f"
+    },
+    "data/fx/dark_bomb_spark.gif": {
+      "size": 196,
+      "sha256": "f854d4c01b39ec31f371597f0ea25cdba3726fff6743ba543b6f788943c5c09f"
+    },
+    "data/fx/ray.gif": {
+      "size": 3076,
+      "sha256": "b2a96b6daa7077f6b19a67782f4a590d3a2c5b3ac2fe55ede6d86f7273595ea0"
+    },
+    "data/fx/_rocks1.gif": {
+      "size": 688,
+      "sha256": "026ffeb29179d47268fa8466a5f975a4c8bdbeb2b0dcd0c7afdd1c85c63e033a"
+    },
+    "data/fx/_rocks2.gif": {
+      "size": 695,
+      "sha256": "a58a1e0f89aa9830cb5fb1f757d7851c6a6968f71e5ce372d0e0abe7a9c601a4"
+    },
+    "data/fx/_rocks3.gif": {
+      "size": 686,
+      "sha256": "2bf31d9e615dbdef27efd2e41ffedd642c1d94ff3d2ea2509adde5e400b71da0"
+    },
+    "data/fx/_rocks4.gif": {
+      "size": 685,
+      "sha256": "15604a9408190c3cb24fbf61737e01c8d5c8187f1f206dfea0eb7eb1da385964"
+    },
+    "data/fx/_rocks5.gif": {
+      "size": 689,
+      "sha256": "63f880b843fc96b9c6bd14db2110b8bf89d5e1546c147525eeea2edb3d76b4c9"
+    },
+    "data/fx/_bomb_dust.gif": {
+      "size": 11463,
+      "sha256": "e611aac496ee465b5a8ed08bb5616b2e399e0d0fad6cbbec9d2d2658dad84d3a"
+    },
+    "data/fx/_dark_bomb_spark.gif": {
+      "size": 1405,
+      "sha256": "b9379b5c26df610faacd7e97f23f102b7a24b73e96c4d738e075dd4baf7f34ee"
+    }
+  }
+}

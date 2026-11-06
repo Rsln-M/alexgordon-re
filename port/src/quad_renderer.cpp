@@ -106,6 +106,7 @@ void QuadRenderer::draw(const std::vector<DrawQuad>& quads,const Viewport& vp,in
             if (!std::isfinite(v.x) || !std::isfinite(v.y) || !std::isfinite(v.u) || !std::isfinite(v.v))
                 throw std::runtime_error("DrawQuad requires finite vertices/UVs");
         glBindTexture(GL_TEXTURE_2D,impl_->texture(quad.image));
+        glBlendFunc(GL_SRC_ALPHA,quad.additive?GL_ONE:GL_ONE_MINUS_SRC_ALPHA);
         glUniform1f(glGetUniformLocation(impl_->program,"repeat_uv"),quad.repeat?1.0f:0.0f);
         glBufferData(GL_ARRAY_BUFFER,sizeof(quad.vertices),quad.vertices.data(),GL_STREAM_DRAW);
         glDrawArrays(GL_TRIANGLE_FAN,0,4);

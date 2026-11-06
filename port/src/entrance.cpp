@@ -100,6 +100,10 @@ EntranceDefinitions::EntranceDefinitions(const AssetSource& assets) {
     if(eye_radius<0)throw std::runtime_error("Negative entrance eye radius");
     eye_x0=numeric(ini,"eye","x0");eye_y0=numeric(ini,"eye","y0");
     eye_x1=numeric(ini,"eye","x1");eye_y1=numeric(ini,"eye","y1");
+    for(unsigned n=0;n<rocks.size();++n)rocks[n]=load_map_image(assets,"data/fx/rocks"+std::to_string(n+1)+".gif").image;
+    dust=load_map_image(assets,"data/fx/bomb_dust.gif").image;
+    spark=load_map_image(assets,"data/fx/dark_bomb_spark.gif").image;
+    ray=load_map_image(assets,"data/fx/ray.gif").image;
 }
 std::array<bool,1024> entrance_alpha_cells(const Image& image) {
     if(image.width<32||image.height<32||image.rgba.size()!=static_cast<std::size_t>(image.width)*image.height*4)
@@ -114,6 +118,111 @@ std::array<bool,1024> entrance_alpha_cells(const Image& image) {
         result[static_cast<std::size_t>(y*32+x)]=total/static_cast<unsigned>((right-left)*(bottom-top))>0;
     }
     return result;
+}
+EntrancePresentation::EntrancePresentation() {reset();}
+unsigned EntrancePresentation::random() {rng_=rng_*0x343fdU+0x269ec3U;return (rng_>>16)&0x7fffU;}
+float EntrancePresentation::fraction() {return static_cast<float>(random()%10000)/10000.f;}
+CollisionVec EntrancePresentation::radial(float radius) {
+    // 0x432890 mode5 normalizes a random square sample, then selects radius.
+    CollisionVec v{fraction()-.5f,fraction()-.5f};const float length=std::hypot(v.x,v.y);
+    if(length>.001f){v.x/=length;v.y/=length;}
+    const float scale=radius*fraction();return {v.x*scale,v.y*scale};
+}
+void EntrancePresentation::reset() {
+    particles_.clear();rng_=1;
+    // 0x470410 uses SIGNED high16, unlike the masked column-selector RNG.
+    // Normalized geometry preserves shared edges and original ±.3-cell jitter.
+    for(unsigned y=0;y<=32;++y)for(unsigned x=0;x<=32;++x) {
+        const auto jitter=[&] {
+            rng_=rng_*0x343fdU+0x269ec3U;
+            const unsigned high=rng_>>16;
+            const int signed_high=high<32768?static_cast<int>(high):static_cast<int>(high)-65536;
+            return static_cast<float>(signed_high)*(1.f/32)*.30000001192092896f/32768.f;
+        };
+        vertices_[y*33+x]={std::clamp(x/32.f+jitter(),0.f,1.f),std::clamp(y/32.f+jitter(),0.f,1.f)};
+    }
+}
+void EntrancePresentation::tick(const EntranceState& s,const std::array<float,7>& g) {
+    // 0x460fe0 advances the local system before detachment. 0x431f50 advances
+    // age/position, then adds gravity; death is strict elapsed>lifetime.
+    for(auto& p:particles_) {
+        p.age_ms+=10;p.x+=p.vx;p.y+=p.vy;
+        if(p.kind==1||p.kind==2)p.vy+=.1f;
+    }
+    particles_.erase(std::remove_if(particles_.begin(),particles_.end(),[](const auto& p){return p.age_ms>p.lifetime_ms;}),particles_.end());
+    if(s.phase!=EntrancePhase::Destroying)return;
+    for(unsigned cell=0;cell<1024;++cell)if(!s.present[cell]&&s.lifetime[cell]==24) {
+        const float x=g[0]+g[2]+g[4]*(cell%32)/32.f,y=g[1]+g[3]+g[5]*(cell/32)/32.f;
+        // 0x460b70: four one-shot emitters, one particle each. Mesh selection
+        // and these visual random draws deliberately use separate streams.
+        for(unsigned kind=0;kind<4;++kind) {
+            if(particles_.size()>=1600)throw std::runtime_error("Entrance presentation capacity exceeded");
+            EntranceParticle p;p.kind=kind;p.x=x;p.y=y;
+            p.image=kind==0?random()%5:0;
+            p.lifetime_ms=(kind==0?700U:250U)+random()%(kind==3?250U:500U);
+            p.rotation=fraction()*6.2831854820251465f;
+            if(kind<3) {
+                const auto velocity=radial(kind==0?.5f:16.f);
+                p.vx=(cell%32<16?-2.f:2.f)+velocity.x;
+                p.vy=(kind==0?-7.f:0.f)+velocity.y;
+            }
+            if(kind) {const auto position=radial(16.f);p.x+=position.x;p.y+=position.y;}
+            particles_.push_back(p);
+        }
+    }
+}
+std::vector<DrawQuad> EntrancePresentation::mesh(const std::shared_ptr<const Image>& image,
+    const std::array<float,7>& g,const EntranceState& s,const Camera& camera) const {
+    std::vector<DrawQuad> out;if(s.phase!=EntrancePhase::Destroying)return out;
+    if(!image||image->width<=0||image->height<=0)throw std::runtime_error("Invalid entrance mesh image");
+    for(unsigned cell=0;cell<1024;++cell)if(s.present[cell]||s.lifetime[cell]) {
+        const unsigned top=(cell/32)*33+cell%32;
+        const std::array<unsigned,4> indices{top,top+1,top+34,top+33};
+        DrawQuad q;q.image=image;
+        for(unsigned n=0;n<4;++n) {
+            const auto v=vertices_[indices[n]];
+            const auto p=camera.world_to_screen(g[0]+g[2]+v.x*g[4],g[1]+g[3]+v.y*g[5]);
+            q.vertices[n]={static_cast<float>(p.x),static_cast<float>(p.y),v.x,v.y};
+            q.vertices[n].color[3]=s.present[cell]?255:static_cast<std::uint8_t>(s.lifetime[cell]*255/25);
+        }
+        out.push_back(std::move(q));
+    }
+    return out;
+}
+std::vector<DrawQuad> EntrancePresentation::particles(const EntranceDefinitions& definitions,const Camera& camera) const {
+    std::vector<DrawQuad> out;
+    // The recovered 0x431710 keyframes are retained; linear normalized phase
+    // is provisional until opaque CRT-backed 0x42bc60 is identified. No library
+    // implementation is reconstructed. Exact RNG samples/pool sharing remain
+    // portable policies (see recon/b6c_exit_results.md).
+    const auto curve=[](float t,float knee,float a,float b,float c) {
+        return t<=knee?a+(b-a)*(t/knee):b+(c-b)*((t-knee)/(1-knee));
+    };
+    for(const auto& p:particles_) {
+        const float t=std::min(1.f,static_cast<float>(p.age_ms)/p.lifetime_ms);
+        const float knee=p.kind==0?.95f:p.kind==3?.2f:.3f;
+        const float scale=p.kind==0?curve(t,knee,.5f,.5f,0):p.kind==1?curve(t,knee,.5f,.45000001788139343f,1.5f):
+            p.kind==2?curve(t,knee,.5f,.3f,1):curve(t,knee,0,.6f,3);
+        if(scale<=0)continue;
+        const float alpha=p.kind==0?curve(t,knee,255,255,0):p.kind==1?curve(t,knee,0,64,0):
+            p.kind==2?curve(t,knee,0,255,0):curve(t,knee,255,200,0);
+        const float angle=p.rotation+(p.kind==0?curve(t,knee,0,(p.image%2?-1.f:1.f)*5.9690260887146f,(p.image%2?-1.f:1.f)*6.2831854820251465f):
+            p.kind==1?curve(t,knee,0,.94247788190841675f,3.1415927410125732f):0);
+        DrawQuad q;q.image=p.kind==0?definitions.rocks[p.image]:p.kind==1?definitions.dust:p.kind==2?definitions.spark:definitions.ray;
+        if(!q.image)throw std::runtime_error("Missing entrance effect image");
+        q.additive=p.kind==3;
+        const float co=std::cos(angle),si=std::sin(angle);
+        const std::array<std::array<float,2>,4> uv{{{0,0},{1,0},{1,1},{0,1}}};
+        for(unsigned n=0;n<4;++n) {
+            const float x=(uv[n][0]-.5f)*q.image->width*scale,y=(uv[n][1]-.5f)*q.image->height*scale;
+            const auto screen=camera.world_to_screen(p.x+x*co+y*si,p.y-x*si+y*co);
+            auto& v=q.vertices[n];v={static_cast<float>(screen.x),static_cast<float>(screen.y),uv[n][0],uv[n][1]};
+            v.color=p.kind==0?std::array<std::uint8_t,4>{255,255,255,0}:p.kind==3?std::array<std::uint8_t,4>{100,100,255,0}:std::array<std::uint8_t,4>{200,180,100,0};
+            v.color[3]=static_cast<std::uint8_t>(std::clamp(std::lround(alpha),0L,255L));
+        }
+        out.push_back(std::move(q));
+    }
+    return out;
 }
 void EntranceSimulation::reset(const std::array<bool,1024>& cells) {
     state_={};columns_={};rng_=1;state_.present=cells;

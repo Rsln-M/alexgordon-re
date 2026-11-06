@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS/data/game_menu.ini",
+    "sha256": "0640d438d33c7e300d219cf9eac39c838c203a5637cfe4419f023a1eb54ddcce",
+    "bytes": 949
+  },
+  {
+    "path": "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS/data/objects/bonus/bonus.ini",
+    "sha256": "3679306121382a94973fd1e46150a47414c5b306a839a56145621b0dc9509299",
+    "bytes": 6118
+  },
+  {
+    "path": "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS/data/fx/glow_spot.gif",
+    "sha256": "361b77ba74f8ff887558112ac853be82086ddc075ef372e92935743109ad064f",
+    "bytes": 10776
+  },
+  {
+    "path": "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS/data/fx/firework_spark.gif",
+    "sha256": "c24c43fbe0f8af11c13f0b998ec72a7adb86728ffb49ea214f5e5b3b6ef0a759",
+    "bytes": 1665
+  },
+  {
+    "path": "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS/data/fx/bomb_spark.gif",
+    "sha256": "b9379b5c26df610faacd7e97f23f102b7a24b73e96c4d738e075dd4baf7f34ee",
+    "bytes": 1405
+  }
+]

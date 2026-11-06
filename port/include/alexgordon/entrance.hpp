@@ -19,6 +19,8 @@ public:
     HeroAnimationClip flag;
     EntranceDecoration eye_plate,crystal,gate;
     std::shared_ptr<const Image> eye;
+    std::array<std::shared_ptr<const Image>,5> rocks;
+    std::shared_ptr<const Image> dust,spark,ray;
     int eye_radius=0,eye_x0=0,eye_y0=0,eye_x1=0,eye_y1=0;
 };
 HeroAnimationClip read_entrance_flag_clip(const IniFile&);
@@ -33,6 +35,32 @@ struct EntranceState {
     unsigned remaining=0,detached=0;
     std::array<bool,1024> present{};
     std::array<unsigned,1024> lifetime{};
+};
+// B6c presentation subset, independent of gameplay RNG/state. Recovered mesh,
+// emitter and particle contracts: recon/b6c_exit_results.md. Seed1 is portable
+// policy; the original shared RNG position and global pool contention are unknown.
+struct EntranceParticle {
+    unsigned kind=0,image=0,age_ms=0,lifetime_ms=0;
+    float x=0,y=0,vx=0,vy=0,rotation=0;
+};
+class EntrancePresentation {
+public:
+    EntrancePresentation();
+    void reset();
+    // Call once after each active entrance simulation tick, including Open.
+    void tick(const EntranceState&,const std::array<float,7>& geometry);
+    std::vector<DrawQuad> mesh(const std::shared_ptr<const Image>&,
+        const std::array<float,7>& geometry,const EntranceState&,const Camera&) const;
+    std::vector<DrawQuad> particles(const EntranceDefinitions&,const Camera&) const;
+    const std::vector<EntranceParticle>& particle_state() const {return particles_;}
+    const std::array<CollisionVec,1089>& vertices() const {return vertices_;}
+private:
+    std::array<CollisionVec,1089> vertices_{};
+    std::vector<EntranceParticle> particles_;
+    std::uint32_t rng_=1;
+    unsigned random();
+    float fraction();
+    CollisionVec radial(float radius);
 };
 class EntranceSimulation {
 public:

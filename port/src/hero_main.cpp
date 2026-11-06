@@ -5,6 +5,8 @@
 #include "alexgordon/guidance_overlay.hpp"
 #include "alexgordon/gameplay_hud.hpp"
 #include "alexgordon/flow_menu.hpp"
+#include "alexgordon/pickup_effects.hpp"
+#include "alexgordon/water.hpp"
 #include <SDL.h>
 #include <GLES2/gl2.h>
 #include <algorithm>
@@ -89,14 +91,18 @@ void follow(ag::Camera& camera,const ag::HeroLevel& hero,const ag::MapFile& map)
 }
 bool draw(const ag::LevelScene& level,const ag::LevelSession& session,ag::QuadRenderer& renderer,
           const ag::Camera& camera,SDL_Window* window,const ag::GameplayHud& hud,unsigned oxygen_ticks,
+          const ag::WaterScene& water,const ag::PickupEffects& pickup_effects,
           const ag::FlowMenu* menu=nullptr,const ag::PlayerFlow* flow=nullptr) {
     int width=0,height=0;SDL_GL_GetDrawableSize(window,&width,&height);
     if(width<=0 || height<=0)return false;
-    auto quads=level.quads(camera,session.quads(camera));
+    auto actors=session.quads(camera);auto water_quads=water.quads(camera,session.hero().state().tick);
+    actors.insert(actors.end(),water_quads.begin(),water_quads.end());
+    auto quads=level.quads(camera,std::move(actors));
     auto presentation=ag::hud_state(session,oxygen_ticks);
     if(flow&&!flow->playing()) {presentation.phase=ag::SessionPhase::Playing;presentation.prompt=nullptr;}
     const auto overlay=hud.frame(presentation);
     quads.insert(quads.end(),overlay.quads.begin(),overlay.quads.end());
+    const auto collection=pickup_effects.quads();quads.insert(quads.end(),collection.begin(),collection.end());
     if(menu&&flow) {
         const auto panel=menu->frame(*flow);quads.insert(quads.end(),panel.begin(),panel.end());
     }
@@ -155,14 +161,17 @@ int main(int argc,char** argv) {
         if(o.inspect)return 0;
         const ag::LevelScene level(assets,map,scene);
         const ag::GameplayHud hud(assets);unsigned oxygen_ticks=0;
+        const ag::WaterScene water(assets,objects);
+        ag::PickupEffects pickup_effects(assets,ag::read_pickup_effect_targets(ag::read_ini(assets.read("data/game_menu.ini"))));
         Platform platform;platform.init();ag::QuadRenderer renderer;renderer.init();ag::Camera camera;
         follow(camera,hero,map);
         if(o.smoke) {
             ag::run_quad_smoke(platform.window,renderer);
             for(unsigned i=0;i<120;++i) {
                 session.tick(ag::demonstration_input(hero.state().tick));
+                pickup_effects.collect(session,camera);pickup_effects.tick();
                 oxygen_ticks=ag::advance_oxygen_fade(oxygen_ticks,hero.state().swimming);follow(camera,hero,map);
-                draw(level,session,renderer,camera,platform.window,hud,oxygen_ticks);
+                draw(level,session,renderer,camera,platform.window,hud,oxygen_ticks,water,pickup_effects);
             }
             glFinish();if(glGetError()!=GL_NO_ERROR)throw std::runtime_error("Hero draw GL error");
             std::cout<<"B5e1 graphical smoke PASS (portable draw; original runtime unobserved)\n";return 0;
@@ -171,7 +180,7 @@ int main(int argc,char** argv) {
         // Present before checking focus: desktop activation must not be a
         // prerequisite for submitting the window's first frame.
         std::cout<<"Presenting initial frame..."<<std::endl;
-        const bool presented=draw(level,session,renderer,camera,platform.window,hud,oxygen_ticks,&menu,&flow);
+        const bool presented=draw(level,session,renderer,camera,platform.window,hud,oxygen_ticks,water,pickup_effects,&menu,&flow);
         int width=0,height=0;SDL_GL_GetDrawableSize(platform.window,&width,&height);
         const auto flags=SDL_GetWindowFlags(platform.window);
         std::cout<<"initial_frame="<<(presented?"swapped":"deferred")
@@ -183,7 +192,7 @@ int main(int argc,char** argv) {
         bool running=true;int last_direction=1;auto previous=SDL_GetTicks64();
         std::string last_prompt;
         auto apply=[&](ag::FlowEffect effect) {
-            if(effect==ag::FlowEffect::Reset) {session.reset();oxygen_ticks=0;last_direction=1;last_prompt.clear();}
+            if(effect==ag::FlowEffect::Reset) {session.reset();pickup_effects.reset();oxygen_ticks=0;last_direction=1;last_prompt.clear();}
             else if(effect==ag::FlowEffect::Retry)session.request_retry();
             else if(effect==ag::FlowEffect::Quit)running=false;
         };
@@ -234,6 +243,7 @@ int main(int argc,char** argv) {
             while(count-- && flow.playing()) {
                 const auto previous_damage=hero.state().damage_count;
                 session.tick(input);
+                pickup_effects.collect(session,camera);pickup_effects.tick();
                 oxygen_ticks=ag::advance_oxygen_fade(oxygen_ticks,hero.state().swimming);
                 const auto* prompt=session.guidance().prompt();
                 const std::string key=prompt?prompt->key:"";
@@ -262,7 +272,7 @@ int main(int argc,char** argv) {
                     std::cout<<"Level complete. Use the menu to start a new session.\n";
                 flow.synchronize(session.state().phase);
             }
-            follow(camera,hero,map);draw(level,session,renderer,camera,platform.window,hud,oxygen_ticks,&menu,&flow);SDL_Delay(focused?1:16);
+            follow(camera,hero,map);draw(level,session,renderer,camera,platform.window,hud,oxygen_ticks,water,pickup_effects,&menu,&flow);SDL_Delay(focused?1:16);
         }
         return 0;
     } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}

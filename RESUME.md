@@ -1,5 +1,55 @@
 # RESUME.md
 
+## Current B6c implementation handoff — 2026-11-06
+
+User authorized with “go”. Pickup flights/arrival bursts, irregular exit mesh/
+rock/dust/spark/ray effects and all7 authored water mesh objects implemented.
+Accepted final crystal doorway and numeric gameplay preserved. B6c build/tests
+PASS; visual recheck pending, B6 OPEN. Saves/settings/audio and Android remain
+unstarted. Russian stays current; English option at final project closeout.
+
+Read NOTES.md §11.33 and recon/b6c_results.md; focused evidence/limitations in
+b6c_pickup_results.md, b6c_exit_results.md, b6c_water_results.md. Final build
+without warnings; full54/54 CTest PASS162.07s; focused6/6 PASS17.67s;30 prior
+gameplay trace comparisons and233 frozen hashes PASS. Aggregate hashes/results
+in recon/b6c_verification.json. No original/portable GUI run claimed.
+
+```bash
+/home/user/re/alexgordon/port/build/alexgordon_hero --asset-root "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+```
+
+Check coin/health/star flights and arrival bursts; richer exit breakup with final
+crystals retained; water surface/reflection textures while moving/swimming.
+Pause/resume and new-game reset should freeze/clear presentation appropriately.
+Exact shared visual RNG/activity timing, phase interpolation/rasterization and
+some exit ground-plume/blink/lighting/shake/sound details remain incomplete.
+Allthree Ghidra sessions closed without edits/snapshot; no installs, original
+asset changes/copies, host or Git mutations. Existing user-managed path-b6 at
+fb2bde9 preserved; commit commands in b6c_results.md. STOP for visual review;
+next B6 unit requires separate authorization. Earlier handoffs are historical.
+
+## Current B6c correction planning handoff — 2026-11-06
+
+User reports menus/other latest additions work: B6a/B6b accepted at that scope,
+without a separately itemized manual checklist. Three explicit remaining visual
+mismatches: missing pickup collection animations (coins/health/stars), missing
+detail during the exit transformation (final doorway accepted), incorrect water
+texture. Keep Russian now; English language option required at project closeout
+(final B8 acceptance), with resource/translation scope still unknown.
+
+B6 remains OPEN. Proposed next unit B6c: independently testable pickup effects,
+exit detail and water rendering corrections, in that order, before remaining
+saves/settings/audio. Read NOTES.md §11.32. Implementation awaits approval;
+next-phase skill requires stopping after the plan. Use saved relevant reports
+first; focused fresh REA/Ghidra only for required binary questions. Preserve
+accepted gameplay/rewards/final doorway; verify effect timing, pause/reset/retry,
+render-rate determinism and regression, then user graphical acceptance.
+
+Git was clean on path-b6 at fb2bde9 before these planning documentation changes.
+Git remains user-managed; no commit/branch mutation performed. No builds/tests
+or binary sessions during planning; prior50/50 PASS is historical. Earlier
+handoffs below retain their original historical acceptance/status wording.
+
 
 ## Current B6b menu/pause implementation handoff — 2026-11-06
 

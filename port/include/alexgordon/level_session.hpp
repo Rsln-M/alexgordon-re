@@ -50,6 +50,7 @@ struct SessionEntrance {
     std::shared_ptr<const Image> door_image,stick_image;
     std::array<bool,1024> alpha_cells{};
     EntranceSimulation simulation;
+    EntrancePresentation presentation;
 };
 // Normal map1-1 hero/pickup/checkpoint/turtle combat subset. Camera remains B4
 // portable policy. Evidence: recon/b5c1_contact_evidence.md,

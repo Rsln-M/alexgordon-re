@@ -171,7 +171,7 @@ void LevelSession::reset() {
     selected_entrance_.reset();completion_events_.clear();
     for(auto& e:entrances_) {
         e.door.enabled=e.flag.enabled=true;e.door.active=e.flag.active=false;e.door.registered=e.flag.registered=false;
-        e.simulation.reset(e.alpha_cells);e.flag.animation.select(entrance_definitions_->flag,true,false,true);
+        e.simulation.reset(e.alpha_cells);e.presentation.reset();e.flag.animation.select(entrance_definitions_->flag,true,false,true);
     }
     const CollisionWorld construction_world(std::vector<CollisionSegment>{});
     for(auto& p:turtles_) {
@@ -308,7 +308,7 @@ void LevelSession::tick_entrances(const Camera& view) {
         const bool active=(e.door.registered||e.flag.registered)&&
             (visible(e.spawn.door_geometry)||visible(e.spawn.stick_geometry));
         e.door.active=e.flag.active=active;
-        if(active){e.simulation.tick_entrance();e.simulation.tick_flag(e.flag.animation);}
+        if(active){e.simulation.tick_entrance();e.presentation.tick(e.simulation.state(),e.spawn.door_geometry);e.simulation.tick_flag(e.flag.animation);}
     }
 }
 void LevelSession::advance_lifecycle() {
@@ -471,17 +471,8 @@ std::vector<SceneActorQuad> LevelSession::quads(const Camera& view) const {
                 // the outer-door mesh is drawn over it during state2 only.
                 for(const auto* d:{&def.crystal,&def.gate})
                     emit(d->image,x+d->x,y+d->y,d->image->width,d->image->height,e.door.layer,e.door.original_index);
-                // Portable regular geometry; original 0x470410 jitters mesh
-                // vertices. Cell selection/lifetimes retain recovered timing.
-                for(unsigned cell=0;cell<1024;++cell)if(s.phase==EntrancePhase::Destroying&&(s.present[cell]||s.lifetime[cell])) {
-                    const unsigned cx=cell%32,cy=cell/32;
-                    emit(e.door_image,x+g[4]*cx/32.,y+g[5]*cy/32.,g[4]/32.,g[5]/32.,e.door.layer,e.door.original_index,
-                        cx/32.f,cy/32.f,(cx+1)/32.f,(cy+1)/32.f);
-                    // 0x470060: intact cells opaque; detached cells fade over
-                    // their remaining250ms lifetime, without changing the timer.
-                    if(!s.present[cell])for(auto& v:out.back().quad.vertices)
-                        v.color[3]=static_cast<std::uint8_t>(s.lifetime[cell]*255/25);
-                }
+                for(auto& q:e.presentation.mesh(e.door_image,g,s,view))out.push_back({std::move(q),e.door.layer,e.door.original_index});
+                for(auto& q:e.presentation.particles(def,view))out.push_back({std::move(q),e.door.layer,e.door.original_index});
             }
         }
         if(e.flag.registered) {

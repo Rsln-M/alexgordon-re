@@ -1,0 +1,70 @@
+{
+  "fresh_bundle": "b6c_exit_evidence_13.json",
+  "fresh_records": 52,
+  "reproduced": [
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x460fe0"
+      },
+      "old_evidence_id": "ev_48784fb3dd1e598fae1436f43cee75ed2aa3f0ca5adae4ebcb6f77b61b022a26",
+      "fresh_evidence_id": "ev_48784fb3dd1e598fae1436f43cee75ed2aa3f0ca5adae4ebcb6f77b61b022a26",
+      "normalized_equal": true
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x470060"
+      },
+      "old_evidence_id": "ev_720b2659b755c477ab0c5589c5a09b33e7e48e5ef4cb6d33d762915e93898423",
+      "fresh_evidence_id": "ev_720b2659b755c477ab0c5589c5a09b33e7e48e5ef4cb6d33d762915e93898423",
+      "normalized_equal": true
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x470770"
+      },
+      "old_evidence_id": "ev_94adfdb7fe596d4def7bf8b890cb4fdd8d745a3c62b509f5c55e380d9619a437",
+      "fresh_evidence_id": "ev_94adfdb7fe596d4def7bf8b890cb4fdd8d745a3c62b509f5c55e380d9619a437",
+      "normalized_equal": true
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x46ff30"
+      },
+      "old_evidence_id": "ev_991d85c306d3a573706876475f9ae88e42b84ab8756efd5a72fa0e10be691088",
+      "fresh_evidence_id": "ev_991d85c306d3a573706876475f9ae88e42b84ab8756efd5a72fa0e10be691088",
+      "normalized_equal": true
+    },
+    {
+      "operation": "procedure_assembly",
+      "parameters": {
+        "procedure": "0x460b70"
+      },
+      "old_evidence_id": "ev_9f5ce68a8af4717c3741396a3fe27b811c980f91a482f2b4286ffd1521a78b42",
+      "fresh_evidence_id": "ev_9f5ce68a8af4717c3741396a3fe27b811c980f91a482f2b4286ffd1521a78b42",
+      "normalized_equal": true
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x470410"
+      },
+      "old_evidence_id": "ev_b1453a1c739ac9c912af85b803af9721abfe322f9e78f4429900b3246c96b0df",
+      "fresh_evidence_id": "ev_b1453a1c739ac9c912af85b803af9721abfe322f9e78f4429900b3246c96b0df",
+      "normalized_equal": true
+    },
+    {
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x460b70"
+      },
+      "old_evidence_id": "ev_f8483b9ae45b2b8d88d608f7cad52f003411ab7fc205bd924e7b891566b42159",
+      "fresh_evidence_id": "ev_f8483b9ae45b2b8d88d608f7cad52f003411ab7fc205bd924e7b891566b42159",
+      "normalized_equal": true
+    }
+  ],
+  "unreproduced_claims": []
+}

@@ -14,6 +14,49 @@ void check(bool value,const char* why){++checks;if(!value)throw std::runtime_err
 template<class F>void rejects(F f,const char* why){try{f();}catch(const std::exception&){++checks;return;}throw std::runtime_error(why);}
 ag::HeroAnimationClip clip() {ag::HeroAnimationClip c;c.section="flag";c.frames=16;c.duration_ticks=70;return c;}
 void unit() {
+    ag::EntrancePresentation presentation;
+    bool jittered=false,negative=false,positive=false;
+    for(unsigned y=0;y<=32;++y)for(unsigned x=0;x<=32;++x) {
+        const auto p=presentation.vertices()[y*33+x];
+        check(p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1,"mesh clips signed jitter to image extent");
+        check(std::abs(p.x-x/32.f)<=.3f/32+.000001f&&std::abs(p.y-y/32.f)<=.3f/32+.000001f,"mesh jitter stays inside recovered .3-cell radius");
+        jittered|=p.x!=x/32.f||p.y!=y/32.f;
+        if(x&&x<32){negative|=p.x<x/32.f;positive|=p.x>x/32.f;}
+    }
+    check(jittered&&negative&&positive,"mesh uses irregular vertices and signed rather than one-sided random jitter");
+    auto mesh_image=std::make_shared<ag::Image>();mesh_image->width=576;mesh_image->height=494;
+    const std::array<float,7> geometry{100,200,-288,-247,576,494,0};
+    ag::EntranceState mesh_state;mesh_state.phase=ag::EntrancePhase::Destroying;mesh_state.present[0]=mesh_state.present[1]=true;
+    const ag::Camera mesh_camera(0,0,2);
+    auto mesh=presentation.mesh(mesh_image,geometry,mesh_state,mesh_camera);
+    check(mesh.size()==2,"mesh emits precisely present or unexpired cells");
+    check(mesh[0].vertices[1].x==mesh[1].vertices[0].x&&mesh[0].vertices[1].y==mesh[1].vertices[0].y&&
+        mesh[0].vertices[2].x==mesh[1].vertices[3].x&&mesh[0].vertices[2].y==mesh[1].vertices[3].y,"jittered cells share edge positions without cracks");
+    for(const auto& q:mesh)for(const auto& v:q.vertices) {
+        const auto p=mesh_camera.world_to_screen(geometry[0]+geometry[2]+v.u*geometry[4],geometry[1]+geometry[3]+v.v*geometry[5]);
+        check(std::abs(v.x-p.x)<.0001&&std::abs(v.y-p.y)<.0001,"mesh UV follows original image coordinate at transformed shared vertex");
+    }
+    mesh_state.present[0]=false;mesh_state.lifetime[0]=24;
+    presentation.tick(mesh_state,geometry);
+    check(presentation.particle_state().size()==4,"one detached cell emits rock dust spark ray once");
+    for(unsigned kind=0;kind<4;++kind) {
+        const auto& p=presentation.particle_state()[kind];
+        check(p.kind==kind&&p.age_ms==0&&p.lifetime_ms>=(kind==0?700U:250U)&&
+            p.lifetime_ms<(kind==0?1200U:kind==3?500U:750U),"four emitter kinds retain recovered lifetime ranges");
+    }
+    const auto first_rock=presentation.particle_state()[0];
+    check(first_rock.vx>=-2.5&&first_rock.vx<=-1.5&&first_rock.vy>=-7.5&&first_rock.vy<=-6.5,"left-half rock impulse uses -2,-7 plus .5 radial jitter");
+    mesh_state.lifetime[0]=23;presentation.tick(mesh_state,geometry);
+    check(presentation.particle_state().size()==4&&presentation.particle_state()[0].age_ms==10,"existing particles progress without duplicate emission");
+    check(presentation.particle_state()[0].x==first_rock.x+first_rock.vx&&presentation.particle_state()[0].y==first_rock.y+first_rock.vy,"particle position advances by recovered per-tick impulse");
+    mesh=presentation.mesh(mesh_image,geometry,mesh_state,mesh_camera);
+    check(mesh[0].vertices[0].color[3]==234&&mesh[1].vertices[0].color[3]==255,"jittered mesh preserves detached fade and opaque attached cells");
+    const auto first_vertex=presentation.vertices()[0];presentation.reset();
+    check(presentation.particle_state().empty()&&presentation.vertices()[0].x==first_vertex.x&&presentation.vertices()[0].y==first_vertex.y,"reset clears particles and reproduces visual seed mesh");
+    mesh_state.present[0]=false;mesh_state.lifetime[0]=24;presentation.tick(mesh_state,geometry);
+    mesh_state.phase=ag::EntrancePhase::Open;
+    for(unsigned n=0;n<120;++n)presentation.tick(mesh_state,geometry);
+    check(presentation.particle_state().empty()&&presentation.mesh(mesh_image,geometry,mesh_state,mesh_camera).empty(),"open gate lets effects finish and keeps mesh absent");
     ag::EntranceSimulation gate;std::array<bool,1024> one{};one[12]=true;gate.reset(one);
     ag::HeroAnimationPlayer flag;auto c=clip();flag.select(c);
     gate.tick_entrance();gate.tick_flag(flag);
@@ -142,16 +185,19 @@ std::string corpus(const char* root) {
         }
         if(transforming) {
             check(q.size()>2,"breaking outer door overlays persistent crystal doorway");
-            bool faded=false,opaque=false;
+            bool faded=false,opaque=false,effects=false;
             for(std::size_t i=2;i<q.size();++i) {
-                check(same_image(q[i],door.image),"transformation overlay uses outer-door texture only");
+                if(!same_image(q[i],door.image)) {effects=true;continue;}
                 for(const auto& v:q[i].vertices) {
                     faded|=v.color[3]==244; // 240ms left of250ms on first detach pass.
                     opaque|=v.color[3]==255;
                 }
             }
             check(faded&&opaque,"first detached cells have244 alpha while attached cells remain opaque");
-        } else check(q.size()==2,"open doorway retains both crystal pieces without outer door or eyes");
+            check(effects,"detachment renders original rock/dust/spark/ray effects above breaking mesh");
+        } else for(std::size_t i=2;i<q.size();++i)
+            check(!same_image(q[i],door.image)&&!same_image(q[i],definitions.eye)&&!same_image(q[i],definitions.eye_plate.image),
+                "open doorway retains crystals and finishing particles without outer door or eyes");
     };
     // Discover the exit without entering its narrow contact region.
     ag::LevelSession idle(assets,map,placed(objects,5850,-100),"data/maps/map1-1.map");idle.tick({});
@@ -242,10 +288,10 @@ std::string corpus(const char* root) {
         "death endpoint consumes life before same-tick entrance contact starts win");
     check(std::count(endpoint_contact.lifecycle_events().begin(),endpoint_contact.lifecycle_events().end(),ag::LifecycleEvent::LifeLost)==1,
         "endpoint/contact retains one already-published life-lost notice");
-    std::string reference;
+    std::string reference,visual_reference;
     for(const unsigned hz:{100,30,60,120,144}) {
         ag::LevelSession run(assets,map,fixture,"data/maps/map1-1.map");ag::SimulationClock clock;
-        std::uint64_t frame=0,tick=0;unsigned notices=0;std::string trace;
+        std::uint64_t frame=0,tick=0;unsigned notices=0;std::string trace;std::ostringstream visual;
         while(tick<1600) {
             ++frame;auto count=clock.advance(frame*1000000000ULL/hz-(frame-1)*1000000000ULL/hz);
             while(count--&&tick<1600) {
@@ -253,10 +299,14 @@ std::string corpus(const char* root) {
                 run.tick(held);++tick;notices+=run.completion_events().size();
                 auto row=run.completion_trace_row();row.pop_back();
                 trace+=std::to_string(tick)+'\t'+row+'\t'+run.trace_row();
+                for(const auto& particle:run.entrances()[0].presentation.particle_state())
+                    visual<<tick<<':'<<particle.kind<<':'<<particle.image<<':'<<particle.age_ms<<':'<<particle.lifetime_ms
+                        <<':'<<std::hexfloat<<particle.x<<':'<<particle.y<<':'<<particle.vx<<':'<<particle.vy<<':'<<particle.rotation<<';';
             }
         }
         check(notices==2&&run.state().phase==ag::SessionPhase::Completed,"two complete cycles at every render rate");
         if(reference.empty())reference=trace;else check(reference==trace,"completion plus full-session traces agree at five rates");
+        if(visual_reference.empty())visual_reference=visual.str();else check(visual_reference==visual.str(),"exit particle timing positions lifetimes and random choices agree at five rates");
     }
     std::cout<<"real fixture endpoint="<<endpoint<<" ticks PASS\n";return reference;
 }

@@ -1,0 +1,6 @@
+[1/6] Building CXX object CMakeFiles/pickup_effects.dir/src/pickup_effects.cpp.o
+[2/6] Linking CXX static library libpickup_effects.a
+[3/6] Building CXX object CMakeFiles/pickup_effect_tests.dir/tests/pickup_effects.cpp.o
+[4/6] Linking CXX executable pickup_effect_tests
+[5/6] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[6/6] Linking CXX executable alexgordon_hero

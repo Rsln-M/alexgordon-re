@@ -1,0 +1,35 @@
+{
+  "assets": [
+    {
+      "path": "data/design1/water/waterback.jpg",
+      "sha256": "981178f385adc7e6284790a651ba81b26d1f50ed0ab4f918b351fbd038378ca8",
+      "bytes": 13164
+    },
+    {
+      "path": "data/design1/water/w1_b3_refl.jpg",
+      "sha256": "c56c349719678663c46a6e4e93d06fc072a6879d9fef3b628ce818ed662a43b6",
+      "bytes": 10589
+    },
+    {
+      "path": "data/design1/water/waterline.jpg",
+      "sha256": "5fceb51246194f9222c89712cdda11bbd228ae096238fc4c44cd8880f134f461",
+      "bytes": 3457
+    },
+    {
+      "path": "data/design1/water/_waterback.tga",
+      "sha256": "bb5c4086d9010ca4dbd38088da082931ce5a7b0e5fb934de1137ae4c3fb04d5c",
+      "bytes": 123244
+    },
+    {
+      "path": "data/design1/water/_w1_b3_refl.tga",
+      "sha256": "c9fcba2cae07582970f95ce91030b119299bcc167d528a831a632da5aa539b1a",
+      "bytes": 96844
+    },
+    {
+      "path": "data/design1/water/_waterline.tga",
+      "sha256": "e246aa9c03244222f17108cbc5b3c64e9bca2dc7decc0f8bb3bbdd1fe22da955",
+      "bytes": 19244
+    }
+  ],
+  "scope": "read-only external asset hashes; no copied image bytes"
+}

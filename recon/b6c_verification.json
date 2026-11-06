@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "scope": "portable build/tests and fresh static evidence; graphical acceptance pending; no original execution",
+  "build": {
+    "log": "recon/b6c_build_final.log",
+    "warnings": 0
+  },
+  "ctest": {
+    "passed": 54,
+    "failed": 0,
+    "seconds": 162.07,
+    "log": "recon/b6c_tests_final.log"
+  },
+  "focused": {
+    "passed": 6,
+    "failed": 0,
+    "seconds": 17.67,
+    "log": "recon/b6c_focused_final.log"
+  },
+  "simulation_trace_comparisons": 30,
+  "immutable_hashes": 233,
+  "trace_report": "recon/b6c_trace_final_comparison.json",
+  "executable_sha256": "4c62f69d4d019f1485cb55b1ed3bbef4ac99cd56b9db857c8f47ea7080285eb1",
+  "source_sha256": {
+    "port/CMakeLists.txt": "9b82041236195cec7c335b39989a8f1a4c2ea5e2328610bd83098bca3fce7f81",
+    "port/include/alexgordon/entrance.hpp": "0df2debcb9343aeb69f0c864b45edb46d08a71cca737436ea0c6fae5b8a9f2a0",
+    "port/include/alexgordon/level_session.hpp": "a8470b1d8e3388fe7900497aeaa080a46553cc042136401a5169b94b592dff65",
+    "port/include/alexgordon/quad_renderer.hpp": "33338a1d1047888aa36b781a083fac3964591ccdfd599e8989d8ac6470c96843",
+    "port/include/alexgordon/pickup_effects.hpp": "e43de9cbd29c71ea7fed9665e254216b1bfd4b80e0dc52b81e84140aa162786e",
+    "port/include/alexgordon/water.hpp": "42a9f968d10e4e8ee3bc665c89a48ed805b971a9cf9a6bb9adf8041fc75f107a",
+    "port/src/entrance.cpp": "f85343b51db01893334ddb4f2ff76c293eda96b4328fb75d051d50a4f013bf42",
+    "port/src/hero_main.cpp": "e2451f7c909bf6e3a4d56695c1e5a706221e4d1b51e534c047fe5e5dae787c4b",
+    "port/src/level_session.cpp": "9f7f8cc92a58ae9d3d0c3e816f1a3091bab1a4fe186815de66c4cbbe33e5ffe4",
+    "port/src/quad_renderer.cpp": "16b7234846b3f93a34b04024b9ba415a911d9448137788a18cf68e451e0dcce2",
+    "port/src/pickup_effects.cpp": "5a02ab67154a94ec2a871cb337a9f45677d308288b78c4e655aacb5313eb455e",
+    "port/src/water.cpp": "cdf2779f168d3ca8c80668f529a632e5eac2309c39e75914eef6d7a86bfa8d6a",
+    "port/tests/entrance.cpp": "3e6f5a791feb61f6e14192688f22e35d927b55d238f009523dc3d8df96fe011a",
+    "port/tests/pickup_effects.cpp": "37c582ea0947b4900a733f148f2fa3a339396fd48935d91f8f36cfd278c5bec4",
+    "port/tests/water.cpp": "cce7aade174af46ff5c9dd8bd8446ae1b940eba3213588d59a5ff78bdea5290b"
+  },
+  "evidence_bundles": {
+    "recon/b6c_pickup_evidence_05.json": "f3a52e079c8877116bdc814a0276283129a655e17f19596be2cc81e80467880d",
+    "recon/b6c_exit_evidence_13.json": "9078494a26f8f91974e56cca4900af2e577793e0b3c3e0c74d1aae2722c4bb6e",
+    "recon/b6c_water_evidence_03.json": "793db9c827b799af847616ca0bb0df28df0e5af84121c992eb7ea5b748856443"
+  },
+  "limitations": [
+    "original visual RNG/activity timing",
+    "opaque math/particle interpolation",
+    "rasterization and general dynamic water reflections",
+    "initial exit ground plumes/blink/lighting/shake/audio omitted"
+  ]
+}

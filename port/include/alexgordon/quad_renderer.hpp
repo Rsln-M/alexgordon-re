@@ -16,6 +16,7 @@ struct DrawQuad {
     // Portable approximation of split world wrapping: fract() normalized UVs
     // in the shader, including negative coordinates; textures stay clamp-to-edge.
     bool repeat = false;
+    bool additive = false;
 };
 // Portable renderer: ordered straight-alpha textured quads, interpolated vertex tint,
 // nearest sampling and clamp-to-edge. No original game rendering claim.

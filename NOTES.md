@@ -1262,9 +1262,10 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B5e3 | Turtle sight-response audit and life pickup feedback correction | DONE — fresh11 Ghidra records support preset patrol/contact; life label corrected, full37 tests PASS | 2026-11-05 |
 | B5f1 | Folder-linked entrance/flag, win progression and portable completion | DONE; visual correction tested — full39 tests PASS; user accepts overall animation, detailed fidelity differences remain | 2026-11-05 |
 | B5f2 | Full-level route, required guidance/visibility and B5 milestone acceptance | DONE — full43/43 tests PASS; real-spawn/recovery five-rate routes PASS; user graphical acceptance | 2026-11-05 |
-| B6 | Menus/HUD/fonts/audio/settings and portable saves | OPEN — B6a/B6b implemented/tested; graphical acceptance pending; saves/settings/audio unstarted | 2026-11-06 |
-| B6a | External bitmap fonts, Russian text, HUD and tutorial presentation | IMPLEMENTED/TESTED — full47/47 and final focused4/4 tests PASS; graphical acceptance pending | 2026-11-05 |
-| B6b | Main menu, pause/modal flow, life retry/completion and desktop navigation | IMPLEMENTED/TESTED — build/full50/50, focused3/3 and30 trace comparisons PASS; graphical acceptance pending | 2026-11-06 |
+| B6 | Menus/HUD/fonts/audio/settings and portable saves | OPEN — B6a/B6b accepted; B6c implemented/tested pending visual recheck; saves/settings/audio unstarted | 2026-11-06 |
+| B6a | External bitmap fonts, Russian text, HUD and tutorial presentation | DONE — automated checks PASS; user reports latest additions work, no new HUD/text issue reported | 2026-11-06 |
+| B6b | Main menu, pause/modal flow, life retry/completion and desktop navigation | DONE — automated checks PASS; user reports menus work (not a separately itemized manual checklist) | 2026-11-06 |
+| B6c | Focused pickup, exit-detail and water presentation corrections | IMPLEMENTED/TESTED — build/full54/54, focused6/6 and30 gameplay trace comparisons PASS; user visual recheck pending | 2026-11-06 |
 | B7 | Private Android packaging, staged assets, touch and lifecycle verification | NOT STARTED | |
 | B8 | Remaining levels/object families/effects and cross-platform fidelity | NOT STARTED | |
 
@@ -2638,3 +2639,112 @@ portable reduced menu art/layout/replay, original profile/progression/modal
 animation gaps, missing original font punctuation and earlier gameplay limits.
 Commit commands are supplied in b6b_results.md and final response; they capture
 cumulative pending B5/B6 work. STOP after this authorized B6b slice.
+
+### 11.32 User graphical feedback and next-phase plan — 2026-11-06
+
+User reports menus and other latest additions work. Record user-reported
+B6a/B6b acceptance at that scope, without claiming each manual checklist item
+was exercised. Three reported mismatches: coins/health/stars disappear without
+collection animation; final door transformation looks correct but its animation
+lacks detail; water texture is incorrect. Existing B5 acceptance remains
+historical; these are explicit fidelity corrections, not runtime-equivalence
+claims. Keep Russian now; add an English language option at project closeout
+(final B8 acceptance requirement). Available English resources/translation scope
+are unknown and must be audited then; do not translate current UI in this slice.
+
+Next unfinished phase remains B6. Proposed B6c inserts three independently
+testable units before remaining saves/settings/audio: (1) pickup collection
+effects; (2) entrance transformation detail, preserving the accepted final door;
+(3) water texture/rendering correction. Each unit first checks saved relevant
+evidence and external resources, then obtains focused fresh read-only Ghidra
+evidence for required binary behavior, implements only supported behavior and
+records unresolved details. A shared effects helper is justified only if the
+focused findings require it. No broad particle-system reconstruction planned.
+
+Acceptance: evidence-linked effect assets/timing/layering; once-only pickup
+rewards with effects that finish; accepted terminal door appearance retained;
+correct water image/mask/frame/UV/layer behavior to the extent established;
+pause/reset/retry and camera behavior checked; deterministic simulation and
+effect timing across simulated render rates; focused tests per unit and full
+regression at B6c completion; user graphical recheck of all three mismatches.
+Unknown original appearance/timing stays labeled until evidence or user review
+resolves it. No original execution, asset edits/copies or installs authorized.
+
+Reviewed next-phase skill, AGENTS/current RESUME, tracker, B6b results and
+relevant prior presentation-limit reports; no fresh binary verification claimed.
+Git clean on user-managed path-b6 at fb2bde9 before planning documentation;
+no Git mutations. Prior50/50 test result is historical, not rerun for this plan.
+Only NOTES/RESUME updated. STOP after presenting plan, pending approval per
+next-phase/SKILL.md. Saves/settings/audio, Android and English implementation
+remain later work.
+
+### 11.33 B6c authorization — 2026-11-06
+
+User approves B6c plan with “go”: pickup collection effects, exit transformation
+detail and water rendering, followed by regression and graphical review. Russian
+remains current language; English is a final-project requirement. Git remains
+user-managed on path-b6 at fb2bde9; existing planning documentation preserved.
+Captured six-schema baseline and verified233 immutable hashes in
+recon/b6c_baseline.json. REA skill applied: its independent-question instruction
+delegates exit and water scopes while root owns pickups/integration. Ghidra
+sessions are agent-local, immutable-source imports, without retained database
+edits. No original execution, dependency installation or asset copies authorized.
+
+B6c focused evidence unit: pickup callback0x47dc60/0x47db80 and flying-sprite
+pool0x42bcb0/0x42be50/0x42c060 freshly read; selected historical callbacks
+reproduce their IDs (exports b6c_pickup_evidence_01/02.json). Pickup presentation
+is a screen-space homing sprite, separate from immediate rewards. Original HUD
+destination binding remains under investigation/portable adaptation. Exit worker
+fresh31-record export b6c_exit_evidence_07.json reproduces five old selectors;
+0x470410 supports jittered shared mesh vertices and0x460b70 supports rocks,
+dust, dark sparks and ray emitters. No arbitrary door-fragment drift warranted.
+Water worker fresh evidence identifies skipped plane/mirror/border drawing;
+exact mesh/UV/timer contracts are being implemented separately. These are static
+observations, not original runtime comparisons. Implementation units now follow.
+
+B6c water evidence follow-up: worker49-query fresh export establishes missing
+plane5x5, mirror5x2 and border5x2 meshes, external WATERBACK/W1_B3_REFL/WATERLINE
+bindings, camera-dependent surface-band geometry and wrapping. Vertex displacement
+uses promoted float pi: amplitude8 with denominator2000ms for plane/border,
+amplitude16 denominator1000ms for mirrors (full periods4000/2000ms). Separate
+WaterScene keeps historical static-scene coverage intact. Independent visual RNG,
+sin identification and all-surface clock remain explicitly provisional policies.
+
+B6c pickup implementation unit: external captured sprites now fly in screen
+space toward original score/life/star text anchors; assembly0x47dc60 plus
+context game+a0 resolves targets (health shares life). Recovered acceleration,
+slow turning ramp, frame progression,100-flight limit and original five-particle
+additive arrival burst implemented outside LevelSession. Reset clears effects;
+pause stops updates and retry preserves them. Focused pickup tests PASS, including
+181 once-only rewards and five-rate exact visual-state traces. Root fresh54
+records/13 reproduced old exact selectors, closed without annotations/snapshot;
+report b6c_pickup_results.md. Trig/phase interpolation and original shared visual
+RNG remain explicit limits. Initial test-only misleading-indentation warning
+fixed; final build has no warnings.
+
+B6c exit/water implementation units: root reviewed fresh mesh/detachment/particle
+exports and integrated EntrancePresentation independently of gameplay RNG.
+Irregular mesh, four per-cell effects and finishing effects after Open retain
+accepted final crystals. WaterScene merges all7 authored water objects with
+session actors at original layers. Focused6/6 PASS17.67s after final integration;
+entrance worker also compared particle state at five rendering rates through two
+completion/reset cycles. Root final full regression and30 old-schema comparisons
+in progress. Unit reports b6c_exit_results.md / b6c_water_results.md preserve
+remaining visual limits. No original/GUI run, installs, asset writes/copies or
+Git mutations.
+
+B6c closeout: final build without warnings; full54/54 CTest PASS162.07s,
+retaining all50 previous tests. Focused6/6 PASS17.67s. Allsix1000-tick CLI
+schemas match baseline byte-for-byte at30/60/100/120/144 simulated rendering
+rates (30 comparisons);233 immutable exe/src/prompts hashes unchanged. New
+pickup visual-state traces and exit particle state agree at five rates; water
+meshes are pure functions of camera/session tick. Final source/executable hashes
+and checks in b6c_verification.json, handoff b6c_results.md. git diff --check PASS.
+Allthree immutable-source Ghidra sessions closed without annotations/snapshot;
+no original/portable GUI run, dependency installs, asset writes/copies, host or
+Git mutations/pushes. User-managed path-b6 at fb2bde9 preserved. B6c automated
+implementation complete, user graphical recheck pending; B6 remains OPEN.
+Top remaining questions: original visual RNG/activity phases, interpolation/
+rasterization, omitted initial exit ground plumes/blink/lighting/shake/sound.
+Russian unchanged; English remains final-project requirement. Saves/settings/
+audio/Android unstarted. Commit commands provided in report/final. STOP here.
