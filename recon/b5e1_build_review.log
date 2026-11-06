@@ -1,0 +1,13 @@
+[1/13] Linking CXX static library libturtle_core.a
+[2/13] Linking CXX static library liblevel_session.a
+[3/13] Building CXX object CMakeFiles/hero_lifecycle_tests.dir/tests/hero_lifecycle.cpp.o
+[4/13] Building CXX object CMakeFiles/hero_hazard_tests.dir/tests/hero_hazards.cpp.o
+[5/13] Building CXX object CMakeFiles/checkpoint_tests.dir/tests/checkpoints.cpp.o
+[6/13] Building CXX object CMakeFiles/turtle_tests.dir/tests/turtles.cpp.o
+[7/13] Linking CXX executable hero_lifecycle_tests
+[8/13] Linking CXX executable turtle_tests
+[9/13] Linking CXX executable alexgordon_hero
+[10/13] Linking CXX executable checkpoint_tests
+[11/13] Linking CXX executable hero_hazard_tests
+[12/13] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[13/13] Linking CXX executable session_tests

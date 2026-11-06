@@ -1,0 +1,22 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/user/re/alexgordon/port/build
+[1/19] Building CXX object CMakeFiles/guidance_tests.dir/tests/guidance.cpp.o
+[2/19] Building CXX object CMakeFiles/turtle_combat_tests.dir/tests/turtle_combat.cpp.o
+[3/19] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[4/19] Building CXX object CMakeFiles/hero_lifecycle_tests.dir/tests/hero_lifecycle.cpp.o
+[5/19] Building CXX object CMakeFiles/hero_hazard_tests.dir/tests/hero_hazards.cpp.o
+[6/19] Linking CXX executable guidance_tests
+[7/19] Building CXX object CMakeFiles/checkpoint_tests.dir/tests/checkpoints.cpp.o
+[8/19] Linking CXX executable session_tests
+[9/19] Building CXX object CMakeFiles/turtle_tests.dir/tests/turtles.cpp.o
+[10/19] Linking CXX executable turtle_combat_tests
+[11/19] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[12/19] Linking CXX executable hero_lifecycle_tests
+[13/19] Linking CXX executable hero_hazard_tests
+[14/19] Linking CXX executable checkpoint_tests
+[15/19] Building CXX object CMakeFiles/entrance_tests.dir/tests/entrance.cpp.o
+[16/19] Linking CXX executable turtle_tests
+[17/19] Linking CXX executable alexgordon_hero
+[18/19] Linking CXX executable entrance_tests

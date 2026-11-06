@@ -1,0 +1,3910 @@
+{
+  "source": "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS/data/Resources.dtm",
+  "sha256": "e7bd609798eeedd074f300393ec3cc1cfa63e69b92591244b0d834567dc88334",
+  "parser": "tools/parse_dtm.py parse_module, bounded selected records; table decoding same framing",
+  "modules": [
+    {
+      "name": "mnMainMenu",
+      "type": "MENU",
+      "type_id": 1,
+      "class": "sMenu",
+      "subTypeId": 0,
+      "props": [],
+      "children": [
+        {
+          "name": "sky",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSprite",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "0"
+            ],
+            [
+              "_intY",
+              "0"
+            ],
+            [
+              "_intWidth",
+              "800"
+            ],
+            [
+              "_intHeight",
+              "489"
+            ],
+            [
+              "_keyImg",
+              "sky_back"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x493",
+          "own_end": "0x551",
+          "end": "0x551",
+          "own_size": 190,
+          "size": 190
+        },
+        {
+          "name": "cloud3",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteOblako",
+          "subTypeId": 3,
+          "props": [
+            [
+              "_intX",
+              "600"
+            ],
+            [
+              "_intY",
+              "-80"
+            ],
+            [
+              "_intWidth",
+              "-484"
+            ],
+            [
+              "_intHeight",
+              "159"
+            ],
+            [
+              "_keyImg",
+              "menu_cloud1"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "OBLAKA"
+            ],
+            [
+              "_floatVelocity",
+              "0.05"
+            ]
+          ],
+          "children": [],
+          "start": "0x551",
+          "own_end": "0x62f",
+          "end": "0x62f",
+          "own_size": 222,
+          "size": 222
+        },
+        {
+          "name": "cloud2",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteOblako",
+          "subTypeId": 3,
+          "props": [
+            [
+              "_intX",
+              "421"
+            ],
+            [
+              "_intY",
+              "60"
+            ],
+            [
+              "_intWidth",
+              "349"
+            ],
+            [
+              "_intHeight",
+              "89"
+            ],
+            [
+              "_keyImg",
+              "menu_cloud2"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "OBLAKA"
+            ],
+            [
+              "_floatVelocity",
+              "0.15"
+            ]
+          ],
+          "children": [],
+          "start": "0x62f",
+          "own_end": "0x70a",
+          "end": "0x70a",
+          "own_size": 219,
+          "size": 219
+        },
+        {
+          "name": "cloud4",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteOblako",
+          "subTypeId": 3,
+          "props": [
+            [
+              "_intX",
+              "20"
+            ],
+            [
+              "_intY",
+              "100"
+            ],
+            [
+              "_intWidth",
+              "-349"
+            ],
+            [
+              "_intHeight",
+              "89"
+            ],
+            [
+              "_keyImg",
+              "menu_cloud2"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "OBLAKA"
+            ],
+            [
+              "_floatVelocity",
+              "0.08"
+            ]
+          ],
+          "children": [],
+          "start": "0x70a",
+          "own_end": "0x7e6",
+          "end": "0x7e6",
+          "own_size": 220,
+          "size": 220
+        },
+        {
+          "name": "cloud1",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteOblako",
+          "subTypeId": 3,
+          "props": [
+            [
+              "_intX",
+              "15"
+            ],
+            [
+              "_intY",
+              "1"
+            ],
+            [
+              "_intWidth",
+              "484"
+            ],
+            [
+              "_intHeight",
+              "159"
+            ],
+            [
+              "_keyImg",
+              "menu_cloud1"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "OBLAKA"
+            ],
+            [
+              "_floatVelocity",
+              "0.1"
+            ]
+          ],
+          "children": [],
+          "start": "0x7e6",
+          "own_end": "0x8bf",
+          "end": "0x8bf",
+          "own_size": 217,
+          "size": 217
+        },
+        {
+          "name": "underwater",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSprite",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "0"
+            ],
+            [
+              "_intY",
+              "450"
+            ],
+            [
+              "_intWidth",
+              "800"
+            ],
+            [
+              "_intHeight",
+              "153"
+            ],
+            [
+              "_keyImg",
+              "underwater"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x8bf",
+          "own_end": "0x981",
+          "end": "0x981",
+          "own_size": 194,
+          "size": 194
+        },
+        {
+          "name": "fishes1",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteHorde",
+          "subTypeId": 7,
+          "props": [
+            [
+              "_intX",
+              "-50"
+            ],
+            [
+              "_intY",
+              "554"
+            ],
+            [
+              "_intWidth",
+              "900"
+            ],
+            [
+              "_intHeight",
+              "10"
+            ],
+            [
+              "_keyImg",
+              "fish1_body"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "128"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "FISH"
+            ],
+            [
+              "_keyImgGlossItem",
+              "fish1_gloss"
+            ],
+            [
+              "_intNumSquad",
+              "1"
+            ],
+            [
+              "_intNumFish0",
+              "20"
+            ],
+            [
+              "_intNumFish1",
+              "20"
+            ],
+            [
+              "_floatScale",
+              "0.5"
+            ]
+          ],
+          "children": [],
+          "start": "0x981",
+          "own_end": "0xaaa",
+          "end": "0xaaa",
+          "own_size": 297,
+          "size": 297
+        },
+        {
+          "name": "fish2",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "cFishArea",
+          "subTypeId": 12,
+          "props": [
+            [
+              "_intX",
+              "-3"
+            ],
+            [
+              "_intY",
+              "526"
+            ],
+            [
+              "_intWidth",
+              "804"
+            ],
+            [
+              "_intHeight",
+              "61"
+            ],
+            [
+              "_keyImg",
+              "fish_big"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "ALTERNATIVE_FISH"
+            ],
+            [
+              "_intNumFish",
+              "5"
+            ],
+            [
+              "_keyImgShadow",
+              "fish_big_sh"
+            ]
+          ],
+          "children": [],
+          "start": "0xaaa",
+          "own_end": "0xba2",
+          "end": "0xba2",
+          "own_size": 248,
+          "size": 248
+        },
+        {
+          "name": "semiBack",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSprite",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "0"
+            ],
+            [
+              "_intY",
+              "0"
+            ],
+            [
+              "_intWidth",
+              "800"
+            ],
+            [
+              "_intHeight",
+              "520"
+            ],
+            [
+              "_keyImg",
+              "semiback"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0xba2",
+          "own_end": "0xc60",
+          "end": "0xc60",
+          "own_size": 190,
+          "size": 190
+        },
+        {
+          "name": "caustic",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteCaustic",
+          "subTypeId": 8,
+          "props": [
+            [
+              "_intX",
+              "0"
+            ],
+            [
+              "_intY",
+              "472"
+            ],
+            [
+              "_intWidth",
+              "800"
+            ],
+            [
+              "_intHeight",
+              "128"
+            ],
+            [
+              "_keyImg",
+              "caustics"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "100"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "CAUSTIC"
+            ]
+          ],
+          "children": [],
+          "start": "0xc60",
+          "own_end": "0xd23",
+          "end": "0xd23",
+          "own_size": 195,
+          "size": 195
+        },
+        {
+          "name": "water",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteWater",
+          "subTypeId": 4,
+          "props": [
+            [
+              "_intX",
+              "0"
+            ],
+            [
+              "_intY",
+              "299"
+            ],
+            [
+              "_intWidth",
+              "800"
+            ],
+            [
+              "_intHeight",
+              "195"
+            ],
+            [
+              "_keyImg",
+              "water"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "WATER"
+            ],
+            [
+              "_floatTexScaleX",
+              "1"
+            ],
+            [
+              "_floatTexScaleY",
+              "1"
+            ],
+            [
+              "_intVelocity",
+              "2000"
+            ],
+            [
+              "_floatAngle",
+              "200"
+            ],
+            [
+              "_colorItemWater",
+              "16777215"
+            ],
+            [
+              "_intAlphaColor",
+              "128"
+            ],
+            [
+              "_keyImgMask",
+              "_water"
+            ],
+            [
+              "_keyImgTexture",
+              "water_tex"
+            ]
+          ],
+          "children": [],
+          "start": "0xd23",
+          "own_end": "0xe8f",
+          "end": "0xe8f",
+          "own_size": 364,
+          "size": 364
+        },
+        {
+          "name": "wave1",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteWave",
+          "subTypeId": 9,
+          "props": [
+            [
+              "_intX",
+              "1"
+            ],
+            [
+              "_intY",
+              "451"
+            ],
+            [
+              "_intWidth",
+              "800"
+            ],
+            [
+              "_intHeight",
+              "68"
+            ],
+            [
+              "_keyImg",
+              "wave2"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "WAVE"
+            ]
+          ],
+          "children": [],
+          "start": "0xe8f",
+          "own_end": "0xf4b",
+          "end": "0xf4b",
+          "own_size": 188,
+          "size": 188
+        },
+        {
+          "name": "wave2",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteWave",
+          "subTypeId": 9,
+          "props": [
+            [
+              "_intX",
+              "0"
+            ],
+            [
+              "_intY",
+              "455"
+            ],
+            [
+              "_intWidth",
+              "800"
+            ],
+            [
+              "_intHeight",
+              "68"
+            ],
+            [
+              "_keyImg",
+              "wave1"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "WAVE"
+            ]
+          ],
+          "children": [],
+          "start": "0xf4b",
+          "own_end": "0x1007",
+          "end": "0x1007",
+          "own_size": 188,
+          "size": 188
+        },
+        {
+          "name": "palm2_1",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteSkew",
+          "subTypeId": 10,
+          "props": [
+            [
+              "_intX",
+              "526"
+            ],
+            [
+              "_intY",
+              "221"
+            ],
+            [
+              "_intWidth",
+              "44"
+            ],
+            [
+              "_intHeight",
+              "60"
+            ],
+            [
+              "_keyImg",
+              "palm_l_9"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "SKEW"
+            ],
+            [
+              "_intNoisePeriodX",
+              "7000"
+            ],
+            [
+              "_intNoisePeriodY",
+              "0"
+            ],
+            [
+              "_floatNoiseX",
+              "3"
+            ],
+            [
+              "_floatNoiseY",
+              "0"
+            ],
+            [
+              "_intSide",
+              "3"
+            ]
+          ],
+          "children": [],
+          "start": "0x1007",
+          "own_end": "0x1123",
+          "end": "0x1123",
+          "own_size": 284,
+          "size": 284
+        },
+        {
+          "name": "palm2_2",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteSkew",
+          "subTypeId": 10,
+          "props": [
+            [
+              "_intX",
+              "566"
+            ],
+            [
+              "_intY",
+              "218"
+            ],
+            [
+              "_intWidth",
+              "49"
+            ],
+            [
+              "_intHeight",
+              "56"
+            ],
+            [
+              "_keyImg",
+              "palm_l_8"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "SKEW"
+            ],
+            [
+              "_intNoisePeriodX",
+              "8000"
+            ],
+            [
+              "_intNoisePeriodY",
+              "8000"
+            ],
+            [
+              "_floatNoiseX",
+              "2"
+            ],
+            [
+              "_floatNoiseY",
+              "2"
+            ],
+            [
+              "_intSide",
+              "1"
+            ]
+          ],
+          "children": [],
+          "start": "0x1123",
+          "own_end": "0x1242",
+          "end": "0x1242",
+          "own_size": 287,
+          "size": 287
+        },
+        {
+          "name": "palm1_2",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteSkew",
+          "subTypeId": 10,
+          "props": [
+            [
+              "_intX",
+              "563"
+            ],
+            [
+              "_intY",
+              "72"
+            ],
+            [
+              "_intWidth",
+              "73"
+            ],
+            [
+              "_intHeight",
+              "83"
+            ],
+            [
+              "_keyImg",
+              "palm_l_2"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "SKEW"
+            ],
+            [
+              "_intNoisePeriodX",
+              "10000"
+            ],
+            [
+              "_intNoisePeriodY",
+              "0"
+            ],
+            [
+              "_floatNoiseX",
+              "5"
+            ],
+            [
+              "_floatNoiseY",
+              "0"
+            ],
+            [
+              "_intSide",
+              "1"
+            ]
+          ],
+          "children": [],
+          "start": "0x1242",
+          "own_end": "0x135e",
+          "end": "0x135e",
+          "own_size": 284,
+          "size": 284
+        },
+        {
+          "name": "palm1_3",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteSkew",
+          "subTypeId": 10,
+          "props": [
+            [
+              "_intX",
+              "497"
+            ],
+            [
+              "_intY",
+              "35"
+            ],
+            [
+              "_intWidth",
+              "66"
+            ],
+            [
+              "_intHeight",
+              "67"
+            ],
+            [
+              "_keyImg",
+              "palm_l_7"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "0"
+            ],
+            [
+              "_subType",
+              "SKEW"
+            ],
+            [
+              "_intNoisePeriodX",
+              "5000"
+            ],
+            [
+              "_intNoisePeriodY",
+              "0"
+            ],
+            [
+              "_floatNoiseX",
+              "5"
+            ],
+            [
+              "_floatNoiseY",
+              "0"
+            ],
+            [
+              "_intSide",
+              "0"
+            ]
+          ],
+          "children": [],
+          "start": "0x135e",
+          "own_end": "0x1474",
+          "end": "0x1474",
+          "own_size": 278,
+          "size": 278
+        },
+        {
+          "name": "palm3_0",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteSkew",
+          "subTypeId": 10,
+          "props": [
+            [
+              "_intX",
+              "216"
+            ],
+            [
+              "_intY",
+              "4"
+            ],
+            [
+              "_intWidth",
+              "72"
+            ],
+            [
+              "_intHeight",
+              "125"
+            ],
+            [
+              "_keyImg",
+              "palm_l_6"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "SKEW"
+            ],
+            [
+              "_intNoisePeriodX",
+              "5000"
+            ],
+            [
+              "_intNoisePeriodY",
+              "0"
+            ],
+            [
+              "_floatNoiseX",
+              "4"
+            ],
+            [
+              "_floatNoiseY",
+              "0"
+            ],
+            [
+              "_intSide",
+              "3"
+            ]
+          ],
+          "children": [],
+          "start": "0x1474",
+          "own_end": "0x158f",
+          "end": "0x158f",
+          "own_size": 283,
+          "size": 283
+        },
+        {
+          "name": "palm1_1",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteSkew",
+          "subTypeId": 10,
+          "props": [
+            [
+              "_intX",
+              "503"
+            ],
+            [
+              "_intY",
+              "70"
+            ],
+            [
+              "_intWidth",
+              "70"
+            ],
+            [
+              "_intHeight",
+              "60"
+            ],
+            [
+              "_keyImg",
+              "palm_l_1"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "SKEW"
+            ],
+            [
+              "_intNoisePeriodX",
+              "10000"
+            ],
+            [
+              "_intNoisePeriodY",
+              "10000"
+            ],
+            [
+              "_floatNoiseX",
+              "5"
+            ],
+            [
+              "_floatNoiseY",
+              "5"
+            ],
+            [
+              "_intSide",
+              "0"
+            ]
+          ],
+          "children": [],
+          "start": "0x158f",
+          "own_end": "0x16af",
+          "end": "0x16af",
+          "own_size": 288,
+          "size": 288
+        },
+        {
+          "name": "palm2_3",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteSkew",
+          "subTypeId": 10,
+          "props": [
+            [
+              "_intX",
+              "501"
+            ],
+            [
+              "_intY",
+              "209"
+            ],
+            [
+              "_intWidth",
+              "61"
+            ],
+            [
+              "_intHeight",
+              "39"
+            ],
+            [
+              "_keyImg",
+              "palm_l_10"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "SKEW"
+            ],
+            [
+              "_intNoisePeriodX",
+              "6000"
+            ],
+            [
+              "_intNoisePeriodY",
+              "0"
+            ],
+            [
+              "_floatNoiseX",
+              "3"
+            ],
+            [
+              "_floatNoiseY",
+              "0"
+            ],
+            [
+              "_intSide",
+              "0"
+            ]
+          ],
+          "children": [],
+          "start": "0x16af",
+          "own_end": "0x17cc",
+          "end": "0x17cc",
+          "own_size": 285,
+          "size": 285
+        },
+        {
+          "name": "palm3_2",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteSkew",
+          "subTypeId": 10,
+          "props": [
+            [
+              "_intX",
+              "12"
+            ],
+            [
+              "_intY",
+              "-6"
+            ],
+            [
+              "_intWidth",
+              "68"
+            ],
+            [
+              "_intHeight",
+              "66"
+            ],
+            [
+              "_keyImg",
+              "palm_l_5"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "SKEW"
+            ],
+            [
+              "_intNoisePeriodX",
+              "7000"
+            ],
+            [
+              "_intNoisePeriodY",
+              "0"
+            ],
+            [
+              "_floatNoiseX",
+              "5"
+            ],
+            [
+              "_floatNoiseY",
+              "0"
+            ],
+            [
+              "_intSide",
+              "2"
+            ]
+          ],
+          "children": [],
+          "start": "0x17cc",
+          "own_end": "0x18e6",
+          "end": "0x18e6",
+          "own_size": 282,
+          "size": 282
+        },
+        {
+          "name": "palm3_3",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteSkew",
+          "subTypeId": 10,
+          "props": [
+            [
+              "_intX",
+              "304"
+            ],
+            [
+              "_intY",
+              "1"
+            ],
+            [
+              "_intWidth",
+              "101"
+            ],
+            [
+              "_intHeight",
+              "93"
+            ],
+            [
+              "_keyImg",
+              "palm_l_11"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "SKEW"
+            ],
+            [
+              "_intNoisePeriodX",
+              "8000"
+            ],
+            [
+              "_intNoisePeriodY",
+              "0"
+            ],
+            [
+              "_floatNoiseX",
+              "5"
+            ],
+            [
+              "_floatNoiseY",
+              "0"
+            ],
+            [
+              "_intSide",
+              "1"
+            ]
+          ],
+          "children": [],
+          "start": "0x18e6",
+          "own_end": "0x1a02",
+          "end": "0x1a02",
+          "own_size": 284,
+          "size": 284
+        },
+        {
+          "name": "palm3_4",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteSkew",
+          "subTypeId": 10,
+          "props": [
+            [
+              "_intX",
+              "0"
+            ],
+            [
+              "_intY",
+              "74"
+            ],
+            [
+              "_intWidth",
+              "180"
+            ],
+            [
+              "_intHeight",
+              "150"
+            ],
+            [
+              "_keyImg",
+              "palm_l_11"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "SKEW"
+            ],
+            [
+              "_intNoisePeriodX",
+              "9000"
+            ],
+            [
+              "_intNoisePeriodY",
+              "0"
+            ],
+            [
+              "_floatNoiseX",
+              "8"
+            ],
+            [
+              "_floatNoiseY",
+              "0"
+            ],
+            [
+              "_intSide",
+              "1"
+            ]
+          ],
+          "children": [],
+          "start": "0x1a02",
+          "own_end": "0x1b1e",
+          "end": "0x1b1e",
+          "own_size": 284,
+          "size": 284
+        },
+        {
+          "name": "palm3_1",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteSkew",
+          "subTypeId": 10,
+          "props": [
+            [
+              "_intX",
+              "212"
+            ],
+            [
+              "_intY",
+              "-3"
+            ],
+            [
+              "_intWidth",
+              "66"
+            ],
+            [
+              "_intHeight",
+              "85"
+            ],
+            [
+              "_keyImg",
+              "palm_l_3"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "SKEW"
+            ],
+            [
+              "_intNoisePeriodX",
+              "7000"
+            ],
+            [
+              "_intNoisePeriodY",
+              "0"
+            ],
+            [
+              "_floatNoiseX",
+              "2"
+            ],
+            [
+              "_floatNoiseY",
+              "0"
+            ],
+            [
+              "_intSide",
+              "3"
+            ]
+          ],
+          "children": [],
+          "start": "0x1b1e",
+          "own_end": "0x1c39",
+          "end": "0x1c39",
+          "own_size": 283,
+          "size": 283
+        },
+        {
+          "name": "leaf1",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteSkew",
+          "subTypeId": 10,
+          "props": [
+            [
+              "_intX",
+              "617"
+            ],
+            [
+              "_intY",
+              "-37"
+            ],
+            [
+              "_intWidth",
+              "211"
+            ],
+            [
+              "_intHeight",
+              "141"
+            ],
+            [
+              "_keyImg",
+              "leaf1"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "SKEW"
+            ],
+            [
+              "_intNoisePeriodX",
+              "10000"
+            ],
+            [
+              "_intNoisePeriodY",
+              "0"
+            ],
+            [
+              "_floatNoiseX",
+              "15"
+            ],
+            [
+              "_floatNoiseY",
+              "0"
+            ],
+            [
+              "_intSide",
+              "0"
+            ]
+          ],
+          "children": [],
+          "start": "0x1c39",
+          "own_end": "0x1d56",
+          "end": "0x1d56",
+          "own_size": 285,
+          "size": 285
+        },
+        {
+          "name": "leaf2",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteSkew",
+          "subTypeId": 10,
+          "props": [
+            [
+              "_intX",
+              "763"
+            ],
+            [
+              "_intY",
+              "-10"
+            ],
+            [
+              "_intWidth",
+              "87"
+            ],
+            [
+              "_intHeight",
+              "144"
+            ],
+            [
+              "_keyImg",
+              "leaf2"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "SKEW"
+            ],
+            [
+              "_intNoisePeriodX",
+              "7000"
+            ],
+            [
+              "_intNoisePeriodY",
+              "0"
+            ],
+            [
+              "_floatNoiseX",
+              "10"
+            ],
+            [
+              "_floatNoiseY",
+              "0"
+            ],
+            [
+              "_intSide",
+              "0"
+            ]
+          ],
+          "children": [],
+          "start": "0x1d56",
+          "own_end": "0x1e71",
+          "end": "0x1e71",
+          "own_size": 283,
+          "size": 283
+        },
+        {
+          "name": "welcome",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSprite",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "507"
+            ],
+            [
+              "_intY",
+              "1"
+            ],
+            [
+              "_intWidth",
+              "292"
+            ],
+            [
+              "_intHeight",
+              "151"
+            ],
+            [
+              "_keyImg",
+              "welcome_board"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x1e71",
+          "own_end": "0x1f36",
+          "end": "0x1f36",
+          "own_size": 197,
+          "size": 197
+        },
+        {
+          "name": "menu_palm",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSprite",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "1"
+            ],
+            [
+              "_intY",
+              "0"
+            ],
+            [
+              "_intWidth",
+              "86"
+            ],
+            [
+              "_intHeight",
+              "431"
+            ],
+            [
+              "_keyImg",
+              "menu_palm"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x1f36",
+          "own_end": "0x1ff4",
+          "end": "0x1ff4",
+          "own_size": 190,
+          "size": 190
+        },
+        {
+          "name": "hero_body",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSprite",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "204"
+            ],
+            [
+              "_intY",
+              "209"
+            ],
+            [
+              "_intWidth",
+              "164"
+            ],
+            [
+              "_intHeight",
+              "181"
+            ],
+            [
+              "_keyImg",
+              "hero"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x1ff4",
+          "own_end": "0x20b2",
+          "end": "0x20b2",
+          "own_size": 190,
+          "size": 190
+        },
+        {
+          "name": "hero_eyes",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteEyes",
+          "subTypeId": 11,
+          "props": [
+            [
+              "_intX",
+              "247"
+            ],
+            [
+              "_intY",
+              "235"
+            ],
+            [
+              "_intWidth",
+              "34"
+            ],
+            [
+              "_intHeight",
+              "22"
+            ],
+            [
+              "_keyImg",
+              "eyes"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "EYES"
+            ],
+            [
+              "_intHideBaseDelay",
+              "1000"
+            ],
+            [
+              "_intHideNoiseDelay",
+              "2000"
+            ],
+            [
+              "_intShowBaseDelay",
+              "150"
+            ],
+            [
+              "_intShowNoiseDelay",
+              "0"
+            ]
+          ],
+          "children": [],
+          "start": "0x20b2",
+          "own_end": "0x21d0",
+          "end": "0x21d0",
+          "own_size": 286,
+          "size": 286
+        },
+        {
+          "name": "btnStart",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "-11"
+            ],
+            [
+              "_intY",
+              "15"
+            ],
+            [
+              "_intWidth",
+              "204"
+            ],
+            [
+              "_intHeight",
+              "95"
+            ],
+            [
+              "_keyImg",
+              "knopka"
+            ],
+            [
+              "_keyText",
+              "start_game"
+            ],
+            [
+              "_intDeltaY",
+              "0"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x21d0",
+          "own_end": "0x22b2",
+          "end": "0x22b2",
+          "own_size": 226,
+          "size": 226
+        },
+        {
+          "name": "btnOptions",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "4"
+            ],
+            [
+              "_intY",
+              "125"
+            ],
+            [
+              "_intWidth",
+              "152"
+            ],
+            [
+              "_intHeight",
+              "50"
+            ],
+            [
+              "_keyImg",
+              "button_01"
+            ],
+            [
+              "_keyText",
+              "options"
+            ],
+            [
+              "_intDeltaY",
+              "-4"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x22b2",
+          "own_end": "0x2394",
+          "end": "0x2394",
+          "own_size": 226,
+          "size": 226
+        },
+        {
+          "name": "btnScore",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "3"
+            ],
+            [
+              "_intY",
+              "176"
+            ],
+            [
+              "_intWidth",
+              "167"
+            ],
+            [
+              "_intHeight",
+              "51"
+            ],
+            [
+              "_keyImg",
+              "button_02"
+            ],
+            [
+              "_keyText",
+              "highscore"
+            ],
+            [
+              "_intDeltaY",
+              "-4"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x2394",
+          "own_end": "0x2478",
+          "end": "0x2478",
+          "own_size": 228,
+          "size": 228
+        },
+        {
+          "name": "btnShop",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "13"
+            ],
+            [
+              "_intY",
+              "229"
+            ],
+            [
+              "_intWidth",
+              "147"
+            ],
+            [
+              "_intHeight",
+              "50"
+            ],
+            [
+              "_keyImg",
+              "button_03"
+            ],
+            [
+              "_keyText",
+              "trophy_text"
+            ],
+            [
+              "_intDeltaY",
+              "-4"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x2478",
+          "own_end": "0x255f",
+          "end": "0x255f",
+          "own_size": 231,
+          "size": 231
+        },
+        {
+          "name": "btnExit",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "9"
+            ],
+            [
+              "_intY",
+              "281"
+            ],
+            [
+              "_intWidth",
+              "131"
+            ],
+            [
+              "_intHeight",
+              "54"
+            ],
+            [
+              "_keyImg",
+              "button_04"
+            ],
+            [
+              "_keyText",
+              "exit"
+            ],
+            [
+              "_intDeltaY",
+              "-5"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x255f",
+          "own_end": "0x263e",
+          "end": "0x263e",
+          "own_size": 223,
+          "size": 223
+        },
+        {
+          "name": "welcome_txt",
+          "type": "TEXT",
+          "type_id": 4,
+          "class": "sText",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "526"
+            ],
+            [
+              "_intY",
+              "16"
+            ],
+            [
+              "_intWidth",
+              "255"
+            ],
+            [
+              "_intHeight",
+              "24"
+            ],
+            [
+              "_keyText",
+              "welcome"
+            ],
+            [
+              "_intAlign",
+              "0"
+            ],
+            [
+              "_intLineSpacing",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ]
+          ],
+          "children": [],
+          "start": "0x263e",
+          "own_end": "0x2700",
+          "end": "0x2700",
+          "own_size": 194,
+          "size": 194
+        },
+        {
+          "name": "btnWelcome",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "526"
+            ],
+            [
+              "_intY",
+              "42"
+            ],
+            [
+              "_intWidth",
+              "255"
+            ],
+            [
+              "_intHeight",
+              "24"
+            ],
+            [
+              "_keyImg",
+              ""
+            ],
+            [
+              "_keyText",
+              "click_chg_prof"
+            ],
+            [
+              "_intDeltaY",
+              "0"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_STAT_DARK"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x2700",
+          "own_end": "0x27e2",
+          "end": "0x27e2",
+          "own_size": 226,
+          "size": 226
+        },
+        {
+          "name": "startGlow0",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "cButtonGlow",
+          "subTypeId": 14,
+          "props": [
+            [
+              "_intX",
+              "-33"
+            ],
+            [
+              "_intY",
+              "-3"
+            ],
+            [
+              "_intWidth",
+              "256"
+            ],
+            [
+              "_intHeight",
+              "128"
+            ],
+            [
+              "_keyImg",
+              "bonus_glow"
+            ],
+            [
+              "_colorItemSpr",
+              "2124031"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "ADD"
+            ],
+            [
+              "_subType",
+              "GLOW"
+            ],
+            [
+              "_intRotatePeriod",
+              "5000"
+            ],
+            [
+              "_intRotatePhase",
+              "0"
+            ],
+            [
+              "_intOpacityPeriod",
+              "5000"
+            ],
+            [
+              "_intOpacityPhase",
+              "0"
+            ],
+            [
+              "_intOpacityMin",
+              "160"
+            ],
+            [
+              "_intScalePeriod",
+              "5000"
+            ],
+            [
+              "_intScalePhase",
+              "0"
+            ],
+            [
+              "_floatScaleMin",
+              "0.9"
+            ],
+            [
+              "_floatScaleMax",
+              "1.1"
+            ]
+          ],
+          "children": [],
+          "start": "0x27e2",
+          "own_end": "0x2964",
+          "end": "0x2964",
+          "own_size": 386,
+          "size": 386
+        },
+        {
+          "name": "startGlow1",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "cButtonGlow",
+          "subTypeId": 14,
+          "props": [
+            [
+              "_intX",
+              "-33"
+            ],
+            [
+              "_intY",
+              "-3"
+            ],
+            [
+              "_intWidth",
+              "256"
+            ],
+            [
+              "_intHeight",
+              "128"
+            ],
+            [
+              "_keyImg",
+              "bonus_glow"
+            ],
+            [
+              "_colorItemSpr",
+              "55295"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "ADD"
+            ],
+            [
+              "_subType",
+              "GLOW"
+            ],
+            [
+              "_intRotatePeriod",
+              "5000"
+            ],
+            [
+              "_intRotatePhase",
+              "2500"
+            ],
+            [
+              "_intOpacityPeriod",
+              "5000"
+            ],
+            [
+              "_intOpacityPhase",
+              "2500"
+            ],
+            [
+              "_intOpacityMin",
+              "160"
+            ],
+            [
+              "_intScalePeriod",
+              "3000"
+            ],
+            [
+              "_intScalePhase",
+              "1500"
+            ],
+            [
+              "_floatScaleMin",
+              "0.8"
+            ],
+            [
+              "_floatScaleMax",
+              "1.0"
+            ]
+          ],
+          "children": [],
+          "start": "0x2964",
+          "own_end": "0x2aed",
+          "end": "0x2aed",
+          "own_size": 393,
+          "size": 393
+        }
+      ],
+      "start": "0x46f",
+      "own_end": "0x493",
+      "end": "0x2aed",
+      "own_size": 36,
+      "size": 9854
+    },
+    {
+      "name": "dlgExit",
+      "type": "DLG",
+      "type_id": 2,
+      "class": "sDialog",
+      "subTypeId": 0,
+      "props": [],
+      "children": [
+        {
+          "name": "sprBack",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSprite",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "207"
+            ],
+            [
+              "_intY",
+              "155"
+            ],
+            [
+              "_intWidth",
+              "434"
+            ],
+            [
+              "_intHeight",
+              "252"
+            ],
+            [
+              "_keyImg",
+              "dialog_small"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x2b11",
+          "own_end": "0x2bd7",
+          "end": "0x2bd7",
+          "own_size": 198,
+          "size": 198
+        },
+        {
+          "name": "txtDlg",
+          "type": "TEXT",
+          "type_id": 4,
+          "class": "sText",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "276"
+            ],
+            [
+              "_intY",
+              "207"
+            ],
+            [
+              "_intWidth",
+              "300"
+            ],
+            [
+              "_intHeight",
+              "89"
+            ],
+            [
+              "_keyText",
+              "quit_game?"
+            ],
+            [
+              "_intAlign",
+              "0"
+            ],
+            [
+              "_intLineSpacing",
+              "32"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ]
+          ],
+          "children": [],
+          "start": "0x2bd7",
+          "own_end": "0x2c9e",
+          "end": "0x2c9e",
+          "own_size": 199,
+          "size": 199
+        },
+        {
+          "name": "btnNo",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "427"
+            ],
+            [
+              "_intY",
+              "312"
+            ],
+            [
+              "_intWidth",
+              "163"
+            ],
+            [
+              "_intHeight",
+              "50"
+            ],
+            [
+              "_keyImg",
+              "button_small"
+            ],
+            [
+              "_keyText",
+              "no"
+            ],
+            [
+              "_intDeltaY",
+              "-4"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x2c9e",
+          "own_end": "0x2d80",
+          "end": "0x2d80",
+          "own_size": 226,
+          "size": 226
+        },
+        {
+          "name": "btnYes",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "260"
+            ],
+            [
+              "_intY",
+              "312"
+            ],
+            [
+              "_intWidth",
+              "163"
+            ],
+            [
+              "_intHeight",
+              "50"
+            ],
+            [
+              "_keyImg",
+              "button_small"
+            ],
+            [
+              "_keyText",
+              "yes"
+            ],
+            [
+              "_intDeltaY",
+              "-4"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x2d80",
+          "own_end": "0x2e63",
+          "end": "0x2e63",
+          "own_size": 227,
+          "size": 227
+        }
+      ],
+      "start": "0x2aed",
+      "own_end": "0x2b11",
+      "end": "0x2e63",
+      "own_size": 36,
+      "size": 886
+    },
+    {
+      "name": "dlgGame",
+      "type": "DLG",
+      "type_id": 2,
+      "class": "sDialog",
+      "subTypeId": 0,
+      "props": [],
+      "children": [
+        {
+          "name": "sprBack",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSprite",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "207"
+            ],
+            [
+              "_intY",
+              "155"
+            ],
+            [
+              "_intWidth",
+              "431"
+            ],
+            [
+              "_intHeight",
+              "249"
+            ],
+            [
+              "_keyImg",
+              "dialog_small"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x38d6",
+          "own_end": "0x399c",
+          "end": "0x399c",
+          "own_size": 198,
+          "size": 198
+        },
+        {
+          "name": "btnContinue",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "264"
+            ],
+            [
+              "_intY",
+              "313"
+            ],
+            [
+              "_intWidth",
+              "316"
+            ],
+            [
+              "_intHeight",
+              "46"
+            ],
+            [
+              "_keyImg",
+              "big_button"
+            ],
+            [
+              "_keyText",
+              "resume"
+            ],
+            [
+              "_intDeltaY",
+              "-4"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x399c",
+          "own_end": "0x3a80",
+          "end": "0x3a80",
+          "own_size": 228,
+          "size": 228
+        },
+        {
+          "name": "btnOptions",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "264"
+            ],
+            [
+              "_intY",
+              "256"
+            ],
+            [
+              "_intWidth",
+              "316"
+            ],
+            [
+              "_intHeight",
+              "46"
+            ],
+            [
+              "_keyImg",
+              "big_button"
+            ],
+            [
+              "_keyText",
+              "options"
+            ],
+            [
+              "_intDeltaY",
+              "-4"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x3a80",
+          "own_end": "0x3b65",
+          "end": "0x3b65",
+          "own_size": 229,
+          "size": 229
+        },
+        {
+          "name": "btnMenu",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "264"
+            ],
+            [
+              "_intY",
+              "199"
+            ],
+            [
+              "_intWidth",
+              "316"
+            ],
+            [
+              "_intHeight",
+              "46"
+            ],
+            [
+              "_keyImg",
+              "big_button"
+            ],
+            [
+              "_keyText",
+              "txtSaveAndExit"
+            ],
+            [
+              "_intDeltaY",
+              "-4"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x3b65",
+          "own_end": "0x3c51",
+          "end": "0x3c51",
+          "own_size": 236,
+          "size": 236
+        }
+      ],
+      "start": "0x38b2",
+      "own_end": "0x38d6",
+      "end": "0x3c51",
+      "own_size": 36,
+      "size": 927
+    },
+    {
+      "name": "mnGame",
+      "type": "MENU",
+      "type_id": 1,
+      "class": "sMenu",
+      "subTypeId": 0,
+      "props": [],
+      "children": [
+        {
+          "name": "sprMenu",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSprite",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "686"
+            ],
+            [
+              "_intY",
+              "0"
+            ],
+            [
+              "_intWidth",
+              "114"
+            ],
+            [
+              "_intHeight",
+              "57"
+            ],
+            [
+              "_keyImg",
+              "menu_botton"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x4c9e",
+          "own_end": "0x4d60",
+          "end": "0x4d60",
+          "own_size": 194,
+          "size": 194
+        },
+        {
+          "name": "btnMenu",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "706"
+            ],
+            [
+              "_intY",
+              "9"
+            ],
+            [
+              "_intWidth",
+              "98"
+            ],
+            [
+              "_intHeight",
+              "35"
+            ],
+            [
+              "_keyImg",
+              ""
+            ],
+            [
+              "_keyText",
+              "menu"
+            ],
+            [
+              "_intDeltaY",
+              "0"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x4d60",
+          "own_end": "0x4e34",
+          "end": "0x4e34",
+          "own_size": 212,
+          "size": 212
+        },
+        {
+          "name": "btnSkip",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "642"
+            ],
+            [
+              "_intY",
+              "565"
+            ],
+            [
+              "_intWidth",
+              "150"
+            ],
+            [
+              "_intHeight",
+              "35"
+            ],
+            [
+              "_keyImg",
+              ""
+            ],
+            [
+              "_keyText",
+              "skip"
+            ],
+            [
+              "_intDeltaY",
+              "-4"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0x4e34",
+          "own_end": "0x4f0c",
+          "end": "0x4f0c",
+          "own_size": 216,
+          "size": 216
+        }
+      ],
+      "start": "0x4c7a",
+      "own_end": "0x4c9e",
+      "end": "0x4f0c",
+      "own_size": 36,
+      "size": 658
+    },
+    {
+      "name": "mnGameOver",
+      "type": "MENU",
+      "type_id": 1,
+      "class": "sMenu",
+      "subTypeId": 0,
+      "props": [],
+      "children": [
+        {
+          "name": "btnYes",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "463"
+            ],
+            [
+              "_intY",
+              "530"
+            ],
+            [
+              "_intWidth",
+              "163"
+            ],
+            [
+              "_intHeight",
+              "50"
+            ],
+            [
+              "_keyImg",
+              "button_small"
+            ],
+            [
+              "_keyText",
+              "yes"
+            ],
+            [
+              "_intDeltaY",
+              "-4"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0xd363",
+          "own_end": "0xd446",
+          "end": "0xd446",
+          "own_size": 227,
+          "size": 227
+        },
+        {
+          "name": "btnNo",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "182"
+            ],
+            [
+              "_intY",
+              "530"
+            ],
+            [
+              "_intWidth",
+              "163"
+            ],
+            [
+              "_intHeight",
+              "50"
+            ],
+            [
+              "_keyImg",
+              "button_small"
+            ],
+            [
+              "_keyText",
+              "no"
+            ],
+            [
+              "_intDeltaY",
+              "-4"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0xd446",
+          "own_end": "0xd528",
+          "end": "0xd528",
+          "own_size": 226,
+          "size": 226
+        },
+        {
+          "name": "txtName",
+          "type": "TEXT",
+          "type_id": 4,
+          "class": "sText",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "140"
+            ],
+            [
+              "_intY",
+              "402"
+            ],
+            [
+              "_intWidth",
+              "529"
+            ],
+            [
+              "_intHeight",
+              "99"
+            ],
+            [
+              "_keyText",
+              "GameOver"
+            ],
+            [
+              "_intAlign",
+              "0"
+            ],
+            [
+              "_intLineSpacing",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ]
+          ],
+          "children": [],
+          "start": "0xd528",
+          "own_end": "0xd5ec",
+          "end": "0xd5ec",
+          "own_size": 196,
+          "size": 196
+        },
+        {
+          "name": "sprName",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSprite",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "309"
+            ],
+            [
+              "_intY",
+              "4"
+            ],
+            [
+              "_intWidth",
+              "188"
+            ],
+            [
+              "_intHeight",
+              "376"
+            ],
+            [
+              "_keyImg",
+              "gameover"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0xd5ec",
+          "own_end": "0xd6ac",
+          "end": "0xd6ac",
+          "own_size": 192,
+          "size": 192
+        }
+      ],
+      "start": "0xd33f",
+      "own_end": "0xd363",
+      "end": "0xd6ac",
+      "own_size": 36,
+      "size": 877
+    },
+    {
+      "name": "mnWin",
+      "type": "MENU",
+      "type_id": 1,
+      "class": "sMenu",
+      "subTypeId": 0,
+      "props": [],
+      "children": [
+        {
+          "name": "sprName3",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSprite",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "0"
+            ],
+            [
+              "_intY",
+              "0"
+            ],
+            [
+              "_intWidth",
+              "800"
+            ],
+            [
+              "_intHeight",
+              "341"
+            ],
+            [
+              "_keyImg",
+              "win_back_sky"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0xde21",
+          "own_end": "0xdee3",
+          "end": "0xdee3",
+          "own_size": 194,
+          "size": 194
+        },
+        {
+          "name": "sprName",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSpriteWater",
+          "subTypeId": 4,
+          "props": [
+            [
+              "_intX",
+              "0"
+            ],
+            [
+              "_intY",
+              "341"
+            ],
+            [
+              "_intWidth",
+              "800"
+            ],
+            [
+              "_intHeight",
+              "259"
+            ],
+            [
+              "_keyImg",
+              "win_back_water"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "WATER"
+            ],
+            [
+              "_floatTexScaleX",
+              "1.7"
+            ],
+            [
+              "_floatTexScaleY",
+              "1.7"
+            ],
+            [
+              "_intVelocity",
+              "2000"
+            ],
+            [
+              "_floatAngle",
+              "340"
+            ],
+            [
+              "_colorItemWater",
+              "16777215"
+            ],
+            [
+              "_intAlphaColor",
+              "80"
+            ],
+            [
+              "_keyImgMask",
+              "win_mask"
+            ],
+            [
+              "_keyImgTexture",
+              "water_tex"
+            ]
+          ],
+          "children": [],
+          "start": "0xdee3",
+          "own_end": "0xe05d",
+          "end": "0xe05d",
+          "own_size": 378,
+          "size": 378
+        },
+        {
+          "name": "firework",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "cParticleInterface",
+          "subTypeId": 6,
+          "props": [
+            [
+              "_intX",
+              "100"
+            ],
+            [
+              "_intY",
+              "100"
+            ],
+            [
+              "_intWidth",
+              "100"
+            ],
+            [
+              "_intHeight",
+              "100"
+            ],
+            [
+              "_keyImg",
+              ""
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "PARTICLE_PLANE"
+            ],
+            [
+              "_intMaxParticles",
+              "3000"
+            ],
+            [
+              "_intMaxEmitters",
+              "100"
+            ]
+          ],
+          "children": [],
+          "start": "0xe05d",
+          "own_end": "0xe14f",
+          "end": "0xe14f",
+          "own_size": 242,
+          "size": 242
+        },
+        {
+          "name": "sprName1",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSprite",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "1"
+            ],
+            [
+              "_intY",
+              "0"
+            ],
+            [
+              "_intWidth",
+              "800"
+            ],
+            [
+              "_intHeight",
+              "516"
+            ],
+            [
+              "_keyImg",
+              "island"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0xe14f",
+          "own_end": "0xe20b",
+          "end": "0xe20b",
+          "own_size": 188,
+          "size": 188
+        },
+        {
+          "name": "sprAddPlane",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSprite",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "0"
+            ],
+            [
+              "_intY",
+              "0"
+            ],
+            [
+              "_intWidth",
+              "800"
+            ],
+            [
+              "_intHeight",
+              "516"
+            ],
+            [
+              "_keyImg",
+              "win_add"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "0"
+            ],
+            [
+              "_strModeDraw",
+              "ADD"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0xe20b",
+          "own_end": "0xe2c3",
+          "end": "0xe2c3",
+          "own_size": 184,
+          "size": 184
+        },
+        {
+          "name": "sprName2",
+          "type": "SPRITE",
+          "type_id": 3,
+          "class": "sSprite",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "100"
+            ],
+            [
+              "_intY",
+              "301"
+            ],
+            [
+              "_intWidth",
+              "206"
+            ],
+            [
+              "_intHeight",
+              "144"
+            ],
+            [
+              "_keyImg",
+              "cats"
+            ],
+            [
+              "_colorItemSpr",
+              "16777215"
+            ],
+            [
+              "_intAlphaSpr",
+              "255"
+            ],
+            [
+              "_strModeDraw",
+              "NORMAL"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0xe2c3",
+          "own_end": "0xe381",
+          "end": "0xe381",
+          "own_size": 190,
+          "size": 190
+        },
+        {
+          "name": "btnContinue",
+          "type": "BTN",
+          "type_id": 5,
+          "class": "sObjButton",
+          "subTypeId": 0,
+          "props": [
+            [
+              "_intX",
+              "214"
+            ],
+            [
+              "_intY",
+              "561"
+            ],
+            [
+              "_intWidth",
+              "371"
+            ],
+            [
+              "_intHeight",
+              "34"
+            ],
+            [
+              "_keyImg",
+              ""
+            ],
+            [
+              "_keyText",
+              "anyKey"
+            ],
+            [
+              "_intDeltaY",
+              "-4"
+            ],
+            [
+              "_intDeltaX",
+              "0"
+            ],
+            [
+              "_strFontName",
+              "FONT_GENERAL"
+            ],
+            [
+              "_colorItem",
+              "16777215"
+            ],
+            [
+              "_subType",
+              "NONE"
+            ]
+          ],
+          "children": [],
+          "start": "0xe381",
+          "own_end": "0xe45b",
+          "end": "0xe45b",
+          "own_size": 218,
+          "size": 218
+        }
+      ],
+      "start": "0xddfd",
+      "own_end": "0xde21",
+      "end": "0xe45b",
+      "own_size": 36,
+      "size": 1630
+    }
+  ],
+  "strings": [
+    {
+      "key": "lost_life",
+      "text": "ВЫ ПОТЕРЯЛИ ЖИЗНЬ!"
+    },
+    {
+      "key": "level_up",
+      "text": "УРОВЕНЬ ПРОЙДЕН!"
+    },
+    {
+      "key": "game_over",
+      "text": "ИГРА ЗАКОНЧЕНА!"
+    },
+    {
+      "key": "exit",
+      "text": "ВЫХОД"
+    },
+    {
+      "key": "yes",
+      "text": "ДА"
+    },
+    {
+      "key": "no",
+      "text": "НЕТ"
+    },
+    {
+      "key": "quit_game?",
+      "text": "Вы действительно хотите выйти из игры?"
+    },
+    {
+      "key": "menu",
+      "text": "МЕНЮ"
+    },
+    {
+      "key": "start_game",
+      "text": "ИГРАТЬ"
+    },
+    {
+      "key": "GameOver",
+      "text": "ИГРА ЗАКОНЧЕНА! Желаете продолжить играть?"
+    },
+    {
+      "key": "anyKey",
+      "text": "нажмите на левую кнопку мыши для продолжения"
+    },
+    {
+      "key": "txtSaveAndExit",
+      "text": "СОХРАНИТЬ И ВЫЙТИ"
+    },
+    {
+      "key": "resume",
+      "text": "ВЕРНУТЬСЯ"
+    }
+  ],
+  "images": [
+    {
+      "key": "loading_back",
+      "path": "data\\images\\menu\\loading_back.jpg",
+      "preload": "1",
+      "column": "1",
+      "row": "1",
+      "exists": true,
+      "sha256": "e1bc7e467adc00b2a4f4c691904631ce429ae307ec6db7ba17b2d38a13faf852"
+    },
+    {
+      "key": "dialog_small",
+      "path": "data\\images\\menu\\dialog_small.jpg",
+      "preload": "1",
+      "column": "1",
+      "row": "1",
+      "exists": true,
+      "sha256": "7f12df75c0f418b1fd01b72c69d4a496424b238ef53031c8cdc5af31bc2a5042"
+    },
+    {
+      "key": "button_small",
+      "path": "data\\images\\buttons\\button_small.jpg",
+      "preload": "1",
+      "column": "3",
+      "row": "1",
+      "exists": true,
+      "sha256": "e5c9ab9d05a30b95b4c824c0287331a93457fa2bd6e3c2cf9df6f16947b2c8f0"
+    },
+    {
+      "key": "big_button",
+      "path": "data\\images\\buttons\\big_button.jpg",
+      "preload": "1",
+      "column": "3",
+      "row": "1",
+      "exists": true,
+      "sha256": "1a47ce006e84c1d1d929eb459df0303162e60c16e876a88161bd2338942edbd8"
+    },
+    {
+      "key": "menu_botton",
+      "path": "data\\shop\\menu_botton.jpg",
+      "preload": "1",
+      "column": "1",
+      "row": "1",
+      "exists": true,
+      "sha256": "6c8b1d073e9221a261ab0a928813871e681c7b9c041b6ee8aa333c6faeeebb54"
+    },
+    {
+      "key": "gameover",
+      "path": "data\\images\\menu\\gameover.jpg",
+      "preload": "1",
+      "column": "1",
+      "row": "1",
+      "exists": true,
+      "sha256": "f6ad8b849c0cd80093a1b732736ed839185f04ddd0a586e98e8f207e62020b4c"
+    }
+  ]
+}

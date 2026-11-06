@@ -11,6 +11,7 @@ const char* section(std::uint8_t kind) {
     switch(kind) {
     case 0:return "coin_small";
     case 1:return "coin_big";
+    case 12:return "life";
     case 13:return "armor";
     case 18:return "lucky_star";
     default:throw std::runtime_error("Unsupported pickup kind: "+std::to_string(kind));
@@ -51,7 +52,7 @@ PickupDefinition read_pickup_definition(const IniFile& ini,std::uint8_t kind) {
 PickupDefinitions::PickupDefinitions(const AssetSource& assets) {
     constexpr const char* path="data/objects/bonus/bonus.ini";
     const auto ini=read_ini(assets.read(path),path);
-    for(const std::uint8_t kind:{0,1,13,18}) {
+    for(const std::uint8_t kind:{0,1,12,13,18}) {
         auto value=read_pickup_definition(ini,kind);
         value.animation.image=load_map_image(assets,value.animation.path).image;
         value.animation.frame_width();value.animation.frame_height();

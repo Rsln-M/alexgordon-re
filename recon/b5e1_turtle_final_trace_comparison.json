@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "fixture": "3000-tick viewport traversal: all five turtles and reentry",
+  "authority": "turtle_tests compares full states at five schedules; no GPU/original execution",
+  "schedules_hz": [
+    100,
+    30,
+    60,
+    120,
+    144
+  ],
+  "rows": 3000,
+  "columns": 3,
+  "actor_fields": 23,
+  "trace": "b5e1_turtle_final_trace_100.tsv",
+  "sha256": "2af63a1eae8d9d47d9b329adb453aa5fc13ace6bacdf9f1234cd67fc46ddad80",
+  "numeric_checks": 10102,
+  "checks_log": "b5e1_turtle_checks_handoff.log",
+  "earlier_trace_unchanged": true
+}

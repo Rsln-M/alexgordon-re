@@ -1,0 +1,18 @@
+{
+  "--trace": {
+    "path": "recon/b5f1_baseline_trace.tsv",
+    "sha256": "11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957"
+  },
+  "--session-trace": {
+    "path": "recon/b5f1_baseline_session-trace.tsv",
+    "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c"
+  },
+  "--turtle-trace": {
+    "path": "recon/b5f1_baseline_turtle-trace.tsv",
+    "sha256": "a913605e3d8d7d9b3ddbe02010d5f56b9d6a6e2a99ed90a996fda4bd85f6ee44"
+  },
+  "--combat-trace": {
+    "path": "recon/b5f1_baseline_combat-trace.tsv",
+    "sha256": "a9e57ce1172804d9b223aaebbe259ec32caf2bbdbd9f5ce62eb77b4bf1762589"
+  }
+}

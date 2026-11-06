@@ -1,0 +1,7 @@
+[1/7] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[2/7] Linking CXX static library liblevel_session.a
+[3/7] Linking CXX executable hero_lifecycle_tests
+[4/7] Linking CXX executable alexgordon_hero
+[5/7] Linking CXX executable hero_hazard_tests
+[6/7] Linking CXX executable checkpoint_tests
+[7/7] Linking CXX executable session_tests

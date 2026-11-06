@@ -1,0 +1,53 @@
+{
+  "status": "IMPLEMENTED_TESTED",
+  "graphical_acceptance": "pending user observation",
+  "build": "PASS without warnings",
+  "full_ctest": {
+    "passed": 47,
+    "total": 47,
+    "seconds": 111.03,
+    "retained_prior_tests": 43
+  },
+  "final_focused_ctest": {
+    "passed": 4,
+    "total": 4,
+    "seconds": 2.3
+  },
+  "fonts": {
+    "descriptions_loaded": 8,
+    "unit_checks": 45,
+    "corpus_checks": 1821
+  },
+  "trace_checks": 30,
+  "trace_comparison": "b6a_trace_final_comparison.json",
+  "immutable_files_unchanged": 233,
+  "binary_evidence": {
+    "primary_records": 41,
+    "followup_records": 5,
+    "selected_old_selectors_reproduced": 4,
+    "sessions_closed_without_annotations_or_snapshot": true
+  },
+  "original_execution": false,
+  "gui_execution": false,
+  "dependency_installation": false,
+  "asset_writes_or_copies": false,
+  "git_mutation": false,
+  "source_sha256": {
+    "port/include/alexgordon/bitmap_font.hpp": "f10b0c9b421bd43d924c715d8ea89ef3d6e853f399cdca2e55aa03e48fd8ad58",
+    "port/src/bitmap_font.cpp": "3761f745e845cfa3560bdfd7ff593531df90c0f11709d67154c56ad8336d693d",
+    "port/include/alexgordon/gameplay_hud.hpp": "6fd312ec5cb1e69cb7666866d5abd0c25b89e68731606df55746eb8cb3bf2eb8",
+    "port/src/gameplay_hud.cpp": "d00e7040503da634a77cdc66f761114bb3d3789c5d1ab9f80aa4831a27539379",
+    "port/src/hero_main.cpp": "d20c314877140266f8253d2c3a40b2f55cfb4e52a87fd3aa401a410ecfbf18b5",
+    "port/tests/gameplay_hud.cpp": "bef1bacd4c333d484a95d1ce8e5e47ed9038ad9f34175c9ea9da33df21ecfc21",
+    "port/tests/bitmap_font.cpp": "ba7a5cd73b6c8b33fcb07d4a9fdb6f55d358f76a9f6a7acfdf1ec0bd2ecc7adc",
+    "port/CMakeLists.txt": "610c5da8369396be150f06b8a60be73c1b80320e3904aeae1f01938d121f582a",
+    "tools/check_port_presentation.py": "00acb8ed0bdc07b70afe1e1d77781f8ab33e801ab266176553dadb37f98c045c"
+  },
+  "executable_sha256": "81ae5aa77c314423548f5a5aa36818a3a847ee74aec044091a2e35fa6e4787d3",
+  "limits": [
+    "Missing atlas glyph fallback and unverified graphical readability",
+    "Wrap/control/layer/rasterization fidelity remains bounded",
+    "Current-session score only; profile saves and alternate modes deferred",
+    "B6b menu/pause, saves/settings, audio and B7 unstarted"
+  ]
+}

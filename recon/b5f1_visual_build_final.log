@@ -1,0 +1,8 @@
+[1/8] Linking CXX executable turtle_combat_tests
+[2/8] Linking CXX executable turtle_tests
+[3/8] Linking CXX executable hero_lifecycle_tests
+[4/8] Linking CXX executable hero_hazard_tests
+[5/8] Linking CXX executable checkpoint_tests
+[6/8] Linking CXX executable session_tests
+[7/8] Building CXX object CMakeFiles/entrance_tests.dir/tests/entrance.cpp.o
+[8/8] Linking CXX executable entrance_tests

@@ -1,0 +1,32 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/user/re/alexgordon/port/build
+[1/29] Building CXX object CMakeFiles/hero_core.dir/src/hero.cpp.o
+[2/29] Building CXX object CMakeFiles/collision_core.dir/src/collision.cpp.o
+[3/29] Linking CXX static library libcollision_core.a
+[4/29] Linking CXX static library libhero_core.a
+[5/29] Building CXX object CMakeFiles/hero_level.dir/src/hero_level.cpp.o
+[6/29] Linking CXX static library libhero_level.a
+[7/29] Building CXX object CMakeFiles/turtle_core.dir/src/turtles.cpp.o
+[8/29] Linking CXX static library libturtle_core.a
+[9/29] Building CXX object CMakeFiles/object_contacts.dir/src/object_contacts.cpp.o
+[10/29] Linking CXX static library libobject_contacts.a
+[11/29] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[12/29] Linking CXX static library liblevel_session.a
+[13/29] Building CXX object CMakeFiles/hero_lifecycle_tests.dir/tests/hero_lifecycle.cpp.o
+[14/29] Building CXX object CMakeFiles/hero_hazard_tests.dir/tests/hero_hazards.cpp.o
+[15/29] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[16/29] Building CXX object CMakeFiles/object_contact_tests.dir/tests/object_contacts.cpp.o
+[17/29] Building CXX object CMakeFiles/collision_tests.dir/tests/collision.cpp.o
+[18/29] Linking CXX executable alexgordon_hero
+[19/29] Building CXX object CMakeFiles/checkpoint_tests.dir/tests/checkpoints.cpp.o
+[20/29] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[21/29] Building CXX object CMakeFiles/hero_tests.dir/tests/hero.cpp.o
+[22/29] Linking CXX executable hero_hazard_tests
+[23/29] Linking CXX executable hero_lifecycle_tests
+[24/29] Linking CXX executable checkpoint_tests
+[25/29] Linking CXX executable object_contact_tests
+[26/29] Linking CXX executable collision_tests
+[27/29] Linking CXX executable session_tests
+[28/29] Linking CXX executable hero_tests

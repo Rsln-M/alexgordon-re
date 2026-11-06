@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "scope": "B6b implemented and automated-tested; graphical acceptance pending; B6 open",
+  "build": {
+    "status": "PASS",
+    "warnings": false,
+    "log": "recon/b6b_build_final.log"
+  },
+  "tests": {
+    "passed": 50,
+    "total": 50,
+    "seconds": 170.96,
+    "log": "recon/b6b_tests_final.log",
+    "focused_log": "recon/b6b_focused_review.log",
+    "flow_unit_checks": 143,
+    "flow_with_corpus_checks": 379,
+    "menu_corpus_checks": 10804
+  },
+  "trace_comparison": "recon/b6b_trace_final_comparison.json",
+  "trace_comparisons": 30,
+  "immutable_files": 233,
+  "executable_sha256": "8609c1065e96157317ad9b823f2050cba3febe390b6eb42a434b24f5bc113ea1",
+  "source_sha256": {
+    "port/CMakeLists.txt": "849d5146d6d44a056af52f9a08ba9fe0ff74ec80b5f62dc19c68e4a24b22cc51",
+    "port/src/hero_main.cpp": "f2f5d6548aa8f272ee7fd595390a87849c68a48f4ce6f48f6fd742a6243c850b",
+    "port/include/alexgordon/player_flow.hpp": "934874b2b5ce7f20eaaee5e98ff4795f04516de34c41bb777980d1ea1dcb5301",
+    "port/src/player_flow.cpp": "44de371649d7b70a870293dca64e79a89e77b13a2efa456e2c9305d4b7e60327",
+    "port/include/alexgordon/flow_menu.hpp": "dad2ba23ea718b18d8fbf77d74a10a41f85db0f87cffba9d512998b522b95798",
+    "port/src/flow_menu.cpp": "f125d348a9830b4ad94327b72b8f60a6b1eb4616af629c485ee75e5ee815f4aa",
+    "port/tests/player_flow.cpp": "425b3348217a76ec7975cebdfd1d00ab476a2a03d548a6edfc79aa26ee07fd3c",
+    "port/tests/flow_menu.cpp": "3a69b73387a62d24009e4c208ffc2e3765b44af192ecadc284289bbd74b96796"
+  },
+  "evidence": {
+    "records": 42,
+    "report": "recon/b6b_menu_evidence.md",
+    "index": "recon/b6b_menu_evidence_index.md",
+    "old_query_comparisons": 3,
+    "classification": "static evidence-based bounded pause conformance; reduced menu/navigation/replay are portable policy"
+  },
+  "not_performed": [
+    "original execution",
+    "portable GUI execution",
+    "installation",
+    "original asset writes/copies",
+    "Ghidra annotations/snapshot",
+    "Git mutation",
+    "push"
+  ],
+  "git": {
+    "branch": "path-b5",
+    "head": "b9a8634",
+    "pending_prior_work_preserved": true
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "rates": [
+    30,
+    60,
+    100,
+    120,
+    144
+  ],
+  "b5d1_full_46_column_projection_identical": true,
+  "lifecycle_rows": 2400,
+  "lifecycle_columns": 52,
+  "scenarios": [
+    {
+      "scenario": 0,
+      "ticks": 1200,
+      "events": [
+        [
+          5,
+          "0,"
+        ],
+        [
+          106,
+          "1,"
+        ],
+        [
+          107,
+          "2,"
+        ],
+        [
+          112,
+          "0,"
+        ],
+        [
+          213,
+          "1,"
+        ],
+        [
+          214,
+          "2,"
+        ],
+        [
+          219,
+          "0,"
+        ],
+        [
+          320,
+          "3,"
+        ]
+      ],
+      "final_lives": "0",
+      "final_phase": "3"
+    },
+    {
+      "scenario": 1,
+      "ticks": 1200,
+      "events": [
+        [
+          5,
+          "0,"
+        ],
+        [
+          106,
+          "1,"
+        ],
+        [
+          107,
+          "2,"
+        ],
+        [
+          112,
+          "0,"
+        ],
+        [
+          213,
+          "1,"
+        ],
+        [
+          214,
+          "2,"
+        ],
+        [
+          219,
+          "0,"
+        ],
+        [
+          320,
+          "3,"
+        ]
+      ],
+      "final_lives": "0",
+      "final_phase": "3"
+    }
+  ],
+  "note": "Rates checked by hero_lifecycle_tests before exporting; fixtures inject lethal damage and retry confirmation."
+}

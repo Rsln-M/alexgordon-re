@@ -1,0 +1,1401 @@
+[
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_bee354723f61872a11e6066f0ca34b09d50d43af569f37e20b998efabb04f2a7\",\"subject\":{\"name\":\"AlexGordon.exe\",\"digest\":{\"sha256\":\"425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b\"},\"local_path\":\"/home/user/re/alexgordon/AlexGordon.exe\",\"format\":\"pe\",\"architecture\":\"x86\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"executable_role\":\"application\",\"managed\":false,\"native_aot_metadata\":{\"contract_revision\":\"rtr-9.1-x64-pe-read-only-v7\",\"source_bytes\":134217728,\"work_units\":67108864,\"working_memory_bytes\":67108864,\"report_bytes\":4194304},\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"pdb_observations\":\"program-info-v5\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"call_relationship_coverage\":\"function-body-call-coverage-v5\",\"function_dossier_coverage\":\"observed-facets-and-call-relationships-v1\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"procedure_file_offset_resolution\":\"address-first-unique-target-source-mapping-v2\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-without-synthetic-entry-v2\",\"function_boundary_observations\":\"ghidra-function-boundary-limitations-v4\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"procedure_assembly\",\"parameters\":{\"procedure\":\"0x4a1100\"},\"raw_result\":null,\"normalized_result\":\"0x4a1100: PUSH -0x1\\n0x4a1102: PUSH 0x5eb283\\n0x4a1107: MOV EAX, FS:[0x0]\\n0x4a110d: PUSH EAX\\n0x4a110e: SUB ESP, 0x8\\n0x4a1111: PUSH EBX\\n0x4a1112: PUSH EBP\\n0x4a1113: PUSH ESI\\n0x4a1114: PUSH EDI\\n0x4a1115: MOV EAX, [0x006245e0]\\n0x4a111a: XOR EAX, ESP\\n0x4a111c: PUSH EAX\\n0x4a111d: LEA EAX, [ESP + 0x1c]\\n0x4a1121: MOV FS:[0x0], EAX\\n0x4a1127: MOV EDI, ECX\\n0x4a1129: XOR EBX, EBX\\n0x4a112b: MOV dword ptr [ESP + 0x24], EBX\\n0x4a112f: MOV ESI, dword ptr [ESP + 0x40]\\n0x4a1133: CMP ESI, 0x7\\n0x4a1136: MOV EAX, ESI\\n0x4a1138: JC 0x004a113f\\n0x4a113a: MOV EAX, 0x7\\n0x4a113f: MOV EBP, dword ptr [ESP + 0x44]\\n0x4a1143: CMP EBP, 0x10\\n0x4a1146: MOV EDX, dword ptr [ESP + 0x30]\\n0x4a114a: JNC 0x004a1150\\n0x4a114c: LEA EDX, [ESP + 0x30]\\n0x4a1150: MOV ECX, 0x5ff9c0\\n0x4a1155: CALL 0x004283b0\\n0x4a115a: CMP EAX, EBX\\n0x4a115c: JNZ 0x004a119c\\n0x4a115e: CMP ESI, 0x7\\n0x4a1161: JC 0x004a119c\\n0x4a1163: XOR EAX, EAX\\n0x4a1165: CMP ESI, 0x7\\n0x4a1168: SETNZ AL\\n0x4a116b: CMP EAX, EBX\\n0x4a116d: JNZ 0x004a119c\\n0x4a116f: XOR ESI, ESI\\n0x4a1171: CALL 0x0047f240\\n0x4a1176: MOV ECX, dword ptr [EDI + 0x54]\\n0x4a1179: MOV ESI, dword ptr [0x0062f224]\\n0x4a117f: PUSH 0x2\\n0x4a1181: CALL 0x0047ff00\\n0x4a1186: SUB ESP, 0x1c\\n0x4a1189: MOV dword ptr [ESP + 0x30], ESP\\n0x4a118d: MOV ECX, ESP\\n0x4a118f: PUSH -0x1\\n0x4a1191: PUSH EBX\\n0x4a1192: LEA EAX, [ESP + 0x50]\\n0x4a1196: PUSH EAX\\n0x4a1197: JMP 0x004a1271\\n0x4a119c: CMP ESI, 0xa\\n0x4a119f: MOV EAX, ESI\\n0x4a11a1: JC 0x004a11a8\\n0x4a11a3: MOV EAX, 0xa\\n0x4a11a8: CMP EBP, 0x10\\n0x4a11ab: MOV EDX, dword ptr [ESP + 0x30]\\n0x4a11af: JNC 0x004a11b5\\n0x4a11b1: LEA EDX, [ESP + 0x30]\\n0x4a11b5: MOV ECX, 0x6030ec\\n0x4a11ba: CALL 0x004283b0\\n0x4a11bf: CMP EAX, EBX\\n0x4a11c1: JNZ 0x004a11d8\\n0x4a11c3: CMP ESI, 0xa\\n0x4a11c6: JC 0x004a11dd\\n0x4a11c8: XOR EAX, EAX\\n0x4a11ca: CMP ESI, 0xa\\n0x4a11cd: SETNZ AL\\n0x4a11d0: CMP EAX, EBX\\n0x4a11d2: JZ 0x004a128a\\n0x4a11d8: CMP ESI, 0xa\\n0x4a11db: JNC 0x004a11e1\\n0x4a11dd: MOV EAX, ESI\\n0x4a11df: JMP 0x004a11e6\\n0x4a11e1: MOV EAX, 0xa\\n0x4a11e6: CMP EBP, 0x10\\n0x4a11e9: MOV EDX, dword ptr [ESP + 0x30]\\n0x4a11ed: JNC 0x004a11f3\\n0x4a11ef: LEA EDX, [ESP + 0x30]\\n0x4a11f3: MOV ECX, 0x6030f8\\n0x4a11f8: CALL 0x004283b0\\n0x4a11fd: CMP EAX, EBX\\n0x4a11ff: JNZ 0x004a1260\\n0x4a1201: CMP ESI, 0xa\\n0x4a1204: JC 0x004a1260\\n0x4a1206: XOR EAX, EAX\\n0x4a1208: CMP ESI, 0xa\\n0x4a120b: SETNZ AL\\n0x4a120e: CMP EAX, EBX\\n0x4a1210: JNZ 0x004a1260\\n0x4a1212: PUSH 0x1ac\\n0x4a1217: CALL 0x005c324a\\n0x4a121c: MOV ESI, EAX\\n0x4a121e: ADD ESP, 0x4\\n0x4a1221: MOV dword ptr [ESP + 0x14], ESI\\n0x4a1225: CMP ESI, EBX\\n0x4a1227: MOV byte ptr [ESP + 0x24], 0x1\\n0x4a122c: JZ 0x004a124c\\n0x4a122e: PUSH 0x65\\n0x4a1230: SUB ESP, 0x1c\\n0x4a1233: MOV ECX, ESP\\n0x4a1235: MOV dword ptr [ESP + 0x38], ESP\\n0x4a1239: PUSH 0x603104\\n0x4a123e: CALL 0x00403890\\n0x4a1243: MOV ECX, ESI\\n0x4a1245: CALL 0x004a3970\\n0x4a124a: JMP 0x004a124e\\n0x4a124c: XOR EAX, EAX\\n0x4a124e: MOV byte ptr [ESP + 0x24], BL\\n0x4a1252: MOV EDX, dword ptr [EAX]\\n0x4a1254: MOV ECX, EAX\\n0x4a1256: MOV EAX, dword ptr [EDX + 0x130]\\n0x4a125c: CALL EAX\\n0x4a125e: JMP 0x004a128a\\n0x4a1260: SUB ESP, 0x1c\\n0x4a1263: MOV dword ptr [ESP + 0x34], ESP\\n0x4a1267: MOV ECX, ESP\\n0x4a1269: PUSH -0x1\\n0x4a126b: PUSH EBX\\n0x4a126c: LEA EDX, [ESP + 0x50]\\n0x4a1270: PUSH EDX\\n0x4a1271: MOV dword ptr [ECX + 0x18], 0xf\\n0x4a1278: MOV dword ptr [ECX + 0x14], EBX\\n0x4a127b: MOV byte ptr [ECX + 0x4], BL\\n0x4a127e: CALL 0x00403990\\n0x4a1283: MOV ECX, EDI\\n0x4a1285: CALL 0x0049f190\\n0x4a128a: CMP dword ptr [ESP + 0x44], 0x10\\n0x4a128f: JC 0x004a129e\\n0x4a1291: MOV EAX, dword ptr [ESP + 0x30]\\n0x4a1295: PUSH EAX\\n0x4a1296: CALL 0x005c2ce3\\n0x4a129b: ADD ESP, 0x4\\n0x4a129e: MOV ECX, dword ptr [ESP + 0x1c]\\n0x4a12a2: MOV dword ptr FS:[0x0], ECX\\n0x4a12a9: POP ECX\\n0x4a12aa: POP EDI\\n0x4a12ab: POP ESI\\n0x4a12ac: POP EBP\\n0x4a12ad: POP EBX\\n0x4a12ae: ADD ESP, 0x14\\n0x4a12b1: RET 0x1c\",\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Assembly is Ghidra Listing text and does not claim textual equivalence with Hopper output.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_bee354723f61872a11e6066f0ca34b09d50d43af569f37e20b998efabb04f2a7",
+      "subject": {
+        "name": "AlexGordon.exe",
+        "digest": {
+          "sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b"
+        },
+        "local_path": "/home/user/re/alexgordon/AlexGordon.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v7",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default",
+          "function_coordinate_context": {
+            "kind": "native-function-coordinate-context-v1",
+            "selected_image": null,
+            "mapping_sha256": "55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198"
+          }
+        },
+        "digest": "e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "procedure_assembly",
+      "parameters": {
+        "procedure": "0x4a1100"
+      },
+      "raw_result": null,
+      "normalized_result": "0x4a1100: PUSH -0x1\n0x4a1102: PUSH 0x5eb283\n0x4a1107: MOV EAX, FS:[0x0]\n0x4a110d: PUSH EAX\n0x4a110e: SUB ESP, 0x8\n0x4a1111: PUSH EBX\n0x4a1112: PUSH EBP\n0x4a1113: PUSH ESI\n0x4a1114: PUSH EDI\n0x4a1115: MOV EAX, [0x006245e0]\n0x4a111a: XOR EAX, ESP\n0x4a111c: PUSH EAX\n0x4a111d: LEA EAX, [ESP + 0x1c]\n0x4a1121: MOV FS:[0x0], EAX\n0x4a1127: MOV EDI, ECX\n0x4a1129: XOR EBX, EBX\n0x4a112b: MOV dword ptr [ESP + 0x24], EBX\n0x4a112f: MOV ESI, dword ptr [ESP + 0x40]\n0x4a1133: CMP ESI, 0x7\n0x4a1136: MOV EAX, ESI\n0x4a1138: JC 0x004a113f\n0x4a113a: MOV EAX, 0x7\n0x4a113f: MOV EBP, dword ptr [ESP + 0x44]\n0x4a1143: CMP EBP, 0x10\n0x4a1146: MOV EDX, dword ptr [ESP + 0x30]\n0x4a114a: JNC 0x004a1150\n0x4a114c: LEA EDX, [ESP + 0x30]\n0x4a1150: MOV ECX, 0x5ff9c0\n0x4a1155: CALL 0x004283b0\n0x4a115a: CMP EAX, EBX\n0x4a115c: JNZ 0x004a119c\n0x4a115e: CMP ESI, 0x7\n0x4a1161: JC 0x004a119c\n0x4a1163: XOR EAX, EAX\n0x4a1165: CMP ESI, 0x7\n0x4a1168: SETNZ AL\n0x4a116b: CMP EAX, EBX\n0x4a116d: JNZ 0x004a119c\n0x4a116f: XOR ESI, ESI\n0x4a1171: CALL 0x0047f240\n0x4a1176: MOV ECX, dword ptr [EDI + 0x54]\n0x4a1179: MOV ESI, dword ptr [0x0062f224]\n0x4a117f: PUSH 0x2\n0x4a1181: CALL 0x0047ff00\n0x4a1186: SUB ESP, 0x1c\n0x4a1189: MOV dword ptr [ESP + 0x30], ESP\n0x4a118d: MOV ECX, ESP\n0x4a118f: PUSH -0x1\n0x4a1191: PUSH EBX\n0x4a1192: LEA EAX, [ESP + 0x50]\n0x4a1196: PUSH EAX\n0x4a1197: JMP 0x004a1271\n0x4a119c: CMP ESI, 0xa\n0x4a119f: MOV EAX, ESI\n0x4a11a1: JC 0x004a11a8\n0x4a11a3: MOV EAX, 0xa\n0x4a11a8: CMP EBP, 0x10\n0x4a11ab: MOV EDX, dword ptr [ESP + 0x30]\n0x4a11af: JNC 0x004a11b5\n0x4a11b1: LEA EDX, [ESP + 0x30]\n0x4a11b5: MOV ECX, 0x6030ec\n0x4a11ba: CALL 0x004283b0\n0x4a11bf: CMP EAX, EBX\n0x4a11c1: JNZ 0x004a11d8\n0x4a11c3: CMP ESI, 0xa\n0x4a11c6: JC 0x004a11dd\n0x4a11c8: XOR EAX, EAX\n0x4a11ca: CMP ESI, 0xa\n0x4a11cd: SETNZ AL\n0x4a11d0: CMP EAX, EBX\n0x4a11d2: JZ 0x004a128a\n0x4a11d8: CMP ESI, 0xa\n0x4a11db: JNC 0x004a11e1\n0x4a11dd: MOV EAX, ESI\n0x4a11df: JMP 0x004a11e6\n0x4a11e1: MOV EAX, 0xa\n0x4a11e6: CMP EBP, 0x10\n0x4a11e9: MOV EDX, dword ptr [ESP + 0x30]\n0x4a11ed: JNC 0x004a11f3\n0x4a11ef: LEA EDX, [ESP + 0x30]\n0x4a11f3: MOV ECX, 0x6030f8\n0x4a11f8: CALL 0x004283b0\n0x4a11fd: CMP EAX, EBX\n0x4a11ff: JNZ 0x004a1260\n0x4a1201: CMP ESI, 0xa\n0x4a1204: JC 0x004a1260\n0x4a1206: XOR EAX, EAX\n0x4a1208: CMP ESI, 0xa\n0x4a120b: SETNZ AL\n0x4a120e: CMP EAX, EBX\n0x4a1210: JNZ 0x004a1260\n0x4a1212: PUSH 0x1ac\n0x4a1217: CALL 0x005c324a\n0x4a121c: MOV ESI, EAX\n0x4a121e: ADD ESP, 0x4\n0x4a1221: MOV dword ptr [ESP + 0x14], ESI\n0x4a1225: CMP ESI, EBX\n0x4a1227: MOV byte ptr [ESP + 0x24], 0x1\n0x4a122c: JZ 0x004a124c\n0x4a122e: PUSH 0x65\n0x4a1230: SUB ESP, 0x1c\n0x4a1233: MOV ECX, ESP\n0x4a1235: MOV dword ptr [ESP + 0x38], ESP\n0x4a1239: PUSH 0x603104\n0x4a123e: CALL 0x00403890\n0x4a1243: MOV ECX, ESI\n0x4a1245: CALL 0x004a3970\n0x4a124a: JMP 0x004a124e\n0x4a124c: XOR EAX, EAX\n0x4a124e: MOV byte ptr [ESP + 0x24], BL\n0x4a1252: MOV EDX, dword ptr [EAX]\n0x4a1254: MOV ECX, EAX\n0x4a1256: MOV EAX, dword ptr [EDX + 0x130]\n0x4a125c: CALL EAX\n0x4a125e: JMP 0x004a128a\n0x4a1260: SUB ESP, 0x1c\n0x4a1263: MOV dword ptr [ESP + 0x34], ESP\n0x4a1267: MOV ECX, ESP\n0x4a1269: PUSH -0x1\n0x4a126b: PUSH EBX\n0x4a126c: LEA EDX, [ESP + 0x50]\n0x4a1270: PUSH EDX\n0x4a1271: MOV dword ptr [ECX + 0x18], 0xf\n0x4a1278: MOV dword ptr [ECX + 0x14], EBX\n0x4a127b: MOV byte ptr [ECX + 0x4], BL\n0x4a127e: CALL 0x00403990\n0x4a1283: MOV ECX, EDI\n0x4a1285: CALL 0x0049f190\n0x4a128a: CMP dword ptr [ESP + 0x44], 0x10\n0x4a128f: JC 0x004a129e\n0x4a1291: MOV EAX, dword ptr [ESP + 0x30]\n0x4a1295: PUSH EAX\n0x4a1296: CALL 0x005c2ce3\n0x4a129b: ADD ESP, 0x4\n0x4a129e: MOV ECX, dword ptr [ESP + 0x1c]\n0x4a12a2: MOV dword ptr FS:[0x0], ECX\n0x4a12a9: POP ECX\n0x4a12aa: POP EDI\n0x4a12ab: POP ESI\n0x4a12ac: POP EBP\n0x4a12ad: POP EBX\n0x4a12ae: ADD ESP, 0x14\n0x4a12b1: RET 0x1c",
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Assembly is Ghidra Listing text and does not claim textual equivalence with Hopper output."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_b936d7f101952dd69c65a01934c9ff31cc2d4e3ad838deb140b917b62f1e2bd1\",\"subject\":{\"name\":\"AlexGordon.exe\",\"digest\":{\"sha256\":\"425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b\"},\"local_path\":\"/home/user/re/alexgordon/AlexGordon.exe\",\"format\":\"pe\",\"architecture\":\"x86\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"executable_role\":\"application\",\"managed\":false,\"native_aot_metadata\":{\"contract_revision\":\"rtr-9.1-x64-pe-read-only-v7\",\"source_bytes\":134217728,\"work_units\":67108864,\"working_memory_bytes\":67108864,\"report_bytes\":4194304},\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"pdb_observations\":\"program-info-v5\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"call_relationship_coverage\":\"function-body-call-coverage-v5\",\"function_dossier_coverage\":\"observed-facets-and-call-relationships-v1\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"procedure_file_offset_resolution\":\"address-first-unique-target-source-mapping-v2\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-without-synthetic-entry-v2\",\"function_boundary_observations\":\"ghidra-function-boundary-limitations-v4\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"procedure_assembly\",\"parameters\":{\"procedure\":\"0x4a56d0\"},\"raw_result\":null,\"normalized_result\":\"0x4a56d0: PUSH -0x1\\n0x4a56d2: PUSH 0x5eb334\\n0x4a56d7: MOV EAX, FS:[0x0]\\n0x4a56dd: PUSH EAX\\n0x4a56de: SUB ESP, 0x8\\n0x4a56e1: PUSH EBX\\n0x4a56e2: PUSH EBP\\n0x4a56e3: PUSH ESI\\n0x4a56e4: PUSH EDI\\n0x4a56e5: MOV EAX, [0x006245e0]\\n0x4a56ea: XOR EAX, ESP\\n0x4a56ec: PUSH EAX\\n0x4a56ed: LEA EAX, [ESP + 0x1c]\\n0x4a56f1: MOV FS:[0x0], EAX\\n0x4a56f7: MOV EDI, ECX\\n0x4a56f9: XOR EBX, EBX\\n0x4a56fb: MOV dword ptr [ESP + 0x24], EBX\\n0x4a56ff: MOV ESI, dword ptr [ESP + 0x40]\\n0x4a5703: CMP ESI, 0x8\\n0x4a5706: MOV EAX, ESI\\n0x4a5708: JC 0x004a570f\\n0x4a570a: MOV EAX, 0x8\\n0x4a570f: MOV EBP, dword ptr [ESP + 0x44]\\n0x4a5713: CMP EBP, 0x10\\n0x4a5716: MOV EDX, dword ptr [ESP + 0x30]\\n0x4a571a: JNC 0x004a5720\\n0x4a571c: LEA EDX, [ESP + 0x30]\\n0x4a5720: MOV ECX, 0x603f6c\\n0x4a5725: CALL 0x004283b0\\n0x4a572a: CMP EAX, EBX\\n0x4a572c: JNZ 0x004a5749\\n0x4a572e: CMP ESI, 0x8\\n0x4a5731: JC 0x004a5749\\n0x4a5733: XOR EAX, EAX\\n0x4a5735: CMP ESI, 0x8\\n0x4a5738: SETNZ AL\\n0x4a573b: CMP EAX, EBX\\n0x4a573d: JNZ 0x004a5749\\n0x4a573f: CALL 0x004a5bc0\\n0x4a5744: JMP 0x004a599e\\n0x4a5749: CMP ESI, 0xa\\n0x4a574c: MOV EAX, ESI\\n0x4a574e: JC 0x004a5755\\n0x4a5750: MOV EAX, 0xa\\n0x4a5755: CMP EBP, 0x10\\n0x4a5758: MOV EDX, dword ptr [ESP + 0x30]\\n0x4a575c: JNC 0x004a5762\\n0x4a575e: LEA EDX, [ESP + 0x30]\\n0x4a5762: MOV ECX, 0x6030f8\\n0x4a5767: CALL 0x004283b0\\n0x4a576c: CMP EAX, EBX\\n0x4a576e: JNZ 0x004a57c2\\n0x4a5770: CMP ESI, 0xa\\n0x4a5773: JC 0x004a57c2\\n0x4a5775: XOR EAX, EAX\\n0x4a5777: CMP ESI, 0xa\\n0x4a577a: SETNZ AL\\n0x4a577d: CMP EAX, EBX\\n0x4a577f: JNZ 0x004a57c2\\n0x4a5781: PUSH 0x1ac\\n0x4a5786: CALL 0x005c324a\\n0x4a578b: MOV ESI, EAX\\n0x4a578d: ADD ESP, 0x4\\n0x4a5790: MOV dword ptr [ESP + 0x14], ESI\\n0x4a5794: CMP ESI, EBX\\n0x4a5796: MOV byte ptr [ESP + 0x24], 0x1\\n0x4a579b: JZ 0x004a5940\\n0x4a57a1: PUSH 0x65\\n0x4a57a3: SUB ESP, 0x1c\\n0x4a57a6: MOV ECX, ESP\\n0x4a57a8: MOV dword ptr [ESP + 0x38], ESP\\n0x4a57ac: PUSH 0x603104\\n0x4a57b1: CALL 0x00403890\\n0x4a57b6: MOV ECX, ESI\\n0x4a57b8: CALL 0x004a3970\\n0x4a57bd: JMP 0x004a5942\\n0x4a57c2: CMP ESI, 0x7\\n0x4a57c5: MOV EAX, ESI\\n0x4a57c7: JC 0x004a57ce\\n0x4a57c9: MOV EAX, 0x7\\n0x4a57ce: CMP EBP, 0x10\\n0x4a57d1: MOV EDX, dword ptr [ESP + 0x30]\\n0x4a57d5: JNC 0x004a57db\\n0x4a57d7: LEA EDX, [ESP + 0x30]\\n0x4a57db: MOV ECX, 0x603f78\\n0x4a57e0: CALL 0x004283b0\\n0x4a57e5: CMP EAX, EBX\\n0x4a57e7: JNZ 0x004a5840\\n0x4a57e9: CMP ESI, 0x7\\n0x4a57ec: JC 0x004a5840\\n0x4a57ee: XOR EAX, EAX\\n0x4a57f0: CMP ESI, 0x7\\n0x4a57f3: SETNZ AL\\n0x4a57f6: CMP EAX, EBX\\n0x4a57f8: JNZ 0x004a5840\\n0x4a57fa: PUSH 0x1a4\\n0x4a57ff: CALL 0x005c324a\\n0x4a5804: MOV ESI, EAX\\n0x4a5806: ADD ESP, 0x4\\n0x4a5809: MOV dword ptr [ESP + 0x18], ESI\\n0x4a580d: CMP ESI, EBX\\n0x4a580f: MOV byte ptr [ESP + 0x24], 0x2\\n0x4a5814: JZ 0x004a5940\\n0x4a581a: SUB ESP, 0x1c\\n0x4a581d: MOV ECX, ESP\\n0x4a581f: MOV dword ptr [ESP + 0x30], ESP\\n0x4a5823: PUSH 0x603f80\\n0x4a5828: MOV EDI, 0x64\\n0x4a582d: CALL 0x00403890\\n0x4a5832: MOV ECX, EDI\\n0x4a5834: MOV EDX, ESI\\n0x4a5836: CALL 0x004a0e60\\n0x4a583b: JMP 0x004a5942\\n0x4a5840: CMP ESI, 0xa\\n0x4a5843: MOV EAX, ESI\\n0x4a5845: JC 0x004a584c\\n0x4a5847: MOV EAX, 0xa\\n0x4a584c: CMP EBP, 0x10\\n0x4a584f: MOV EDX, dword ptr [ESP + 0x30]\\n0x4a5853: JNC 0x004a5859\\n0x4a5855: LEA EDX, [ESP + 0x30]\\n0x4a5859: MOV ECX, 0x603f88\\n0x4a585e: CALL 0x004283b0\\n0x4a5863: CMP EAX, EBX\\n0x4a5865: JNZ 0x004a58ce\\n0x4a5867: CMP ESI, 0xa\\n0x4a586a: JC 0x004a58ce\\n0x4a586c: XOR EAX, EAX\\n0x4a586e: CMP ESI, 0xa\\n0x4a5871: SETNZ AL\\n0x4a5874: CMP EAX, EBX\\n0x4a5876: JNZ 0x004a58ce\\n0x4a5878: PUSH 0x1a8\\n0x4a587d: CALL 0x005c324a\\n0x4a5882: MOV ESI, EAX\\n0x4a5884: ADD ESP, 0x4\\n0x4a5887: MOV dword ptr [ESP + 0x18], ESI\\n0x4a588b: CMP ESI, EBX\\n0x4a588d: MOV byte ptr [ESP + 0x24], 0x3\\n0x4a5892: JZ 0x004a58b3\\n0x4a5894: PUSH EBX\\n0x4a5895: PUSH 0x6a\\n0x4a5897: SUB ESP, 0x1c\\n0x4a589a: MOV ECX, ESP\\n0x4a589c: MOV dword ptr [ESP + 0x38], ESP\\n0x4a58a0: PUSH 0x603f94\\n0x4a58a5: CALL 0x00403890\\n0x4a58aa: MOV ECX, ESI\\n0x4a58ac: CALL 0x004a40b0\\n0x4a58b1: JMP 0x004a58b5\\n0x4a58b3: XOR EAX, EAX\\n0x4a58b5: MOV byte ptr [ESP + 0x24], BL\\n0x4a58b9: MOV EDX, dword ptr [EAX]\\n0x4a58bb: MOV ECX, EAX\\n0x4a58bd: MOV EAX, dword ptr [EDX + 0x130]\\n0x4a58c3: CALL EAX\\n0x4a58c5: MOV byte ptr [EDI + 0x24], 0x1\\n0x4a58c9: JMP 0x004a599e\\n0x4a58ce: CMP ESI, 0x8\\n0x4a58d1: MOV EAX, ESI\\n0x4a58d3: JC 0x004a58da\\n0x4a58d5: MOV EAX, 0x8\\n0x4a58da: CMP EBP, 0x10\\n0x4a58dd: MOV EDX, dword ptr [ESP + 0x30]\\n0x4a58e1: JNC 0x004a58e7\\n0x4a58e3: LEA EDX, [ESP + 0x30]\\n0x4a58e7: MOV ECX, 0x603fa0\\n0x4a58ec: CALL 0x004283b0\\n0x4a58f1: CMP EAX, EBX\\n0x4a58f3: JNZ 0x004a5954\\n0x4a58f5: CMP ESI, 0x8\\n0x4a58f8: JC 0x004a5954\\n0x4a58fa: XOR EAX, EAX\\n0x4a58fc: CMP ESI, 0x8\\n0x4a58ff: SETNZ AL\\n0x4a5902: CMP EAX, EBX\\n0x4a5904: JNZ 0x004a5954\\n0x4a5906: PUSH 0x1d0\\n0x4a590b: CALL 0x005c324a\\n0x4a5910: MOV ESI, EAX\\n0x4a5912: ADD ESP, 0x4\\n0x4a5915: MOV dword ptr [ESP + 0x18], ESI\\n0x4a5919: CMP ESI, EBX\\n0x4a591b: MOV byte ptr [ESP + 0x24], 0x4\\n0x4a5920: JZ 0x004a5940\\n0x4a5922: PUSH EBX\\n0x4a5923: PUSH 0x66\\n0x4a5925: SUB ESP, 0x1c\\n0x4a5928: MOV ECX, ESP\\n0x4a592a: MOV dword ptr [ESP + 0x38], ESP\\n0x4a592e: PUSH 0x603fac\\n0x4a5933: CALL 0x00403890\\n0x4a5938: PUSH ESI\\n0x4a5939: CALL 0x004a1330\\n0x4a593e: JMP 0x004a5942\\n0x4a5940: XOR EAX, EAX\\n0x4a5942: MOV byte ptr [ESP + 0x24], BL\\n0x4a5946: MOV EDX, dword ptr [EAX]\\n0x4a5948: MOV ECX, EAX\\n0x4a594a: MOV EAX, dword ptr [EDX + 0x130]\\n0x4a5950: CALL EAX\\n0x4a5952: JMP 0x004a599e\\n0x4a5954: CMP ESI, 0x7\\n0x4a5957: MOV EAX, ESI\\n0x4a5959: JC 0x004a5960\\n0x4a595b: MOV EAX, 0x7\\n0x4a5960: CMP EBP, 0x10\\n0x4a5963: MOV EDX, dword ptr [ESP + 0x30]\\n0x4a5967: JNC 0x004a596d\\n0x4a5969: LEA EDX, [ESP + 0x30]\\n0x4a596d: MOV ECX, 0x603fb8\\n0x4a5972: CALL 0x004283b0\\n0x4a5977: CMP EAX, EBX\\n0x4a5979: JNZ 0x004a599e\\n0x4a597b: CMP ESI, 0x7\\n0x4a597e: JC 0x004a599e\\n0x4a5980: XOR EAX, EAX\\n0x4a5982: CMP ESI, 0x7\\n0x4a5985: SETNZ AL\\n0x4a5988: CMP EAX, EBX\\n0x4a598a: JNZ 0x004a599e\\n0x4a598c: MOV ESI, dword ptr [0x0062f224]\\n0x4a5992: PUSH 0xc\\n0x4a5994: MOV ECX, 0x2\\n0x4a5999: CALL 0x0047ff00\\n0x4a599e: CMP dword ptr [ESP + 0x44], 0x10\\n0x4a59a3: JC 0x004a59b2\\n0x4a59a5: MOV ECX, dword ptr [ESP + 0x30]\\n0x4a59a9: PUSH ECX\\n0x4a59aa: CALL 0x005c2ce3\\n0x4a59af: ADD ESP, 0x4\\n0x4a59b2: MOV ECX, dword ptr [ESP + 0x1c]\\n0x4a59b6: MOV dword ptr FS:[0x0], ECX\\n0x4a59bd: POP ECX\\n0x4a59be: POP EDI\\n0x4a59bf: POP ESI\\n0x4a59c0: POP EBP\\n0x4a59c1: POP EBX\\n0x4a59c2: ADD ESP, 0x14\\n0x4a59c5: RET 0x1c\",\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Assembly is Ghidra Listing text and does not claim textual equivalence with Hopper output.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_b936d7f101952dd69c65a01934c9ff31cc2d4e3ad838deb140b917b62f1e2bd1",
+      "subject": {
+        "name": "AlexGordon.exe",
+        "digest": {
+          "sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b"
+        },
+        "local_path": "/home/user/re/alexgordon/AlexGordon.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v7",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default",
+          "function_coordinate_context": {
+            "kind": "native-function-coordinate-context-v1",
+            "selected_image": null,
+            "mapping_sha256": "55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198"
+          }
+        },
+        "digest": "e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "procedure_assembly",
+      "parameters": {
+        "procedure": "0x4a56d0"
+      },
+      "raw_result": null,
+      "normalized_result": "0x4a56d0: PUSH -0x1\n0x4a56d2: PUSH 0x5eb334\n0x4a56d7: MOV EAX, FS:[0x0]\n0x4a56dd: PUSH EAX\n0x4a56de: SUB ESP, 0x8\n0x4a56e1: PUSH EBX\n0x4a56e2: PUSH EBP\n0x4a56e3: PUSH ESI\n0x4a56e4: PUSH EDI\n0x4a56e5: MOV EAX, [0x006245e0]\n0x4a56ea: XOR EAX, ESP\n0x4a56ec: PUSH EAX\n0x4a56ed: LEA EAX, [ESP + 0x1c]\n0x4a56f1: MOV FS:[0x0], EAX\n0x4a56f7: MOV EDI, ECX\n0x4a56f9: XOR EBX, EBX\n0x4a56fb: MOV dword ptr [ESP + 0x24], EBX\n0x4a56ff: MOV ESI, dword ptr [ESP + 0x40]\n0x4a5703: CMP ESI, 0x8\n0x4a5706: MOV EAX, ESI\n0x4a5708: JC 0x004a570f\n0x4a570a: MOV EAX, 0x8\n0x4a570f: MOV EBP, dword ptr [ESP + 0x44]\n0x4a5713: CMP EBP, 0x10\n0x4a5716: MOV EDX, dword ptr [ESP + 0x30]\n0x4a571a: JNC 0x004a5720\n0x4a571c: LEA EDX, [ESP + 0x30]\n0x4a5720: MOV ECX, 0x603f6c\n0x4a5725: CALL 0x004283b0\n0x4a572a: CMP EAX, EBX\n0x4a572c: JNZ 0x004a5749\n0x4a572e: CMP ESI, 0x8\n0x4a5731: JC 0x004a5749\n0x4a5733: XOR EAX, EAX\n0x4a5735: CMP ESI, 0x8\n0x4a5738: SETNZ AL\n0x4a573b: CMP EAX, EBX\n0x4a573d: JNZ 0x004a5749\n0x4a573f: CALL 0x004a5bc0\n0x4a5744: JMP 0x004a599e\n0x4a5749: CMP ESI, 0xa\n0x4a574c: MOV EAX, ESI\n0x4a574e: JC 0x004a5755\n0x4a5750: MOV EAX, 0xa\n0x4a5755: CMP EBP, 0x10\n0x4a5758: MOV EDX, dword ptr [ESP + 0x30]\n0x4a575c: JNC 0x004a5762\n0x4a575e: LEA EDX, [ESP + 0x30]\n0x4a5762: MOV ECX, 0x6030f8\n0x4a5767: CALL 0x004283b0\n0x4a576c: CMP EAX, EBX\n0x4a576e: JNZ 0x004a57c2\n0x4a5770: CMP ESI, 0xa\n0x4a5773: JC 0x004a57c2\n0x4a5775: XOR EAX, EAX\n0x4a5777: CMP ESI, 0xa\n0x4a577a: SETNZ AL\n0x4a577d: CMP EAX, EBX\n0x4a577f: JNZ 0x004a57c2\n0x4a5781: PUSH 0x1ac\n0x4a5786: CALL 0x005c324a\n0x4a578b: MOV ESI, EAX\n0x4a578d: ADD ESP, 0x4\n0x4a5790: MOV dword ptr [ESP + 0x14], ESI\n0x4a5794: CMP ESI, EBX\n0x4a5796: MOV byte ptr [ESP + 0x24], 0x1\n0x4a579b: JZ 0x004a5940\n0x4a57a1: PUSH 0x65\n0x4a57a3: SUB ESP, 0x1c\n0x4a57a6: MOV ECX, ESP\n0x4a57a8: MOV dword ptr [ESP + 0x38], ESP\n0x4a57ac: PUSH 0x603104\n0x4a57b1: CALL 0x00403890\n0x4a57b6: MOV ECX, ESI\n0x4a57b8: CALL 0x004a3970\n0x4a57bd: JMP 0x004a5942\n0x4a57c2: CMP ESI, 0x7\n0x4a57c5: MOV EAX, ESI\n0x4a57c7: JC 0x004a57ce\n0x4a57c9: MOV EAX, 0x7\n0x4a57ce: CMP EBP, 0x10\n0x4a57d1: MOV EDX, dword ptr [ESP + 0x30]\n0x4a57d5: JNC 0x004a57db\n0x4a57d7: LEA EDX, [ESP + 0x30]\n0x4a57db: MOV ECX, 0x603f78\n0x4a57e0: CALL 0x004283b0\n0x4a57e5: CMP EAX, EBX\n0x4a57e7: JNZ 0x004a5840\n0x4a57e9: CMP ESI, 0x7\n0x4a57ec: JC 0x004a5840\n0x4a57ee: XOR EAX, EAX\n0x4a57f0: CMP ESI, 0x7\n0x4a57f3: SETNZ AL\n0x4a57f6: CMP EAX, EBX\n0x4a57f8: JNZ 0x004a5840\n0x4a57fa: PUSH 0x1a4\n0x4a57ff: CALL 0x005c324a\n0x4a5804: MOV ESI, EAX\n0x4a5806: ADD ESP, 0x4\n0x4a5809: MOV dword ptr [ESP + 0x18], ESI\n0x4a580d: CMP ESI, EBX\n0x4a580f: MOV byte ptr [ESP + 0x24], 0x2\n0x4a5814: JZ 0x004a5940\n0x4a581a: SUB ESP, 0x1c\n0x4a581d: MOV ECX, ESP\n0x4a581f: MOV dword ptr [ESP + 0x30], ESP\n0x4a5823: PUSH 0x603f80\n0x4a5828: MOV EDI, 0x64\n0x4a582d: CALL 0x00403890\n0x4a5832: MOV ECX, EDI\n0x4a5834: MOV EDX, ESI\n0x4a5836: CALL 0x004a0e60\n0x4a583b: JMP 0x004a5942\n0x4a5840: CMP ESI, 0xa\n0x4a5843: MOV EAX, ESI\n0x4a5845: JC 0x004a584c\n0x4a5847: MOV EAX, 0xa\n0x4a584c: CMP EBP, 0x10\n0x4a584f: MOV EDX, dword ptr [ESP + 0x30]\n0x4a5853: JNC 0x004a5859\n0x4a5855: LEA EDX, [ESP + 0x30]\n0x4a5859: MOV ECX, 0x603f88\n0x4a585e: CALL 0x004283b0\n0x4a5863: CMP EAX, EBX\n0x4a5865: JNZ 0x004a58ce\n0x4a5867: CMP ESI, 0xa\n0x4a586a: JC 0x004a58ce\n0x4a586c: XOR EAX, EAX\n0x4a586e: CMP ESI, 0xa\n0x4a5871: SETNZ AL\n0x4a5874: CMP EAX, EBX\n0x4a5876: JNZ 0x004a58ce\n0x4a5878: PUSH 0x1a8\n0x4a587d: CALL 0x005c324a\n0x4a5882: MOV ESI, EAX\n0x4a5884: ADD ESP, 0x4\n0x4a5887: MOV dword ptr [ESP + 0x18], ESI\n0x4a588b: CMP ESI, EBX\n0x4a588d: MOV byte ptr [ESP + 0x24], 0x3\n0x4a5892: JZ 0x004a58b3\n0x4a5894: PUSH EBX\n0x4a5895: PUSH 0x6a\n0x4a5897: SUB ESP, 0x1c\n0x4a589a: MOV ECX, ESP\n0x4a589c: MOV dword ptr [ESP + 0x38], ESP\n0x4a58a0: PUSH 0x603f94\n0x4a58a5: CALL 0x00403890\n0x4a58aa: MOV ECX, ESI\n0x4a58ac: CALL 0x004a40b0\n0x4a58b1: JMP 0x004a58b5\n0x4a58b3: XOR EAX, EAX\n0x4a58b5: MOV byte ptr [ESP + 0x24], BL\n0x4a58b9: MOV EDX, dword ptr [EAX]\n0x4a58bb: MOV ECX, EAX\n0x4a58bd: MOV EAX, dword ptr [EDX + 0x130]\n0x4a58c3: CALL EAX\n0x4a58c5: MOV byte ptr [EDI + 0x24], 0x1\n0x4a58c9: JMP 0x004a599e\n0x4a58ce: CMP ESI, 0x8\n0x4a58d1: MOV EAX, ESI\n0x4a58d3: JC 0x004a58da\n0x4a58d5: MOV EAX, 0x8\n0x4a58da: CMP EBP, 0x10\n0x4a58dd: MOV EDX, dword ptr [ESP + 0x30]\n0x4a58e1: JNC 0x004a58e7\n0x4a58e3: LEA EDX, [ESP + 0x30]\n0x4a58e7: MOV ECX, 0x603fa0\n0x4a58ec: CALL 0x004283b0\n0x4a58f1: CMP EAX, EBX\n0x4a58f3: JNZ 0x004a5954\n0x4a58f5: CMP ESI, 0x8\n0x4a58f8: JC 0x004a5954\n0x4a58fa: XOR EAX, EAX\n0x4a58fc: CMP ESI, 0x8\n0x4a58ff: SETNZ AL\n0x4a5902: CMP EAX, EBX\n0x4a5904: JNZ 0x004a5954\n0x4a5906: PUSH 0x1d0\n0x4a590b: CALL 0x005c324a\n0x4a5910: MOV ESI, EAX\n0x4a5912: ADD ESP, 0x4\n0x4a5915: MOV dword ptr [ESP + 0x18], ESI\n0x4a5919: CMP ESI, EBX\n0x4a591b: MOV byte ptr [ESP + 0x24], 0x4\n0x4a5920: JZ 0x004a5940\n0x4a5922: PUSH EBX\n0x4a5923: PUSH 0x66\n0x4a5925: SUB ESP, 0x1c\n0x4a5928: MOV ECX, ESP\n0x4a592a: MOV dword ptr [ESP + 0x38], ESP\n0x4a592e: PUSH 0x603fac\n0x4a5933: CALL 0x00403890\n0x4a5938: PUSH ESI\n0x4a5939: CALL 0x004a1330\n0x4a593e: JMP 0x004a5942\n0x4a5940: XOR EAX, EAX\n0x4a5942: MOV byte ptr [ESP + 0x24], BL\n0x4a5946: MOV EDX, dword ptr [EAX]\n0x4a5948: MOV ECX, EAX\n0x4a594a: MOV EAX, dword ptr [EDX + 0x130]\n0x4a5950: CALL EAX\n0x4a5952: JMP 0x004a599e\n0x4a5954: CMP ESI, 0x7\n0x4a5957: MOV EAX, ESI\n0x4a5959: JC 0x004a5960\n0x4a595b: MOV EAX, 0x7\n0x4a5960: CMP EBP, 0x10\n0x4a5963: MOV EDX, dword ptr [ESP + 0x30]\n0x4a5967: JNC 0x004a596d\n0x4a5969: LEA EDX, [ESP + 0x30]\n0x4a596d: MOV ECX, 0x603fb8\n0x4a5972: CALL 0x004283b0\n0x4a5977: CMP EAX, EBX\n0x4a5979: JNZ 0x004a599e\n0x4a597b: CMP ESI, 0x7\n0x4a597e: JC 0x004a599e\n0x4a5980: XOR EAX, EAX\n0x4a5982: CMP ESI, 0x7\n0x4a5985: SETNZ AL\n0x4a5988: CMP EAX, EBX\n0x4a598a: JNZ 0x004a599e\n0x4a598c: MOV ESI, dword ptr [0x0062f224]\n0x4a5992: PUSH 0xc\n0x4a5994: MOV ECX, 0x2\n0x4a5999: CALL 0x0047ff00\n0x4a599e: CMP dword ptr [ESP + 0x44], 0x10\n0x4a59a3: JC 0x004a59b2\n0x4a59a5: MOV ECX, dword ptr [ESP + 0x30]\n0x4a59a9: PUSH ECX\n0x4a59aa: CALL 0x005c2ce3\n0x4a59af: ADD ESP, 0x4\n0x4a59b2: MOV ECX, dword ptr [ESP + 0x1c]\n0x4a59b6: MOV dword ptr FS:[0x0], ECX\n0x4a59bd: POP ECX\n0x4a59be: POP EDI\n0x4a59bf: POP ESI\n0x4a59c0: POP EBP\n0x4a59c1: POP EBX\n0x4a59c2: ADD ESP, 0x14\n0x4a59c5: RET 0x1c",
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Assembly is Ghidra Listing text and does not claim textual equivalence with Hopper output."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_7267d9f13b156d52ef7f88c7ed2f563861c6d4b513479a8c1b7db3cbd33ec377\",\"subject\":{\"name\":\"AlexGordon.exe\",\"digest\":{\"sha256\":\"425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b\"},\"local_path\":\"/home/user/re/alexgordon/AlexGordon.exe\",\"format\":\"pe\",\"architecture\":\"x86\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"executable_role\":\"application\",\"managed\":false,\"native_aot_metadata\":{\"contract_revision\":\"rtr-9.1-x64-pe-read-only-v7\",\"source_bytes\":134217728,\"work_units\":67108864,\"working_memory_bytes\":67108864,\"report_bytes\":4194304},\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"pdb_observations\":\"program-info-v5\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"call_relationship_coverage\":\"function-body-call-coverage-v5\",\"function_dossier_coverage\":\"observed-facets-and-call-relationships-v1\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"procedure_file_offset_resolution\":\"address-first-unique-target-source-mapping-v2\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-without-synthetic-entry-v2\",\"function_boundary_observations\":\"ghidra-function-boundary-limitations-v4\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"procedure_assembly\",\"parameters\":{\"procedure\":\"0x4a4810\"},\"raw_result\":null,\"normalized_result\":\"0x4a4810: PUSH -0x1\\n0x4a4812: PUSH 0x5e2a88\\n0x4a4817: MOV EAX, FS:[0x0]\\n0x4a481d: PUSH EAX\\n0x4a481e: PUSH EBX\\n0x4a481f: PUSH ESI\\n0x4a4820: PUSH EDI\\n0x4a4821: MOV EAX, [0x006245e0]\\n0x4a4826: XOR EAX, ESP\\n0x4a4828: PUSH EAX\\n0x4a4829: LEA EAX, [ESP + 0x10]\\n0x4a482d: MOV FS:[0x0], EAX\\n0x4a4833: MOV dword ptr [ESP + 0x18], 0x0\\n0x4a483b: MOV ESI, dword ptr [ESP + 0x34]\\n0x4a483f: CMP ESI, 0x6\\n0x4a4842: MOV EAX, ESI\\n0x4a4844: JC 0x004a484b\\n0x4a4846: MOV EAX, 0x6\\n0x4a484b: MOV EDI, dword ptr [ESP + 0x38]\\n0x4a484f: CMP EDI, 0x10\\n0x4a4852: MOV EBX, dword ptr [ESP + 0x24]\\n0x4a4856: MOV EDX, EBX\\n0x4a4858: JNC 0x004a485e\\n0x4a485a: LEA EDX, [ESP + 0x24]\\n0x4a485e: MOV ECX, 0x602624\\n0x4a4863: CALL 0x004283b0\\n0x4a4868: TEST EAX, EAX\\n0x4a486a: JNZ 0x004a489b\\n0x4a486c: CMP ESI, 0x6\\n0x4a486f: JC 0x004a489b\\n0x4a4871: CMP ESI, 0x6\\n0x4a4874: SETNZ AL\\n0x4a4877: TEST EAX, EAX\\n0x4a4879: JNZ 0x004a489b\\n0x4a487b: MOV ESI, dword ptr [0x0062f224]\\n0x4a4881: PUSH 0xe\\n0x4a4883: MOV ECX, 0xa\\n0x4a4888: CALL 0x0047ff00\\n0x4a488d: CMP dword ptr [ESP + 0x38], 0x10\\n0x4a4892: JC 0x004a48fd\\n0x4a4894: MOV EAX, dword ptr [ESP + 0x24]\\n0x4a4898: PUSH EAX\\n0x4a4899: JMP 0x004a48f5\\n0x4a489b: CMP ESI, 0x5\\n0x4a489e: MOV EAX, ESI\\n0x4a48a0: JC 0x004a48a7\\n0x4a48a2: MOV EAX, 0x5\\n0x4a48a7: CMP EDI, 0x10\\n0x4a48aa: MOV EDX, EBX\\n0x4a48ac: JNC 0x004a48b2\\n0x4a48ae: LEA EDX, [ESP + 0x24]\\n0x4a48b2: MOV ECX, 0x60262c\\n0x4a48b7: CALL 0x004283b0\\n0x4a48bc: TEST EAX, EAX\\n0x4a48be: JNZ 0x004a48ef\\n0x4a48c0: CMP ESI, 0x5\\n0x4a48c3: JC 0x004a48ef\\n0x4a48c5: CMP ESI, 0x5\\n0x4a48c8: SETNZ AL\\n0x4a48cb: TEST EAX, EAX\\n0x4a48cd: JNZ 0x004a48ef\\n0x4a48cf: MOV ESI, dword ptr [0x0062f224]\\n0x4a48d5: PUSH 0xd\\n0x4a48d7: MOV ECX, 0xa\\n0x4a48dc: CALL 0x0047ff00\\n0x4a48e1: CMP dword ptr [ESP + 0x38], 0x10\\n0x4a48e6: JC 0x004a48fd\\n0x4a48e8: MOV ECX, dword ptr [ESP + 0x24]\\n0x4a48ec: PUSH ECX\\n0x4a48ed: JMP 0x004a48f5\\n0x4a48ef: CMP EDI, 0x10\\n0x4a48f2: JC 0x004a48fd\\n0x4a48f4: PUSH EBX\\n0x4a48f5: CALL 0x005c2ce3\\n0x4a48fa: ADD ESP, 0x4\\n0x4a48fd: MOV ECX, dword ptr [ESP + 0x10]\\n0x4a4901: MOV dword ptr FS:[0x0], ECX\\n0x4a4908: POP ECX\\n0x4a4909: POP EDI\\n0x4a490a: POP ESI\\n0x4a490b: POP EBX\\n0x4a490c: ADD ESP, 0xc\\n0x4a490f: RET 0x1c\",\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Assembly is Ghidra Listing text and does not claim textual equivalence with Hopper output.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_7267d9f13b156d52ef7f88c7ed2f563861c6d4b513479a8c1b7db3cbd33ec377",
+      "subject": {
+        "name": "AlexGordon.exe",
+        "digest": {
+          "sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b"
+        },
+        "local_path": "/home/user/re/alexgordon/AlexGordon.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v7",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default",
+          "function_coordinate_context": {
+            "kind": "native-function-coordinate-context-v1",
+            "selected_image": null,
+            "mapping_sha256": "55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198"
+          }
+        },
+        "digest": "e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "procedure_assembly",
+      "parameters": {
+        "procedure": "0x4a4810"
+      },
+      "raw_result": null,
+      "normalized_result": "0x4a4810: PUSH -0x1\n0x4a4812: PUSH 0x5e2a88\n0x4a4817: MOV EAX, FS:[0x0]\n0x4a481d: PUSH EAX\n0x4a481e: PUSH EBX\n0x4a481f: PUSH ESI\n0x4a4820: PUSH EDI\n0x4a4821: MOV EAX, [0x006245e0]\n0x4a4826: XOR EAX, ESP\n0x4a4828: PUSH EAX\n0x4a4829: LEA EAX, [ESP + 0x10]\n0x4a482d: MOV FS:[0x0], EAX\n0x4a4833: MOV dword ptr [ESP + 0x18], 0x0\n0x4a483b: MOV ESI, dword ptr [ESP + 0x34]\n0x4a483f: CMP ESI, 0x6\n0x4a4842: MOV EAX, ESI\n0x4a4844: JC 0x004a484b\n0x4a4846: MOV EAX, 0x6\n0x4a484b: MOV EDI, dword ptr [ESP + 0x38]\n0x4a484f: CMP EDI, 0x10\n0x4a4852: MOV EBX, dword ptr [ESP + 0x24]\n0x4a4856: MOV EDX, EBX\n0x4a4858: JNC 0x004a485e\n0x4a485a: LEA EDX, [ESP + 0x24]\n0x4a485e: MOV ECX, 0x602624\n0x4a4863: CALL 0x004283b0\n0x4a4868: TEST EAX, EAX\n0x4a486a: JNZ 0x004a489b\n0x4a486c: CMP ESI, 0x6\n0x4a486f: JC 0x004a489b\n0x4a4871: CMP ESI, 0x6\n0x4a4874: SETNZ AL\n0x4a4877: TEST EAX, EAX\n0x4a4879: JNZ 0x004a489b\n0x4a487b: MOV ESI, dword ptr [0x0062f224]\n0x4a4881: PUSH 0xe\n0x4a4883: MOV ECX, 0xa\n0x4a4888: CALL 0x0047ff00\n0x4a488d: CMP dword ptr [ESP + 0x38], 0x10\n0x4a4892: JC 0x004a48fd\n0x4a4894: MOV EAX, dword ptr [ESP + 0x24]\n0x4a4898: PUSH EAX\n0x4a4899: JMP 0x004a48f5\n0x4a489b: CMP ESI, 0x5\n0x4a489e: MOV EAX, ESI\n0x4a48a0: JC 0x004a48a7\n0x4a48a2: MOV EAX, 0x5\n0x4a48a7: CMP EDI, 0x10\n0x4a48aa: MOV EDX, EBX\n0x4a48ac: JNC 0x004a48b2\n0x4a48ae: LEA EDX, [ESP + 0x24]\n0x4a48b2: MOV ECX, 0x60262c\n0x4a48b7: CALL 0x004283b0\n0x4a48bc: TEST EAX, EAX\n0x4a48be: JNZ 0x004a48ef\n0x4a48c0: CMP ESI, 0x5\n0x4a48c3: JC 0x004a48ef\n0x4a48c5: CMP ESI, 0x5\n0x4a48c8: SETNZ AL\n0x4a48cb: TEST EAX, EAX\n0x4a48cd: JNZ 0x004a48ef\n0x4a48cf: MOV ESI, dword ptr [0x0062f224]\n0x4a48d5: PUSH 0xd\n0x4a48d7: MOV ECX, 0xa\n0x4a48dc: CALL 0x0047ff00\n0x4a48e1: CMP dword ptr [ESP + 0x38], 0x10\n0x4a48e6: JC 0x004a48fd\n0x4a48e8: MOV ECX, dword ptr [ESP + 0x24]\n0x4a48ec: PUSH ECX\n0x4a48ed: JMP 0x004a48f5\n0x4a48ef: CMP EDI, 0x10\n0x4a48f2: JC 0x004a48fd\n0x4a48f4: PUSH EBX\n0x4a48f5: CALL 0x005c2ce3\n0x4a48fa: ADD ESP, 0x4\n0x4a48fd: MOV ECX, dword ptr [ESP + 0x10]\n0x4a4901: MOV dword ptr FS:[0x0], ECX\n0x4a4908: POP ECX\n0x4a4909: POP EDI\n0x4a490a: POP ESI\n0x4a490b: POP EBX\n0x4a490c: ADD ESP, 0xc\n0x4a490f: RET 0x1c",
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Assembly is Ghidra Listing text and does not claim textual equivalence with Hopper output."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_ec21afca406d59ccb6057bd92b6ae5bd93e769b2dbf90cb9978526fea7e63663\",\"subject\":{\"name\":\"AlexGordon.exe\",\"digest\":{\"sha256\":\"425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b\"},\"local_path\":\"/home/user/re/alexgordon/AlexGordon.exe\",\"format\":\"pe\",\"architecture\":\"x86\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"executable_role\":\"application\",\"managed\":false,\"native_aot_metadata\":{\"contract_revision\":\"rtr-9.1-x64-pe-read-only-v7\",\"source_bytes\":134217728,\"work_units\":67108864,\"working_memory_bytes\":67108864,\"report_bytes\":4194304},\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"pdb_observations\":\"program-info-v5\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"call_relationship_coverage\":\"function-body-call-coverage-v5\",\"function_dossier_coverage\":\"observed-facets-and-call-relationships-v1\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"procedure_file_offset_resolution\":\"address-first-unique-target-source-mapping-v2\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-without-synthetic-entry-v2\",\"function_boundary_observations\":\"ghidra-function-boundary-limitations-v4\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"read_bytes\",\"parameters\":{\"address\":\"0x5ff9c0\",\"length\":48},\"raw_result\":null,\"normalized_result\":{\"address\":\"0x5ff9c0\",\"requested_bytes\":48,\"returned_bytes\":48,\"bytes_hex\":\"62746e4d656e75007370724d656e750062746e536b697000444154415c53544f52595c73746f727925642d25642e696e\",\"complete\":true},\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Bytes reflect Ghidra's initialized memory, including loader fixups. Reads stop at an unmapped or uninitialized byte and report completeness explicitly.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_ec21afca406d59ccb6057bd92b6ae5bd93e769b2dbf90cb9978526fea7e63663",
+      "subject": {
+        "name": "AlexGordon.exe",
+        "digest": {
+          "sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b"
+        },
+        "local_path": "/home/user/re/alexgordon/AlexGordon.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v7",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default",
+          "function_coordinate_context": {
+            "kind": "native-function-coordinate-context-v1",
+            "selected_image": null,
+            "mapping_sha256": "55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198"
+          }
+        },
+        "digest": "e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "read_bytes",
+      "parameters": {
+        "address": "0x5ff9c0",
+        "length": 48
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "address": "0x5ff9c0",
+        "requested_bytes": 48,
+        "returned_bytes": 48,
+        "bytes_hex": "62746e4d656e75007370724d656e750062746e536b697000444154415c53544f52595c73746f727925642d25642e696e",
+        "complete": true
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Bytes reflect Ghidra's initialized memory, including loader fixups. Reads stop at an unmapped or uninitialized byte and report completeness explicitly."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_288927781fa908f143eef533135f0bf7be5f7d4abccba4b87a7731aaa0c0a5a3\",\"subject\":{\"name\":\"AlexGordon.exe\",\"digest\":{\"sha256\":\"425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b\"},\"local_path\":\"/home/user/re/alexgordon/AlexGordon.exe\",\"format\":\"pe\",\"architecture\":\"x86\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"executable_role\":\"application\",\"managed\":false,\"native_aot_metadata\":{\"contract_revision\":\"rtr-9.1-x64-pe-read-only-v7\",\"source_bytes\":134217728,\"work_units\":67108864,\"working_memory_bytes\":67108864,\"report_bytes\":4194304},\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"pdb_observations\":\"program-info-v5\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"call_relationship_coverage\":\"function-body-call-coverage-v5\",\"function_dossier_coverage\":\"observed-facets-and-call-relationships-v1\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"procedure_file_offset_resolution\":\"address-first-unique-target-source-mapping-v2\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-without-synthetic-entry-v2\",\"function_boundary_observations\":\"ghidra-function-boundary-limitations-v4\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"read_bytes\",\"parameters\":{\"address\":\"0x6030ec\",\"length\":48},\"raw_result\":null,\"normalized_result\":{\"address\":\"0x6030ec\",\"requested_bytes\":48,\"returned_bytes\":48,\"bytes_hex\":\"62746e52657374617274000062746e4f7074696f6e730000646c674f7074696f6e730000e46f6100c0104a00903d5200\",\"complete\":true},\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Bytes reflect Ghidra's initialized memory, including loader fixups. Reads stop at an unmapped or uninitialized byte and report completeness explicitly.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_288927781fa908f143eef533135f0bf7be5f7d4abccba4b87a7731aaa0c0a5a3",
+      "subject": {
+        "name": "AlexGordon.exe",
+        "digest": {
+          "sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b"
+        },
+        "local_path": "/home/user/re/alexgordon/AlexGordon.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v7",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default",
+          "function_coordinate_context": {
+            "kind": "native-function-coordinate-context-v1",
+            "selected_image": null,
+            "mapping_sha256": "55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198"
+          }
+        },
+        "digest": "e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "read_bytes",
+      "parameters": {
+        "address": "0x6030ec",
+        "length": 48
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "address": "0x6030ec",
+        "requested_bytes": 48,
+        "returned_bytes": 48,
+        "bytes_hex": "62746e52657374617274000062746e4f7074696f6e730000646c674f7074696f6e730000e46f6100c0104a00903d5200",
+        "complete": true
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Bytes reflect Ghidra's initialized memory, including loader fixups. Reads stop at an unmapped or uninitialized byte and report completeness explicitly."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_6cf915d9f72efe2d26b16c90fb1c9210b22b0a85aa29c17b39c310370f91f22e\",\"subject\":{\"name\":\"AlexGordon.exe\",\"digest\":{\"sha256\":\"425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b\"},\"local_path\":\"/home/user/re/alexgordon/AlexGordon.exe\",\"format\":\"pe\",\"architecture\":\"x86\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"executable_role\":\"application\",\"managed\":false,\"native_aot_metadata\":{\"contract_revision\":\"rtr-9.1-x64-pe-read-only-v7\",\"source_bytes\":134217728,\"work_units\":67108864,\"working_memory_bytes\":67108864,\"report_bytes\":4194304},\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"pdb_observations\":\"program-info-v5\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"call_relationship_coverage\":\"function-body-call-coverage-v5\",\"function_dossier_coverage\":\"observed-facets-and-call-relationships-v1\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"procedure_file_offset_resolution\":\"address-first-unique-target-source-mapping-v2\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-without-synthetic-entry-v2\",\"function_boundary_observations\":\"ghidra-function-boundary-limitations-v4\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"read_bytes\",\"parameters\":{\"address\":\"0x603f6c\",\"length\":48},\"raw_result\":null,\"normalized_result\":{\"address\":\"0x603f6c\",\"requested_bytes\":48,\"returned_bytes\":48,\"bytes_hex\":\"62746e53746172740000000062746e4578697400646c67457869740062746e57656c636f6d650000646c67506c617965\",\"complete\":true},\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Bytes reflect Ghidra's initialized memory, including loader fixups. Reads stop at an unmapped or uninitialized byte and report completeness explicitly.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_6cf915d9f72efe2d26b16c90fb1c9210b22b0a85aa29c17b39c310370f91f22e",
+      "subject": {
+        "name": "AlexGordon.exe",
+        "digest": {
+          "sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b"
+        },
+        "local_path": "/home/user/re/alexgordon/AlexGordon.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v7",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default",
+          "function_coordinate_context": {
+            "kind": "native-function-coordinate-context-v1",
+            "selected_image": null,
+            "mapping_sha256": "55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198"
+          }
+        },
+        "digest": "e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "read_bytes",
+      "parameters": {
+        "address": "0x603f6c",
+        "length": 48
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "address": "0x603f6c",
+        "requested_bytes": 48,
+        "returned_bytes": 48,
+        "bytes_hex": "62746e53746172740000000062746e4578697400646c67457869740062746e57656c636f6d650000646c67506c617965",
+        "complete": true
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Bytes reflect Ghidra's initialized memory, including loader fixups. Reads stop at an unmapped or uninitialized byte and report completeness explicitly."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_1806c3d47caa5ab17ed1c31ed18e87c2926d36bbe09cc80a35e6c10fb7d7ba74\",\"subject\":{\"name\":\"AlexGordon.exe\",\"digest\":{\"sha256\":\"425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b\"},\"local_path\":\"/home/user/re/alexgordon/AlexGordon.exe\",\"format\":\"pe\",\"architecture\":\"x86\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"executable_role\":\"application\",\"managed\":false,\"native_aot_metadata\":{\"contract_revision\":\"rtr-9.1-x64-pe-read-only-v7\",\"source_bytes\":134217728,\"work_units\":67108864,\"working_memory_bytes\":67108864,\"report_bytes\":4194304},\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"pdb_observations\":\"program-info-v5\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"call_relationship_coverage\":\"function-body-call-coverage-v5\",\"function_dossier_coverage\":\"observed-facets-and-call-relationships-v1\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"procedure_file_offset_resolution\":\"address-first-unique-target-source-mapping-v2\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-without-synthetic-entry-v2\",\"function_boundary_observations\":\"ghidra-function-boundary-limitations-v4\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"read_bytes\",\"parameters\":{\"address\":\"0x602624\",\"length\":48},\"raw_result\":null,\"normalized_result\":{\"address\":\"0x602624\",\"requested_bytes\":48,\"returned_bytes\":48,\"bytes_hex\":\"62746e596573000062746e4e6f000000000000002c6c610090fc4900903d5200c03d5200303e5200503f5200f03e5200\",\"complete\":true},\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Bytes reflect Ghidra's initialized memory, including loader fixups. Reads stop at an unmapped or uninitialized byte and report completeness explicitly.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_1806c3d47caa5ab17ed1c31ed18e87c2926d36bbe09cc80a35e6c10fb7d7ba74",
+      "subject": {
+        "name": "AlexGordon.exe",
+        "digest": {
+          "sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b"
+        },
+        "local_path": "/home/user/re/alexgordon/AlexGordon.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v7",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default",
+          "function_coordinate_context": {
+            "kind": "native-function-coordinate-context-v1",
+            "selected_image": null,
+            "mapping_sha256": "55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198"
+          }
+        },
+        "digest": "e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "read_bytes",
+      "parameters": {
+        "address": "0x602624",
+        "length": 48
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "address": "0x602624",
+        "requested_bytes": 48,
+        "returned_bytes": 48,
+        "bytes_hex": "62746e596573000062746e4e6f000000000000002c6c610090fc4900903d5200c03d5200303e5200503f5200f03e5200",
+        "complete": true
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Bytes reflect Ghidra's initialized memory, including loader fixups. Reads stop at an unmapped or uninitialized byte and report completeness explicitly."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_43f53d6bf57052f1ce3bedd088e3cf0709dacf37a86cc9f6404df7a174754ade\",\"subject\":{\"name\":\"AlexGordon.exe\",\"digest\":{\"sha256\":\"425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b\"},\"local_path\":\"/home/user/re/alexgordon/AlexGordon.exe\",\"format\":\"pe\",\"architecture\":\"x86\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"executable_role\":\"application\",\"managed\":false,\"native_aot_metadata\":{\"contract_revision\":\"rtr-9.1-x64-pe-read-only-v7\",\"source_bytes\":134217728,\"work_units\":67108864,\"working_memory_bytes\":67108864,\"report_bytes\":4194304},\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"pdb_observations\":\"program-info-v5\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"call_relationship_coverage\":\"function-body-call-coverage-v5\",\"function_dossier_coverage\":\"observed-facets-and-call-relationships-v1\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"procedure_file_offset_resolution\":\"address-first-unique-target-source-mapping-v2\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-without-synthetic-entry-v2\",\"function_boundary_observations\":\"ghidra-function-boundary-limitations-v4\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"procedure_pseudo_code\",\"parameters\":{\"procedure\":\"0x4a5bc0\"},\"raw_result\":null,\"normalized_result\":\"\\nvoid FUN_004a5bc0(void)\\n\\n{\\n  char cVar1;\\n  int iVar2;\\n  char *pcVar3;\\n  char local_108 [260];\\n  uint local_4;\\n  \\n  local_4 = DAT_006245e0 ^ (uint)local_108;\\n  if (DAT_0062f8bc == 0) {\\n    FUN_005c393c();\\n  }\\n  if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\\n    FUN_005c393c();\\n  }\\n  if (*(char *)(DAT_0062f8c0 + 0x68a) != '\\\\0') {\\n    if (DAT_0062f8bc == 0) {\\n      FUN_005c393c();\\n    }\\n    if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\\n      FUN_005c393c();\\n    }\\n    if (*(int *)(DAT_0062f8c0 + 0x30) == 0) {\\n      if (DAT_0062f8bc == 0) {\\n        FUN_005c393c();\\n      }\\n      if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\\n        FUN_005c393c();\\n      }\\n      if (*(int *)(DAT_0062f8c0 + 0x28) == 0) {\\n        if (DAT_0062f8bc == 0) {\\n          FUN_005c393c();\\n        }\\n        if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\\n          FUN_005c393c();\\n        }\\n        iVar2 = DAT_0062f8c0;\\n        if (DAT_0062f8bc == 0) {\\n          FUN_005c393c();\\n        }\\n        if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\\n          FUN_005c393c();\\n        }\\n        __snprintf(local_108,0x104,\\\"DATA\\\\\\\\MAPS\\\\\\\\map%d-%d.map\\\",*(int *)(DAT_0062f8c0 + 0x28) + 1,\\n                   *(int *)(iVar2 + 0x30) + 1);\\n        pcVar3 = local_108;\\n        do {\\n          cVar1 = *pcVar3;\\n          pcVar3 = pcVar3 + 1;\\n        } while (cVar1 != '\\\\0');\\n        FUN_00403ad0(local_108,(int)pcVar3 - (int)(local_108 + 1));\\n        FUN_00403ad0(\\\"tu_jump\\\",7);\\n        DAT_0062f221 = 0;\\n        DAT_0062f21b = 0;\\n        DAT_0062f220 = 0;\\n        FUN_0047ff00(3);\\n        if (DAT_0062f8bc == 0) {\\n          FUN_005c393c();\\n        }\\n        if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\\n          FUN_005c393c();\\n        }\\n        *(undefined1 *)(DAT_0062f8c0 + 0x68a) = 0;\\n        __security_check_cookie(local_4 ^ (uint)local_108);\\n        return;\\n      }\\n    }\\n  }\\n  FUN_0047ff00(0xd);\\n  __security_check_cookie(local_4 ^ (uint)local_108);\\n  return;\\n}\\n\\n\",\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.\",\"External functions and functions without an analyzable body return null; other decompiler failures remain explicit.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_43f53d6bf57052f1ce3bedd088e3cf0709dacf37a86cc9f6404df7a174754ade",
+      "subject": {
+        "name": "AlexGordon.exe",
+        "digest": {
+          "sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b"
+        },
+        "local_path": "/home/user/re/alexgordon/AlexGordon.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v7",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default",
+          "function_coordinate_context": {
+            "kind": "native-function-coordinate-context-v1",
+            "selected_image": null,
+            "mapping_sha256": "55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198"
+          }
+        },
+        "digest": "e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x4a5bc0"
+      },
+      "raw_result": null,
+      "normalized_result": "\nvoid FUN_004a5bc0(void)\n\n{\n  char cVar1;\n  int iVar2;\n  char *pcVar3;\n  char local_108 [260];\n  uint local_4;\n  \n  local_4 = DAT_006245e0 ^ (uint)local_108;\n  if (DAT_0062f8bc == 0) {\n    FUN_005c393c();\n  }\n  if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\n    FUN_005c393c();\n  }\n  if (*(char *)(DAT_0062f8c0 + 0x68a) != '\\0') {\n    if (DAT_0062f8bc == 0) {\n      FUN_005c393c();\n    }\n    if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\n      FUN_005c393c();\n    }\n    if (*(int *)(DAT_0062f8c0 + 0x30) == 0) {\n      if (DAT_0062f8bc == 0) {\n        FUN_005c393c();\n      }\n      if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\n        FUN_005c393c();\n      }\n      if (*(int *)(DAT_0062f8c0 + 0x28) == 0) {\n        if (DAT_0062f8bc == 0) {\n          FUN_005c393c();\n        }\n        if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\n          FUN_005c393c();\n        }\n        iVar2 = DAT_0062f8c0;\n        if (DAT_0062f8bc == 0) {\n          FUN_005c393c();\n        }\n        if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\n          FUN_005c393c();\n        }\n        __snprintf(local_108,0x104,\"DATA\\\\MAPS\\\\map%d-%d.map\",*(int *)(DAT_0062f8c0 + 0x28) + 1,\n                   *(int *)(iVar2 + 0x30) + 1);\n        pcVar3 = local_108;\n        do {\n          cVar1 = *pcVar3;\n          pcVar3 = pcVar3 + 1;\n        } while (cVar1 != '\\0');\n        FUN_00403ad0(local_108,(int)pcVar3 - (int)(local_108 + 1));\n        FUN_00403ad0(\"tu_jump\",7);\n        DAT_0062f221 = 0;\n        DAT_0062f21b = 0;\n        DAT_0062f220 = 0;\n        FUN_0047ff00(3);\n        if (DAT_0062f8bc == 0) {\n          FUN_005c393c();\n        }\n        if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\n          FUN_005c393c();\n        }\n        *(undefined1 *)(DAT_0062f8c0 + 0x68a) = 0;\n        __security_check_cookie(local_4 ^ (uint)local_108);\n        return;\n      }\n    }\n  }\n  FUN_0047ff00(0xd);\n  __security_check_cookie(local_4 ^ (uint)local_108);\n  return;\n}\n\n",
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+        "External functions and functions without an analyzable body return null; other decompiler failures remain explicit."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_e1b6918e5ca7b9e2058d7e8e1450ccccf1fc31968a52b7711d0ff71b052df784\",\"subject\":{\"name\":\"AlexGordon.exe\",\"digest\":{\"sha256\":\"425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b\"},\"local_path\":\"/home/user/re/alexgordon/AlexGordon.exe\",\"format\":\"pe\",\"architecture\":\"x86\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"executable_role\":\"application\",\"managed\":false,\"native_aot_metadata\":{\"contract_revision\":\"rtr-9.1-x64-pe-read-only-v7\",\"source_bytes\":134217728,\"work_units\":67108864,\"working_memory_bytes\":67108864,\"report_bytes\":4194304},\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"pdb_observations\":\"program-info-v5\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"call_relationship_coverage\":\"function-body-call-coverage-v5\",\"function_dossier_coverage\":\"observed-facets-and-call-relationships-v1\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"procedure_file_offset_resolution\":\"address-first-unique-target-source-mapping-v2\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-without-synthetic-entry-v2\",\"function_boundary_observations\":\"ghidra-function-boundary-limitations-v4\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"procedure_pseudo_code\",\"parameters\":{\"procedure\":\"0x47ff00\"},\"raw_result\":null,\"normalized_result\":\"\\nvoid FUN_0047ff00(undefined4 param_1)\\n\\n{\\n  undefined4 in_ECX;\\n  int unaff_ESI;\\n  \\n  *(undefined4 *)(*(int *)(unaff_ESI + 0x638) + 0x8c) = in_ECX;\\n  *(undefined4 *)(*(int *)(unaff_ESI + 0x638) + 0x90) = param_1;\\n  *(undefined4 *)(*(int *)(unaff_ESI + 0x638) + 0x94) = 0;\\n  (**(code **)(**(int **)(unaff_ESI + 800) + 0x2c))(*(undefined4 *)(unaff_ESI + 0x638));\\n  *(undefined4 *)(*(int *)(unaff_ESI + 0x638) + 0x88) = 1;\\n  return;\\n}\\n\\n\",\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.\",\"External functions and functions without an analyzable body return null; other decompiler failures remain explicit.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_e1b6918e5ca7b9e2058d7e8e1450ccccf1fc31968a52b7711d0ff71b052df784",
+      "subject": {
+        "name": "AlexGordon.exe",
+        "digest": {
+          "sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b"
+        },
+        "local_path": "/home/user/re/alexgordon/AlexGordon.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v7",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default",
+          "function_coordinate_context": {
+            "kind": "native-function-coordinate-context-v1",
+            "selected_image": null,
+            "mapping_sha256": "55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198"
+          }
+        },
+        "digest": "e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x47ff00"
+      },
+      "raw_result": null,
+      "normalized_result": "\nvoid FUN_0047ff00(undefined4 param_1)\n\n{\n  undefined4 in_ECX;\n  int unaff_ESI;\n  \n  *(undefined4 *)(*(int *)(unaff_ESI + 0x638) + 0x8c) = in_ECX;\n  *(undefined4 *)(*(int *)(unaff_ESI + 0x638) + 0x90) = param_1;\n  *(undefined4 *)(*(int *)(unaff_ESI + 0x638) + 0x94) = 0;\n  (**(code **)(**(int **)(unaff_ESI + 800) + 0x2c))(*(undefined4 *)(unaff_ESI + 0x638));\n  *(undefined4 *)(*(int *)(unaff_ESI + 0x638) + 0x88) = 1;\n  return;\n}\n\n",
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+        "External functions and functions without an analyzable body return null; other decompiler failures remain explicit."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_94bdd63a54a72b01cf686e4769b5a379e8901acd923c6ae77244c836cb102e32\",\"subject\":{\"name\":\"AlexGordon.exe\",\"digest\":{\"sha256\":\"425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b\"},\"local_path\":\"/home/user/re/alexgordon/AlexGordon.exe\",\"format\":\"pe\",\"architecture\":\"x86\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"executable_role\":\"application\",\"managed\":false,\"native_aot_metadata\":{\"contract_revision\":\"rtr-9.1-x64-pe-read-only-v7\",\"source_bytes\":134217728,\"work_units\":67108864,\"working_memory_bytes\":67108864,\"report_bytes\":4194304},\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"pdb_observations\":\"program-info-v5\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"call_relationship_coverage\":\"function-body-call-coverage-v5\",\"function_dossier_coverage\":\"observed-facets-and-call-relationships-v1\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"procedure_file_offset_resolution\":\"address-first-unique-target-source-mapping-v2\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-without-synthetic-entry-v2\",\"function_boundary_observations\":\"ghidra-function-boundary-limitations-v4\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"read_bytes\",\"parameters\":{\"address\":\"0x5ffcf4\",\"length\":320},\"raw_result\":null,\"normalized_result\":{\"address\":\"0x5ffcf4\",\"requested_bytes\":320,\"returned_bytes\":320,\"bytes_hex\":\"90a24700903d5200c03d5200303e5200503f5200f03e520050165200303d52005016520080425200a04252004044520010455200e0455200f046520020485200204c520070495200b04952009049520070f9490050fa490020b04700f04c520050165200804e520040a44700d04f5200e0515200c0b95000c0b95000201052002011520080105200c0115200e0125200701252004014520030155200d01352006013520000145200301452006010520050165200c0145200d014520080e0470050bc4700d0be4700c0b95000c0b95000c0c0470040165200f0f549004016520080f64900c0155200c0c04700b0f7490010105200e016520060165200f01752004018520080185200a0185200d0185200e0195200201a520000c14700d0c1470060fa4900505e610060c24700e0e64700c0e64700c0e6470080e647003c5e6100\",\"complete\":true},\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Bytes reflect Ghidra's initialized memory, including loader fixups. Reads stop at an unmapped or uninitialized byte and report completeness explicitly.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_94bdd63a54a72b01cf686e4769b5a379e8901acd923c6ae77244c836cb102e32",
+      "subject": {
+        "name": "AlexGordon.exe",
+        "digest": {
+          "sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b"
+        },
+        "local_path": "/home/user/re/alexgordon/AlexGordon.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v7",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default",
+          "function_coordinate_context": {
+            "kind": "native-function-coordinate-context-v1",
+            "selected_image": null,
+            "mapping_sha256": "55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198"
+          }
+        },
+        "digest": "e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "read_bytes",
+      "parameters": {
+        "address": "0x5ffcf4",
+        "length": 320
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "address": "0x5ffcf4",
+        "requested_bytes": 320,
+        "returned_bytes": 320,
+        "bytes_hex": "90a24700903d5200c03d5200303e5200503f5200f03e520050165200303d52005016520080425200a04252004044520010455200e0455200f046520020485200204c520070495200b04952009049520070f9490050fa490020b04700f04c520050165200804e520040a44700d04f5200e0515200c0b95000c0b95000201052002011520080105200c0115200e0125200701252004014520030155200d01352006013520000145200301452006010520050165200c0145200d014520080e0470050bc4700d0be4700c0b95000c0b95000c0c0470040165200f0f549004016520080f64900c0155200c0c04700b0f7490010105200e016520060165200f01752004018520080185200a0185200d0185200e0195200201a520000c14700d0c1470060fa4900505e610060c24700e0e64700c0e64700c0e6470080e647003c5e6100",
+        "complete": true
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Bytes reflect Ghidra's initialized memory, including loader fixups. Reads stop at an unmapped or uninitialized byte and report completeness explicitly."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_6e60f20e641392f9494cc690e37b9496cf0713d18ddb3fefaa47f1f00eec75ed\",\"subject\":{\"name\":\"AlexGordon.exe\",\"digest\":{\"sha256\":\"425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b\"},\"local_path\":\"/home/user/re/alexgordon/AlexGordon.exe\",\"format\":\"pe\",\"architecture\":\"x86\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"executable_role\":\"application\",\"managed\":false,\"native_aot_metadata\":{\"contract_revision\":\"rtr-9.1-x64-pe-read-only-v7\",\"source_bytes\":134217728,\"work_units\":67108864,\"working_memory_bytes\":67108864,\"report_bytes\":4194304},\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"pdb_observations\":\"program-info-v5\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"call_relationship_coverage\":\"function-body-call-coverage-v5\",\"function_dossier_coverage\":\"observed-facets-and-call-relationships-v1\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"procedure_file_offset_resolution\":\"address-first-unique-target-source-mapping-v2\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-without-synthetic-entry-v2\",\"function_boundary_observations\":\"ghidra-function-boundary-limitations-v4\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"procedure_pseudo_code\",\"parameters\":{\"procedure\":\"0x47bc50\"},\"raw_result\":null,\"normalized_result\":\"\\nvoid FUN_0047bc50(int param_1)\\n\\n{\\n  char cVar1;\\n  int iVar2;\\n  int in_ECX;\\n  undefined4 uVar3;\\n  \\n  if (DAT_0062f8bc == 0) {\\n    FUN_005c393c();\\n  }\\n  if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\\n    FUN_005c393c();\\n  }\\n  if (param_1 == *(int *)(DAT_0062f8c0 + 0x68c)) {\\n    iVar2 = *(int *)(in_ECX + 0xfc);\\n    uVar3 = *(undefined4 *)(in_ECX + 0xa4);\\n    if (iVar2 != 0) {\\n      *(undefined1 *)(iVar2 + 0x238) = 1;\\n      *(undefined4 *)(iVar2 + 0x234) = uVar3;\\n    }\\n    if (*(int *)(in_ECX + 0xfc) != 0) {\\n      FUN_0041c160();\\n    }\\n  }\\n  else {\\n    if (DAT_0062f8bc == 0) {\\n      FUN_005c393c();\\n    }\\n    if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\\n      FUN_005c393c();\\n    }\\n    if (param_1 == *(int *)(DAT_0062f8c0 + 0x690)) {\\n      iVar2 = *(int *)(in_ECX + 0xfc);\\n      uVar3 = *(undefined4 *)(in_ECX + 0xa4);\\n      if (iVar2 != 0) {\\n        *(undefined1 *)(iVar2 + 0x240) = 1;\\n        *(undefined4 *)(iVar2 + 0x23c) = uVar3;\\n      }\\n      if (*(int *)(in_ECX + 0xfc) != 0) {\\n        FUN_0041c160();\\n      }\\n    }\\n    else {\\n      if (DAT_0062f8bc == 0) {\\n        FUN_005c393c();\\n      }\\n      if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\\n        FUN_005c393c();\\n      }\\n      if (param_1 == *(int *)(DAT_0062f8c0 + 0x694)) {\\n        iVar2 = *(int *)(in_ECX + 0xfc);\\n        uVar3 = *(undefined4 *)(in_ECX + 0xa4);\\n        if (iVar2 != 0) {\\n          *(undefined1 *)(iVar2 + 0x248) = 1;\\n          *(undefined4 *)(iVar2 + 0x244) = uVar3;\\n        }\\n        FUN_004107e0(1);\\n      }\\n      else {\\n        if (DAT_0062f8bc == 0) {\\n          FUN_005c393c();\\n        }\\n        if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\\n          FUN_005c393c();\\n        }\\n        if (param_1 == *(int *)(DAT_0062f8c0 + 0x698)) {\\n          iVar2 = *(int *)(in_ECX + 0xfc);\\n          uVar3 = *(undefined4 *)(in_ECX + 0xa4);\\n          if (iVar2 != 0) {\\n            *(undefined1 *)(iVar2 + 0x250) = 1;\\n            *(undefined4 *)(iVar2 + 0x24c) = uVar3;\\n          }\\n          FUN_004107e0(1);\\n        }\\n        else {\\n          iVar2 = FUN_0047e4f0();\\n          if (param_1 == *(int *)(iVar2 + 0x694)) {\\n            uVar3 = *(undefined4 *)(in_ECX + 0xa4);\\n          }\\n          else {\\n            iVar2 = FUN_0047e4f0();\\n            if (param_1 == *(int *)(iVar2 + 0x698)) {\\n              uVar3 = *(undefined4 *)(in_ECX + 0xa4);\\n            }\\n            else {\\n              iVar2 = FUN_0047e4f0();\\n              if (param_1 != *(int *)(iVar2 + 0x69c)) {\\n                if (param_1 == 0x1b) {\\n                  FUN_004789e0();\\n                }\\n                goto LAB_0047beb2;\\n              }\\n              uVar3 = *(undefined4 *)(in_ECX + 0xa4);\\n            }\\n          }\\n          FUN_00410810(uVar3);\\n          FUN_004107e0(0);\\n        }\\n      }\\n    }\\n  }\\nLAB_0047beb2:\\n  cVar1 = *(char *)(in_ECX + 0x14e0);\\n  *(undefined1 *)(in_ECX + 0x14e0) = 1;\\n  if (cVar1 != '\\\\x01') {\\n    *(undefined1 *)(in_ECX + 0x14e1) = 1;\\n  }\\n  return;\\n}\\n\\n\",\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.\",\"External functions and functions without an analyzable body return null; other decompiler failures remain explicit.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_6e60f20e641392f9494cc690e37b9496cf0713d18ddb3fefaa47f1f00eec75ed",
+      "subject": {
+        "name": "AlexGordon.exe",
+        "digest": {
+          "sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b"
+        },
+        "local_path": "/home/user/re/alexgordon/AlexGordon.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v7",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default",
+          "function_coordinate_context": {
+            "kind": "native-function-coordinate-context-v1",
+            "selected_image": null,
+            "mapping_sha256": "55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198"
+          }
+        },
+        "digest": "e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x47bc50"
+      },
+      "raw_result": null,
+      "normalized_result": "\nvoid FUN_0047bc50(int param_1)\n\n{\n  char cVar1;\n  int iVar2;\n  int in_ECX;\n  undefined4 uVar3;\n  \n  if (DAT_0062f8bc == 0) {\n    FUN_005c393c();\n  }\n  if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\n    FUN_005c393c();\n  }\n  if (param_1 == *(int *)(DAT_0062f8c0 + 0x68c)) {\n    iVar2 = *(int *)(in_ECX + 0xfc);\n    uVar3 = *(undefined4 *)(in_ECX + 0xa4);\n    if (iVar2 != 0) {\n      *(undefined1 *)(iVar2 + 0x238) = 1;\n      *(undefined4 *)(iVar2 + 0x234) = uVar3;\n    }\n    if (*(int *)(in_ECX + 0xfc) != 0) {\n      FUN_0041c160();\n    }\n  }\n  else {\n    if (DAT_0062f8bc == 0) {\n      FUN_005c393c();\n    }\n    if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\n      FUN_005c393c();\n    }\n    if (param_1 == *(int *)(DAT_0062f8c0 + 0x690)) {\n      iVar2 = *(int *)(in_ECX + 0xfc);\n      uVar3 = *(undefined4 *)(in_ECX + 0xa4);\n      if (iVar2 != 0) {\n        *(undefined1 *)(iVar2 + 0x240) = 1;\n        *(undefined4 *)(iVar2 + 0x23c) = uVar3;\n      }\n      if (*(int *)(in_ECX + 0xfc) != 0) {\n        FUN_0041c160();\n      }\n    }\n    else {\n      if (DAT_0062f8bc == 0) {\n        FUN_005c393c();\n      }\n      if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\n        FUN_005c393c();\n      }\n      if (param_1 == *(int *)(DAT_0062f8c0 + 0x694)) {\n        iVar2 = *(int *)(in_ECX + 0xfc);\n        uVar3 = *(undefined4 *)(in_ECX + 0xa4);\n        if (iVar2 != 0) {\n          *(undefined1 *)(iVar2 + 0x248) = 1;\n          *(undefined4 *)(iVar2 + 0x244) = uVar3;\n        }\n        FUN_004107e0(1);\n      }\n      else {\n        if (DAT_0062f8bc == 0) {\n          FUN_005c393c();\n        }\n        if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\n          FUN_005c393c();\n        }\n        if (param_1 == *(int *)(DAT_0062f8c0 + 0x698)) {\n          iVar2 = *(int *)(in_ECX + 0xfc);\n          uVar3 = *(undefined4 *)(in_ECX + 0xa4);\n          if (iVar2 != 0) {\n            *(undefined1 *)(iVar2 + 0x250) = 1;\n            *(undefined4 *)(iVar2 + 0x24c) = uVar3;\n          }\n          FUN_004107e0(1);\n        }\n        else {\n          iVar2 = FUN_0047e4f0();\n          if (param_1 == *(int *)(iVar2 + 0x694)) {\n            uVar3 = *(undefined4 *)(in_ECX + 0xa4);\n          }\n          else {\n            iVar2 = FUN_0047e4f0();\n            if (param_1 == *(int *)(iVar2 + 0x698)) {\n              uVar3 = *(undefined4 *)(in_ECX + 0xa4);\n            }\n            else {\n              iVar2 = FUN_0047e4f0();\n              if (param_1 != *(int *)(iVar2 + 0x69c)) {\n                if (param_1 == 0x1b) {\n                  FUN_004789e0();\n                }\n                goto LAB_0047beb2;\n              }\n              uVar3 = *(undefined4 *)(in_ECX + 0xa4);\n            }\n          }\n          FUN_00410810(uVar3);\n          FUN_004107e0(0);\n        }\n      }\n    }\n  }\nLAB_0047beb2:\n  cVar1 = *(char *)(in_ECX + 0x14e0);\n  *(undefined1 *)(in_ECX + 0x14e0) = 1;\n  if (cVar1 != '\\x01') {\n    *(undefined1 *)(in_ECX + 0x14e1) = 1;\n  }\n  return;\n}\n\n",
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+        "External functions and functions without an analyzable body return null; other decompiler failures remain explicit."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_fe245b830bda2d611f3d1493bbbd3dcd73312478555de607de158f4857a4e276\",\"subject\":{\"name\":\"AlexGordon.exe\",\"digest\":{\"sha256\":\"425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b\"},\"local_path\":\"/home/user/re/alexgordon/AlexGordon.exe\",\"format\":\"pe\",\"architecture\":\"x86\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"executable_role\":\"application\",\"managed\":false,\"native_aot_metadata\":{\"contract_revision\":\"rtr-9.1-x64-pe-read-only-v7\",\"source_bytes\":134217728,\"work_units\":67108864,\"working_memory_bytes\":67108864,\"report_bytes\":4194304},\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"pdb_observations\":\"program-info-v5\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"call_relationship_coverage\":\"function-body-call-coverage-v5\",\"function_dossier_coverage\":\"observed-facets-and-call-relationships-v1\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"procedure_file_offset_resolution\":\"address-first-unique-target-source-mapping-v2\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-without-synthetic-entry-v2\",\"function_boundary_observations\":\"ghidra-function-boundary-limitations-v4\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"procedure_pseudo_code\",\"parameters\":{\"procedure\":\"0x47c260\"},\"raw_result\":null,\"normalized_result\":\"\\nvoid FUN_0047c260(undefined4 param_1,void *param_2)\\n\\n{\\n  char cVar1;\\n  int iVar2;\\n  int in_ECX;\\n  uint in_stack_00000018;\\n  uint in_stack_0000001c;\\n  void *local_c;\\n  undefined1 *puStack_8;\\n  undefined4 local_4;\\n  \\n  puStack_8 = &LAB_005eabc8;\\n  local_c = ExceptionList;\\n  ExceptionList = &local_c;\\n  local_4 = 0;\\n  cVar1 = (**(code **)(*(int *)(in_ECX + 0x18) + 0x58))(DAT_006245e0 ^ (uint)&stack0xffffffec);\\n  if (cVar1 == '\\\\0') {\\n    iVar2 = FUN_004283b0();\\n    if (((iVar2 == 0) && (6 < in_stack_00000018)) && (in_stack_00000018 == 7)) {\\n      FUN_004789e0(in_ECX + -0x88,0xf);\\n    }\\n  }\\n  else {\\n    iVar2 = FUN_004283b0();\\n    if (((iVar2 == 0) && (6 < in_stack_00000018)) && (in_stack_00000018 == 7)) {\\n      FUN_00487060();\\n    }\\n  }\\n  if (0xf < in_stack_0000001c) {\\n    _free(param_2);\\n  }\\n  ExceptionList = local_c;\\n  return;\\n}\\n\\n\",\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.\",\"External functions and functions without an analyzable body return null; other decompiler failures remain explicit.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_fe245b830bda2d611f3d1493bbbd3dcd73312478555de607de158f4857a4e276",
+      "subject": {
+        "name": "AlexGordon.exe",
+        "digest": {
+          "sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b"
+        },
+        "local_path": "/home/user/re/alexgordon/AlexGordon.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v7",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default",
+          "function_coordinate_context": {
+            "kind": "native-function-coordinate-context-v1",
+            "selected_image": null,
+            "mapping_sha256": "55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198"
+          }
+        },
+        "digest": "e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x47c260"
+      },
+      "raw_result": null,
+      "normalized_result": "\nvoid FUN_0047c260(undefined4 param_1,void *param_2)\n\n{\n  char cVar1;\n  int iVar2;\n  int in_ECX;\n  uint in_stack_00000018;\n  uint in_stack_0000001c;\n  void *local_c;\n  undefined1 *puStack_8;\n  undefined4 local_4;\n  \n  puStack_8 = &LAB_005eabc8;\n  local_c = ExceptionList;\n  ExceptionList = &local_c;\n  local_4 = 0;\n  cVar1 = (**(code **)(*(int *)(in_ECX + 0x18) + 0x58))(DAT_006245e0 ^ (uint)&stack0xffffffec);\n  if (cVar1 == '\\0') {\n    iVar2 = FUN_004283b0();\n    if (((iVar2 == 0) && (6 < in_stack_00000018)) && (in_stack_00000018 == 7)) {\n      FUN_004789e0(in_ECX + -0x88,0xf);\n    }\n  }\n  else {\n    iVar2 = FUN_004283b0();\n    if (((iVar2 == 0) && (6 < in_stack_00000018)) && (in_stack_00000018 == 7)) {\n      FUN_00487060();\n    }\n  }\n  if (0xf < in_stack_0000001c) {\n    _free(param_2);\n  }\n  ExceptionList = local_c;\n  return;\n}\n\n",
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+        "External functions and functions without an analyzable body return null; other decompiler failures remain explicit."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_1f0f35d65df3ae02be66836fb2319ae335efacfcd6283da1e934fc3eb5ed44d6\",\"subject\":{\"name\":\"AlexGordon.exe\",\"digest\":{\"sha256\":\"425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b\"},\"local_path\":\"/home/user/re/alexgordon/AlexGordon.exe\",\"format\":\"pe\",\"architecture\":\"x86\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"executable_role\":\"application\",\"managed\":false,\"native_aot_metadata\":{\"contract_revision\":\"rtr-9.1-x64-pe-read-only-v7\",\"source_bytes\":134217728,\"work_units\":67108864,\"working_memory_bytes\":67108864,\"report_bytes\":4194304},\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"pdb_observations\":\"program-info-v5\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"call_relationship_coverage\":\"function-body-call-coverage-v5\",\"function_dossier_coverage\":\"observed-facets-and-call-relationships-v1\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"procedure_file_offset_resolution\":\"address-first-unique-target-source-mapping-v2\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-without-synthetic-entry-v2\",\"function_boundary_observations\":\"ghidra-function-boundary-limitations-v4\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"procedure_pseudo_code\",\"parameters\":{\"procedure\":\"0x47e080\"},\"raw_result\":null,\"normalized_result\":\"\\nvoid FUN_0047e080(undefined4 param_1)\\n\\n{\\n  char cVar1;\\n  int iVar2;\\n  int in_ECX;\\n  uint uVar3;\\n  uint uVar4;\\n  \\n  FUN_00489500(param_1);\\n  cVar1 = FUN_00489570();\\n  if (cVar1 != '\\\\0') {\\n    DAT_0062f218 = DAT_0062f218 ^ 1;\\n  }\\n  cVar1 = FUN_00489570();\\n  if (cVar1 != '\\\\0') {\\n    *(int *)(in_ECX + 0x104) = *(int *)(in_ECX + 0x104) + 100000;\\n    return;\\n  }\\n  cVar1 = FUN_00489570();\\n  if (cVar1 != '\\\\0') {\\n    FUN_00412620(*(undefined4 *)(in_ECX + 0xfc));\\n    return;\\n  }\\n  cVar1 = FUN_00489570();\\n  if (cVar1 != '\\\\0') {\\n    FUN_0047f240();\\n    return;\\n  }\\n  cVar1 = FUN_00489570();\\n  if (cVar1 != '\\\\0') {\\n    FUN_0047f240();\\n    return;\\n  }\\n  cVar1 = FUN_00489570();\\n  if (cVar1 != '\\\\0') {\\n    FUN_0047f240();\\n    return;\\n  }\\n  cVar1 = FUN_00489570();\\n  if (cVar1 != '\\\\0') {\\n    FUN_0047f240();\\n    return;\\n  }\\n  cVar1 = FUN_00489570();\\n  if (cVar1 != '\\\\0') {\\n    FUN_0047f240();\\n    return;\\n  }\\n  cVar1 = FUN_00489570();\\n  if (cVar1 != '\\\\0') {\\n    iVar2 = FUN_0047e4f0();\\n    *(undefined4 *)(iVar2 + 0x24) = 5;\\n    iVar2 = FUN_0047e4f0();\\n    *(undefined4 *)(iVar2 + 0x34) = 10;\\n    uVar4 = 0x48;\\n    do {\\n      iVar2 = 7;\\n      uVar3 = uVar4;\\n      do {\\n        if (DAT_0062f8bc == 0) {\\n          FUN_005c393c();\\n        }\\n        if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\\n          FUN_005c393c();\\n        }\\n        *(uint *)(uVar3 + DAT_0062f8c0) = *(uint *)(uVar3 + DAT_0062f8c0) | 7;\\n        uVar3 = uVar3 + 8;\\n        iVar2 = iVar2 + -1;\\n      } while (iVar2 != 0);\\n      uVar4 = uVar4 + 0xa0;\\n    } while (uVar4 < 0x368);\\n    *(int *)(in_ECX + 0x104) = *(int *)(in_ECX + 0x104) + 1000000;\\n    *(int *)(in_ECX + 0x1488) = *(int *)(in_ECX + 0x1488) + 0x3c;\\n  }\\n  return;\\n}\\n\\n\",\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.\",\"External functions and functions without an analyzable body return null; other decompiler failures remain explicit.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_1f0f35d65df3ae02be66836fb2319ae335efacfcd6283da1e934fc3eb5ed44d6",
+      "subject": {
+        "name": "AlexGordon.exe",
+        "digest": {
+          "sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b"
+        },
+        "local_path": "/home/user/re/alexgordon/AlexGordon.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v7",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default",
+          "function_coordinate_context": {
+            "kind": "native-function-coordinate-context-v1",
+            "selected_image": null,
+            "mapping_sha256": "55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198"
+          }
+        },
+        "digest": "e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x47e080"
+      },
+      "raw_result": null,
+      "normalized_result": "\nvoid FUN_0047e080(undefined4 param_1)\n\n{\n  char cVar1;\n  int iVar2;\n  int in_ECX;\n  uint uVar3;\n  uint uVar4;\n  \n  FUN_00489500(param_1);\n  cVar1 = FUN_00489570();\n  if (cVar1 != '\\0') {\n    DAT_0062f218 = DAT_0062f218 ^ 1;\n  }\n  cVar1 = FUN_00489570();\n  if (cVar1 != '\\0') {\n    *(int *)(in_ECX + 0x104) = *(int *)(in_ECX + 0x104) + 100000;\n    return;\n  }\n  cVar1 = FUN_00489570();\n  if (cVar1 != '\\0') {\n    FUN_00412620(*(undefined4 *)(in_ECX + 0xfc));\n    return;\n  }\n  cVar1 = FUN_00489570();\n  if (cVar1 != '\\0') {\n    FUN_0047f240();\n    return;\n  }\n  cVar1 = FUN_00489570();\n  if (cVar1 != '\\0') {\n    FUN_0047f240();\n    return;\n  }\n  cVar1 = FUN_00489570();\n  if (cVar1 != '\\0') {\n    FUN_0047f240();\n    return;\n  }\n  cVar1 = FUN_00489570();\n  if (cVar1 != '\\0') {\n    FUN_0047f240();\n    return;\n  }\n  cVar1 = FUN_00489570();\n  if (cVar1 != '\\0') {\n    FUN_0047f240();\n    return;\n  }\n  cVar1 = FUN_00489570();\n  if (cVar1 != '\\0') {\n    iVar2 = FUN_0047e4f0();\n    *(undefined4 *)(iVar2 + 0x24) = 5;\n    iVar2 = FUN_0047e4f0();\n    *(undefined4 *)(iVar2 + 0x34) = 10;\n    uVar4 = 0x48;\n    do {\n      iVar2 = 7;\n      uVar3 = uVar4;\n      do {\n        if (DAT_0062f8bc == 0) {\n          FUN_005c393c();\n        }\n        if (DAT_0062f8c0 == *(int *)(DAT_0062f8bc + 4)) {\n          FUN_005c393c();\n        }\n        *(uint *)(uVar3 + DAT_0062f8c0) = *(uint *)(uVar3 + DAT_0062f8c0) | 7;\n        uVar3 = uVar3 + 8;\n        iVar2 = iVar2 + -1;\n      } while (iVar2 != 0);\n      uVar4 = uVar4 + 0xa0;\n    } while (uVar4 < 0x368);\n    *(int *)(in_ECX + 0x104) = *(int *)(in_ECX + 0x104) + 1000000;\n    *(int *)(in_ECX + 0x1488) = *(int *)(in_ECX + 0x1488) + 0x3c;\n  }\n  return;\n}\n\n",
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+        "External functions and functions without an analyzable body return null; other decompiler failures remain explicit."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"evidence_id\":\"ev_4d17705dd18b8fc76d24954db6cfdaf8c8620c56d9a78b5d199937e3e2d10142\",\"subject\":{\"name\":\"AlexGordon.exe\",\"digest\":{\"sha256\":\"425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b\"},\"local_path\":\"/home/user/re/alexgordon/AlexGordon.exe\",\"format\":\"pe\",\"architecture\":\"x86\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"pe\",\"executable_role\":\"application\",\"managed\":false,\"native_aot_metadata\":{\"contract_revision\":\"rtr-9.1-x64-pe-read-only-v7\",\"source_bytes\":134217728,\"work_units\":67108864,\"working_memory_bytes\":67108864,\"report_bytes\":4194304},\"architecture\":\"x86\",\"available_architectures\":[\"x86\"],\"import_mode\":\"ephemeral-source-immutable\",\"pdb_observations\":\"program-info-v5\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"call_relationship_coverage\":\"function-body-call-coverage-v5\",\"function_dossier_coverage\":\"observed-facets-and-call-relationships-v1\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"procedure_file_offset_resolution\":\"address-first-unique-target-source-mapping-v2\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-without-synthetic-entry-v2\",\"function_boundary_observations\":\"ghidra-function-boundary-limitations-v4\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"function_coordinate_context\":{\"kind\":\"native-function-coordinate-context-v1\",\"selected_image\":null,\"mapping_sha256\":\"55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198\"}},\"digest\":\"e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"procedure_pseudo_code\",\"parameters\":{\"procedure\":\"0x4789e0\"},\"raw_result\":null,\"normalized_result\":\"\\nvoid FUN_004789e0(void)\\n\\n{\\n  int iVar1;\\n  int *piVar2;\\n  void *local_c;\\n  undefined1 *puStack_8;\\n  undefined4 uStack_4;\\n  \\n  uStack_4 = 0xffffffff;\\n  puStack_8 = &LAB_005eaf0b;\\n  local_c = ExceptionList;\\n  ExceptionList = &local_c;\\n  FUN_00518a40();\\n  iVar1 = FUN_005c324a();\\n  piVar2 = (int *)0x0;\\n  uStack_4 = 0;\\n  if (iVar1 != 0) {\\n    FUN_00403ad0(\\\"dlgGame\\\",7);\\n    piVar2 = (int *)FUN_004a1000();\\n  }\\n  uStack_4 = 0xffffffff;\\n  (**(code **)(*piVar2 + 0x130))();\\n  ExceptionList = local_c;\\n  return;\\n}\\n\\n\",\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.\",\"External functions and functions without an analyzable body return null; other decompiler failures remain explicit.\"],\"relationship_coverage\":null,\"locations\":[],\"evidence_links\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "evidence_id": "ev_4d17705dd18b8fc76d24954db6cfdaf8c8620c56d9a78b5d199937e3e2d10142",
+      "subject": {
+        "name": "AlexGordon.exe",
+        "digest": {
+          "sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b"
+        },
+        "local_path": "/home/user/re/alexgordon/AlexGordon.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v7",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default",
+          "function_coordinate_context": {
+            "kind": "native-function-coordinate-context-v1",
+            "selected_image": null,
+            "mapping_sha256": "55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198"
+          }
+        },
+        "digest": "e1ad533d4cc0333c2136fe0894217de2d61feea098240326e78633f9e4ddcbf9"
+      },
+      "predicate_type": "rea.analysis",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x4789e0"
+      },
+      "raw_result": null,
+      "normalized_result": "\nvoid FUN_004789e0(void)\n\n{\n  int iVar1;\n  int *piVar2;\n  void *local_c;\n  undefined1 *puStack_8;\n  undefined4 uStack_4;\n  \n  uStack_4 = 0xffffffff;\n  puStack_8 = &LAB_005eaf0b;\n  local_c = ExceptionList;\n  ExceptionList = &local_c;\n  FUN_00518a40();\n  iVar1 = FUN_005c324a();\n  piVar2 = (int *)0x0;\n  uStack_4 = 0;\n  if (iVar1 != 0) {\n    FUN_00403ad0(\"dlgGame\",7);\n    piVar2 = (int *)FUN_004a1000();\n  }\n  uStack_4 = 0xffffffff;\n  (**(code **)(*piVar2 + 0x130))();\n  ExceptionList = local_c;\n  return;\n}\n\n",
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+        "External functions and functions without an analyzable body return null; other decompiler failures remain explicit."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  }
+]

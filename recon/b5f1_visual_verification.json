@@ -1,0 +1,51 @@
+{
+  "unit": "B5f1 exit presentation correction",
+  "status": "implemented and automated verification passed; graphical acceptance pending",
+  "build": "PASS; no warnings",
+  "ctest": {
+    "passed": 39,
+    "failed": 0,
+    "log": "recon/b5f1_visual_tests_final.log"
+  },
+  "final_focused": {
+    "passed": 2,
+    "failed": 0,
+    "log": "recon/b5f1_visual_tests_position_final.log"
+  },
+  "entrance_checks": 997,
+  "fixture_endpoint_ticks": 538,
+  "completion_trace": {
+    "rows": 1600,
+    "sha256": "85a00b68d2700f9741c508f0f97f32634357989011612fa42e66513e03d59f61",
+    "prior_b5f1_byte_identical": true,
+    "simulated_render_hz": [
+      30,
+      60,
+      100,
+      120,
+      144
+    ]
+  },
+  "immutable_files": {
+    "count": 233,
+    "all_unchanged": true
+  },
+  "evidence": {
+    "bundle": "recon/b5f1_visual_evidence_02.json",
+    "records": 10,
+    "old_selectors_reproduced": 7,
+    "new_selectors": 3,
+    "database_annotations": false,
+    "closed_without_snapshot": true
+  },
+  "original_executed": false,
+  "graphical_run": false,
+  "asset_writes_or_copies": false,
+  "dependencies_installed": false,
+  "git_mutations": false,
+  "remaining": [
+    "User visual recheck of exit and flag",
+    "Original jittered fragment motion, particles, blink, lighting, audio and shake remain outside conformance",
+    "B5f2 not started"
+  ]
+}

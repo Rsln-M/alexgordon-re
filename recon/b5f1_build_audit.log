@@ -1,0 +1,20 @@
+[1/20] Building CXX object CMakeFiles/entrance_core.dir/src/entrance.cpp.o
+[2/20] Linking CXX static library libentrance_core.a
+[3/20] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[4/20] Linking CXX static library liblevel_session.a
+[5/20] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[6/20] Building CXX object CMakeFiles/entrance_tests.dir/tests/entrance.cpp.o
+[7/20] Building CXX object CMakeFiles/turtle_combat_tests.dir/tests/turtle_combat.cpp.o
+[8/20] Building CXX object CMakeFiles/turtle_tests.dir/tests/turtles.cpp.o
+[9/20] Building CXX object CMakeFiles/hero_lifecycle_tests.dir/tests/hero_lifecycle.cpp.o
+[10/20] Building CXX object CMakeFiles/hero_hazard_tests.dir/tests/hero_hazards.cpp.o
+[11/20] Building CXX object CMakeFiles/checkpoint_tests.dir/tests/checkpoints.cpp.o
+[12/20] Linking CXX executable alexgordon_hero
+[13/20] Linking CXX executable entrance_tests
+[14/20] Linking CXX executable turtle_combat_tests
+[15/20] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[16/20] Linking CXX executable turtle_tests
+[17/20] Linking CXX executable hero_lifecycle_tests
+[18/20] Linking CXX executable hero_hazard_tests
+[19/20] Linking CXX executable checkpoint_tests
+[20/20] Linking CXX executable session_tests

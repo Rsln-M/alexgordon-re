@@ -1,0 +1,6 @@
+[1/6] Building CXX object CMakeFiles/player_flow.dir/src/player_flow.cpp.o
+[2/6] Linking CXX static library libplayer_flow.a
+[3/6] Building CXX object CMakeFiles/flow_menu.dir/src/flow_menu.cpp.o
+[4/6] Linking CXX static library libflow_menu.a
+[5/6] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[6/6] Linking CXX executable alexgordon_hero

@@ -1,0 +1,5 @@
+[1/5] Building CXX object CMakeFiles/gameplay_hud_tests.dir/tests/gameplay_hud.cpp.o
+[2/5] Building CXX object CMakeFiles/gameplay_hud.dir/src/gameplay_hud.cpp.o
+[3/5] Linking CXX static library libgameplay_hud.a
+[4/5] Linking CXX executable gameplay_hud_tests
+[5/5] Linking CXX executable alexgordon_hero

@@ -1,0 +1,6 @@
+turtle 73 distance -200 initial -3865,-81 final -3862.9,-81 turns 2
+turtle 162 distance -100 initial -1555,-513 final -1627.09,-513 turns 2
+turtle 361 distance -100 initial 2467,63 final 2394.91,63 turns 2
+turtle 412 distance -200 initial 2443,-561 final 2445.1,-561 turns 2
+turtle 730 distance 100 initial 4531,-273 final 4604.52,-273 turns 2
+20 turtle checks PASS

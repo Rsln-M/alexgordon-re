@@ -1,0 +1,18 @@
+{
+  "scope": "read-only input identity at closeout; no original asset bytes copied",
+  "sha256": {
+    "data/maps/map1-1.map": "0f9d91c0d3d61f2309aca9c9e198e59cb48a77226b87adfb397232d04008fdfa",
+    "data/maps/map1-1.wrf": "dc9f8a175a7ebcdfa23133c436e668a256ae218974942584dcd1c9b837c022f2",
+    "data/objects/turtle/_idle1.tga": "7bb6d8d0072112dcf6a15968ae291289e035b308162f638d4b0b2edddff31752",
+    "data/objects/turtle/_idle2.tga": "dd72bd32d0a4f71031ace26e8636c5b7ea3a78f4d4e7683b4cbd700c34da4909",
+    "data/objects/turtle/_idle3.tga": "e7c3c31ddc005e333e4a05bac3c7e82a6392b932efb1fb143f457703d0c77d40",
+    "data/objects/turtle/_run.tga": "61fa2089f85b22796150d9651d681823c60597e56b19dcc9955ac436bddb9e1a",
+    "data/objects/turtle/_sleep.tga": "7105415459fb8b8655613266158083a814d03df084847435bc4bf910541196a6",
+    "data/objects/turtle/idle1.JPG": "c0e2efac037af1f2b5bc2427f1131945dd49121af3d86b728f8231b2225942fe",
+    "data/objects/turtle/idle2.JPG": "05bf6d86f271859d6e0cbe89acbb37b2513581038a1f3a569f57e5ffe26a784e",
+    "data/objects/turtle/idle3.JPG": "c39e9113b6c5a7381b271f9b81a5bbaa7f0439cdbe2a8744cf5d8f67447cb696",
+    "data/objects/turtle/run.JPG": "25fdbb388235816724dba4cc18fa2f492d13bdff11e1d0479df1dd49e13613d8",
+    "data/objects/turtle/sleep.JPG": "a590fcb33650eaff4af568fc6bd95a0da3784145ae0a6bdb97cc359cdde0eff0",
+    "data/objects/turtle/turtle.ini": "38fce6c0293796345321db3f403354d82b72cfd000beb20865a905e8bc5c925f"
+  }
+}

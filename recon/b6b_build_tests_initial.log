@@ -1,0 +1,4 @@
+[1/4] Building CXX object CMakeFiles/flow_menu_tests.dir/tests/flow_menu.cpp.o
+[2/4] Building CXX object CMakeFiles/player_flow_tests.dir/tests/player_flow.cpp.o
+[3/4] Linking CXX executable flow_menu_tests
+[4/4] Linking CXX executable player_flow_tests

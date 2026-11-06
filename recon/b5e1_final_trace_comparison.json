@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "ordinary CLI demo preserves all50 prior session columns and18 hero columns; no turtle activation on this route",
+  "results": [
+    {
+      "hz": 100,
+      "ticks": 1000,
+      "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c",
+      "all_50_b5d2_columns_unchanged": true
+    },
+    {
+      "hz": 30,
+      "ticks": 1000,
+      "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c",
+      "all_50_b5d2_columns_unchanged": true
+    },
+    {
+      "hz": 60,
+      "ticks": 1000,
+      "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c",
+      "all_50_b5d2_columns_unchanged": true
+    },
+    {
+      "hz": 120,
+      "ticks": 1000,
+      "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c",
+      "all_50_b5d2_columns_unchanged": true
+    },
+    {
+      "hz": 144,
+      "ticks": 1000,
+      "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c",
+      "all_50_b5d2_columns_unchanged": true
+    }
+  ]
+}

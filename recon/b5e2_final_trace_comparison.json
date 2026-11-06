@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "ticks": 1000,
+  "columns": 50,
+  "b5e1_byte_identical": true,
+  "schedules": [
+    {
+      "hz": 30,
+      "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c"
+    },
+    {
+      "hz": 60,
+      "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c"
+    },
+    {
+      "hz": 100,
+      "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c"
+    },
+    {
+      "hz": 120,
+      "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c"
+    },
+    {
+      "hz": 144,
+      "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c"
+    }
+  ]
+}

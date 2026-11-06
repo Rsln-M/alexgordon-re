@@ -1,0 +1,9 @@
+[1/9] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[2/9] Linking CXX static library liblevel_session.a
+[3/9] Building CXX object CMakeFiles/turtle_tests.dir/tests/turtles.cpp.o
+[4/9] Linking CXX executable alexgordon_hero
+[5/9] Linking CXX executable hero_lifecycle_tests
+[6/9] Linking CXX executable hero_hazard_tests
+[7/9] Linking CXX executable turtle_tests
+[8/9] Linking CXX executable checkpoint_tests
+[9/9] Linking CXX executable session_tests

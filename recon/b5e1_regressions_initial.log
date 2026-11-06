@@ -1,0 +1,19 @@
+Test project /home/user/re/alexgordon/port/build
+    Start  2: hero_lifecycle_unit
+1/7 Test  #2: hero_lifecycle_unit ..............   Passed    0.04 sec
+    Start  4: checkpoint_unit
+2/7 Test  #4: checkpoint_unit ..................   Passed    0.01 sec
+    Start  7: session_unit
+3/7 Test  #7: session_unit .....................   Passed    0.01 sec
+    Start 19: hero_lifecycle_corpus
+4/7 Test #19: hero_lifecycle_corpus ............   Passed   11.80 sec
+    Start 21: checkpoint_corpus
+5/7 Test #21: checkpoint_corpus ................   Passed    8.62 sec
+    Start 23: session_corpus
+6/7 Test #23: session_corpus ...................   Passed    9.10 sec
+    Start 28: hero_trace_rates
+7/7 Test #28: hero_trace_rates .................   Passed    8.75 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =  38.34 sec

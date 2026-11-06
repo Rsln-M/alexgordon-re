@@ -1,0 +1,149 @@
+{
+  "status": "PASS",
+  "scope": "B5d2 supported map1-1 normal-mode death/lives/checkpoint retry; static evidence-based conformance, no original runtime equivalence",
+  "git": {
+    "branch": "path-b5",
+    "head": "b9a8634",
+    "mutations": "none; user-managed; pending B5d1 extended"
+  },
+  "build": {
+    "configuration": "Debug",
+    "configure": "PASS",
+    "build": "PASS without warnings",
+    "post_review_change": "comment only; rebuild PASS without warnings"
+  },
+  "tests": {
+    "ctest": "33/33 PASS",
+    "prior_entries": 31,
+    "new_entries": [
+      "hero_lifecycle_unit",
+      "hero_lifecycle_corpus"
+    ],
+    "lifecycle_checks": 838,
+    "hazard_checks": 1597,
+    "historical_hold_assertions": "updated for newly implemented death progression"
+  },
+  "evidence": {
+    "bundle": "recon/b5d2_evidence_07.json",
+    "records": 56,
+    "old_exact_selectors": 30,
+    "all_compared_ids_identical": true,
+    "provider": "Ghidra12.1.4",
+    "session_closed": true,
+    "database_edits": false
+  },
+  "traces": {
+    "rates": [
+      30,
+      60,
+      100,
+      120,
+      144
+    ],
+    "lifecycle_final": "recon/b5d2_lifecycle_final_trace_100.tsv",
+    "lifecycle_rows": 2400,
+    "lifecycle_columns": 52,
+    "scenario_ticks": 1200,
+    "scenarios": [
+      "initial spawn",
+      "relocated authored checkpoint796/pickups"
+    ],
+    "events_each": "3 deaths,2 retries,1 game over",
+    "real_map_cli_ticks": 1000,
+    "legacy_hero_projection_identical": true,
+    "b5d1_all_46_session_columns_identical": true,
+    "water_rows": 350,
+    "water_first_220_rows_b5d1_projection_identical": true
+  },
+  "preservation": {
+    "original_executable_sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b",
+    "frozen_src_or_prompts_diff": [],
+    "historical_b5d1_artifacts_verified": [
+      "recon/b5d1_build_final.log",
+      "recon/b5d1_build_initial.log",
+      "recon/b5d1_build_tests.log",
+      "recon/b5d1_configure_final.log",
+      "recon/b5d1_constants_evidence_01.json",
+      "recon/b5d1_evidence_01.json",
+      "recon/b5d1_evidence_02.json",
+      "recon/b5d1_evidence_03.json",
+      "recon/b5d1_evidence_04.json",
+      "recon/b5d1_evidence_05.json",
+      "recon/b5d1_evidence_06.json",
+      "recon/b5d1_evidence_07.json",
+      "recon/b5d1_evidence_08.json",
+      "recon/b5d1_evidence_index.md",
+      "recon/b5d1_final_trace_100.tsv",
+      "recon/b5d1_final_trace_comparison.json",
+      "recon/b5d1_hazard_checks_final.log",
+      "recon/b5d1_hazard_evidence.md",
+      "recon/b5d1_regressions_initial.log",
+      "recon/b5d1_results.md",
+      "recon/b5d1_tests_final.log",
+      "recon/b5d1_trace_100.tsv",
+      "recon/b5d1_trace_check.log",
+      "recon/b5d1_trace_check_final.log",
+      "recon/b5d1_trace_comparison.json",
+      "recon/b5d1_water_review.md",
+      "recon/b5d1_water_trace_100.tsv"
+    ],
+    "asset_writes_or_copies": false,
+    "original_or_gui_execution": false,
+    "installation_host_changes_escalation": false
+  },
+  "commands": [
+    "cmake -S port -B port/build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DALEXGORDON_TEST_ASSET_ROOT=<external-game-root>",
+    "cmake --build port/build -j 2",
+    "ctest --test-dir port/build --output-on-failure",
+    "port/build/hero_lifecycle_tests <external-game-root> recon/<new-lifecycle-trace.tsv>",
+    "port/build/hero_hazard_tests <external-game-root> recon/<new-water-trace.tsv>",
+    "python3 tools/check_port_session.py port/build/alexgordon_hero <external-game-root> --hero-baseline recon/b5b_trace_100.tsv --output-prefix recon/<new-prefix>",
+    "git diff --check"
+  ],
+  "limits": [
+    "Enter replaces click/text readiness",
+    "GameOver is portable terminal hold pending B6",
+    "graphical death/retry acceptance pending",
+    "other actor families absent",
+    "original shared RNG/camera/x87/runtime equivalence unknown",
+    "Android untested"
+  ],
+  "sha256": {
+    "NOTES.md": "fa723192383d699565905de81dee0eb55ac6c3d7a8e83296775e3f282df89d22",
+    "RESUME.md": "19940de2b6bc1eb889c78637af467944d119079e7815fe3b115ad35b6264d789",
+    "port/CMakeLists.txt": "88b2cceba5ad903a3614d0240e4dae1a2876988a94af119f41b0be592be3d581",
+    "port/README.md": "2433e218b625a689aee269d01c3e912ceae123e3e59b05c9148200bced485c4f",
+    "port/include/alexgordon/hero.hpp": "0017ddc4fe3f33c924975a310e21d578f468acdaf6404fdb66f78095b19dea0f",
+    "port/include/alexgordon/hero_level.hpp": "eccf0bdb87d9b529ed8d53629fda7791aa35befed0034645e62d14d2ccdc323e",
+    "port/include/alexgordon/level_session.hpp": "3723e09326bb2ae3697df5701f76e00e182c54104a4621bbeb902d83c282ba2c",
+    "port/src/hero.cpp": "a6833f9b7220d785b71ee67eded796bd8fca1cea1ceca8b57468054c4be800a9",
+    "port/src/hero_animation.cpp": "d1f9c9dc327f685335d816a013db4ce1850c30b1cd86f86954df422620463d09",
+    "port/src/hero_level.cpp": "f822085be5c1bc8de53e336619b27a48b753444ac68a1bf20bacd02c4bb92820",
+    "port/src/hero_main.cpp": "0f54e51dd7b863ca796e65d7a68ee25b658f4df21e9c0b0fc1ceadcdb517f2c1",
+    "port/src/level_session.cpp": "a0681bfb594513f2dd21913a0d29f9fc9448457b3596e4271123ebe33d5b5f50",
+    "port/tests/hero_lifecycle.cpp": "7161810ff21734eba7980f56fd4e13e10b465ff87ad6211f5a24e84b386a7faa",
+    "port/tests/hero_hazards.cpp": "38e8ac636feab4450246e367305da5c61faca621ab8151948279e6da7c019290",
+    "recon/b5d2_build_final.log": "a48979adf8404c8898dea2e6503d22d178eee8f9506ee55fbe7efb6bab43b547",
+    "recon/b5d2_build_review.log": "28b2aaa12d53032836649c6c250dc6874ad4f8324dd22710fa3ddbe02fa70574",
+    "recon/b5d2_configure_final.log": "fc1274668dc1223719716867402269485de5d18ea442cd75487f31f7241571dd",
+    "recon/b5d2_evidence_01.json": "c1e6bfae5f2cbf5133c07ab3400c98056acf6224755a6097f97dc952e019dbcb",
+    "recon/b5d2_evidence_02.json": "7b97936e7017dcdcf2020de9dcff683038618896153c8385854f86cca7290489",
+    "recon/b5d2_evidence_03.json": "21889f7ecc14407babf48ab88d757182c84ba4243cf34571240b322137c3917a",
+    "recon/b5d2_evidence_04.json": "07711a8c04f4bb8e629d25ce15202efe264efa1a1f6679faea82b29f200b58f6",
+    "recon/b5d2_evidence_05.json": "9dacef70216397e6e17f72db4ca6f3163044b3c26491f5691cbbbe27963e447c",
+    "recon/b5d2_evidence_06.json": "9dacef70216397e6e17f72db4ca6f3163044b3c26491f5691cbbbe27963e447c",
+    "recon/b5d2_evidence_07.json": "bfe7b7af5344d4f5d2c1d106adda48efe3af01c84d5d3b0458a85956e9d05eef",
+    "recon/b5d2_evidence_index.md": "321c0748ab8784dc1cd1d812779ff07a5d600e12fe8472b27d1b905dbb4f7b62",
+    "recon/b5d2_final_trace_100.tsv": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c",
+    "recon/b5d2_final_trace_comparison.json": "61e6dbbeb094707649e0815120bb2576bf47e505c34f77067d1e3960f8c243b0",
+    "recon/b5d2_hazard_checks_final.log": "8cefeba13617cd71feb8620e875323cf5fcdeb16ac858b18629e14f68bd65551",
+    "recon/b5d2_lifecycle_checks_final.log": "7798ba3fa75da1ac68402bf9a7d4456cf8050bdd512cf5bc995f1d1b47fc9cd8",
+    "recon/b5d2_lifecycle_evidence.md": "9cd8e1bb74525a6ceb0d0f916be0286d1448b607cf58a94bcc8897a0c4ff69b0",
+    "recon/b5d2_lifecycle_final_trace_100.tsv": "81798dd12e86257f35ee54c2fa732c935b504a22bb0c868af0a137e838310ccb",
+    "recon/b5d2_lifecycle_trace_100.tsv": "37ff100b26bc1b4a293b75b26ef0d5751a0ab907ba4bc96254cc18af13193913",
+    "recon/b5d2_lifecycle_trace_comparison.json": "aa88dfa2651f440f42a8c43907dfd15296a0c762fd532b5b6cf6841afa2797db",
+    "recon/b5d2_results.md": "4f14bda4bb4252b7fcf2fd8410c9e600e14f434179e83a4861028a2aebc3b67b",
+    "recon/b5d2_tests_final.log": "43191f882d74e669949a29a49868137e6a1e120fcf1230864ec9ee921801f90b",
+    "recon/b5d2_water_trace_100.tsv": "a006c902ca7df3a5b8ba8d7064816c151f231d422201ef4dbd1a5fd673aed737"
+  }
+}

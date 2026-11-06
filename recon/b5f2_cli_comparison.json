@@ -1,0 +1,46 @@
+{
+  "old_schema_comparison": {
+    "--trace": {
+      "30": "11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957",
+      "60": "11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957",
+      "100": "11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957",
+      "120": "11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957",
+      "144": "11cd8d22d5b7c41b5f94c2b48276f06c1b2f5d932bb4a925a10ffe5a2fb1a957"
+    },
+    "--session-trace": {
+      "30": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c",
+      "60": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c",
+      "100": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c",
+      "120": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c",
+      "144": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c"
+    },
+    "--turtle-trace": {
+      "30": "a913605e3d8d7d9b3ddbe02010d5f56b9d6a6e2a99ed90a996fda4bd85f6ee44",
+      "60": "a913605e3d8d7d9b3ddbe02010d5f56b9d6a6e2a99ed90a996fda4bd85f6ee44",
+      "100": "a913605e3d8d7d9b3ddbe02010d5f56b9d6a6e2a99ed90a996fda4bd85f6ee44",
+      "120": "a913605e3d8d7d9b3ddbe02010d5f56b9d6a6e2a99ed90a996fda4bd85f6ee44",
+      "144": "a913605e3d8d7d9b3ddbe02010d5f56b9d6a6e2a99ed90a996fda4bd85f6ee44"
+    },
+    "--combat-trace": {
+      "30": "a9e57ce1172804d9b223aaebbe259ec32caf2bbdbd9f5ce62eb77b4bf1762589",
+      "60": "a9e57ce1172804d9b223aaebbe259ec32caf2bbdbd9f5ce62eb77b4bf1762589",
+      "100": "a9e57ce1172804d9b223aaebbe259ec32caf2bbdbd9f5ce62eb77b4bf1762589",
+      "120": "a9e57ce1172804d9b223aaebbe259ec32caf2bbdbd9f5ce62eb77b4bf1762589",
+      "144": "a9e57ce1172804d9b223aaebbe259ec32caf2bbdbd9f5ce62eb77b4bf1762589"
+    },
+    "--completion-trace": {
+      "30": "5e95b1e9c6e12e0b27b647b55fec0a431d54bc5dda1bec8adcb93e43aa46f204",
+      "60": "5e95b1e9c6e12e0b27b647b55fec0a431d54bc5dda1bec8adcb93e43aa46f204",
+      "100": "5e95b1e9c6e12e0b27b647b55fec0a431d54bc5dda1bec8adcb93e43aa46f204",
+      "120": "5e95b1e9c6e12e0b27b647b55fec0a431d54bc5dda1bec8adcb93e43aa46f204",
+      "144": "5e95b1e9c6e12e0b27b647b55fec0a431d54bc5dda1bec8adcb93e43aa46f204"
+    }
+  },
+  "guidance_five_rate_hashes": {
+    "30": "fac5c90f9ffa5ecc9df69c100201704127ddd7d37b03bf258865d9e0306fd83e",
+    "60": "fac5c90f9ffa5ecc9df69c100201704127ddd7d37b03bf258865d9e0306fd83e",
+    "100": "fac5c90f9ffa5ecc9df69c100201704127ddd7d37b03bf258865d9e0306fd83e",
+    "120": "fac5c90f9ffa5ecc9df69c100201704127ddd7d37b03bf258865d9e0306fd83e",
+    "144": "fac5c90f9ffa5ecc9df69c100201704127ddd7d37b03bf258865d9e0306fd83e"
+  }
+}

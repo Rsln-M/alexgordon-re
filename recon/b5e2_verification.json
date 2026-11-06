@@ -1,0 +1,133 @@
+{
+  "status": "PASS",
+  "phase": "B5e2",
+  "full_ctest": "37/37",
+  "combat_checks": "52280 turtle combat checks PASS",
+  "evidence_records": 49,
+  "reproduced_prior_selectors": 41,
+  "evidence_bundle": "recon/b5e2_evidence_10.json",
+  "original_run": false,
+  "graphical_run": false,
+  "immutable_manifest_unchanged": true,
+  "git_branch": "path-b5",
+  "git_head": "b9a8634941b0caee0e1d31b52e3965351b301573",
+  "git_mutations": false,
+  "dependencies_installed": false,
+  "asset_writes_or_copies": false,
+  "clean_build_log": "recon/b5e2_build_final.log",
+  "test_log": "recon/b5e2_tests_final.log",
+  "ordinary_trace_comparison": {
+    "status": "PASS",
+    "ticks": 1000,
+    "columns": 50,
+    "b5e1_byte_identical": true,
+    "schedules": [
+      {
+        "hz": 30,
+        "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c"
+      },
+      {
+        "hz": 60,
+        "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c"
+      },
+      {
+        "hz": 100,
+        "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c"
+      },
+      {
+        "hz": 120,
+        "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c"
+      },
+      {
+        "hz": 144,
+        "sha256": "52b7927d5ebf869ee872c2a6147acd9b456e29485a0f0819d08c60cd570dc79c"
+      }
+    ]
+  },
+  "combat_trace": {
+    "path": "recon/b5e2_combat_final_trace_100.tsv",
+    "ticks": 1300,
+    "interleaved_rows_per_tick": 3,
+    "schedules": [
+      30,
+      60,
+      100,
+      120,
+      144
+    ],
+    "sha256": "235ad559d0c9a1447b8ab15e1934d919b0c53873686e6d0564b0a406486e1beb"
+  },
+  "binary_sha256": "91ed1d618647d4a387cdc53755a2b3ad21d494875648d2afa45468124a254e47",
+  "port_source_sha256": {
+    "port/include/alexgordon/camera.hpp": "51e227c1ede023e48e4bd208cc479fc7c6a15b4444e7a8b47860cb6bc978d8e3",
+    "port/include/alexgordon/checkpoints.hpp": "2caa78daa714904df98d5846711cbf507b11add7d9ec6b252da8649b9e08f467",
+    "port/include/alexgordon/collision.hpp": "d7815bfc0bb879c63afa56797f01293ed0833cac73bd4dc5f2b9cf8b559a0757",
+    "port/include/alexgordon/hero.hpp": "0831966ac5859967f458f45c5e00cf78562b26ea5060ee05f922c99bcd04bd66",
+    "port/include/alexgordon/hero_animation.hpp": "5799acdffdc89286cf7ebc269b09a2f2526e6e9b92baec786a155910b4279dff",
+    "port/include/alexgordon/hero_level.hpp": "89065d3bcceae30433666068167f447f552ddf362dfd0ef415eac18eb2c069c6",
+    "port/include/alexgordon/level_scene.hpp": "a893f2c9f978ba770f2f3c9139892ed0c050ad62cbe6bb8db35378a4f05c6984",
+    "port/include/alexgordon/level_session.hpp": "811e6d698361935ce955806171b2d78f64cf6f94adeeb8f0eb4d75e565ea7162",
+    "port/include/alexgordon/maps.hpp": "3aa712acf4961abed3f497394fd376f2a20f40997c9f609044d1cd53cc3aca5e",
+    "port/include/alexgordon/object_contacts.hpp": "1c796c99d3b6a4d7775dc7f7a9dac22e1f182466c955d8dc91229770c35febc8",
+    "port/include/alexgordon/pickups.hpp": "c3efd8fa348115088ea2ed719ceb478cdec9a19a0539cff58d1a3fe487680a2d",
+    "port/include/alexgordon/quad_renderer.hpp": "f5d1db92b999aed3d9ebc98a8d1971ef7acfd7bccfe1aae3e16d05675a41e0c5",
+    "port/include/alexgordon/quad_smoke.hpp": "f91585499915985d921f8eb7d8a2419b16c5fd6354915a9ae34ef13b7b775894",
+    "port/include/alexgordon/resources.hpp": "61cbda6aff1f2fdfbe2aa8e094c421da452429c8018f24e972d6a3efed119395",
+    "port/include/alexgordon/scene.hpp": "9e8eda41a1e55ccc4c8ad0aebb3ed52aa34bb882cb02f6806881964de669ff5a",
+    "port/include/alexgordon/turtle_combat.hpp": "fbc5e234b64e94eb7e9fe0f06dd50e990193c3f211108788b94075fed4e505d2",
+    "port/include/alexgordon/turtles.hpp": "7aeee018e325398d8edfa9846a2ab6dfa810c109c58de23632f212721b204436",
+    "port/include/alexgordon/viewer.hpp": "76c16009695123d75852ce61440218b8c3579a4b301fe5abffd0b85164589bfa",
+    "port/src/camera.cpp": "82c7eed15c6ebfed82f3d43ab7fde68018490f0fa5fc5f0adb07c41ff7a0fdf7",
+    "port/src/checkpoints.cpp": "3f641db9d0519a4f617bc2b8b4a0b7a3eaeb8397b0804b277552bb86cd0df72d",
+    "port/src/collision.cpp": "4686a7988df33ce791049bebf20d147beaf9d7dfda8866c206fdda5b3051d084",
+    "port/src/core.cpp": "d43d34bb7633aa5cc50268d31c2bfd0e385b0f74d79fb6f9bc0eb2d240142bc1",
+    "port/src/dtm.cpp": "b7f38d274ab016d6723c900b3ab066a27797c642969ee76c1964b9c813bc0218",
+    "port/src/hero.cpp": "ff23c999ed6dca2d56b88029a8f961a55b6b558bd633fc3f530f9625c14f74ed",
+    "port/src/hero_animation.cpp": "d1f9c9dc327f685335d816a013db4ce1850c30b1cd86f86954df422620463d09",
+    "port/src/hero_level.cpp": "9fb1c07c76b1e30580ca39d3703fecced6a13ebf77de2fd4e94d43d0c3b24ead",
+    "port/src/hero_main.cpp": "d522b268bf8f501f129a16ccd9967b70555a48a7eb51debed1d3d117a1e8f62e",
+    "port/src/ini.cpp": "8ef3154feed07665b72c4ce4abc37797a733eb0974207cfcae83b5a7adcc9f1a",
+    "port/src/inspect.cpp": "8676f35c859c00c29d6585785d431bb4c32ecb0e1814ac085771d349600a07fd",
+    "port/src/level_main.cpp": "250aa61525e7dc68cd12fe78d420a4d0d39e81a136a00880475cfd515319a5eb",
+    "port/src/level_scene.cpp": "5f833ac6dc66c901f074547e09afab69773fb12db70f71735e54867df50bb6ba",
+    "port/src/level_session.cpp": "c8fbfc9a021cba4722442077f9c7a72c8de7a758563b57c268198dd94aa20060",
+    "port/src/main.cpp": "269e1afce650a1a8c778805232c23fe3852bd1189b12ca50c2355a6aede06898",
+    "port/src/maps.cpp": "bb09b0adced46ad65340b9459a74873958fea35019ca78c4773142166ca27924",
+    "port/src/maps_inspect.cpp": "7677602b631d1d057f0f8babd035a535e42ed7cc9080bbb5537de518658edda3",
+    "port/src/object_contacts.cpp": "ab3be510adf6c19b25d9085c04fe0ed1d32127ce86a95aaf1881c719ecec6ea2",
+    "port/src/pickups.cpp": "c7b6e17635ee1855d9846d18fae4b89e80f55b590ab8713018847d60a7b60006",
+    "port/src/quad_renderer.cpp": "d5cef39ed54eacf6c0ef21c7cd0174d3a918056f33c9163a0a032674863a7e78",
+    "port/src/quad_smoke.cpp": "9b3a84f66902249a342c3d2e753a3f910b56b38ed57de750dcd6cef85362eab2",
+    "port/src/resources.cpp": "67d2f87e57f0894411259de1bf2ee7ed9d3c88eaa340927acb81fdf023595857",
+    "port/src/scene.cpp": "037c5457ab68b926b2f7ca024f84759e1946c621607949a427cba9b898346a7e",
+    "port/src/text.cpp": "bb03e71cdf9e05fe26798fb5473d61205c8ce43b6cec39c696a7174bbadcbd4b",
+    "port/src/turtle_combat.cpp": "dd50e4bc511c8b58549779198f0d0869a45ceb65ae726b6f6fd773f1b99da58a",
+    "port/src/turtles.cpp": "ca4527b6ee603fdd20397fc2f5cd2e2932f34104979a7a3901c714e1441f33fa",
+    "port/src/xml.cpp": "54c54320405b263f01170992a723c03f0df0d1b432ccd705abeae92ea5fe2171",
+    "port/tests/camera.cpp": "a53c2c7f3ca3ea0aff6b42f5783e5454005a23d593920af78df0b59272c7ee40",
+    "port/tests/checkpoints.cpp": "b53d33769e2722cb60356fa37fee7623d2427dacee9efc1a22455d91f7eb765e",
+    "port/tests/collision.cpp": "45afb740d52df5984865a32d312f14e3a86c8dfa9a952a19f60111473695125d",
+    "port/tests/hero.cpp": "fd0df369e260d3392d49e99e7c009eb7aa89dadb63f9c58a94a92b41895a697c",
+    "port/tests/hero_animation.cpp": "af09883653cf3c947abbad33bb3b5484ab1d5c2476ec3d4c7836ccbf21730d77",
+    "port/tests/hero_hazards.cpp": "38e8ac636feab4450246e367305da5c61faca621ab8151948279e6da7c019290",
+    "port/tests/hero_lifecycle.cpp": "7161810ff21734eba7980f56fd4e13e10b465ff87ad6211f5a24e84b386a7faa",
+    "port/tests/level_scene.cpp": "7f29e3c098c403dbc94d4df0a4a01540a9a3d7766391f9afaa7806d70d7368f3",
+    "port/tests/level_session.cpp": "dc4f9050a0346b3ee907ef82b8e7cc44b301261d792a11684a3816841c144320",
+    "port/tests/maps.cpp": "15078ff1f31938b1e5b23fc11d54ec85cc0d2a5af1808e7a8f7f5698cd6bfde6",
+    "port/tests/object_contacts.cpp": "137532c81ef444422574b08dda77d9377cda1d6a6db230c4fda1f0e67e842701",
+    "port/tests/object_scene.cpp": "bae558a16d4bb505fa7322d419e2c0a39b4281d508f2482b2c0c529276c25b5c",
+    "port/tests/pickups.cpp": "10710b4916fe0c9fc0b9b9feabadbe7f0557924ef1f28452b2b184685578932b",
+    "port/tests/resources.cpp": "96bbf7d6a83cc48857b107cb1786fe3aed5649de05a31aec013d8770b71f39b4",
+    "port/tests/scene.cpp": "ee0f0e397eb9fe26732628acaf8ca41a477f0fa91a174c5447416fb3316afb53",
+    "port/tests/tests.cpp": "499b18fa895e7b086f86a3d6604c56554c252798e70891f1bf1dad9cce126224",
+    "port/tests/turtle_combat.cpp": "19d0de3a7a6b63fc0788a69ab770dcffbc8a7fd2e095f1f9de14f226b1b65868",
+    "port/tests/turtles.cpp": "824d8248b78b60923ec8a33a14b7697d9d0c2a4dd960f5ef56cb0aadd697d699"
+  },
+  "commands": [
+    "cmake -S port -B port/build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DALEXGORDON_TEST_ASSET_ROOT=<external-game-root>",
+    "cmake --build port/build --clean-first -j 4",
+    "ctest --test-dir port/build --output-on-failure",
+    "port/build/turtle_combat_tests <external-game-root> recon/b5e2_combat_final_trace_100.tsv"
+  ],
+  "final_handoff_checks": "PASS: source/binary/trace hashes, build up-to-date, git diff --check; no implementation changes after final tests"
+}

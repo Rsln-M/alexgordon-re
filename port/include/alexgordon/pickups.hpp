@@ -27,7 +27,7 @@ struct PickupSpawn {
 };
 // Type1103 only. Original identities are retained. Tags75/157 select byte kind
 // and ushort star identity (0x45b650); absent values default to zero
-// (0x45b450). Only map1-1's four kinds are supported. Malformed values,
+// (0x45b450). Map1-1's four kinds plus reachable life drops are supported. Malformed values,
 // unsupported kinds and missing/nonfinite positions reject as portable policy.
 std::vector<PickupSpawn> decode_pickup_spawns(const ObjectScene&);
 } // namespace ag

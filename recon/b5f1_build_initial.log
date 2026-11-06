@@ -1,0 +1,147 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/user/re/alexgordon/port/build
+[1/31] Building CXX object CMakeFiles/hero_core.dir/src/hero.cpp.o
+[2/31] Linking CXX static library libhero_core.a
+[3/31] Building CXX object CMakeFiles/hero_animation.dir/src/hero_animation.cpp.o
+[4/31] Linking CXX static library libhero_animation.a
+[5/31] Building CXX object CMakeFiles/hero_level.dir/src/hero_level.cpp.o
+[6/31] Building CXX object CMakeFiles/entrance_core.dir/src/entrance.cpp.o
+FAILED: [code=1] CMakeFiles/entrance_core.dir/src/entrance.cpp.o 
+/usr/bin/c++  -I/home/user/re/alexgordon/port/include -isystem /usr/include/SDL2 -isystem /usr/include/libpng16 -isystem /usr/include/webp -g -std=c++17 -Wall -Wextra -Wpedantic -D_REENTRANT -MD -MT CMakeFiles/entrance_core.dir/src/entrance.cpp.o -MF CMakeFiles/entrance_core.dir/src/entrance.cpp.o.d -o CMakeFiles/entrance_core.dir/src/entrance.cpp.o -c /home/user/re/alexgordon/port/src/entrance.cpp
+In file included from /home/user/re/alexgordon/port/src/entrance.cpp:1:
+/home/user/re/alexgordon/port/include/alexgordon/entrance.hpp:11:5: error: ‘CollisionBounds’ does not name a type
+   11 |     CollisionBounds contact_bounds;
+      |     ^~~~~~~~~~~~~~~
+/home/user/re/alexgordon/port/src/entrance.cpp: In function ‘std::vector<ag::EntranceSpawn> ag::decode_entrance_spawns(const ObjectScene&)’:
+/home/user/re/alexgordon/port/src/entrance.cpp:68:26: error: ‘CollisionVec’ was not declared in this scope
+   68 |         const std::array<CollisionVec,5> points{{{left+offsets[0],top+offsets[1]},
+      |                          ^~~~~~~~~~~~
+/home/user/re/alexgordon/port/src/entrance.cpp:68:40: error: template argument 1 is invalid
+   68 |         const std::array<CollisionVec,5> points{{{left+offsets[0],top+offsets[1]},
+      |                                        ^
+/home/user/re/alexgordon/port/src/entrance.cpp:70:81: error: too many braces around scalar initializer for type ‘const int’
+   70 |             {right+offsets[6],top+offsets[7]},{right+offsets[8],top+offsets[9]}}};
+      |                                                                                 ^
+/home/user/re/alexgordon/port/src/entrance.cpp:71:27: error: invalid types ‘const int[int]’ for array subscript
+   71 |         float min_x=points[0].x,max_x=min_x,min_y=points[0].y,max_y=min_y;
+      |                           ^
+/home/user/re/alexgordon/port/src/entrance.cpp:72:26: error: ‘begin’ was not declared in this scope
+   72 |         for(const auto p:points) {
+      |                          ^~~~~~
+/home/user/re/alexgordon/port/src/entrance.cpp:72:26: note: suggested alternatives:
+In file included from /usr/include/c++/15/string:55,
+                 from /usr/include/c++/15/stdexcept:41,
+                 from /usr/include/c++/15/system_error:45,
+                 from /usr/include/c++/15/bits/fs_fwd.h:35,
+                 from /usr/include/c++/15/filesystem:53,
+                 from /home/user/re/alexgordon/port/include/alexgordon/viewer.hpp:3,
+                 from /home/user/re/alexgordon/port/include/alexgordon/quad_renderer.hpp:2,
+                 from /home/user/re/alexgordon/port/include/alexgordon/hero_animation.hpp:3,
+                 from /home/user/re/alexgordon/port/include/alexgordon/entrance.hpp:2:
+/usr/include/c++/15/bits/range_access.h:120:37: note:   ‘std::begin’
+  120 |   template<typename _Tp> const _Tp* begin(const valarray<_Tp>&) noexcept;
+      |                                     ^~~~~
+In file included from /usr/include/c++/15/filesystem:55:
+/usr/include/c++/15/bits/fs_dir.h:608:3: note:   ‘std::filesystem::__cxx11::begin’
+  608 |   begin(recursive_directory_iterator __iter) noexcept
+      |   ^~~~~
+/home/user/re/alexgordon/port/src/entrance.cpp:72:26: error: ‘end’ was not declared in this scope
+   72 |         for(const auto p:points) {
+      |                          ^~~~~~
+/home/user/re/alexgordon/port/src/entrance.cpp:72:26: note: suggested alternatives:
+/usr/include/c++/15/bits/range_access.h:122:37: note:   ‘std::end’
+  122 |   template<typename _Tp> const _Tp* end(const valarray<_Tp>&) noexcept;
+      |                                     ^~~
+/usr/include/c++/15/bits/fs_dir.h:613:3: note:   ‘std::filesystem::__cxx11::end’
+  613 |   end(recursive_directory_iterator) noexcept
+      |   ^~~
+/home/user/re/alexgordon/port/src/entrance.cpp:74:39: error: ‘max_x’ was not declared in this scope
+   74 |             min_x=std::min(min_x,p.x);max_x=std::max(max_x,p.x);min_y=std::min(min_y,p.y);max_y=std::max(max_y,p.y);
+      |                                       ^~~~~
+/home/user/re/alexgordon/port/src/entrance.cpp:74:65: error: ‘min_y’ was not declared in this scope; did you mean ‘min_x’?
+   74 |             min_x=std::min(min_x,p.x);max_x=std::max(max_x,p.x);min_y=std::min(min_y,p.y);max_y=std::max(max_y,p.y);
+      |                                                                 ^~~~~
+      |                                                                 min_x
+/home/user/re/alexgordon/port/src/entrance.cpp:74:91: error: ‘max_y’ was not declared in this scope
+   74 |             min_x=std::min(min_x,p.x);max_x=std::max(max_x,p.x);min_y=std::min(min_y,p.y);max_y=std::max(max_y,p.y);
+      |                                                                                           ^~~~~
+/home/user/re/alexgordon/port/src/entrance.cpp:76:19: error: ‘max_x’ was not declared in this scope
+   76 |         if(min_x>=max_x||min_y>=max_y||points[0].x!=points[1].x||points[1].y!=points[2].y||
+      |                   ^~~~~
+/home/user/re/alexgordon/port/src/entrance.cpp:76:26: error: ‘min_y’ was not declared in this scope; did you mean ‘min_x’?
+   76 |         if(min_x>=max_x||min_y>=max_y||points[0].x!=points[1].x||points[1].y!=points[2].y||
+      |                          ^~~~~
+      |                          min_x
+/home/user/re/alexgordon/port/src/entrance.cpp:76:33: error: ‘max_y’ was not declared in this scope
+   76 |         if(min_x>=max_x||min_y>=max_y||points[0].x!=points[1].x||points[1].y!=points[2].y||
+      |                                 ^~~~~
+/home/user/re/alexgordon/port/src/entrance.cpp:76:46: error: invalid types ‘const int[int]’ for array subscript
+   76 |         if(min_x>=max_x||min_y>=max_y||points[0].x!=points[1].x||points[1].y!=points[2].y||
+      |                                              ^
+/home/user/re/alexgordon/port/src/entrance.cpp:76:59: error: invalid types ‘const int[int]’ for array subscript
+   76 |         if(min_x>=max_x||min_y>=max_y||points[0].x!=points[1].x||points[1].y!=points[2].y||
+      |                                                           ^
+/home/user/re/alexgordon/port/src/entrance.cpp:76:72: error: invalid types ‘const int[int]’ for array subscript
+   76 |         if(min_x>=max_x||min_y>=max_y||points[0].x!=points[1].x||points[1].y!=points[2].y||
+      |                                                                        ^
+/home/user/re/alexgordon/port/src/entrance.cpp:76:85: error: invalid types ‘const int[int]’ for array subscript
+   76 |         if(min_x>=max_x||min_y>=max_y||points[0].x!=points[1].x||points[1].y!=points[2].y||
+      |                                                                                     ^
+/home/user/re/alexgordon/port/src/entrance.cpp:77:18: error: invalid types ‘const int[int]’ for array subscript
+   77 |            points[2].x!=points[3].x||points[3].y!=points[0].y||points[4].x!=points[3].x||points[4].y!=points[3].y)
+      |                  ^
+/home/user/re/alexgordon/port/src/entrance.cpp:77:31: error: invalid types ‘const int[int]’ for array subscript
+   77 |            points[2].x!=points[3].x||points[3].y!=points[0].y||points[4].x!=points[3].x||points[4].y!=points[3].y)
+      |                               ^
+/home/user/re/alexgordon/port/src/entrance.cpp:77:44: error: invalid types ‘const int[int]’ for array subscript
+   77 |            points[2].x!=points[3].x||points[3].y!=points[0].y||points[4].x!=points[3].x||points[4].y!=points[3].y)
+      |                                            ^
+/home/user/re/alexgordon/port/src/entrance.cpp:77:57: error: invalid types ‘const int[int]’ for array subscript
+   77 |            points[2].x!=points[3].x||points[3].y!=points[0].y||points[4].x!=points[3].x||points[4].y!=points[3].y)
+      |                                                         ^
+/home/user/re/alexgordon/port/src/entrance.cpp:77:70: error: invalid types ‘const int[int]’ for array subscript
+   77 |            points[2].x!=points[3].x||points[3].y!=points[0].y||points[4].x!=points[3].x||points[4].y!=points[3].y)
+      |                                                                      ^
+/home/user/re/alexgordon/port/src/entrance.cpp:77:83: error: invalid types ‘const int[int]’ for array subscript
+   77 |            points[2].x!=points[3].x||points[3].y!=points[0].y||points[4].x!=points[3].x||points[4].y!=points[3].y)
+      |                                                                                   ^
+/home/user/re/alexgordon/port/src/entrance.cpp:77:96: error: invalid types ‘const int[int]’ for array subscript
+   77 |            points[2].x!=points[3].x||points[3].y!=points[0].y||points[4].x!=points[3].x||points[4].y!=points[3].y)
+      |                                                                                                ^
+/home/user/re/alexgordon/port/src/entrance.cpp:77:109: error: invalid types ‘const int[int]’ for array subscript
+   77 |            points[2].x!=points[3].x||points[3].y!=points[0].y||points[4].x!=points[3].x||points[4].y!=points[3].y)
+      |                                                                                                             ^
+/home/user/re/alexgordon/port/src/entrance.cpp:80:20: error: ‘min_y’ was not declared in this scope; did you mean ‘min_x’?
+   80 |             {min_x,min_y,max_x-min_x,max_y-min_y}});
+      |                    ^~~~~
+      |                    min_x
+/home/user/re/alexgordon/port/src/entrance.cpp:80:26: error: ‘max_x’ was not declared in this scope
+   80 |             {min_x,min_y,max_x-min_x,max_y-min_y}});
+      |                          ^~~~~
+/home/user/re/alexgordon/port/src/entrance.cpp:80:38: error: ‘max_y’ was not declared in this scope
+   80 |             {min_x,min_y,max_x-min_x,max_y-min_y}});
+      |                                      ^~~~~
+/home/user/re/alexgordon/port/src/entrance.cpp:79:22: error: no matching function for call to ‘std::vector<ag::EntranceSpawn>::push_back(<brace-enclosed initializer list>)’
+   79 |         out.push_back({n,flag,*parent,*objects.links[n].layer,*objects.links[flag].layer,i.geometry,f.geometry,door,stick,
+      |         ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   80 |             {min_x,min_y,max_x-min_x,max_y-min_y}});
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/user/re/alexgordon/port/src/entrance.cpp:79:22: note: there are 2 candidates
+In file included from /usr/include/c++/15/vector:68,
+                 from /home/user/re/alexgordon/port/include/alexgordon/viewer.hpp:6:
+/usr/include/c++/15/bits/stl_vector.h:1416:7: note: candidate 1: ‘void std::vector<_Tp, _Alloc>::push_back(const value_type&) [with _Tp = ag::EntranceSpawn; _Alloc = std::allocator<ag::EntranceSpawn>; value_type = ag::EntranceSpawn]’
+ 1416 |       push_back(const value_type& __x)
+      |       ^~~~~~~~~
+/usr/include/c++/15/bits/stl_vector.h:1416:35: note: no known conversion for argument 1 from ‘<brace-enclosed initializer list>’ to ‘const std::vector<ag::EntranceSpawn>::value_type&’ {aka ‘const ag::EntranceSpawn&’}
+ 1416 |       push_back(const value_type& __x)
+      |                 ~~~~~~~~~~~~~~~~~~^~~
+/usr/include/c++/15/bits/stl_vector.h:1433:7: note: candidate 2: ‘void std::vector<_Tp, _Alloc>::push_back(value_type&&) [with _Tp = ag::EntranceSpawn; _Alloc = std::allocator<ag::EntranceSpawn>; value_type = ag::EntranceSpawn]’
+ 1433 |       push_back(value_type&& __x)
+      |       ^~~~~~~~~
+/usr/include/c++/15/bits/stl_vector.h:1433:30: note: no known conversion for argument 1 from ‘<brace-enclosed initializer list>’ to ‘std::vector<ag::EntranceSpawn>::value_type&&’ {aka ‘ag::EntranceSpawn&&’}
+ 1433 |       push_back(value_type&& __x)
+      |                 ~~~~~~~~~~~~~^~~
+[7/31] Building CXX object CMakeFiles/turtle_combat.dir/src/turtle_combat.cpp.o
+ninja: build stopped: subcommand failed.

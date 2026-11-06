@@ -1,0 +1,10 @@
+[1/10] Building CXX object CMakeFiles/gameplay_hud_tests.dir/tests/gameplay_hud.cpp.o
+[2/10] Building CXX object CMakeFiles/bitmap_font_tests.dir/tests/bitmap_font.cpp.o
+[3/10] Building CXX object CMakeFiles/gameplay_hud.dir/src/gameplay_hud.cpp.o
+[4/10] Building CXX object CMakeFiles/bitmap_font.dir/src/bitmap_font.cpp.o
+[5/10] Linking CXX static library libbitmap_font.a
+[6/10] Linking CXX static library libgameplay_hud.a
+[7/10] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[8/10] Linking CXX executable bitmap_font_tests
+[9/10] Linking CXX executable gameplay_hud_tests
+[10/10] Linking CXX executable alexgordon_hero

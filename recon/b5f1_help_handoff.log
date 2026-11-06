@@ -1,0 +1,3 @@
+Usage: alexgordon_hero [--asset-root ROOT] [--map data/maps/map1-1.map]
+       [--inspect | --trace | --session-trace | --turtle-trace | --combat-trace | --completion-trace | --smoke-test] [--ticks N] [--render-hz N]
+Left/right or A/D move; Space/Up/W jump; Shift walk; Ctrl crouch; Enter retry; R new session; Escape quit.

@@ -1,0 +1,15 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/user/re/alexgordon/port/build
+[1/12] Building CXX object CMakeFiles/guidance_core.dir/src/guidance_overlay.cpp.o
+[2/12] Building CXX object CMakeFiles/guidance_overlay_tests.dir/tests/guidance_overlay.cpp.o
+[3/12] Building CXX object CMakeFiles/guidance_core.dir/src/guidance.cpp.o
+[4/12] Linking CXX static library libguidance_core.a
+[5/12] Linking CXX executable guidance_overlay_tests
+[6/12] Building CXX object CMakeFiles/level_route_tests.dir/tests/level_route.cpp.o
+[7/12] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[8/12] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[9/12] Linking CXX static library liblevel_session.a
+[10/12] Linking CXX executable level_route_tests
+[11/12] Linking CXX executable alexgordon_hero

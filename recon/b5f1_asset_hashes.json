@@ -1,0 +1,26 @@
+{
+  "scope": "read-only input identity at closeout; no asset bytes copied",
+  "sha256": {
+    "data/objects/entrance/blink.tga": "9366f7d1bac66933eed8756f1bcb5b87ac9b3553a8a9c890826cf392b527352b",
+    "data/objects/entrance/door.jpg": "b373af60f61757f720246177852192dca995380a31ccb2098e835fecba267dde",
+    "data/objects/entrance/door_eyelids.jpg": "3c1a43013105c14fc5b332359c891e6a7fb79bdbbc3354e3adaabbf0f19a9b6f",
+    "data/objects/entrance/door_eyes.tga": "d191fc68246bb170588ba0fa77565342fe694ed9b1dee97aca3f153652d9665b",
+    "data/objects/entrance/entrance.ini": "e7668777441a7de887594612bd48f052e63bbe728bd91907913672111c6ad3ea",
+    "data/objects/entrance/flag.JPG": "fbd725a24708234eb31b1ac43cf3a61e0dabaa27a3fa77b81eedb3289fe40a61",
+    "data/objects/entrance/flagstick.jpg": "05879c17a11bc53f6f13eef511d1449a698439dc74b2e3d3f74ee97001220977",
+    "data/objects/entrance/gate_cristal_back.JPG": "58cd6e1ee7f79ada182272c44f59081362c814c116acedf16dcb7b0217e5dc96",
+    "data/objects/entrance/gate_cristal_front.jpg": "2afb1cd6d64c872b8cce44d51d3e86962428021af907814af98481ba84017e23",
+    "data/objects/entrance/_door.tga": "df9853fedea76b0021f701a813f8f99dcf1bef7c8e085f45bceeb566507b9af3",
+    "data/objects/entrance/_door_eyelids.tga": "47b03d4d03865e036ee2513f88b5bc96077ecd26cb16cc2028a15baa14c0fcdd",
+    "data/objects/entrance/_door_eyes.tga": "75a971f840936084752a22d08070a5827cc4b7530583603c4582abb0c1529352",
+    "data/objects/entrance/_flag.tga": "0ff8a073b0255fc64054dd34d6571a912a05bf173eb0cd989fe64df4cb48c8fd",
+    "data/objects/entrance/_flagstick.tga": "2081ff355763d3505630ed9ab1b7627a66faa2ae4e23fda1f47c8536c4efd760",
+    "data/objects/entrance/_gate_cristal_back.tga": "ed5174cc36aa9c8ba9b250890a2b5520a4a68cd3897a820d69097ea4e9b57b29",
+    "data/objects/entrance/_gate_cristal_front.tga": "6343e92a1bce73056a9518967f1d158f4133be0bacb160b6c28cf9c0bef90cb9",
+    "data/objects/hero/cat.ini": "9b06f9b2e06dbed21cc6bc68a6fa74e607abbe9f2d053f883afe7d5d21493745",
+    "data/objects/hero/normal/victory.jpg": "4478fae1c9a8fb7d9365af8db9b79c876160f70063d093d104c66281e21d0cff",
+    "data/objects/hero/normal/_victory.tga": "f86f418ba7900055da0ad5fa49379d36c2a0abd9bd2ed64e73dc24b26c866967",
+    "data/maps/map1-1.map": "0f9d91c0d3d61f2309aca9c9e198e59cb48a77226b87adfb397232d04008fdfa",
+    "data/maps/map1-1.wrf": "dc9f8a175a7ebcdfa23133c436e668a256ae218974942584dcd1c9b837c022f2"
+  }
+}

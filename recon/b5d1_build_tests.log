@@ -1,0 +1,20 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/user/re/alexgordon/port/build
+[1/17] Building CXX object CMakeFiles/hero_core.dir/src/hero.cpp.o
+[2/17] Linking CXX static library libhero_core.a
+[3/17] Building CXX object CMakeFiles/hero_level.dir/src/hero_level.cpp.o
+[4/17] Linking CXX static library libhero_level.a
+[5/17] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[6/17] Linking CXX static library liblevel_session.a
+[7/17] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[8/17] Building CXX object CMakeFiles/hero_hazard_tests.dir/tests/hero_hazards.cpp.o
+[9/17] Linking CXX executable alexgordon_hero
+[10/17] Linking CXX executable hero_hazard_tests
+[11/17] Building CXX object CMakeFiles/checkpoint_tests.dir/tests/checkpoints.cpp.o
+[12/17] Building CXX object CMakeFiles/hero_tests.dir/tests/hero.cpp.o
+[13/17] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[14/17] Linking CXX executable checkpoint_tests
+[15/17] Linking CXX executable hero_tests
+[16/17] Linking CXX executable session_tests

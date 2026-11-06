@@ -1,6 +1,7 @@
 #pragma once
 #include "alexgordon/maps.hpp"
 #include <vector>
+#include <optional>
 
 namespace ag {
 struct CollisionVec { float x=0, y=0; };
@@ -29,11 +30,15 @@ public:
     explicit CollisionWorld(const WrfFile&);
     explicit CollisionWorld(std::vector<CollisionSegment>);
     const std::vector<CollisionSegment>& segments() const { return segments_; }
+    // Swept line probes: 0x43b5b0/0x43ae50/0x438520. WRF subset only;
+    // equal-time file order is provisional, as in solve().
+    std::optional<CollisionContact> sweep_line(CollisionVec a,CollisionVec b,CollisionVec velocity,
+        std::uint16_t mask=0x60,bool solid_only=false) const;
     // Collision stage only. Caller subsequently integrates position += velocity,
     // matching map stage order 0x40acc0 / hero 0x412fd0.
     CollisionResult solve(CollisionVec position, CollisionVec velocity,
         CollisionBounds bounds, std::uint16_t mask=0x60,
-        float restitution=0, float friction=0) const;
+        float restitution=0, float friction=0, double restitution_decay=1) const;
 private:
     std::vector<CollisionSegment> segments_;
 };

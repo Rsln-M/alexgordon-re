@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "scope": "B5d1 evidence-based supported subset; no original runtime equivalence",
+  "git": {
+    "branch": "path-b5",
+    "base": "b9a8634941b0caee0e1d31b52e3965351b301573",
+    "mutations": "none; user-managed",
+    "diff_check": 0
+  },
+  "build": {
+    "configuration": "Debug",
+    "configure_log": "recon/b5d1_configure_final.log",
+    "build_log": "recon/b5d1_build_final.log",
+    "warnings": false
+  },
+  "tests": {
+    "ctest": "31/31 PASS",
+    "prior_regressions": 29,
+    "hazard_unit_checks": 175,
+    "hazard_corpus_checks_including_unit": 1597,
+    "log": "recon/b5d1_tests_final.log",
+    "fixture_export_log": "recon/b5d1_hazard_checks_final.log"
+  },
+  "evidence": {
+    "provider": "Ghidra12.1.4",
+    "profile": "ephemeral-source-immutable",
+    "main_records": 72,
+    "additional_constant_records": 1,
+    "prior_query_selectors_reread": 28,
+    "prior_result_reproduced_identically": 28,
+    "changed_decompiler_or_metadata_output": 0,
+    "index": "recon/b5d1_evidence_index.md",
+    "sessions_closed_without_edits": 2,
+    "original_executed": false
+  },
+  "trace": {
+    "simulated_rates": [
+      30,
+      60,
+      100,
+      120,
+      144
+    ],
+    "water_fixture_ticks": 350,
+    "columns": 46,
+    "fixture": "recon/b5d1_water_trace_100.tsv",
+    "water_fixture_origin": "relocated in-memory scene plus deterministic damage requests in port/tests/hero_hazards.cpp",
+    "cli_ticks": 1000,
+    "cli_comparison": "recon/b5d1_final_trace_comparison.json",
+    "accepted_hero_projection_identical": true,
+    "real_demo": "4 pickups/80 points; no water/damage/checkpoint reached"
+  },
+  "commands": [
+    "cmake -S port -B port/build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DALEXGORDON_TEST_ASSET_ROOT=<external-game-root>",
+    "cmake --build port/build -j 4",
+    "ctest --test-dir port/build --output-on-failure",
+    "port/build/hero_hazard_tests <external-game-root> <new-recon-trace-path>",
+    "python3 tools/check_port_session.py port/build/alexgordon_hero <external-game-root> --hero-baseline recon/b5b_trace_100.tsv --output-prefix <new-recon-prefix>"
+  ],
+  "limits": [
+    "Death-request hold is portable policy; B5d2 death/lives/restart/checkpoint persistence unimplemented.",
+    "Opaque CRT helper sine identity is visual inference; no library reconstruction.",
+    "Water clipping/reflections, particles/audio and graphical water/damage acceptance pending.",
+    "Inherited B4 normal arithmetic/camera/x87 and checkpoint subset RNG limitations remain.",
+    "No Android, original-runtime or GPU-rate validation."
+  ],
+  "original_executable_sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b",
+  "frozen_src_or_prompts_diff": [],
+  "sha256": {
+    "NOTES.md": "c1543526d39662eb8fd564e1c534303da5742367af27258ecc51715c4786e69f",
+    "RESUME.md": "51038005e305a024b886eecc40a9b788e4a5635050f64b6a818ac32d081d6dff",
+    "port/CMakeLists.txt": "87d97b2e8ee3069b756ca01a9548338839e78bd29b5b54bd680d7f693b50969d",
+    "port/README.md": "5dbf73f012a0d1080dc69915d9bb61acf4b82a6760335bdaf8a39101ad17199c",
+    "port/include/alexgordon/hero.hpp": "e5a1b1f71b79211a1ed2c3cb46619d6eb031cf772264a9ee30f4de98e4efbe73",
+    "port/include/alexgordon/hero_animation.hpp": "5799acdffdc89286cf7ebc269b09a2f2526e6e9b92baec786a155910b4279dff",
+    "port/include/alexgordon/hero_level.hpp": "2d7b01e345de4fe4db22bdfa311610ea5fdba0e544a77524a2180a9b02f24a86",
+    "port/include/alexgordon/level_session.hpp": "3d3240ddf0f45545ee8be07bce9e1d6f5954ce334a5150028f1bcfdf6e1f098e",
+    "port/src/hero.cpp": "3cb7bb96d21dc208dccdcdaf62881d2ad8637221d79968340cdf8dfbadf16667",
+    "port/src/hero_animation.cpp": "83740ae29b859836e337116347a63c9594b2a978293b4da8a4efda4162575b0b",
+    "port/src/hero_level.cpp": "fb949c0f8160bb47236732e5fbead6bb15fd564729f8996bf2bf95a1d3aadc0d",
+    "port/src/hero_main.cpp": "a88c469357db36000ec170e2f92f69a9cc37d28ab32ec26eb046475c39952072",
+    "port/src/level_session.cpp": "652523a58fb6c76ce5e32f3b6e3e411b0d59668a4e047af04378020f8d7b6afd",
+    "port/tests/hero_animation.cpp": "af09883653cf3c947abbad33bb3b5484ab1d5c2476ec3d4c7836ccbf21730d77",
+    "port/tests/hero_hazards.cpp": "19a40a5f1c6881ab4f15d293bdfca76bde05147d97e12f54e22294c645fdd2c0",
+    "recon/b5d1_build_final.log": "30f469887a1915c5c5e348fa67c789103c8c5954087e05f7d46cdebf56d483a0",
+    "recon/b5d1_build_initial.log": "a45315a2dde2ab42119cfc38f95739b48f6358154ae49998a01f9263f65d3946",
+    "recon/b5d1_build_tests.log": "968ece723706af4dd4365d104f6f2d7ba2808b02e2cfb25edbc8be217bc78341",
+    "recon/b5d1_configure_final.log": "d2d4784fb5aef8adc8d29380d1458e7cad47c6097736f8225f62604561604d4a",
+    "recon/b5d1_constants_evidence_01.json": "9be68b04392a36ba62ebc5f326dbc6bac237c68b4e3bbe6472982617ba75e51b",
+    "recon/b5d1_evidence_01.json": "7edf345c698fccc9dd674cf55a25432046d175de2730d3d4385f2cef19cfc768",
+    "recon/b5d1_evidence_02.json": "14dc41099578a1dbaa698be32cb66ecf91d1b1968eb0ca3752bbe70d4d0df909",
+    "recon/b5d1_evidence_03.json": "64d720e0fb01c98576cf91e13eefa0e05baf5a14ff7e70d64eb756dd69393f35",
+    "recon/b5d1_evidence_04.json": "c62ad4552e67d845fbeb7946c5ebbba4f624e1fea0fa13dacf9af570ede703f8",
+    "recon/b5d1_evidence_05.json": "b1b8adda91a3fb2566e2ed3653ae86ba0738b5b5fcf72e9be71fd96633f11cdb",
+    "recon/b5d1_evidence_06.json": "7a9d2f6d0c619fb7a2192d75cca26c220c618428d75dcbc02871fad2b35ef63c",
+    "recon/b5d1_evidence_07.json": "c2e49f7fc2197511af7af8fed8c08570de20361472d7bc67e493c8d49c7e90ed",
+    "recon/b5d1_evidence_08.json": "c2e49f7fc2197511af7af8fed8c08570de20361472d7bc67e493c8d49c7e90ed",
+    "recon/b5d1_evidence_index.md": "e2b44c2763159a6ce7b67667ada4b2814469fe03738ab7e9d09ac91729082186",
+    "recon/b5d1_final_trace_100.tsv": "18fe9d94bbc4bf9a57172e19c30e9ed91e621ca98e5abb1b2c394341f6c7da30",
+    "recon/b5d1_final_trace_comparison.json": "73c2fc03489b194cb86f5b1eba4bc5ff59b0107ce544623cda29834e20d880ac",
+    "recon/b5d1_hazard_checks_final.log": "c883fc2fb65c872451026b181960652d3f3b2b290615eae264401ad69acae0f2",
+    "recon/b5d1_hazard_evidence.md": "9347a261f39d791c694577a380dfd0d32304349e4958c2c011411cc7dfd8294d",
+    "recon/b5d1_regressions_initial.log": "e0b309bd11becc7a6b954acc8758e3a23511816d20f2fc88c5226ffa2a5564dc",
+    "recon/b5d1_results.md": "3c56dc835288231cd427f81c8c9698f3bf3c80fc9c1ec157f7afee6741397cd1",
+    "recon/b5d1_tests_final.log": "77969d573e2f455ff1ec87e41b5e4e8b1fd793a92e38e7b025f304b01244cc1a",
+    "recon/b5d1_trace_100.tsv": "18fe9d94bbc4bf9a57172e19c30e9ed91e621ca98e5abb1b2c394341f6c7da30",
+    "recon/b5d1_trace_check.log": "73c2fc03489b194cb86f5b1eba4bc5ff59b0107ce544623cda29834e20d880ac",
+    "recon/b5d1_trace_check_final.log": "73c2fc03489b194cb86f5b1eba4bc5ff59b0107ce544623cda29834e20d880ac",
+    "recon/b5d1_trace_comparison.json": "73c2fc03489b194cb86f5b1eba4bc5ff59b0107ce544623cda29834e20d880ac",
+    "recon/b5d1_water_review.md": "fb942308aca537c46381caec0ccb4b2f138222e37cb99bf2a687f73fdbdbfb7e",
+    "recon/b5d1_water_trace_100.tsv": "019888e113c6c59c7d6d0762e1ce327b6d0493e4559cf173d5f7563cfe0e196c"
+  }
+}

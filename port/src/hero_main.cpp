@@ -2,6 +2,9 @@
 #include "alexgordon/level_session.hpp"
 #include "alexgordon/level_scene.hpp"
 #include "alexgordon/quad_smoke.hpp"
+#include "alexgordon/guidance_overlay.hpp"
+#include "alexgordon/gameplay_hud.hpp"
+#include "alexgordon/flow_menu.hpp"
 #include <SDL.h>
 #include <GLES2/gl2.h>
 #include <algorithm>
@@ -12,9 +15,19 @@
 namespace {
 struct Options {
     std::string root,map="data/maps/map1-1.map";
-    bool inspect=false,trace=false,session_trace=false,smoke=false,help=false;
+    bool inspect=false,trace=false,session_trace=false,turtle_trace=false,combat_trace=false,completion_trace=false,guidance_trace=false,smoke=false,help=false;
     unsigned ticks=1000,hz=60;
 };
+const char* pickup_label(std::uint8_t kind) {
+    switch(kind) {
+    case 0:return "small coin";
+    case 1:return "big coin";
+    case 12:return "life";
+    case 13:return "health";
+    case 18:return "star";
+    default:return "unknown pickup";
+    }
+}
 unsigned number(const std::string& text,unsigned maximum) {
     if(text.empty() || text.find_first_not_of("0123456789")!=std::string::npos)
         throw std::runtime_error("Expected a positive decimal integer");
@@ -30,6 +43,10 @@ Options options(int argc,char** argv) {
         else if(arg=="--inspect")o.inspect=true;
         else if(arg=="--trace")o.trace=true;
         else if(arg=="--session-trace"){o.trace=true;o.session_trace=true;}
+        else if(arg=="--turtle-trace"){o.trace=true;o.turtle_trace=true;}
+        else if(arg=="--combat-trace"){o.trace=true;o.combat_trace=true;}
+        else if(arg=="--completion-trace"){o.trace=true;o.completion_trace=true;}
+        else if(arg=="--guidance-trace"){o.trace=true;o.guidance_trace=true;}
         else if(arg=="--smoke-test")o.smoke=true;
         else if(arg=="--asset-root" || arg=="--map" || arg=="--ticks" || arg=="--render-hz") {
             if(++i==argc)throw std::runtime_error("Missing value: "+arg);
@@ -40,6 +57,7 @@ Options options(int argc,char** argv) {
         } else throw std::runtime_error("Unknown option: "+arg);
     }
     if(static_cast<int>(o.inspect)+o.trace+o.smoke>1)throw std::runtime_error("Choose one of --inspect/--trace/--smoke-test");
+    if(static_cast<int>(o.session_trace)+o.turtle_trace+o.combat_trace+o.completion_trace+o.guidance_trace>1)throw std::runtime_error("Choose one trace schema");
     return o;
 }
 struct Platform {
@@ -70,26 +88,44 @@ void follow(ag::Camera& camera,const ag::HeroLevel& hero,const ag::MapFile& map)
     camera.clamp_to_map(map.width,map.height);
 }
 bool draw(const ag::LevelScene& level,const ag::LevelSession& session,ag::QuadRenderer& renderer,
-          const ag::Camera& camera,SDL_Window* window) {
+          const ag::Camera& camera,SDL_Window* window,const ag::GameplayHud& hud,unsigned oxygen_ticks,
+          const ag::FlowMenu* menu=nullptr,const ag::PlayerFlow* flow=nullptr) {
     int width=0,height=0;SDL_GL_GetDrawableSize(window,&width,&height);
     if(width<=0 || height<=0)return false;
-    renderer.draw(level.quads(camera,session.quads(camera)),ag::Viewport::fit(width,height),width,height);
+    auto quads=level.quads(camera,session.quads(camera));
+    auto presentation=ag::hud_state(session,oxygen_ticks);
+    if(flow&&!flow->playing()) {presentation.phase=ag::SessionPhase::Playing;presentation.prompt=nullptr;}
+    const auto overlay=hud.frame(presentation);
+    quads.insert(quads.end(),overlay.quads.begin(),overlay.quads.end());
+    if(menu&&flow) {
+        const auto panel=menu->frame(*flow);quads.insert(quads.end(),panel.begin(),panel.end());
+    }
+    renderer.draw(quads,ag::Viewport::fit(width,height),width,height);
     SDL_GL_SwapWindow(window);
     return true;
 }
 void trace(ag::LevelSession& session,const Options& o) {
     const auto& hero=session.hero();
-    std::cout<<"tick\tx_bits\ty_bits\tvx_bits\tvy_bits\tsince_floor\tboost\tairborne\tgrounded\tdouble\tjumping\tleft\tice\tanimation\tframe\tphase\tcycles\tangle_bits";
+    if(o.guidance_trace)std::cout<<"tick\tsecrets_found\ttutorial_rng\tprompt\tprompt_ticks\ttutorials\tsecrets\tsecret_events";
+    else if(o.completion_trace)std::cout<<"tick\tsession_phase\twin_phase\twin_wait\tselected_entrance\tentrances\tcompletion_events";
+    else if(o.combat_trace)std::cout<<"tick\tdrop_rng\tdrop_kind_rng\tcontacts\tdrops";
+    else if(o.turtle_trace)std::cout<<"tick\tturtle_rng\tturtles";
+    else std::cout<<"tick\tx_bits\ty_bits\tvx_bits\tvy_bits\tsince_floor\tboost\tairborne\tgrounded\tdouble\tjumping\tleft\tice\tanimation\tframe\tphase\tcycles\tangle_bits";
     if(o.session_trace)std::cout<<"\tscore\tcollected\tstars\tstar_bits\thealth_bits\tpickups\tregistration\tevents"
-        <<"\tcheckpoint\trespawn_x_bits\trespawn_y_bits\tcheckpoints\tcheckpoint_rng\tcheckpoint_events";
+        <<"\tcheckpoint\trespawn_x_bits\trespawn_y_bits\tcheckpoints\tcheckpoint_rng\tcheckpoint_events"
+        <<"\tswimming\tin_water\tprevious_water\tair_bits\tswim_boost\timmunity_ticks\tflash_phase\tdamage_count"
+        <<"\tdeath_requested\thero_loop\thero_reverse\tscale_x_bits\tscale_y_bits\tanimation_speed_bits"
+        <<"\tlives\tsession_phase\tdeath_complete\tlifecycle_events";
     std::cout<<'\n';
     ag::SimulationClock clock;std::uint64_t previous=0;
-    for(std::uint64_t frame=1;hero.state().tick<o.ticks;++frame) {
+    const auto terminal=[&]{return session.state().phase==ag::SessionPhase::GameOver||session.state().phase==ag::SessionPhase::Completed;};
+    for(std::uint64_t frame=1;hero.state().tick<o.ticks && !terminal();++frame) {
         const auto now=frame*1000000000ULL/o.hz;
         auto count=clock.advance(now-previous);previous=now;
-        while(count-- && hero.state().tick<o.ticks) {
+        while(count-- && hero.state().tick<o.ticks && !terminal()) {
             session.tick(ag::demonstration_input(hero.state().tick));
-            std::cout<<(o.session_trace?session.trace_row():hero.trace_row());
+            if(o.guidance_trace)std::cout<<hero.state().tick<<'\t'<<session.guidance().trace_row();
+            else std::cout<<(o.completion_trace?session.completion_trace_row():o.combat_trace?session.combat_trace_row():o.turtle_trace?session.turtle_trace_row():o.session_trace?session.trace_row():hero.trace_row());
         }
     }
 }
@@ -99,8 +135,8 @@ int main(int argc,char** argv) {
         const auto o=options(argc,argv);
         if(o.help) {
             std::cout<<"Usage: alexgordon_hero [--asset-root ROOT] [--map data/maps/map1-1.map]\n"
-                "       [--inspect | --trace | --session-trace | --smoke-test] [--ticks N] [--render-hz N]\n"
-                "Left/right or A/D move; Space/Up/W jump; Shift walk; Ctrl crouch; R new session; Escape quit.\n";
+                "       [--inspect | --trace | --session-trace | --turtle-trace | --combat-trace | --completion-trace | --guidance-trace | --smoke-test] [--ticks N] [--render-hz N]\n"
+                "Left/right or A/D move; Space/Up/W jump; Shift walk; Ctrl crouch; Enter selects/retries; Escape pauses or goes back. Menu supports mouse and arrow keys.\n";
             return 0;
         }
         if(o.root.empty())throw std::runtime_error("--asset-root or ALEXGORDON_ASSET_ROOT required");
@@ -110,26 +146,32 @@ int main(int argc,char** argv) {
         if(o.trace){trace(session,o);return 0;}
         std::cout<<"hero_instance="<<hero.instance_index()<<" layer="<<hero.layer_index()<<" WRF_segments="<<hero.segment_count()
             <<" spawn="<<hero.state().position.x<<','<<hero.state().position.y<<" tick_ms=10\n"
-            "Hero and pickups; other actors remain unimplemented.\n"
+            "Hero, pickups, checkpoints, turtle combat/drops and entrance completion.\n"
             <<"pickups="<<session.pickups().size()<<" checkpoints="<<session.checkpoints().size()
+            <<" turtles="<<session.turtles().size()
+            <<" entrances="<<session.entrances().size()
+            <<" tutorials="<<session.guidance().tutorials().size()<<" secrets="<<session.guidance().secrets().size()
             <<" score="<<session.state().score<<" health="<<session.state().health<<'\n';
         if(o.inspect)return 0;
         const ag::LevelScene level(assets,map,scene);
+        const ag::GameplayHud hud(assets);unsigned oxygen_ticks=0;
         Platform platform;platform.init();ag::QuadRenderer renderer;renderer.init();ag::Camera camera;
         follow(camera,hero,map);
         if(o.smoke) {
             ag::run_quad_smoke(platform.window,renderer);
             for(unsigned i=0;i<120;++i) {
-                session.tick(ag::demonstration_input(hero.state().tick));follow(camera,hero,map);
-                draw(level,session,renderer,camera,platform.window);
+                session.tick(ag::demonstration_input(hero.state().tick));
+                oxygen_ticks=ag::advance_oxygen_fade(oxygen_ticks,hero.state().swimming);follow(camera,hero,map);
+                draw(level,session,renderer,camera,platform.window,hud,oxygen_ticks);
             }
             glFinish();if(glGetError()!=GL_NO_ERROR)throw std::runtime_error("Hero draw GL error");
-            std::cout<<"B5c1 graphical smoke PASS (portable draw; original runtime unobserved)\n";return 0;
+            std::cout<<"B5e1 graphical smoke PASS (portable draw; original runtime unobserved)\n";return 0;
         }
+        const ag::FlowMenu menu(assets);ag::PlayerFlow flow;
         // Present before checking focus: desktop activation must not be a
         // prerequisite for submitting the window's first frame.
         std::cout<<"Presenting initial frame..."<<std::endl;
-        const bool presented=draw(level,session,renderer,camera,platform.window);
+        const bool presented=draw(level,session,renderer,camera,platform.window,hud,oxygen_ticks,&menu,&flow);
         int width=0,height=0;SDL_GL_GetDrawableSize(platform.window,&width,&height);
         const auto flags=SDL_GetWindowFlags(platform.window);
         std::cout<<"initial_frame="<<(presented?"swapped":"deferred")
@@ -137,30 +179,45 @@ int main(int argc,char** argv) {
             <<" shown="<<bool(flags&SDL_WINDOW_SHOWN)
             <<" minimized="<<bool(flags&SDL_WINDOW_MINIMIZED)
             <<" focused="<<bool(flags&SDL_WINDOW_INPUT_FOCUS)<<std::endl;
-        std::cout<<"Left/right or A/D move; Space/Up/W jump; Shift walk; Ctrl crouch; R new session; Escape quit.\n";
-        bool running=true;int last_direction=1;ag::SimulationClock clock;auto previous=SDL_GetTicks64();
+        std::cout<<"Left/right or A/D move; Space/Up/W jump; Shift walk; Ctrl crouch; Escape pauses; Enter selects/retries; arrows navigate menus; mouse clicks select.\n";
+        bool running=true;int last_direction=1;auto previous=SDL_GetTicks64();
+        std::string last_prompt;
+        auto apply=[&](ag::FlowEffect effect) {
+            if(effect==ag::FlowEffect::Reset) {session.reset();oxygen_ticks=0;last_direction=1;last_prompt.clear();}
+            else if(effect==ag::FlowEffect::Retry)session.request_retry();
+            else if(effect==ag::FlowEffect::Quit)running=false;
+        };
         while(running) {
             SDL_Event event;
             while(SDL_PollEvent(&event)) {
-                if(event.type==SDL_QUIT)running=false;
+                if(event.type==SDL_QUIT)apply(flow.dispatch(ag::FlowAction::Quit));
+                if(event.type==SDL_WINDOWEVENT&&
+                   (event.window.event==SDL_WINDOWEVENT_FOCUS_LOST||event.window.event==SDL_WINDOWEVENT_MINIMIZED))flow.focus_lost();
+                if(event.type==SDL_MOUSEBUTTONDOWN&&event.button.button==SDL_BUTTON_LEFT) {
+                    int ww=0,wh=0,dw=0,dh=0;
+                    SDL_GetWindowSize(platform.window,&ww,&wh);SDL_GL_GetDrawableSize(platform.window,&dw,&dh);
+                    apply(flow.click(ag::Viewport::fit(dw,dh).mouse(event.button.x,event.button.y,ww,wh,dw,dh)));
+                }
                 if(event.type==SDL_KEYDOWN && !event.key.repeat) {
                     const auto key=event.key.keysym.sym;
-                    if(key==SDLK_ESCAPE)running=false;
-                    if(key==SDLK_LEFT || key==SDLK_a)last_direction=-1;
-                    if(key==SDLK_RIGHT || key==SDLK_d)last_direction=1;
-                    if(key==SDLK_r){session.reset();clock.clear();previous=SDL_GetTicks64();}
+                    if(key==SDLK_ESCAPE)apply(flow.escape());
+                    else if(!flow.playing()) {
+                        if(key==SDLK_UP)flow.navigate(-1);
+                        else if(key==SDLK_DOWN||key==SDLK_TAB)flow.navigate(1);
+                        else if(key==SDLK_RETURN||key==SDLK_KP_ENTER||key==SDLK_SPACE)apply(flow.activate());
+                    } else {
+                        if(key==SDLK_LEFT || key==SDLK_a)last_direction=-1;
+                        if(key==SDLK_RIGHT || key==SDLK_d)last_direction=1;
+                    }
                 }
             }
             const auto now=SDL_GetTicks64(),elapsed=now-previous;previous=now;
             if(!running)break;
             const auto window_flags=SDL_GetWindowFlags(platform.window);
+            const bool focused=(window_flags&SDL_WINDOW_INPUT_FOCUS)&&!(window_flags&SDL_WINDOW_MINIMIZED);
+            if(!focused)flow.focus_lost();
             if(window_flags&SDL_WINDOW_MINIMIZED) {
-                clock.clear();SDL_Delay(16);continue;
-            }
-            if(!(window_flags&SDL_WINDOW_INPUT_FOCUS)) {
-                // Pause gameplay, but still submit frames and handle expose/
-                // resize events while the desktop has not granted focus.
-                clock.clear();draw(level,session,renderer,camera,platform.window);SDL_Delay(16);continue;
+                flow.ticks(elapsed*1000000ULL,false);SDL_Delay(16);continue;
             }
             const auto* keys=SDL_GetKeyboardState(nullptr);ag::HeroInput input;
             const bool left=keys[SDL_SCANCODE_LEFT]||keys[SDL_SCANCODE_A];
@@ -169,20 +226,43 @@ int main(int argc,char** argv) {
             input.jump=keys[SDL_SCANCODE_SPACE]||keys[SDL_SCANCODE_UP]||keys[SDL_SCANCODE_W];
             input.walk=keys[SDL_SCANCODE_LSHIFT]||keys[SDL_SCANCODE_RSHIFT];
             input.crouch=keys[SDL_SCANCODE_LCTRL]||keys[SDL_SCANCODE_RCTRL];
-            // Portable host policy: pause when unfocused; discard stall excess
-            // above250ms. Deterministic traces never drop simulation ticks.
-            auto count=clock.advance(std::min<std::uint64_t>(elapsed,250)*1000000ULL);
-            while(count--) {
+            input.vertical=(keys[SDL_SCANCODE_DOWN]||keys[SDL_SCANCODE_S]?1:0)-
+                (keys[SDL_SCANCODE_UP]||keys[SDL_SCANCODE_W]?1:0);
+            const bool held=left||right||input.jump||input.walk||input.crouch||input.vertical!=0;
+            if(!flow.allow_input(held))input={};
+            auto count=flow.ticks(elapsed*1000000ULL,focused);
+            while(count-- && flow.playing()) {
+                const auto previous_damage=hero.state().damage_count;
                 session.tick(input);
+                oxygen_ticks=ag::advance_oxygen_fade(oxygen_ticks,hero.state().swimming);
+                const auto* prompt=session.guidance().prompt();
+                const std::string key=prompt?prompt->key:"";
+                if(key!=last_prompt) {
+                    if(prompt)std::cout<<"Tutorial "<<key<<": "<<prompt->text<<'\n'<<ag::portable_hint(key)<<'\n';
+                    last_prompt=key;
+                }
+                for(const auto id:session.guidance().secret_events())std::cout<<"Secret found "<<id<<" | total "<<session.guidance().secret_count()<<'\n';
+                if(hero.state().damage_count!=previous_damage)
+                    std::cout<<"Hero damaged | health "<<session.state().health<<'\n';
+                for(const auto event:session.lifecycle_events())switch(event) {
+                    case ag::LifecycleEvent::Death:std::cout<<"Health depleted.\n";break;
+                    case ag::LifecycleEvent::LifeLost:std::cout<<"Life lost | lives "<<session.state().lives<<" | Enter to retry.\n";break;
+                    case ag::LifecycleEvent::Restart:std::cout<<"Restarted at stored spawn.\n";break;
+                    case ag::LifecycleEvent::GameOver:std::cout<<"Game over. Use the menu to start a new session.\n";break;
+                }
                 for(const auto& event:session.events()) {
-                    std::cout<<"Collected "<<(event.kind==0?"small coin":event.kind==1?"big coin":event.kind==13?"health":"star")
-                        <<" | score "<<session.state().score<<" | health "<<session.state().health<<" | stars "<<session.state().stars<<'\n';
+                    std::cout<<"Collected "<<pickup_label(event.kind)
+                        <<" | score "<<session.state().score<<" | health "<<session.state().health
+                        <<" | lives "<<session.state().lives<<" | stars "<<session.state().stars<<'\n';
                 }
                 for(const auto& event:session.checkpoint_events())
                     std::cout<<"Checkpoint "<<event.original_index<<" activated | respawn "
                         <<event.position.x<<", "<<event.position.y<<'\n';
+                if(!session.completion_events().empty())
+                    std::cout<<"Level complete. Use the menu to start a new session.\n";
+                flow.synchronize(session.state().phase);
             }
-            follow(camera,hero,map);draw(level,session,renderer,camera,platform.window);SDL_Delay(1);
+            follow(camera,hero,map);draw(level,session,renderer,camera,platform.window,hud,oxygen_ticks,&menu,&flow);SDL_Delay(focused?1:16);
         }
         return 0;
     } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}

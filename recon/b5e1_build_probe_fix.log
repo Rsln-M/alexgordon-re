@@ -1,0 +1,8 @@
+[1/8] Building CXX object CMakeFiles/turtle_core.dir/src/turtles.cpp.o
+[2/8] Linking CXX static library libturtle_core.a
+[3/8] Linking CXX executable turtle_tests
+[4/8] Linking CXX executable hero_hazard_tests
+[5/8] Linking CXX executable hero_lifecycle_tests
+[6/8] Linking CXX executable alexgordon_hero
+[7/8] Linking CXX executable checkpoint_tests
+[8/8] Linking CXX executable session_tests

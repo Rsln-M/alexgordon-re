@@ -1,0 +1,35 @@
+[1/16] Building CXX object CMakeFiles/turtle_tests.dir/tests/turtles.cpp.o
+FAILED: [code=1] CMakeFiles/turtle_tests.dir/tests/turtles.cpp.o 
+/usr/bin/c++  -I/home/user/re/alexgordon/port/include -isystem /usr/include/SDL2 -isystem /usr/include/libpng16 -isystem /usr/include/webp -g -std=c++17 -Wall -Wextra -Wpedantic -D_REENTRANT -MD -MT CMakeFiles/turtle_tests.dir/tests/turtles.cpp.o -MF CMakeFiles/turtle_tests.dir/tests/turtles.cpp.o.d -o CMakeFiles/turtle_tests.dir/tests/turtles.cpp.o -c /home/user/re/alexgordon/port/tests/turtles.cpp
+/home/user/re/alexgordon/port/tests/turtles.cpp: In function ‘void {anonymous}::simulation(const ag::TurtleDefinitions&)’:
+/home/user/re/alexgordon/port/tests/turtles.cpp:81:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   81 |     for(int n=0;n<3;++n)tick();check(t.state().phase==ag::TurtlePhase::Idle,"initial delay inclusive boundary");
+      |     ^~~
+/home/user/re/alexgordon/port/tests/turtles.cpp:81:32: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   81 |     for(int n=0;n<3;++n)tick();check(t.state().phase==ag::TurtlePhase::Idle,"initial delay inclusive boundary");
+      |                                ^~~~~
+/home/user/re/alexgordon/port/tests/turtles.cpp:84:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   84 |     for(int n=0;n<1000;++n)tick();check(t.state().position.x==0 && t.state().phase==ag::TurtlePhase::Idle,"zero distance remains idle");
+      |     ^~~
+/home/user/re/alexgordon/port/tests/turtles.cpp:84:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   84 |     for(int n=0;n<1000;++n)tick();check(t.state().position.x==0 && t.state().phase==ag::TurtlePhase::Idle,"zero distance remains idle");
+      |                                   ^~~~~
+/home/user/re/alexgordon/port/tests/turtles.cpp:86:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   86 |     for(int n=0;n<70;++n)a.tick();check(a.cycles()==1 && a.fixed_step()==102,"idle700ms seven-frame fixed animation");
+      |     ^~~
+/home/user/re/alexgordon/port/tests/turtles.cpp:86:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   86 |     for(int n=0;n<70;++n)a.tick();check(a.cycles()==1 && a.fixed_step()==102,"idle700ms seven-frame fixed animation");
+      |                                   ^~~~~
+/home/user/re/alexgordon/port/tests/turtles.cpp: In function ‘void {anonymous}::corpus(const char*, const char*)’:
+/home/user/re/alexgordon/port/tests/turtles.cpp:116:29: error: ‘const std::array<ag::QuadVertex, 4>::value_type’ {aka ‘const struct ag::QuadVertex’} has no member named ‘uv’; did you mean ‘u’?
+  116 |         check(q.vertices[0].uv[0]==0 && mirrored.vertices[0].uv[0]==1,"authored turtle facing mirrors UVs");
+      |                             ^~
+      |                             u
+/home/user/re/alexgordon/port/tests/turtles.cpp:116:62: error: ‘const std::array<ag::QuadVertex, 4>::value_type’ {aka ‘const struct ag::QuadVertex’} has no member named ‘uv’; did you mean ‘u’?
+  116 |         check(q.vertices[0].uv[0]==0 && mirrored.vertices[0].uv[0]==1,"authored turtle facing mirrors UVs");
+      |                                                              ^~
+      |                                                              u
+[2/16] Building CXX object CMakeFiles/turtle_core.dir/src/turtles.cpp.o
+[3/16] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[4/16] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+ninja: build stopped: subcommand failed.

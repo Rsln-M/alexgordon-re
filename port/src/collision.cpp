@@ -117,11 +117,41 @@ CollisionWorld::CollisionWorld(std::vector<CollisionSegment> segments):segments_
     for(std::size_t i=0;i<segments_.size();++i)segments_[i].source_index=i;
     validate(segments_);
 }
+std::optional<CollisionContact> CollisionWorld::sweep_line(CollisionVec a,CollisionVec b,
+        CollisionVec velocity,std::uint16_t mask,bool solid_only) const {
+    if(!finite(a)||!finite(b)||!finite(velocity))throw std::runtime_error("Invalid swept line query");
+    std::optional<CollisionContact> best;
+    const auto edge=sub(b,a);
+    const Quad points{{{0,0},{0,0},edge,edge}};
+    for(const auto& s:segments_) {
+        const bool solid=(s.flags&1)!=0;
+        if((s.flags&0x10) || !(mask&(solid?0x20:0x40)) ||
+           (!solid && (solid_only || velocity.y<=-.0001f)))continue;
+        const float left=std::min(a.x,b.x)+std::min(0.f,velocity.x);
+        const float right=std::max(a.x,b.x)+std::max(0.f,velocity.x);
+        const float top=std::min(a.y,b.y)+std::min(0.f,velocity.y);
+        const float bottom=std::max(a.y,b.y)+std::max(0.f,velocity.y);
+        if(std::min(s.a.x,s.b.x)>right || std::max(s.a.x,s.b.x)<left ||
+           std::min(s.a.y,s.b.y)>bottom || std::max(s.a.y,s.b.y)<top)continue;
+        const auto line=sub(s.b,s.a);
+        std::vector<Axis> axes{{edge,0},{{-edge.y,edge.x},0},
+            {line,0},{{-line.y,line.x},0}};
+        bool accepted=true;
+        for(auto& axis:axes)if(!axis_test(points,line,sub(a,s.a),velocity,axis)){accepted=false;break;}
+        CollisionContact c;
+        if(!accepted || !choose(axes,c.normal,c.time))continue;
+        if(dot(c.normal,{line.y,-line.x})<0)c.normal=mul(c.normal,-1);
+        if(dot(velocity,c.normal)>=0 || (best && best->time<=c.time))continue;
+        c.flags=s.flags;c.segment=s.source_index;best=c;
+    }
+    return best;
+}
 CollisionResult CollisionWorld::solve(CollisionVec position,CollisionVec velocity,
-        CollisionBounds bounds,std::uint16_t mask,float restitution,float friction) const {
+        CollisionBounds bounds,std::uint16_t mask,float restitution,float friction,double restitution_decay) const {
     if(!finite(position)||!finite(velocity)||!finite({bounds.x,bounds.y})||
        !finite({bounds.width,bounds.height})||bounds.width<=0||bounds.height<=0||
-       !std::isfinite(restitution)||!std::isfinite(friction))
+       !std::isfinite(restitution)||!std::isfinite(friction)||!std::isfinite(restitution_decay)||
+       restitution_decay<0||restitution_decay>1)
         throw std::runtime_error("Invalid collision query");
     CollisionResult result;result.position=position;result.velocity=velocity;
     // Deterministic file-order scan replaces the original spatial hash. Contact
@@ -152,6 +182,7 @@ CollisionResult CollisionWorld::solve(CollisionVec position,CollisionVec velocit
         }
         result.grounded=result.grounded || c.normal.y<-.2f;
         result.contacts.push_back(c);
+        restitution=static_cast<float>(restitution*restitution_decay);
         candidates.resize(index+1);
         ++index;collect();
     }

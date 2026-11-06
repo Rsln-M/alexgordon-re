@@ -14,7 +14,7 @@ std::string wrf_path(const std::string& path) {
 std::uint32_t float_bits(float f) {std::uint32_t out;std::memcpy(&out,&f,4);return out;}
 }
 HeroLevel::HeroLevel(const AssetSource& assets,const MapFile& map,const SceneData& scene,const std::string& path)
-    :world_(read_wrf(assets.read(wrf_path(path)),wrf_path(path))),animations_(assets) {
+    :world_(read_wrf(assets.read(wrf_path(path)),wrf_path(path))),animations_(assets),map_flags_(map.header[0]) {
     instance_=map.instances.size();
     for(std::size_t i=0;i<map.instances.size();++i) {
         if(map.prototypes.at(map.instances[i].field).field!=1001)continue;
@@ -38,21 +38,45 @@ HeroLevel::HeroLevel(const AssetSource& assets,const MapFile& map,const SceneDat
     reset();
 }
 void HeroLevel::reset() {
-    simulation_.reset(spawn_);player_.select(animations_.clip("stand"),true,false,true);
+    simulation_.reset(spawn_,map_flags_);standalone_vitals_={};
+    if(state().swimming)standalone_vitals_.air=standalone_vitals_.maximum_air;
+    player_.set_speed(1);player_.select(animations_.clip(state().animation),true,false,true);
+}
+bool HeroLevel::bounce(float velocity,unsigned milliseconds) {
+    if(!simulation_.bounce(velocity,milliseconds))return false;
+    player_.select(animations_.clip(state().animation),false,false,true);return true;
 }
 void HeroLevel::tick(const HeroInput& input,const ObjectContactStage& contacts) {
-    player_.tick();simulation_.movement(input);
+    tick(input,standalone_vitals_,contacts);
+}
+void HeroLevel::respawn(CollisionVec position,HeroVitals& vitals) {
+    simulation_.respawn(position,map_flags_);
+    vitals={};if(state().swimming)vitals.air=vitals.maximum_air;
+    player_.set_speed(1);player_.select(animations_.clip(state().animation),true,false,true);
+}
+void HeroLevel::tick(const HeroInput& input,HeroVitals& vitals,const ObjectContactStage& contacts,bool entrance_ready) {
+    player_.tick();const auto& before=player_.clip();const auto& swim=animations_.clip("swim");
+    const auto bounds=[](const HeroAnimationClip& c){return CollisionBounds{static_cast<float>(c.bounds_x),
+        static_cast<float>(c.bounds_y),static_cast<float>(c.bounds_width),static_cast<float>(c.bounds_height)};};
+    simulation_.movement(input,{map_flags_,bounds(before),bounds(swim),player_.cycles()!=player_.previous_cycles(),false,
+        bounds(animations_.clip("stand")),entrance_ready},vitals);
     const auto& section=simulation_.state().animation;
-    const bool loop=section!="jump_up" && section!="jump_down" && section!="jump_double";
-    player_.select(animations_.clip(section),loop);
+    player_.select(animations_.clip(section),state().animation_loop,state().animation_reverse);
+    player_.set_speed(state().animation_speed);
     const auto& c=player_.clip();
+    // 0x40acc0 still dispatches contacts during death; pickup/checkpoint
+    // callbacks 0x45b570/0x459090 do not reject a dying hero.
     if(contacts)contacts(simulation_.state(),c);
-    simulation_.collide_and_integrate(world_,{static_cast<float>(c.bounds_x),static_cast<float>(c.bounds_y),
-        static_cast<float>(c.bounds_width),static_cast<float>(c.bounds_height)});
+    const auto& after=player_.clip();
+    simulation_.collide_and_integrate(world_,{static_cast<float>(after.bounds_x),static_cast<float>(after.bounds_y),
+        static_cast<float>(after.bounds_width),static_cast<float>(after.bounds_height)});
 }
 DrawQuad HeroLevel::quad(const Camera& camera) const {
-    const auto& s=state();return make_hero_quad(player_.clip(),player_.frame(),s.position.x,s.position.y,
-        s.facing_left,camera,s.angle_degrees);
+    const auto& s=state();auto q=make_hero_quad(player_.clip(),player_.frame(),s.position.x,s.position.y,
+        s.facing_left,camera,s.angle_degrees,s.scale_x,s.scale_y);
+    // 0x414727..0x414737: six hidden ticks followed by five visible ticks.
+    if(s.immunity_ticks && s.flash_phase>=0)for(auto& v:q.vertices)v.color[3]=0;
+    return q;
 }
 std::string HeroLevel::trace_row() const {
     const auto& s=state();std::ostringstream out;

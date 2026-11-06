@@ -1,0 +1,25 @@
+FONT_GENERAL glyphs=160 ascent=18 height=24 atlas=2170x25
+FONT_STAGE glyphs=76 ascent=50 height=62 atlas=2525x62
+FONT_STAGE_NAME glyphs=79 ascent=24 height=32 atlas=1604x32
+FONT_STAT_DARK glyphs=160 ascent=14 height=19 atlas=2020x19
+FONT_STAT_LIGHT glyphs=160 ascent=14 height=19 atlas=2020x19
+FONT_MESSAGE glyphs=160 ascent=16 height=21 atlas=2206x21
+FONT_TUTORIAL glyphs=160 ascent=18 height=24 atlas=2117x24
+FONT_STORY glyphs=160 ascent=28 height=36 atlas=2728x36
+tu_jump missing_glyphs=2
+tu_doublejump missing_glyphs=2
+tu_water missing_glyphs=8
+tu_water_jump missing_glyphs=2
+tu_water_hit missing_glyphs=2
+tu_horizont_rope missing_glyphs=4
+tu_horizont_rope1 missing_glyphs=4
+tu_vertical_rope missing_glyphs=6
+tu_vertical_rope1 missing_glyphs=2
+tu_vertical_rope2 missing_glyphs=4
+tu_sleep missing_glyphs=2
+tu_well missing_glyphs=2
+tu_dog missing_glyphs=2
+tu_bars missing_glyphs=1
+tu_freeze missing_glyphs=2
+tu_fallplate missing_glyphs=1
+bitmap font checks=1821 PASS

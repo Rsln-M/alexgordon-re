@@ -28,6 +28,10 @@ public:
     // Clip must outlive the player. Unchanged clip and actual loop/reverse flags
     // retain phase; clip-level reverse can force repeated resets (original rule).
     void select(const HeroAnimationClip&,bool loop=true,bool reverse=false,bool force=false);
+    // 0x410140 changes fixed step without restarting animation phase. Duration
+    // conversion explicitly uses nearest/even, independent of host rounding mode.
+    void set_speed(float speed);
+    float speed() const {return speed_;}
     bool tick(); // Once per recovered 10ms gameplay update; true at an endpoint.
     const HeroAnimationClip& clip() const;
     int frame() const {return position_>>10;}
@@ -42,9 +46,11 @@ private:
     int position_=0,length_=0,step_=0;
     std::uint64_t cycles_=0,previous_cycles_=0;
     bool loop_=true,reverse_=false;
+    float speed_=1;
 };
 // Normal offsets, or the centered jump_double roll (0x4146f0). Rotation uses
 // the tick-driven angle from 0x4126b0. Lighting and other effects remain separate.
 DrawQuad make_hero_quad(const HeroAnimationClip&,int frame,double world_x,double world_y,
-                        bool mirror_x,const Camera&,double angle_degrees=0);
+                        bool mirror_x,const Camera&,double angle_degrees=0,
+                        double scale_x=1,double scale_y=1);
 } // namespace ag

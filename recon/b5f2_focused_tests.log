@@ -1,0 +1,13 @@
+Test project /home/user/re/alexgordon/port/build
+    Start  1: guidance_unit
+1/4 Test  #1: guidance_unit ....................   Passed    0.00 sec
+    Start  2: guidance_overlay_unit
+2/4 Test  #2: guidance_overlay_unit ............   Passed    0.00 sec
+    Start 22: guidance_corpus
+3/4 Test #22: guidance_corpus ..................   Passed    0.92 sec
+    Start 23: level_route_corpus
+4/4 Test #23: level_route_corpus ...............   Passed   13.23 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  14.16 sec

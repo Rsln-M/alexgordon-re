@@ -136,3 +136,5 @@ the next phase or dependency installation.
   that prevents this; never bypass the sandbox.
 - Never commit the exe, game assets, extracted files, or DLLs.
 - Do not push anywhere. The repo is private and local.
+- At the end of each phase, provide the commands for committing the changes
+  (user request, 2026-11-06). Git remains user-managed per the current handoff.

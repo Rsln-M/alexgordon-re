@@ -27,6 +27,7 @@ void apply_pickup(LevelSessionState& state,const PickupDefinition& definition,st
     // 0x410980: every static pickup increments count and adds its uint16 score.
     // Unsigned dwords deliberately retain wrapping arithmetic.
     ++state.collected;state.score+=definition.score;
+    if(definition.kind==12)++state.lives;
     if(definition.kind==13)state.health=std::clamp(state.health+1.f,0.f,state.maximum_health);
     if(definition.kind==18) {
         ++state.stars;
@@ -36,7 +37,9 @@ void apply_pickup(LevelSessionState& state,const PickupDefinition& definition,st
     }
 }
 LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const ObjectScene& objects,const std::string& path)
-    :definitions_(assets),checkpoint_definitions_(assets),hero_(assets,map,objects.scene,path),width_(map.width),height_(map.height) {
+    :definitions_(assets),checkpoint_definitions_(assets),turtle_definitions_(assets),hero_(assets,map,objects.scene,path),width_(map.width),height_(map.height) {
+    combat_parameters_=read_turtle_combat(read_ini(assets.read("data/objects/turtle/turtle.ini")));
+    instance_count_=objects.scene.instances.size();map_flags_=map.header[0];
     // 0x40a580: special maps disable static pickups and use a different spawn
     // lifecycle. Reject rather than reinterpret that unimplemented capability.
     if(map.header[5])throw std::runtime_error("Special pickup-spawn map mode is outside B5c1");
@@ -49,6 +52,8 @@ LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const Ob
     half_x_=columns_*256/2;half_y_=rows_*256/2;cells_.resize(static_cast<std::size_t>(columns_*rows_));
     pickup_for_instance_.resize(objects.scene.instances.size());
     checkpoint_for_instance_.resize(objects.scene.instances.size());
+    turtle_for_instance_.resize(objects.scene.instances.size());
+    entrance_for_instance_.resize(objects.scene.instances.size());
     const auto validate=[&](std::size_t index,bool hero) {
         const auto& instance=objects.scene.instances.at(index);const auto& link=objects.links.at(index);
         const auto flags=objects.prototype_flags.at(instance.prototype_index);
@@ -70,30 +75,71 @@ LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const Ob
         p.layer=*objects.links[spawn.original_index].layer;
         checkpoint_for_instance_[spawn.original_index]=checkpoints_.size();checkpoints_.push_back(p);
     }
+    for(const auto& spawn:decode_turtle_spawns(objects)) {
+        validate(spawn.original_index,false);
+        SessionTurtle p;p.spawn=spawn;p.original_index=spawn.original_index;p.position=spawn.position;
+        p.layer=*objects.links[spawn.original_index].layer;
+        turtle_for_instance_[spawn.original_index]=turtles_.size();turtles_.push_back(p);
+    }
+    for(const auto& spawn:decode_entrance_spawns(objects)) {
+        if(map.header[1])throw std::runtime_error("Collection-goal completion mode is outside B5f1 normal entrance flow");
+        if(!entrance_definitions_)entrance_definitions_=std::make_unique<EntranceDefinitions>(assets);
+        SessionEntrance e;e.spawn=spawn;
+        e.door.original_index=spawn.entrance;e.flag.original_index=spawn.flag;
+        e.door.position={spawn.door_geometry[0],spawn.door_geometry[1]};
+        e.flag.position={spawn.stick_geometry[0],spawn.stick_geometry[1]};
+        e.door.layer=spawn.entrance_layer;e.flag.layer=spawn.flag_layer;
+        e.door_image=load_map_image(assets,spawn.door_path).image;
+        e.stick_image=load_map_image(assets,spawn.stick_path).image;
+        e.alpha_cells=entrance_alpha_cells(*e.door_image);
+        entrance_for_instance_[spawn.entrance]=entrances_.size();
+        entrance_for_instance_[spawn.flag]=entrances_.size();entrances_.push_back(std::move(e));
+    }
     // Mixed actors enter each cell in original instance order, not family order.
     for(std::size_t id=0;id<objects.scene.instances.size();++id) {
-        if(!pickup_for_instance_[id] && !checkpoint_for_instance_[id])continue;
+        if(!pickup_for_instance_[id] && !checkpoint_for_instance_[id] && !turtle_for_instance_[id] && !entrance_for_instance_[id])continue;
         auto& p=actor(id);const auto& instance=objects.scene.instances[id];
         if((instance.geometry_present&0x3c)!=0x3c || instance.geometry[4]<=0 || instance.geometry[5]<=0)
             throw std::runtime_error("Actor requires authored local bounds");
         p.authored_bounds={instance.geometry[2],instance.geometry[3],instance.geometry[4],instance.geometry[5]};
         // 0x407ea0: outward integer bounds, then centered-grid clamping.
-        const float left=p.position.x+p.authored_bounds.x,top=p.position.y+p.authored_bounds.y;
-        const float right=p.position.x+(p.authored_bounds.x+p.authored_bounds.width);
-        const float bottom=p.position.y+(p.authored_bounds.y+p.authored_bounds.height);
+        float left=p.position.x+p.authored_bounds.x;float top=p.position.y+p.authored_bounds.y;
+        float right=p.position.x+(p.authored_bounds.x+p.authored_bounds.width);
+        float bottom=p.position.y+(p.authored_bounds.y+p.authored_bounds.height);
+        if(const auto n=entrance_for_instance_[id]) {
+            // Folder discovery registers both children when either is visible;
+            // use their union for grid discovery, OR of rectangles for activity.
+            const auto& e=entrances_[*n];
+            for(const auto& g:{e.spawn.door_geometry,e.spawn.stick_geometry}) {
+                left=std::min(left,g[0]+g[2]);top=std::min(top,g[1]+g[3]);
+                right=std::max(right,g[0]+g[2]+g[4]);bottom=std::max(bottom,g[1]+g[3]+g[5]);
+            }
+        }
+        // cEnemyUnit virtual+0x7c (0x4409d0) includes signed patrol extent.
+        if(const auto n=turtle_for_instance_[id]) {
+            left+=std::min(0,static_cast<int>(turtles_[*n].spawn.distance));
+            right+=std::max(0,static_cast<int>(turtles_[*n].spawn.distance));
+        }
         p.cells={cell(std::floor(left),true),cell(std::floor(top),false),
             cell(std::ceil(right),true),cell(std::ceil(bottom),false)};
         for(int y=p.cells[1];y<=p.cells[3];++y)for(int x=p.cells[0];x<=p.cells[2];++x)
             cells_[static_cast<std::size_t>(y*columns_+x)].push_back(id);
     }
+    guidance_=std::make_unique<GuidanceSystem>(assets,objects);
     reset();
 }
 SessionActor& LevelSession::actor(std::size_t id) {
+    if(id>=instance_count_)return drops_.at(id-instance_count_);
+    if(const auto n=entrance_for_instance_.at(id))return id==entrances_[*n].spawn.entrance?entrances_[*n].door:entrances_[*n].flag;
     if(const auto n=pickup_for_instance_.at(id))return pickups_.at(*n);
+    if(const auto n=turtle_for_instance_.at(id))return turtles_.at(*n);
     return checkpoints_.at(checkpoint_for_instance_.at(id).value());
 }
 const SessionActor& LevelSession::actor(std::size_t id) const {
+    if(id>=instance_count_)return drops_.at(id-instance_count_);
+    if(const auto n=entrance_for_instance_.at(id))return id==entrances_[*n].spawn.entrance?entrances_[*n].door:entrances_[*n].flag;
     if(const auto n=pickup_for_instance_.at(id))return pickups_.at(*n);
+    if(const auto n=turtle_for_instance_.at(id))return turtles_.at(*n);
     return checkpoints_.at(checkpoint_for_instance_.at(id).value());
 }
 int LevelSession::cell(double coordinate,bool horizontal) const {
@@ -108,8 +154,11 @@ Camera LevelSession::camera() const {
     out.clamp_to_map(width_,height_);return out;
 }
 void LevelSession::reset() {
+    guidance_->reset();
     hero_.reset();state_={};state_.respawn_position=hero_.state().position;
-    events_.clear();checkpoint_events_.clear();checkpoint_rng_=1;registered_={hero_.instance_index()};
+    if(hero_.state().swimming)state_.air=state_.maximum_air;
+    events_.clear();checkpoint_events_.clear();lifecycle_events_.clear();retry_requested_=false;
+    checkpoint_rng_=1;registered_={hero_.instance_index()};
     for(auto& p:pickups_) {
         p.enabled=true;p.active=false;p.registered=false;
         p.animation.select(definitions_.definition(p.spawn.kind).animation,true,false,true);
@@ -118,7 +167,25 @@ void LevelSession::reset() {
         p.enabled=true;p.active=false;p.registered=false;p.activated=false;
         p.animation.select(checkpoint_definitions_.clip(0),true,false,true);
     }
+    turtle_rng_=1;drop_rng_=drop_kind_rng_=1;drops_.clear();combat_events_.clear();
+    selected_entrance_.reset();completion_events_.clear();
+    for(auto& e:entrances_) {
+        e.door.enabled=e.flag.enabled=true;e.door.active=e.flag.active=false;e.door.registered=e.flag.registered=false;
+        e.simulation.reset(e.alpha_cells);e.flag.animation.select(entrance_definitions_->flag,true,false,true);
+    }
+    const CollisionWorld construction_world(std::vector<CollisionSegment>{});
+    for(auto& p:turtles_) {
+        p.enabled=true;p.active=false;p.registered=false;p.offscreen_ticks=0;
+        // Portable inspectable construction state. Each actual activation below
+        // performs original reset using the session stream; no hidden RNG draw.
+        std::uint32_t scratch=1;p.simulation.reset(p.spawn,turtle_definitions_,construction_world,scratch);
+        p.position=p.spawn.position;
+    }
     discover(camera());
+}
+bool LevelSession::request_retry() {
+    if(state_.phase!=SessionPhase::AwaitingRetry || retry_requested_)return false;
+    retry_requested_=true;return true;
 }
 void LevelSession::discover(const Camera& view) {
     // 0x409650 uses default x87 nearest-even conversion for viewport center;
@@ -128,7 +195,7 @@ void LevelSession::discover(const Camera& view) {
     // 0x40a100 retains active enabled objects until their activity clears;
     // outside grid cells, inactive/disabled spatial objects lose registration.
     registered_.erase(std::remove_if(registered_.begin(),registered_.end(),[&](std::size_t id){
-        if(id==hero_.instance_index())return false;
+        if(id==hero_.instance_index()||id>=instance_count_)return false;
         auto& p=actor(id);
         const bool outside=p.cells[2]<visible[0] || p.cells[0]>visible[2] || p.cells[3]<visible[1] || p.cells[1]>visible[3];
         if(outside && (!p.active || !p.enabled)){p.registered=false;return true;}
@@ -149,17 +216,64 @@ void LevelSession::contacts(const HeroState& h,const HeroAnimationClip& clip) {
             bodies.push_back({id,h.position,h.velocity,{static_cast<float>(clip.bounds_x),static_cast<float>(clip.bounds_y),
                 static_cast<float>(clip.bounds_width),static_cast<float>(clip.bounds_height)},true,1,0xffff,0xb72,true,true});
         } else {
+            if(id<instance_count_&&entrance_for_instance_[id]) {
+                const auto& e=entrances_[*entrance_for_instance_[id]];
+                if(id==e.spawn.flag)continue; // Flag category0 (0x40df40), no callbacks.
+                bodies.push_back({id,e.door.position,{},e.spawn.contact_bounds,true,8,0,0,e.door.enabled,e.door.active});
+                continue;
+            }
+            if(id<instance_count_ && turtle_for_instance_[id]) {
+                const auto& t=turtles_[*turtle_for_instance_[id]];const auto& s=t.simulation.state();
+                const auto& c=t.simulation.animation().clip();
+                const bool alive=s.phase!=TurtlePhase::Defeated;
+                bodies.push_back({id,s.position,s.velocity,{static_cast<float>(c.bounds_x),static_cast<float>(c.bounds_y),
+                    static_cast<float>(c.bounds_width),static_cast<float>(c.bounds_height)},true,
+                    static_cast<std::uint16_t>(alive?4:0),static_cast<std::uint16_t>(alive?0x72:0),
+                    static_cast<std::uint16_t>(alive?0x72:0),t.enabled,t.active});continue;
+            }
             const auto& p=actor(id);const auto& c=p.animation.clip();
-            bodies.push_back({id,p.position,{},{static_cast<float>(c.bounds_x),static_cast<float>(c.bounds_y),
+            const auto velocity=id>=instance_count_?drops_[id-instance_count_].motion.velocity:CollisionVec{};
+            bodies.push_back({id,p.position,velocity,{static_cast<float>(c.bounds_x),static_cast<float>(c.bounds_y),
                 static_cast<float>(c.bounds_width),static_cast<float>(c.bounds_height)},true,
                 static_cast<std::uint16_t>(p.enabled?8:0),0,0,p.enabled,p.active});
         }
     }
     for(const auto& event:query_object_contacts(bodies)) {
-        // The only supported actor is the hero; counterpart's callback comes
-        // first. Pickup/checkpoint response masks are disjoint from the hero,
-        // so these callbacks do not change motion.
+        // Supported callbacks target the hero. Counterpart callback comes
+        // first; hero callback is inert for these supported counterpart types.
+        // Their physical-response masks are disjoint from each other.
+        if(event.outer!=hero_.instance_index()&&event.counterpart!=hero_.instance_index())continue;
         const auto id=event.outer==hero_.instance_index()?event.counterpart:event.outer;
+        if(id>=instance_count_) {
+            auto& d=drops_.at(id-instance_count_);
+            if(drop_contact(d.motion)) {
+                apply_pickup(state_,definitions_.definition(d.motion.kind),0);d.enabled=false;
+                events_.push_back({id,d.motion.kind,0});
+            }
+            continue;
+        }
+        if(const auto n=entrance_for_instance_[id]) {
+            auto& e=entrances_[*n];
+            // 0x43a845..0x43a85a: counterpart then outer callback. With
+            // hero first, entrance activates flag BEFORE hero stores context.
+            e.simulation.contact(1001);
+            if(hero_.begin_win()){selected_entrance_=*n;state_.phase=SessionPhase::Winning;retry_requested_=false;}
+            continue;
+        }
+        if(const auto n=turtle_for_instance_[id]) {
+            auto& t=turtles_[*n];if(!t.enabled||t.simulation.state().phase==TurtlePhase::Defeated)continue;
+            // Earlier callbacks may have changed the hero animation/velocity.
+            const auto& hs=hero_.state();const auto& hc=hero_.animation().clip();const auto& tc=t.simulation.animation().clip();
+            const auto outcome=turtle_contact(t.simulation.state().position,
+                {static_cast<float>(tc.bounds_x),static_cast<float>(tc.bounds_y),static_cast<float>(tc.bounds_width),static_cast<float>(tc.bounds_height)},
+                hs,{static_cast<float>(hc.bounds_x),static_cast<float>(hc.bounds_y),static_cast<float>(hc.bounds_width),static_cast<float>(hc.bounds_height)},combat_parameters_);
+            CombatEvent e;e.turtle=id;e.defeated=outcome.defeat;
+            if(outcome.defeat) {
+                if(t.simulation.defeat())e.drops=spawn_drops(t);
+                hero_.bounce(combat_parameters_.bounce_velocity,combat_parameters_.bounce_ms);
+            } else e.hero_damaged=hero_.damage(state_,outcome.damage);
+            combat_events_.push_back(e);continue;
+        }
         if(const auto n=checkpoint_for_instance_.at(id)) {
             auto& p=checkpoints_[*n];
             if(activate_checkpoint(p.animation,p.activated,1001,checkpoint_definitions_)) {
@@ -174,16 +288,91 @@ void LevelSession::contacts(const HeroState& h,const HeroAnimationClip& clip) {
         events_.push_back({id,p.spawn.kind,p.spawn.star_id});p.enabled=false;
     }
 }
+unsigned LevelSession::spawn_drops(const SessionTurtle& t) {
+    const auto& c=t.simulation.animation().clip();const auto p=t.simulation.state().position;
+    const auto states=turtle_drops({p.x+c.bounds_x+c.bounds_width*.5f,p.y+c.bounds_y+c.bounds_height*.5f},
+        combat_parameters_,state_.lives,state_.health,drop_rng_,drop_kind_rng_);
+    for(const auto& motion:states) {
+        SessionDrop d;d.original_index=instance_count_+drops_.size();d.position=motion.position;d.layer=t.layer;d.motion=motion;
+        d.animation.select(definitions_.definition(motion.kind).animation,true,false,true);
+        drops_.push_back(d);
+    }
+    return static_cast<unsigned>(states.size());
+}
+void LevelSession::tick_entrances(const Camera& view) {
+    const auto v=viewport_bounds(view);
+    for(auto& e:entrances_) {
+        const auto visible=[&](const auto& g){return g[0]+g[2]<v.right&&g[0]+g[2]+g[4]>v.left&&
+            g[1]+g[3]<v.bottom&&g[1]+g[3]+g[5]>v.top;};
+        // 0x405920/0x409600: parent activity is OR of children's visibility.
+        const bool active=(e.door.registered||e.flag.registered)&&
+            (visible(e.spawn.door_geometry)||visible(e.spawn.stick_geometry));
+        e.door.active=e.flag.active=active;
+        if(active){e.simulation.tick_entrance();e.simulation.tick_flag(e.flag.animation);}
+    }
+}
+void LevelSession::advance_lifecycle() {
+    if(state_.phase==SessionPhase::Playing&&hero_.state().death_requested) {
+        state_.phase=SessionPhase::Dying;lifecycle_events_.push_back(LifecycleEvent::Death);
+    }
+    if(state_.phase==SessionPhase::Dying&&hero_.state().death_complete) {
+        // 0x412b67 invokes the life setter DURING hero movement, before
+        // contact callbacks. An entrance contact later in that same tick must
+        // not erase this already-consumed life or its notice.
+        if(state_.lives)--state_.lives;
+        if(state_.lives){state_.phase=SessionPhase::AwaitingRetry;lifecycle_events_.push_back(LifecycleEvent::LifeLost);}
+        else {state_.phase=SessionPhase::GameOver;lifecycle_events_.push_back(LifecycleEvent::GameOver);}
+    }
+}
 void LevelSession::tick(const HeroInput& input) {
     tick(input,camera());
 }
 void LevelSession::tick(const HeroInput& input,const Camera& view) {
     if(view.zoom()!=1 || !std::isfinite(static_cast<float>(view.center_x())) || !std::isfinite(static_cast<float>(view.center_y())))
         throw std::runtime_error("B5c1 requires a finite unit-parallax viewport");
-    events_.clear();checkpoint_events_.clear();discover(view);const auto v=viewport_bounds(view);
+    events_.clear();checkpoint_events_.clear();lifecycle_events_.clear();combat_events_.clear();completion_events_.clear();
+    guidance_->clear_events();
+    // Portable terminal boundary replaces the B6 game-over menu transition.
+    if(state_.phase==SessionPhase::GameOver||state_.phase==SessionPhase::Completed)return;
+    discover(view);const auto v=viewport_bounds(view);
     for(const auto id:registered_)if(id!=hero_.instance_index()) {
         auto& p=actor(id);if(!p.enabled)continue;
+        if(id<instance_count_&&entrance_for_instance_[id])continue; // Updated after hero movement, before contacts.
+        if(id>=instance_count_) {
+            auto& d=drops_[id-instance_count_];const auto& c=d.animation.clip();
+            const auto pos=d.motion.position;
+            const bool visible=pos.x+c.bounds_x<v.right&&pos.x+c.bounds_x+c.bounds_width>v.left&&
+                pos.y+c.bounds_y<v.bottom&&pos.y+c.bounds_y+c.bounds_height>v.top;
+            if(visible)d.offscreen_ticks=0;else if(d.offscreen_ticks<500)++d.offscreen_ticks;
+            d.active=d.offscreen_ticks<500;
+            if(d.active){d.animation.tick();drop_movement(d.motion,map_flags_);d.enabled=d.motion.enabled;}
+            continue;
+        }
         const auto& b=p.authored_bounds;
+        if(const auto n=turtle_for_instance_[id]) {
+            auto& t=turtles_[*n];const auto current=t.simulation.state().position;
+            // 0x4409d0 unions patrol bounds with initial/current image bounds.
+            const float left=std::min(t.spawn.position.x+std::min(0,static_cast<int>(t.spawn.distance)),current.x)+b.x;
+            const float right=std::max(t.spawn.position.x+std::max(0,static_cast<int>(t.spawn.distance)),current.x)+b.x+b.width;
+            const float top=std::min(t.spawn.position.y,current.y)+b.y;
+            const float bottom=std::max(t.spawn.position.y,current.y)+b.y+b.height;
+            const bool visible=left<v.right && right>v.left && top<v.bottom && bottom>v.top;
+            if(visible)t.offscreen_ticks=0;else ++t.offscreen_ticks;
+            const bool active=visible || t.offscreen_ticks<700;
+            if(active && !t.active)t.simulation.reset(t.spawn,turtle_definitions_,hero_.collision_world(),turtle_rng_);
+            t.active=active;
+            if(active)t.simulation.movement(turtle_definitions_,hero_.collision_world(),turtle_rng_);
+            if(t.simulation.state().phase==TurtlePhase::Defeated) {
+                // 0x44f607..0x44f643 checks the CURRENT image rectangle,
+                // not the initial/current/patrol union used for activity.
+                const auto& c=t.simulation.animation().clip();const auto pos=t.simulation.state().position;
+                const float x=pos.x+(t.simulation.state().direction>0?
+                    c.flip_dx+2*c.bounds_x+c.bounds_width-c.sprite_x-c.frame_width():c.sprite_x);
+                const float y=pos.y+c.sprite_y;
+                if(!active||!(x<v.right&&x+c.frame_width()>v.left&&y<v.bottom&&y+c.frame_height()>v.top))t.enabled=false;
+            }
+            continue;
+        }
         // 0x4291a0/0x429200/0x406230; stationary actor previous=current.
         // Constructor grace is zero: no offscreen activity delay.
         p.active=p.position.x+b.x<v.right && p.position.x+(b.x+b.width)>v.left &&
@@ -194,7 +383,26 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
             else p.animation.tick();
         }
     }
-    hero_.tick(input,[&](const auto& h,const auto& clip){contacts(h,clip);});
+    const bool ready=selected_entrance_&&entrances_[*selected_entrance_].simulation.state().phase==EntrancePhase::Open;
+    hero_.tick(input,state_,[&](const auto& h,const auto& clip){
+        advance_lifecycle();tick_entrances(view);
+        guidance_->tick(h.position,{static_cast<float>(clip.bounds_x),static_cast<float>(clip.bounds_y),
+            static_cast<float>(clip.bounds_width),static_cast<float>(clip.bounds_height)},view);
+        contacts(h,clip);
+    },ready);
+    if(state_.phase==SessionPhase::Winning&&hero_.state().win_complete) {
+        state_.phase=SessionPhase::Completed;const auto& e=entrances_.at(selected_entrance_.value());
+        completion_events_.push_back({e.spawn.entrance,e.spawn.flag});
+    }
+    for(auto& t:turtles_)if(t.registered && t.enabled && t.active) {
+        t.simulation.collide_and_integrate(hero_.collision_world());t.position=t.simulation.state().position;
+    }
+    for(auto& d:drops_)if(d.registered&&d.enabled&&d.active) {
+        const auto& c=d.animation.clip();
+        drop_integrate(d.motion,hero_.collision_world(),{static_cast<float>(c.bounds_x),static_cast<float>(c.bounds_y),
+            static_cast<float>(c.bounds_width),static_cast<float>(c.bounds_height)});d.position=d.motion.position;
+    }
+    advance_lifecycle(); // Also detect lethal damage newly requested by contacts.
     // 0x40acc0 removes disabled spatial objects after callbacks. Keep their
     // definitions/tombstones in portable storage; disabled cells never respawn.
     registered_.erase(std::remove_if(registered_.begin(),registered_.end(),[&](std::size_t id){
@@ -202,13 +410,93 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
         auto& p=actor(id);
         if(!p.enabled){p.registered=false;return true;}return false;
     }),registered_.end());
+    // 0x40acc0 appends pending dynamic actors after all movement/contact passes.
+    for(auto& d:drops_)if(d.enabled&&!d.registered) {
+        d.registered=true;d.active=true;registered_.push_back(d.original_index);
+    }
+    if(retry_requested_) {
+        // 0x47b020 handles confirmation AFTER the map tick. 0x47d9a0 resets
+        // vitals and only the hero; actors, totals, activation and RNG survive.
+        hero_.respawn(state_.respawn_position,state_);
+        state_.phase=SessionPhase::Playing;retry_requested_=false;
+        lifecycle_events_.push_back(LifecycleEvent::Restart);
+    }
 }
 std::vector<SceneActorQuad> LevelSession::quads(const Camera& view) const {
     std::vector<SceneActorQuad> out{{hero_.quad(view),hero_.layer_index(),hero_.instance_index()}};
+    const auto guidance_quads=guidance_->quads(view);out.insert(out.end(),guidance_quads.begin(),guidance_quads.end());
     for(const auto& p:pickups_)if(p.enabled && p.registered)out.push_back({
         make_hero_quad(p.animation.clip(),p.animation.frame(),p.spawn.x,p.spawn.y,false,view),p.layer,p.spawn.original_index});
     for(const auto& p:checkpoints_)if(p.enabled && p.registered)out.push_back({
         make_hero_quad(p.animation.clip(),p.animation.frame(),p.spawn.x,p.spawn.y,false,view),p.layer,p.spawn.original_index});
+    for(const auto& t:turtles_)if(t.enabled && t.registered) {
+        const auto& s=t.simulation.state();const auto& a=t.simulation.animation();
+        out.push_back({make_hero_quad(a.clip(),a.frame(),s.position.x,s.position.y,s.direction>0,view),t.layer,t.original_index});
+    }
+    for(const auto& d:drops_)if(d.registered&&d.enabled&&drop_visible(d.motion))out.push_back({
+        make_hero_quad(d.animation.clip(),d.animation.frame(),d.position.x,d.position.y,false,view),d.layer,d.original_index});
+    for(const auto& e:entrances_) {
+        const auto& s=e.simulation.state();const auto& def=*entrance_definitions_;
+        const auto emit=[&](const std::shared_ptr<const Image>& image,double x,double y,double width,double height,
+                            std::size_t layer,std::size_t id,float u0=0,float v0=0,float u1=1,float v1=1) {
+            const std::array<CameraPoint,4> world{{{x,y},{x+width,y},{x+width,y+height},{x,y+height}}};
+            const std::array<std::array<float,2>,4> uv{{{u0,v0},{u1,v0},{u1,v1},{u0,v1}}};DrawQuad q;q.image=image;
+            for(std::size_t i=0;i<4;++i){const auto p=view.world_to_screen(world[i].x,world[i].y);
+                q.vertices[i]=QuadVertex{static_cast<float>(p.x),static_cast<float>(p.y),uv[i][0],uv[i][1]};}
+            out.push_back({q,layer,id});
+        };
+        if(e.door.registered) {
+            const auto& g=e.spawn.door_geometry;const double x=g[0]+g[2],y=g[1]+g[3];
+            if(s.phase==EntrancePhase::Idle||s.phase==EntrancePhase::RaisingFlag) {
+                emit(e.door_image,x,y,g[4],g[5],e.door.layer,e.door.original_index);
+                // 0x4614b0 states0/1: outer door, centered pupils, eyelids.
+                // Crystal resources belong only to states2/3. Evidence and
+                // confidence: recon/b5f1_visual_correction.md (high).
+                double dx=0,dy=0;
+                if(s.phase==EntrancePhase::Idle) {
+                    const auto& h=hero_.state();const auto& c=hero_.animation().clip();
+                    dx=h.position.x+c.bounds_x+c.bounds_width*.5-(x+(def.eye_x0+def.eye_x1)*.5);
+                    dy=h.position.y+c.bounds_y-(y+(def.eye_y0+def.eye_y1)*.5);
+                    const double length=std::hypot(dx,dy);
+                    if(length>def.eye_radius){dx=dx*def.eye_radius/length;dy=dy*def.eye_radius/length;}
+                }
+                for(const auto p:{CollisionVec{static_cast<float>(def.eye_x0),static_cast<float>(def.eye_y0)},
+                                  CollisionVec{static_cast<float>(def.eye_x1),static_cast<float>(def.eye_y1)}})
+                    emit(def.eye,x+p.x+dx-def.eye->width/2,y+p.y+dy-def.eye->height/2,
+                        def.eye->width,def.eye->height,e.door.layer,e.door.original_index);
+                emit(def.eye_plate.image,x+def.eye_plate.x,y+def.eye_plate.y,
+                    def.eye_plate.image->width,def.eye_plate.image->height,e.door.layer,e.door.original_index);
+            } else {
+                // Crystal doorway survives the transformation and completion;
+                // the outer-door mesh is drawn over it during state2 only.
+                for(const auto* d:{&def.crystal,&def.gate})
+                    emit(d->image,x+d->x,y+d->y,d->image->width,d->image->height,e.door.layer,e.door.original_index);
+                // Portable regular geometry; original 0x470410 jitters mesh
+                // vertices. Cell selection/lifetimes retain recovered timing.
+                for(unsigned cell=0;cell<1024;++cell)if(s.phase==EntrancePhase::Destroying&&(s.present[cell]||s.lifetime[cell])) {
+                    const unsigned cx=cell%32,cy=cell/32;
+                    emit(e.door_image,x+g[4]*cx/32.,y+g[5]*cy/32.,g[4]/32.,g[5]/32.,e.door.layer,e.door.original_index,
+                        cx/32.f,cy/32.f,(cx+1)/32.f,(cy+1)/32.f);
+                    // 0x470060: intact cells opaque; detached cells fade over
+                    // their remaining250ms lifetime, without changing the timer.
+                    if(!s.present[cell])for(auto& v:out.back().quad.vertices)
+                        v.color[3]=static_cast<std::uint8_t>(s.lifetime[cell]*255/25);
+                }
+            }
+        }
+        if(e.flag.registered) {
+            const auto& g=e.spawn.stick_geometry;
+            emit(e.stick_image,g[0]+g[2],g[1]+g[3],g[4],g[5],e.flag.layer,e.flag.original_index);
+            if(s.flag_scale>0) {
+                // 0x45eb60: flag is centered over authored bounds; rise uses
+                // elapsed AFTER movement, while scale used pre-increment time.
+                const float rise=s.flag_ms<=1000?(1000-s.flag_ms)*(g[5]-def.flag.frame_height()*s.flag_scale)/1000.f:0;
+                auto q=make_hero_quad(def.flag,e.flag.animation.frame(),g[0]+g[2]+g[4]*.5,g[1]+g[3]+rise,
+                    false,view,0,s.flag_scale,s.flag_scale);
+                out.push_back({q,e.flag.layer,e.flag.original_index});
+            }
+        }
+    }
     return out;
 }
 std::string LevelSession::trace_row() const {
@@ -224,6 +512,49 @@ std::string LevelSession::trace_row() const {
     for(const auto& p:checkpoints_)out<<p.spawn.original_index<<':'<<p.activated<<':'<<p.active<<':'<<p.registered<<':'
         <<p.animation.clip().section<<':'<<p.animation.fixed_position()<<':'<<p.animation.cycles()<<':'<<p.animation.looping()<<',';
     out<<'\t'<<checkpoint_rng_<<'\t';for(const auto& event:checkpoint_events_)out<<event.original_index<<',';
+    const auto& h=hero_.state();
+    out<<'\t'<<h.swimming<<'\t'<<h.in_water<<'\t'<<h.previous_water<<'\t'<<std::hex<<bits(state_.air)<<std::dec
+        <<'\t'<<h.swim_boost<<'\t'<<h.immunity_ticks<<'\t'<<h.flash_phase<<'\t'<<h.damage_count
+        <<'\t'<<h.death_requested<<'\t'<<h.animation_loop<<'\t'<<h.animation_reverse<<'\t'<<std::hex
+        <<bits(h.scale_x)<<'\t'<<bits(h.scale_y)<<'\t'<<bits(h.animation_speed)<<std::dec;
+    out<<'\t'<<state_.lives<<'\t'<<static_cast<int>(state_.phase)<<'\t'<<h.death_complete<<'\t';
+    for(const auto event:lifecycle_events_)out<<static_cast<int>(event)<<',';
+    out<<'\n';return out.str();
+}
+std::string LevelSession::turtle_trace_row() const {
+    std::ostringstream out;const auto bits=[](float f){std::uint32_t n;std::memcpy(&n,&f,4);return n;};
+    out<<hero_.state().tick<<'\t'<<turtle_rng_<<'\t';
+    for(const auto& t:turtles_) {
+        const auto& s=t.simulation.state();const auto& a=t.simulation.animation();
+        out<<t.original_index<<':'<<t.enabled<<':'<<t.registered<<':'<<t.active<<':'<<t.offscreen_ticks<<':'
+            <<std::hex<<bits(s.position.x)<<':'<<bits(s.position.y)<<':'<<bits(s.velocity.x)<<':'<<bits(s.velocity.y)<<':'
+            <<bits(s.left)<<':'<<bits(s.right)<<std::dec<<':'<<s.direction<<':'<<s.target_right<<':'
+            <<static_cast<int>(s.phase)<<':'<<s.timer_ms<<':'<<s.initial_delay<<':'<<s.grounded<<':'
+            <<s.ticks<<':'<<s.turns<<':'<<a.clip().section<<':'<<a.frame()<<':'<<a.fixed_position()<<':'<<a.cycles()<<',';
+    }
+    out<<'\n';return out.str();
+}
+std::string LevelSession::combat_trace_row() const {
+    std::ostringstream out;out<<hero_.state().tick<<'\t'<<drop_rng_<<'\t'<<drop_kind_rng_<<'\t';
+    for(const auto& e:combat_events_)out<<e.turtle<<':'<<e.defeated<<':'<<e.hero_damaged<<':'<<e.drops<<',';
+    out<<'\t'<<std::hex<<std::setfill('0');
+    const auto bits=[](float f){std::uint32_t n;std::memcpy(&n,&f,4);return n;};
+    for(const auto& d:drops_)out<<std::dec<<d.original_index<<':'<<static_cast<unsigned>(d.motion.kind)<<':'
+        <<d.enabled<<':'<<d.active<<':'<<d.motion.owner<<':'<<d.motion.owner_touch<<':'<<d.motion.age<<':'
+        <<std::hex<<std::setw(8)<<bits(d.position.x)<<':'<<bits(d.position.y)<<':'<<bits(d.motion.velocity.x)<<':'
+        <<bits(d.motion.velocity.y)<<':'<<bits(d.motion.restitution)<<',';
+    out<<'\n';return out.str();
+}
+std::string LevelSession::completion_trace_row() const {
+    std::ostringstream out;const auto& h=hero_.state();
+    out<<h.tick<<'\t'<<static_cast<int>(state_.phase)<<'\t'<<h.win_phase<<'\t'<<h.win_wait<<'\t';
+    if(selected_entrance_)out<<entrances_[*selected_entrance_].spawn.entrance;
+    out<<'\t';for(const auto& e:entrances_) {
+        const auto& s=e.simulation.state();out<<e.spawn.entrance<<':'<<e.spawn.flag<<':'<<e.door.registered<<':'<<e.door.active
+            <<':'<<static_cast<int>(s.phase)<<':'<<s.flag_ms<<':'<<s.flag_scale<<':'<<e.flag.animation.frame()
+            <<':'<<e.flag.animation.fixed_position()<<':'<<s.remaining<<':'<<s.detached<<':'<<e.simulation.rng()<<',';
+    }
+    out<<'\t';for(const auto& e:completion_events_)out<<e.entrance<<':'<<e.flag<<',';
     out<<'\n';return out.str();
 }
 } // namespace ag

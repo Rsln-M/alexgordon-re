@@ -50,6 +50,27 @@ int main(int argc,char** argv) {
         check(p.fixed_step()==0&&!p.tick()&&p.frame()==0,"zero quantized step remains stationary");
         frozen.frames=0;fails([&]{p.select(frozen);},"zero frame rejection");
 
+        // 0x410140: phase survives speed changes and duration rounds nearest/even.
+        p.select(run,true,false,true);p.tick();const auto old_phase=p.fixed_position();
+        p.set_speed(.3f);check(p.fixed_step()==731,"speed factor .3 uses rounded21-tick run duration");
+        check(p.fixed_position()==old_phase&&p.cycles()==0,"speed change retains phase/cycles");
+        p.tick();check(p.fixed_position()==old_phase+731,"new step applied on next tick");
+        p.select(stand);check(p.fixed_step()==465,"selection uses retained speed and22.5 rounds to22");
+        ag::HeroAnimationClip tie;tie.frames=1;tie.duration_ticks=5;
+        p.set_speed(.5f);p.select(tie);check(p.fixed_step()==512,"2.5 duration rounds down to even2");
+        tie.duration_ticks=7;p.select(tie,true,false,true);
+        check(p.fixed_step()==256,"3.5 duration rounds up to even4");
+        tie.duration_ticks=1;p.select(tie,true,false,true);
+        check(p.fixed_step()==0&&!p.tick(),"duration rounded to zero freezes playback");
+        const auto phase_before_invalid=p.fixed_position();
+        for(const float speed:{0.f,-1.f,std::numeric_limits<float>::infinity(),std::numeric_limits<float>::quiet_NaN()})
+            fails([&]{p.set_speed(speed);},"invalid speed rejected");
+        check(p.speed()==.5f&&p.fixed_position()==phase_before_invalid,"invalid speed preserves playback state");
+        fails([&]{p.set_speed(std::numeric_limits<float>::max());},"scaled duration integer overflow rejected");
+        ag::HeroAnimationPlayer preset_speed;preset_speed.set_speed(2);preset_speed.select(run);
+        check(preset_speed.fixed_step()==109,"speed configured before selecting first clip");
+        p.set_speed(1);
+
         const std::string data="[default]\nbbx=-20\nbby=-130\nbbxs=40\nbbys=130\n[stand]\n"
             "name=data/stand.tga\nframes=10\ntime=750\nsprx=-38\nspry=-139\n";
         auto c=ag::read_hero_animation_clip(ag::read_ini({data.begin(),data.end()}),"stand");
@@ -67,6 +88,17 @@ int main(int argc,char** argv) {
         near(q.vertices[0].u,1,"mirror u left");near(q.vertices[1].u,0,"mirror u right");
         c.flip_dx=7;q=ag::make_hero_quad(c,0,100,200,true,camera);
         near(q.vertices[0].x,479,"explicit mirror correction");
+        q=ag::make_hero_quad(c,0,100,200,false,camera,0,2,.5);
+        near(q.vertices[0].x,424,"scale applies to sprite x offset");
+        near(q.vertices[0].y,430.5,"scale applies to sprite y offset");
+        near(q.vertices[2].x,556,"scale applies to width");near(q.vertices[2].y,503,"scale applies to height");
+        q=ag::make_hero_quad(c,0,100,200,true,camera,0,2,.5);
+        near(q.vertices[0].x,458,"scale applies after complete mirrored offset");
+        check(c.bounds_x==-20&&c.bounds_y==-130&&c.bounds_width==40&&c.bounds_height==130,
+              "visual scale retains unscaled interaction bounds");
+        fails([&]{ag::make_hero_quad(c,0,0,0,false,camera,0,0,1);},"zero visual scale rejected");
+        fails([&]{ag::make_hero_quad(c,0,0,0,false,camera,0,1,std::numeric_limits<double>::infinity());},
+              "nonfinite visual scale rejected");
         fails([&]{ag::make_hero_quad(c,10,0,0,false,camera);},"out-of-range frame rejection");
         image->height=1451;fails([&]{c.frame_height();},"nonintegral strip rejection");
 
@@ -110,6 +142,9 @@ int main(int argc,char** argv) {
         }
         fails([&]{ag::make_hero_quad(c,0,0,0,false,camera,std::numeric_limits<double>::infinity());},
               "nonfinite angle rejected");
+        q=ag::make_hero_quad(c,3,100,200,false,camera,90,.5,2);
+        near(q.vertices[0].x,355,"scaled roll width/height rotate around same pivot");
+        near(q.vertices[0].y,451.5,"scaled roll retains unscaled collision pivot");
 
         if(argc>1) {
             ag::AssetSource source(argv[1]);ag::HeroAnimationSet animations(source);
@@ -124,6 +159,31 @@ int main(int argc,char** argv) {
             }
             check(animations.clip("run").duration_ticks==70,"corpus run duration");
             check(animations.clip("stand").frame_height()==145,"corpus stand frame extent");
+            for(const auto* name:{"swim","swim_idle","swim_idle_in","damage"}) {
+                const auto& clip=animations.clip(name);
+                check(clip.frame_width()>0&&clip.frame_height()>0,"new corpus vertical strips valid");
+                const bool horizontal=clip.section=="swim"||clip.section=="swim_idle_in";
+                check(clip.bounds_x==(horizontal?-56:-20)&&clip.bounds_y==(horizontal?-67:-130)&&
+                      clip.bounds_width==(horizontal?130:40)&&clip.bounds_height==(horizontal?40:130),
+                      "new corpus explicit/default bounds");
+                check(clip.image->rgba.size()==static_cast<std::size_t>(clip.image->width)*clip.image->height*4,
+                      "new corpus composed mask image size");
+                bool translucent=false;
+                for(std::size_t i=3;i<clip.image->rgba.size();i+=4)if(clip.image->rgba[i]!=255){translucent=true;break;}
+                check(translucent,"new corpus has composed transparency");
+                p.set_speed(.3f);p.select(clip,false);for(int i=0;i<1000;++i){p.tick();
+                    check(p.frame()>=0&&p.frame()<clip.frames,"new corpus speed phase remains in strip");}
+                p.select(clip,false,true);for(int i=0;i<1000;++i){p.tick();
+                    check(p.frame()>=0&&p.frame()<clip.frames,"new corpus reverse phase remains in strip");}
+            }
+            check(animations.clip("swim").frames==15&&animations.clip("swim").duration_ticks==100,
+                  "corpus swim frames/duration");
+            check(animations.clip("swim_idle").frames==15&&animations.clip("swim_idle").duration_ticks==100,
+                  "corpus water idle frames/duration");
+            check(animations.clip("swim_idle_in").frames==3&&animations.clip("swim_idle_in").duration_ticks==15,
+                  "corpus water transition frames/duration");
+            check(animations.clip("damage").frames==2&&animations.clip("damage").duration_ticks==10,
+                  "corpus damage frames/duration");
         }
         std::cout<<"hero animation checks="<<checks<<" PASS (evidence-derived subset)\n";return 0;
     }catch(const std::exception& e){std::cerr<<"FAIL: "<<e.what()<<'\n';return 1;}

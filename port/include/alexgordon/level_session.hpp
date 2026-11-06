@@ -2,16 +2,23 @@
 #include "alexgordon/hero_level.hpp"
 #include "alexgordon/pickups.hpp"
 #include "alexgordon/checkpoints.hpp"
+#include "alexgordon/turtles.hpp"
+#include "alexgordon/turtle_combat.hpp"
+#include "alexgordon/entrance.hpp"
+#include "alexgordon/guidance.hpp"
 #include "alexgordon/level_scene.hpp"
 
 namespace ag {
 // B5c1 context subset, 0x410980/0x4108d0/0x47d9a0. This is a fresh portable
-// session, not legacy profile import or the still-unimplemented death restart.
-struct LevelSessionState {
+// session; no legacy profile import. Lifecycle: recon/b5d2_lifecycle_evidence.md.
+enum class SessionPhase {Playing, Dying, AwaitingRetry, GameOver, Winning, Completed};
+enum class LifecycleEvent {Death, LifeLost, Restart, GameOver};
+struct LevelSessionState : HeroVitals {
     std::uint32_t score=0, collected=0, stars=0, star_bits=0;
-    float health=4, maximum_health=5;
     CollisionVec respawn_position;
     std::optional<std::size_t> checkpoint;
+    unsigned lives=3; // Fresh normal profile default, 0x478a90.
+    SessionPhase phase=SessionPhase::Playing;
 };
 struct PickupEvent {
     std::size_t original_index=0;
@@ -32,47 +39,91 @@ struct SessionActor {
 };
 struct SessionPickup : SessionActor {PickupSpawn spawn;};
 struct SessionCheckpoint : SessionActor {CheckpointSpawn spawn;bool activated=false;};
+struct SessionTurtle : SessionActor {TurtleSpawn spawn;TurtleSimulation simulation;std::uint16_t offscreen_ticks=0;};
+struct SessionDrop : SessionActor {DropState motion;std::uint16_t offscreen_ticks=0;};
+struct CombatEvent {std::size_t turtle=0;bool defeated=false,hero_damaged=false;unsigned drops=0;};
 struct CheckpointEvent {std::size_t original_index=0;CollisionVec position;};
-// Normal map1-1 hero/static-pickup/checkpoint subset. Camera remains the explicit B4
-// portable follow policy. Original camera/profile persistence and other actors
-// are outside this capability. Contacts: recon/b5c1_contact_evidence.md.
+struct CompletionEvent {std::size_t entrance=0,flag=0;};
+struct SessionEntrance {
+    EntranceSpawn spawn;
+    SessionActor door,flag;
+    std::shared_ptr<const Image> door_image,stick_image;
+    std::array<bool,1024> alpha_cells{};
+    EntranceSimulation simulation;
+};
+// Normal map1-1 hero/pickup/checkpoint/turtle combat subset. Camera remains B4
+// portable policy. Evidence: recon/b5c1_contact_evidence.md,
+// recon/b5e1_turtle_evidence.md and recon/b5e2_contact_evidence.md.
 class LevelSession {
 public:
     LevelSession(const AssetSource&,const MapFile&,const ObjectScene&,const std::string& map_path);
     LevelSession(const LevelSession&)=delete;
     LevelSession& operator=(const LevelSession&)=delete;
     void reset(); // Fresh portable session/debug reset, not death/restart.
+    bool request_retry(); // Queue confirmation only while AwaitingRetry; Enter host policy.
     void tick(const HeroInput&);
     void tick(const HeroInput&,const Camera& viewport); // Explicit unit-parallax camera trace.
+    bool damage(const HeroDamage& request) {return hero_.damage(state_,request);}
     const HeroLevel& hero() const {return hero_;}
     const LevelSessionState& state() const {return state_;}
     const std::vector<SessionPickup>& pickups() const {return pickups_;}
     const std::vector<SessionCheckpoint>& checkpoints() const {return checkpoints_;}
+    const std::vector<SessionTurtle>& turtles() const {return turtles_;}
+    const std::vector<SessionDrop>& drops() const {return drops_;}
+    const std::vector<SessionEntrance>& entrances() const {return entrances_;}
+    const GuidanceSystem& guidance() const {return *guidance_;}
+    const std::vector<CompletionEvent>& completion_events() const {return completion_events_;}
+    const std::vector<CombatEvent>& combat_events() const {return combat_events_;}
     const std::vector<CheckpointEvent>& checkpoint_events() const {return checkpoint_events_;}
     const std::vector<PickupEvent>& events() const {return events_;} // Current tick only.
+    const std::vector<LifecycleEvent>& lifecycle_events() const {return lifecycle_events_;}
     const std::vector<std::size_t>& registration_order() const {return registered_;}
     Camera camera() const;
     std::vector<SceneActorQuad> quads(const Camera&) const;
     std::string trace_row() const;
+    std::string turtle_trace_row() const; // Separate schema preserves prior CLI columns.
+    std::string combat_trace_row() const;
+    std::string completion_trace_row() const;
 private:
     PickupDefinitions definitions_;
     CheckpointDefinitions checkpoint_definitions_;
+    TurtleDefinitions turtle_definitions_;
+    TurtleCombatParameters combat_parameters_;
     HeroLevel hero_;
+    std::unique_ptr<EntranceDefinitions> entrance_definitions_;
+    std::unique_ptr<GuidanceSystem> guidance_;
+    std::vector<SessionEntrance> entrances_;
+    std::vector<std::optional<std::size_t>> entrance_for_instance_;
+    std::optional<std::size_t> selected_entrance_;
+    std::vector<CompletionEvent> completion_events_;
     LevelSessionState state_;
     std::vector<SessionPickup> pickups_;
     std::vector<std::optional<std::size_t>> pickup_for_instance_;
     std::vector<SessionCheckpoint> checkpoints_;
     std::vector<std::optional<std::size_t>> checkpoint_for_instance_;
+    std::vector<SessionTurtle> turtles_;
+    std::vector<std::optional<std::size_t>> turtle_for_instance_;
+    std::uint32_t turtle_rng_=1;
+    std::uint32_t drop_rng_=1,drop_kind_rng_=1;
+    std::size_t instance_count_=0;
+    std::uint8_t map_flags_=0;
+    std::vector<SessionDrop> drops_;
+    std::vector<CombatEvent> combat_events_;
     std::vector<CheckpointEvent> checkpoint_events_;
     std::uint32_t checkpoint_rng_=1; // Explicit portable subset seed; see checkpoints.hpp.
     std::vector<std::vector<std::size_t>> cells_;
     std::vector<std::size_t> registered_;
     std::vector<PickupEvent> events_;
+    std::vector<LifecycleEvent> lifecycle_events_;
+    bool retry_requested_=false;
     std::uint32_t width_=0,height_=0;
     int columns_=0,rows_=0,half_x_=0,half_y_=0;
     int cell(double coordinate,bool horizontal) const;
     void discover(const Camera&);
     void contacts(const HeroState&,const HeroAnimationClip&);
+    void tick_entrances(const Camera&);
+    void advance_lifecycle();
+    unsigned spawn_drops(const SessionTurtle&);
     SessionActor& actor(std::size_t id);
     const SessionActor& actor(std::size_t id) const;
 };

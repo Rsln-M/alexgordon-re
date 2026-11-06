@@ -1,0 +1,223 @@
+{
+  "phase": "B5f2",
+  "status": "implemented/tested; graphical milestone acceptance pending",
+  "baseline_ctest": {
+    "passed": 39,
+    "total": 39
+  },
+  "final_ctest": {
+    "passed": 43,
+    "total": 43,
+    "seconds": 107.63
+  },
+  "build": "PASS; no compiler warnings",
+  "route": {
+    "kind": "portable acceptance; no original runtime comparison",
+    "normal_ticks": 5047,
+    "recovery_ticks": 13358,
+    "simulated_hz": [
+      30,
+      60,
+      100,
+      120,
+      144
+    ],
+    "normal_repeated_after_reset": true,
+    "natural_drowning": true,
+    "teleport_or_damage_injection": false,
+    "checks": 216354,
+    "files": {
+      "b5f2_route_inputs.tsv": {
+        "bytes": 55394,
+        "sha256": "ae0356140dcfed544e9ac2858f016337a4a3d5e7a3a70e91b2626b8d5e81db38"
+      },
+      "b5f2_route_recovery_inputs.tsv": {
+        "bytes": 150174,
+        "sha256": "8b5bfe16f88900060b91b10d9ead31d9b71e2f63cde118ac443436f22e5c14c3"
+      },
+      "b5f2_route_trace_100.tsv": {
+        "bytes": 427359,
+        "sha256": "6efc221e55c6b6d483d447a88f91175a6adace0cd77ab9f9f192dcf118acdaf8"
+      },
+      "b5f2_route_recovery_trace_100.tsv": {
+        "bytes": 1019061,
+        "sha256": "1321a3a76e97daa11ac85410d66bbc29e06c06eaeb328533480b244442bec26c"
+      },
+      "b5f2_route_checks.log": {
+        "bytes": 2670,
+        "sha256": "5cc65aa99877cd690befe26c6adf92780436a2f86033d5e74800a73f9b109445"
+      }
+    },
+    "b5f2_route_trace_100.tsv": {
+      "state_transitions": [
+        {
+          "tick": 0,
+          "phase": 0,
+          "lives": 3,
+          "checkpoint": "-"
+        },
+        {
+          "tick": 1318,
+          "phase": 0,
+          "lives": 3,
+          "checkpoint": "796"
+        },
+        {
+          "tick": 2498,
+          "phase": 0,
+          "lives": 3,
+          "checkpoint": "798"
+        },
+        {
+          "tick": 3428,
+          "phase": 0,
+          "lives": 3,
+          "checkpoint": "799"
+        },
+        {
+          "tick": 4510,
+          "phase": 4,
+          "lives": 3,
+          "checkpoint": "799"
+        },
+        {
+          "tick": 5046,
+          "phase": 5,
+          "lives": 3,
+          "checkpoint": "799"
+        }
+      ],
+      "endpoint": {
+        "tick": "5046",
+        "x_bits": "1169883260",
+        "y_bits": "3255042048",
+        "vx_bits": "394937380",
+        "vy_bits": "0",
+        "phase": "5",
+        "lives": "3",
+        "health_bits": "1082130432",
+        "checkpoint": "799",
+        "full_trace_fnv1a64": "4140270482409130144"
+      }
+    },
+    "b5f2_route_recovery_trace_100.tsv": {
+      "state_transitions": [
+        {
+          "tick": 0,
+          "phase": 0,
+          "lives": 3,
+          "checkpoint": "-"
+        },
+        {
+          "tick": 1318,
+          "phase": 0,
+          "lives": 3,
+          "checkpoint": "796"
+        },
+        {
+          "tick": 2498,
+          "phase": 0,
+          "lives": 3,
+          "checkpoint": "798"
+        },
+        {
+          "tick": 3428,
+          "phase": 0,
+          "lives": 3,
+          "checkpoint": "799"
+        },
+        {
+          "tick": 11663,
+          "phase": 1,
+          "lives": 3,
+          "checkpoint": "799"
+        },
+        {
+          "tick": 11765,
+          "phase": 2,
+          "lives": 2,
+          "checkpoint": "799"
+        },
+        {
+          "tick": 11766,
+          "phase": 0,
+          "lives": 2,
+          "checkpoint": "799"
+        },
+        {
+          "tick": 12821,
+          "phase": 4,
+          "lives": 2,
+          "checkpoint": "799"
+        },
+        {
+          "tick": 13357,
+          "phase": 5,
+          "lives": 2,
+          "checkpoint": "799"
+        }
+      ],
+      "endpoint": {
+        "tick": "13357",
+        "x_bits": "1169887908",
+        "y_bits": "3255042048",
+        "vx_bits": "394937380",
+        "vy_bits": "0",
+        "phase": "5",
+        "lives": "2",
+        "health_bits": "1082130432",
+        "checkpoint": "799",
+        "full_trace_fnv1a64": "6322089225850388214"
+      }
+    },
+    "rich_trace_schemas": [
+      "session",
+      "turtle",
+      "combat",
+      "completion",
+      "guidance"
+    ],
+    "tutorial_keys": [
+      "tu_checkpoint",
+      "tu_exit",
+      "tu_hit",
+      "tu_money",
+      "tu_star",
+      "tu_turtle",
+      "tu_water",
+      "tu_water_jump"
+    ],
+    "route_secret_count": 0
+  },
+  "cli_comparison": "b5f2_cli_comparison.json",
+  "fresh_ghidra_records": 37,
+  "old_selected_selectors_reproduced": 3,
+  "ghidra_closed_without_annotations_or_snapshot": true,
+  "immutable_files_unchanged": 233,
+  "original_executed": false,
+  "gui_executed": false,
+  "asset_writes_or_copies": false,
+  "dependency_installation": false,
+  "git_mutations": false,
+  "limits": [
+    "Graphical full-route and guidance readability acceptance pending",
+    "Exit fragment animation details provisional",
+    "Original tutorial/shared RNG and spatial scheduling not equivalent",
+    "Original fonts/audio/full player flow deferred to B6",
+    "Android remains B7",
+    "Optional secret access from real spawn not proved by main-route fixture"
+  ],
+  "artifact_sha256": {
+    "port/include/alexgordon/guidance.hpp": "40a3e75f881a6d5660a1ce70f13f85d1a3420c9f47b8d7282c6ab311624a401d",
+    "port/include/alexgordon/guidance_overlay.hpp": "3763abec7b2a71911ab1041d9c1d2d2983beeaa89d88c90d29f1d49a51937753",
+    "port/src/guidance.cpp": "17f3d6127dd38fd88e6868e842d21ec0c396843d52ccb4c39c5cbe62dd39ec57",
+    "port/src/guidance_overlay.cpp": "00be329f4eeca10554fb9850c0a6ed276eaa71c2f9956d451168ba246ee4836d",
+    "port/src/hero_main.cpp": "1fa2bed01ba0b0ade90cb30fddd3aecade7494c4bd1fb2518d092a79414b49eb",
+    "port/src/level_session.cpp": "75e56ca8a666edce4bb2d1c857878eceae5a35fb084621b85fa8c49235806d50",
+    "port/tests/guidance.cpp": "4dbff5d7708e5a3846ee6f007e13c0063add634debef00ce58b85fe2bb2d3ec5",
+    "port/tests/guidance_overlay.cpp": "9001eca0a9ba9ac2fe7058722f8e027c407a655e5bd8915b37c9343c586053b6",
+    "port/tests/level_route.cpp": "b431024078fc11c758806d4f8955478ea659f86aee02a031f75cd3b889b4dd34",
+    "port/build/alexgordon_hero": "3da34ad74df18d877b8bd8db70fa21eb28454edc0a71b2919007b7bf58e2c299",
+    "recon/b5f2_evidence_03.json": "b7eec4a00f4cdf0b92930d655a93e0d49586da8ba5dbc10f1f985b2fdc1a8ead"
+  }
+}

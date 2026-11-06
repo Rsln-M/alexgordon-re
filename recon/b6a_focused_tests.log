@@ -1,0 +1,13 @@
+Test project /home/user/re/alexgordon/port/build
+    Start  1: gameplay_hud_unit
+1/4 Test  #1: gameplay_hud_unit ................   Passed    0.00 sec
+    Start  2: bitmap_font_unit
+2/4 Test  #2: bitmap_font_unit .................   Passed    0.01 sec
+    Start 32: bitmap_font_corpus
+3/4 Test #32: bitmap_font_corpus ...............   Passed    1.12 sec
+    Start 33: gameplay_hud_corpus
+4/4 Test #33: gameplay_hud_corpus ..............   Passed    1.36 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   2.50 sec

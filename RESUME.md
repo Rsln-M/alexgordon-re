@@ -1,7 +1,390 @@
 # RESUME.md
 
+
+## Current B6b menu/pause implementation handoff — 2026-11-06
+
+User authorized B6b with “go” and requests commit commands at every phase
+closeout (now in AGENTS.md). B6b implemented/tested: final build without warnings, full50/50 PASS170.96s,
+focused3/3 PASS;30 six-schema/five-rate comparisons and233 frozen hashes PASS.
+Final automated results in
+recon/b6b_verification.json and b6b_results.md. B6 OPEN; B6a/B6b graphical
+acceptance pending. Saves/settings/audio and Android remain unstarted.
+
+Normal launch opens main menu. Arrows/Tab select, Enter/Space activate, mouse
+clicks select; Escape pauses/resumes/goes back. Top-right original menu plate
+also pauses. Focus loss pauses; focus return alone does not resume. Held
+gameplay keys must be released after menu/resume. Retry preserves session/lives;
+restart/menu/quit confirm with Cancel default. R direct reset removed. Original
+save-and-exit is not promised; reduced layout/replay are portable policies.
+
+Fresh42-record Ghidra evidence, index/report and selected external assets in
+recon/b6b_menu_evidence*. Root reviewed fresh pause update/callback exports;
+session closed without annotations/snapshot. No original/GUI execution,
+installs, assets writes/copies, host or Git mutations. Existing user-managed
+path-b5 at b9a8634 and prior pending work preserved. Commit commands covering
+cumulative pending B5/B6 changes are in recon/b6b_results.md.
+
+```bash
+/home/user/re/alexgordon/port/build/alexgordon_hero --asset-root "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+```
+
+Check launch/play, pause/resume, held keys, focus return, mouse hit targets,
+window sizes, retry/restart/menu/quit confirmations and completion replay.
+Also check B6a HUD/Russian guidance readability. STOP for graphical review;
+next unit needs separate authorization. Earlier handoffs below are historical.
+
+## Current B6a font/HUD implementation handoff — 2026-11-05
+
+User authorized B6a with “go”. Implementation/automated verification PASS;
+**B6 OPEN; B6a graphical acceptance pending. B6b and B7 unstarted.** Read
+NOTES.md §11.29 and recon/b6a_results.md / b6a_verification.json. Focused
+evidence: b6a_hud_evidence.md, b6a_hud_evidence_index.md and
+b6a_tutorial_baseline_review.md; font details: b6a_font_results.md.
+
+All8 external bitmap fonts load. Normal hero view now renders original-font
+score/lives/level/stars/hearts/oxygen plus original Russian guidance, per-key
+static illustrations, keyboard clarification and Enter/R status instructions.
+HUD reads game_menu.ini; tutorial reads nested tutorial/tutorial.ini. Font
+punctuation absent from original atlas visibly falls back to `?`. Six CLI
+schemas and gameplay state remain unchanged. Oxygen fade is presentation-only.
+
+Full47/47 CTest PASS111.03s, all43 prior tests retained; final focused4/4 PASS.
+Six-schema/five-rate trace comparison and233 immutable hashes recorded in
+b6a_trace_final_comparison.json. Primary41-record plus5-record fresh Ghidra
+followup; four old selectors reproduced. Sessions closed without annotations
+or snapshot. No original/GUI execution, installs, asset writes/copies, host
+changes or Git mutations. Existing user-managed path-b5 at b9a8634 preserved.
+
+```bash
+/home/user/re/alexgordon/port/build/alexgordon_hero --asset-root "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+```
+
+Check live counters/hearts/oxygen, Russian prompt readability/illustrations,
+Enter retry, completion and R reset at multiple window sizes. Remaining limits:
+font fallback/wrapping/rasterization detail, profile accumulated score, alternate
+HUD modes/bonus timers and existing gameplay fidelity limits. B6b menus/pause,
+saves/settings, audio and Android remain outside this authorization. STOP here.
+Earlier handoffs below are historical.
+
+## Current B5 acceptance / B6 planning handoff — 2026-11-05
+
+User reports “Accepted” and invokes next-phase. B5f2 and B5 are DONE with
+user-reported graphical acceptance; prior fidelity limits remain. NOTES.md
+§11.28 records acceptance. B6 is the next unfinished phase; implementation
+awaits plan approval. Recommended first unit: external bitmap fonts and HUD,
+followed by menu/pause/dialog flow, portable saves/settings, audio and integrated
+acceptance. B7 remains unstarted. Existing43/43 verification is historical,
+not rerun during planning. Git remains user-managed on path-b5 at b9a8634;
+preserve pending work. Earlier pending-acceptance handoffs below are historical.
+
+## Current B5f2 implementation handoff — 2026-11-05
+
+User approved B5f2 with “go”. Implementation/automated verification PASS;
+**B5 remains OPEN for full-level graphical acceptance.** B6/B7 unstarted.
+Read NOTES.md §11.27, recon/b5f2_results.md and b5f2_verification.json;
+focused evidence: b5f2_guidance_evidence.md / b5f2_evidence_index.md;
+route: b5f2_route_results.md and tick-indexed input/state exports.
+
+Eight tutorial markers now render external runtime strips and provide nearby
+guidance (150/170 hysteresis,30-tick accumulation/decay). Provisional ASCII panel
+adapts instructions to keyboard; original Russian UTF8 text prints in terminal.
+Secret3387 fires once, survives Enter retry and resets with R. Separate
+--guidance-trace; all five old trace schemas retain baseline bytes at five rates.
+Real-spawn completion5047 ticks through all3 checkpoints repeats after reset;
+natural drowning/checkpoint799 retry then completion13358 ticks. All8 tutorial
+keys encountered naturally; optional secret is outside this main route.
+
+Final build without warnings; full43/43 CTest PASS107.63s, all39 old tests
+retained. Guidance13 unit/72 corpus checks, overlay10395 and route216350 checks
+(216354 when exporting4 files) pass. Five simulated rate traces agree. Fresh
+37-record Ghidra export,3 selected old selectors reproduced, closed without
+annotations/snapshot.233 immutable exe/src/prompts hashes unchanged. No
+original/GUI run, install, asset writes/copies, host changes or Git mutations.
+Existing path-b5 at b9a8634 remains user-managed with pending work preserved.
+
+Launch for graphical acceptance:
+
+```bash
+/home/user/re/alexgordon/port/build/alexgordon_hero --asset-root "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+```
+
+Check full-route terrain/water visibility, marker/prompt readability, checkpoint
+death/Enter recovery, exit completion hold and R reset. Briefly backtrack left
+to descend central staggered platforms; swim below the right-side wall before
+surfacing. Original fonts/dialogs/audio remain B6; tutorial RNG/source-order
+scheduling, camera/x87/object surfaces and detailed exit motion are limits.
+User already accepts B5f1 animation overall while noting detailed differences.
+STOP for graphical acceptance; earlier handoffs below are historical.
+
+## Current next-phase planning handoff — 2026-11-05
+
+User accepts B5f1 animation overall while noting detailed differences from the
+original. Overall graphical acceptance supersedes the pending-recheck wording
+below; exact animation fidelity remains provisional. NOTES.md §11.26 records
+feedback. Next unfinished unit is B5f2: secret trigger, essential guidance and
+visibility, then deterministic real-spawn full-level route, reset repetition and
+death/checkpoint recovery. Plan proposed; implementation awaits approval per
+next-phase skill. B5 remains OPEN; B6/B7 unstarted. Git inspected: path-b5 at
+b9a8634 with pending work preserved; Git remains user-managed.
+
+## Current B5f1 visual correction handoff — 2026-11-05
+
+User rejected exit appearance and approved the focused correction plan.
+Correction implemented and automated verification PASS. B5 remains OPEN;
+B5f2 is unstarted. Read NOTES.md §11.25 and
+recon/b5f1_visual_correction.md (current presentation authority),
+b5f1_visual_evidence_index.md and b5f1_visual_verification.json.
+
+Exit initially draws outer door, centered pupils and eyelids, with bare pole.
+Activation raises the flag; destruction now reveals crystal back/front behind
+the fading outer-door cells. Crystal doorway and raised flag persist through
+victory and Completed hold. R immediately restores intact door and bare pole.
+No simulation/contact/win timing or CLI schema changes. Flag simulation was
+already activation-only; the reported initially raised animated flag was not
+reproduced headlessly. New tests check its initial absence,80ms world position
+and size,1000ms top position/full scale, persistence and reset.
+
+Fresh read-only Ghidra10 records;7 old selectors reproduced identically and3
+new selectors. Ghidra closed without annotations/snapshot. Hero rebuilt without
+warnings; full39/39 CTest PASS; final focused2/2 PASS,997 entrance checks.
+Original538-tick fixture endpoint and1600-row two-cycle completion/session
+trace are unchanged; five simulated render schedules agree.233 immutable
+exe/src/prompts hashes unchanged. No original/GUI execution, dependency installs,
+asset writes/copies, host changes or Git mutations. Existing pending work on
+user-managed path-b5 is preserved.
+
+Run for visual recheck:
+
+```bash
+/home/user/re/alexgordon/port/build/alexgordon_hero --asset-root "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+```
+
+Approach doorway near world x6019: intact doorway/bare pole before contact;
+flag rises, outer door breaks/fades to persistent crystal doorway; victory and
+one-shot completion hold; R restores initial appearance. Graphical recheck is
+pending. Regular fragment geometry/motion and omitted particles/blink/lighting/
+audio/shake remain limits. Stop after this correction; B5f2 needs approval.
+
+## Previous B5f1 handoff — 2026-11-05 (historical)
+
+B5f1 DONE; B5 remains OPEN. User approved “Implement the plan.” Normal
+map1-1 entrance487 now activates folder-linked flag488 in folder524, advances
+alpha-derived door destruction, waits for grounded hero victory/end delay, and
+emits one portable completion event. No coin/star gate for this normal mode.
+Completed holds rendering/gameplay; R resets fresh; Enter remains retry-only.
+New --completion-trace is separate; all old trace schemas remain unchanged.
+
+Handoff: recon/b5f1_results.md, b5f1_entrance_evidence.md,
+b5f1_evidence_index.md and b5f1_verification.json. Fresh84 Ghidra records,35
+old exact selectors reproduced; Ghidra closed without annotations/snapshot.
+Shared win gravity bytes at0x60d188 reuse explicitly labeled historical REA
+evidence; fresh win assembly binds that address. Clean build and final handoff
+rebuild without warnings, full39/39 CTest PASS, all37 old entries retained.
+182 entrance checks;1600-tick two-cycle fixture agrees at five simulated rates.
+All four pre-B5f1 1000-tick CLI trace schemas are byte-identical at five rates.
+No original/GUI run, installation, asset writes/copies, host changes, retained
+database edits or Git mutations.233 immutable exe/src/prompts hashes unchanged.
+User-managed path-b5 at b9a8634; prior pending work preserved. Launch:
+
+```bash
+/home/user/re/alexgordon/port/build/alexgordon_hero --asset-root "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+```
+
+Manual acceptance pending: enter doorway around world x6019, observe flag
+growth/rise, door disappearance, victory, then one completion message and hold;
+R restores the gate/flag. Regular mesh and multipart rendering remain
+provisional; particles/blink/lighting/audio/shake omitted. Original shared RNG,
+camera and previous x87/object-surface limits remain open. Automated fixtures
+relocate the hero in memory; no full start-to-exit route is claimed.
+
+Next unfinished unit: B5f2 full-level route plus required guidance/visibility,
+requiring separate approval. B6/Android B7 unstarted. STOP after B5f1. Earlier
+handoffs below are historical.
+
+## Previous B5e3 handoff — 2026-11-05 (historical)
+
+B5e3 DONE: life pickup feedback prints life and includes lives. User reports
+combat works, accepting B5e2 interaction. Fresh11-record Ghidra audit supports
+current turtle patrol/contact behavior for supplied turtle.ini: missing
+run_dist/attack_dist/throw_dist/watch_dist become zero in0x44f920, and
+positive-distance guards0x44ac70/0x44ab10/0x44abc0/0x450140 disable sight
+responses. No turtle simulation changes or invented thresholds. Different
+release/preset observations remain unknown; optional user clarification pending.
+
+Current handoff: recon/b5e3_results.md, b5e3_detection_evidence.md and
+b5e3_verification.json. Full37/37 CTest PASS (existing five-rate turtle/combat
+and hero traces included); hero rebuilt. No original/GUI run, installation,
+asset writes/copies, retained database edits or Git mutations. Ghidra closed.
+User-managed path-b5 at b9a8634 with prior pending work preserved. Launch:
+
+```bash
+/home/user/re/alexgordon/port/build/alexgordon_hero --asset-root "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+```
+
+B5 remains OPEN. Next unfinished gameplay unit B5f1 entrance/exit eligibility
+and portable completion, then B5f2 complete-level route, needs separate approval.
+Stop after this correction/audit. Earlier handoffs below are historical.
+
 ## Where things stand
 
+Current authority (2026-11-05): B4 through B5e2 are DONE; B5 remains OPEN.
+User approved B5e2 with “Implement the plan.” Handoff: recon/b5e2_results.md,
+b5e2_contact_evidence.md and b5e2_evidence_index.md. User accepts B5e1 turtle
+visuals; B5e2 combat graphical acceptance remains pending. Pending work on
+path-b5 at b9a8634 preserved; Git remains user-managed, no Git mutations.
+
+Alex now interacts with five turtles: normal height-based defeat/bounce or
+side/below damage with existing immunity/death. Defeated turtles fly vy=-10,
+retain clip/facing and retire when their current image leaves the viewport.
+One-time defeat spawns5..11 collectible coin/health/life drops with owner delay,
+water/gravity, WRF bounce,1000-tick expiry and flashing. Enter preserves
+actors/drops/RNG; R resets. Separate --combat-trace adds5 columns; hero18,
+session50 and turtle3 schemas remain unchanged. Portable drop streams each
+start at1 separately from turtle/checkpoint streams; original sharing unknown.
+
+Clean Debug configure/build without warnings and full37/37 CTest PASS,
+retaining all35 old tests.52280 combat checks PASS;1300-tick defeat/collection
+fixture agrees at simulated30/60/100/120/144Hz. Ordinary1000-tick session traces
+are byte-identical to B5e1 at all five rates. Inspector/help/combat CLI PASS.
+Fresh49 Ghidra records in bundle10;41 distinct old selectors reproduce equal
+normalized results. Session closed without annotations or retained edits.
+Original/frozen source hashes unchanged; no original/GUI run, installation,
+asset writes/copies or host changes. Full verification in b5e2_verification.json.
+
+Test build and exact desktop launch:
+
+```bash
+/home/user/re/alexgordon/port/build/alexgordon_hero --asset-root "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+```
+
+Controls unchanged. Check side-hit knockback/immunity, jump onto a turtle,
+observe Alex's bounce and defeated motion, collect rewards, then death/Enter
+and R. Build/tests demonstrate evidence-based conformance, not original runtime
+equivalence. Top limits: combat visual acceptance, original RNG, inferred CRT
+trig identification/x87, portable dynamic-drop activity bounds/offscreen policy,
+static-WRF tie order/object surfaces, camera and omitted glows/sounds.
+
+Next unfinished bounded unit: B5f1 entrance/exit eligibility and portable
+completion, followed by B5f2 complete-level route. Both need separate approval;
+B6 and Android B7 remain unstarted. Stop at B5e2 completion.
+
+## Previous B5e1 handoff (historical)
+
+Current authority (2026-11-05): B4, B5a, B5b, B5c1, B5c2, B5d1, B5d2 and
+B5e1 are DONE; B5 OPEN. User approved B5e1 with “Implement the plan.” Current
+handoff: recon/b5e1_results.md, b5e1_turtle_evidence.md and
+b5e1_evidence_index.md. Git remains user-managed on path-b5 at b9a8634;
+pending B5d1/B5d2 changes preserved and extended by uncommitted B5e1 work.
+No Git mutations authorized.
+
+Five variant7 turtles now load external idle0/1/2 and move strips, patrol signed
+extents using strict timers, probe WRF terrain, and render in original layers.
+Activity includes patrol extent, offscreen grace699/deactivation700, and reset
+on activation/reentry. Enter retry preserves turtle motion/animation/RNG; R
+creates a fresh session. Combat bodies remain excluded until B5e2, so turtles
+currently pass through the hero. Separate seed1 turtle RNG is explicit portable
+policy; accepted checkpoint stream is unchanged. --turtle-trace adds a separate
+3-column schema; old18-column hero and50-column session formats retained.
+
+Final Debug configure/clean build and handoff rebuild PASS without warnings;
+full35/35 CTest PASS, retaining all33 old tests. Turtle10102 checks cover all
+five numeric floors/extents, strict2000/2010ms idle transition, movement/cap,
+turn/terrain/animation, real masks, malformed/truncated input, reentry and paired
+retry preservation.3000-tick viewport fixture agrees at simulated
+30/60/100/120/144Hz; final trace b5e1_turtle_final_trace_100.tsv. Ordinary1000
+CLI traces preserve all50 prior B5d2 columns byte-for-byte. Inspector/help PASS.
+Fresh96 Ghidra records in final nonempty b5e1_evidence_14.json,24 earlier exact
+selectors agree. After continuation the live ledger was empty (export15), and
+explicit close returned null. No annotations/retained edits or original run.
+
+Test build is ready at port/build/alexgordon_hero. Exact launch command:
+
+```bash
+/home/user/re/alexgordon/port/build/alexgordon_hero --asset-root "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+```
+
+A/D or arrows move; Space/Up/W jump; Shift walk; Ctrl crouch; Enter retry after
+life lost; R fresh session; Escape quit. Includes all prior implemented hero,
+pickup/checkpoint/water/damage/death/retry capabilities. Graphical acceptance
+remains pending; no GUI run, dependency installation, host changes, asset writes
+or Git changes occurred. Original/frozen source hashes are unchanged.
+
+Next proposed bounded unit B5e2 turtle/hero contact, damage/defeat and reachable
+drops requires separate approval. Exit/full-level milestone remains later B5;
+menus/HUD/audio/saves B6 and Android B7 unstarted. Original shared RNG,
+registered-object terrain/equal-time WRF order and camera/x87/runtime equivalence
+remain unresolved. Stop at B5e1 completion.
+
+## Previous B5d2 handoff (historical)
+
+Current authority (2026-11-04): B4, B5a, B5b, B5c1, B5c2, B5d1 and B5d2
+are DONE; B5 OPEN. User approved B5d2 with “Implement the plan”. Current handoff:
+recon/b5d2_results.md, b5d2_lifecycle_evidence.md and b5d2_evidence_index.md.
+Git remains user-managed on path-b5 at b9a8634; pending B5d1 work preserved and
+extended by uncommitted B5d2 changes. No Git mutations authorized.
+
+B5d2 replaces the lethal-request hold with death damping/gravity, grounded die
+selection, endpoint/life accounting once, explicit Enter retry, initial/latest
+checkpoint restoration and portable terminal GameOver. R remains fresh reset.
+Retry preserves collected pickups, score/count/stars/bits, activated checkpoints,
+actor state/registration/subset RNG; resets hero and vitals (health4/max5,
+air0/max40000, full air when swimming). Pickup/checkpoint contacts remain live
+during death, correcting B5d1's temporary suppression. Enter substitutes for
+original text/click readiness; GameOver holds until R pending B6 menus.
+
+Final Debug build without warnings; full33/33 tests PASS, all31 prior entries
+retained with provisional hold assertions updated. Lifecycle838 checks cover
+all authored checkpoints, latest selection, water respawn, paired actor/RNG
+preservation, repeated deaths and game over. Two1200-tick scenarios agree at
+simulated30/60/100/120/144Hz; final trace2400 rows/52 fields in
+b5d2_lifecycle_final_trace_100.tsv (scenario + fixture tick +50 session columns).
+Hazard1597 checks and350-tick water fixture PASS. Ordinary1000-tick five-rate
+CLI traces preserve all46 prior B5d1 fields and18-column accepted hero baseline
+exactly; four pickups/80 points, no hazard/checkpoint/death on that route.
+Fresh Ghidra56 records in b5d2_evidence_07.json;30 prior exact selectors agree.
+Immutable-source session closed without annotations/retained edits. No original
+or graphical run, dependency installation, host/Git changes or asset writes.
+
+Graphical death/retry and earlier object/water presentation acceptance remain
+pending. Full game-over/menu/profile/audio/spawn effects are B6; original camera,
+shared RNG and x87/runtime equivalence remain unresolved. Dying airborne without
+a floor has no fabricated timeout. Next proposed bounded unit B5e1 turtle
+animation/patrol/terrain needs separate approval; contact/defeat B5e2 and exit
+later B5. B6/Android B7 remain unstarted. Stop at B5d2 completion.
+
+Previous B5d1 handoff (historical):
+Current authority (2026-11-04): B4, B5a, B5b, B5c1, B5c2 and B5d1 are
+DONE; B5 OPEN. User approved B5d1 with “go”. Current handoff:
+recon/b5d1_results.md, b5d1_hazard_evidence.md and b5d1_evidence_index.md.
+Git remains user-managed on path-b5 at b9a8634, with uncommitted B5d1 code and
+evidence preserved; no Git mutations authorized.
+
+B5d1 adds map-flag water contact/entry/reset, swimming/surface exit, air/boost,
+health/impulse/immunity/damage clip/blink and appended session trace diagnostics.
+Lethal requests expose a death-request state and hold the hero on following
+updates as explicit portable inspection policy. R remains fresh-session reset.
+Death animation/lives/restart/checkpoint application and persistence stay B5d2.
+No arbitrary fall-kill height: map1-1 flags0x0b enable water but exclude bit4
+hazard; the separately tested bit4 branch uses selected bounds and damage-.25.
+
+Final Debug configure/build without warnings and all31/31 tests PASS (prior29
+preserved). Hazard175 unit/1597 corpus checks;350-tick relocated full water/damage
+fixture traces agree at simulated30/60/100/120/144Hz. Saved water trace plus
+final real-map CLI1000 traces and comparison under recon/b5d1_*. The ordinary
+route still collects4/80 points, reaches no water/damage/checkpoint, and preserves
+the accepted B4/B5b hero projection byte-for-byte. Fresh Ghidra73 records in
+b5d1_evidence_08.json72 plus b5d1_constants_evidence_01.json1;28 prior selectors
+reread/indexed. Both immutable-source sessions closed without retained edits.
+No original/GUI run, dependency installation, host/Git changes or asset writes.
+
+Opaque CRT helper0x5dedd0's sine identification is explicit visual inference;
+water clipping/reflections, particles/audio and graphical water/damage acceptance
+remain unresolved. Existing camera/x87 and checkpoint RNG limits persist.
+Next proposed bounded unit B5d2 death/lives/restart/checkpoint restore needs
+separate approval. Turtle/exit later B5, HUD/audio/saves B6 and Android B7 remain
+unstarted. Stop at B5d1 completion.
+
+Previous B5c2 handoff (historical):
 Current authority (2026-11-04): B4, B5a, B5b, B5c1 and B5c2 are DONE; B5 OPEN.
 User approved B5c2 with “go”. Current handoff: recon/b5c2_results.md and
 b5c2_checkpoint_evidence.md / b5c2_evidence_index.md. B5a remains later-unit
@@ -219,17 +602,17 @@ over phase3_formats §1.4/3.5 and earlier B2 absence interpretations.
    Preserve prior reports and external smoke provenance. Builds stay under
    port/build. B3 visible acceptance is user-reported; original runtime
    equivalence and renderer-specific measurements are not established.
-4. B4, B5a, B5b, B5c1 and B5c2 are DONE. Read NOTES.md §11.18 and recon/b5c2_results.md;
-   consult b5a_results.md for inventory and later units. Do not repeat completed
-   timing/hero/collision reconstruction or WSLg diagnosis. Preserve cumulative
-   bundles and historical traces. B5d1/later gameplay requires separate approval.
+4. B4 through B5f1 are DONE. Read NOTES.md §11.24 and recon/b5f1_results.md;
+   consult b5a_results.md only for the remaining B5 sequence. Preserve pending
+   implementation/evidence and historical traces. Do not repeat completed hero,
+   lifecycle, turtle, combat or entrance investigations. B5f2 needs approval.
 5. Preserve B2 exact-path tests but use the fresh map image resolver for B3.
    Do not confuse policy-specific misses with absent runtime resources. All
    map1-1 candidate images currently resolve. Consult saved/new evidence before
    focused REA; do not regenerate historical outputs or reopen Ghidra by default.
-6. Keep all29 CTest entries as regressions, including object, pickup, checkpoint and session tests.
-   User handles Git. Stop at B5c2 completion; approve the next bounded unit
-   before implementation. Android and complete-level gameplay remain unstarted.
+6. Keep all39 CTest entries, including entrance completion and every prior
+   regression. Git remains user-managed. Stop at B5f1 completion; B5f2 needs
+   approval. Android and the complete-level route milestone remain unstarted.
 
 ## Never commit
 

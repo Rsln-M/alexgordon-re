@@ -1,0 +1,10 @@
+[1/10] Building CXX object CMakeFiles/turtle_combat.dir/src/turtle_combat.cpp.o
+[2/10] Linking CXX static library libturtle_combat.a
+[3/10] Linking CXX executable turtle_tests
+[4/10] Linking CXX executable hero_lifecycle_tests
+[5/10] Linking CXX executable alexgordon_hero
+[6/10] Linking CXX executable hero_hazard_tests
+[7/10] Linking CXX executable session_tests
+[8/10] Linking CXX executable checkpoint_tests
+[9/10] Building CXX object CMakeFiles/turtle_combat_tests.dir/tests/turtle_combat.cpp.o
+[10/10] Linking CXX executable turtle_combat_tests

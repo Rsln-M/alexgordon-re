@@ -1,0 +1,9 @@
+Test project /home/user/re/alexgordon/port/build
+    Start  1: bitmap_font_unit
+1/2 Test  #1: bitmap_font_unit .................   Passed    0.01 sec
+    Start 31: bitmap_font_corpus
+2/2 Test #31: bitmap_font_corpus ...............   Passed    1.08 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   1.08 sec

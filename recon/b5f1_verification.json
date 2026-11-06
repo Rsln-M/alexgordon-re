@@ -1,0 +1,86 @@
+{
+  "phase": "B5f1",
+  "status": "DONE; B5 OPEN; B5f2 NOT STARTED",
+  "git": {
+    "branch": "path-b5",
+    "head": "b9a8634941b0caee0e1d31b52e3965351b301573",
+    "mutations": false,
+    "pending_work_preserved": true
+  },
+  "build": {
+    "configure": "b5f1_configure_final.log",
+    "clean": "b5f1_build_final.log",
+    "final": "b5f1_build_handoff.log",
+    "warnings": 0,
+    "binary": "port/build/alexgordon_hero",
+    "binary_sha256": "4fb3ffb732b83c7c2519c797c6c75d0efe1bd8b1e83189db1d876cfeea718d98"
+  },
+  "tests": {
+    "baseline": 37,
+    "final": 39,
+    "all_passed": true,
+    "all_prior_entries_retained": true,
+    "added": [
+      "entrance_corpus",
+      "entrance_unit"
+    ],
+    "final_log": "b5f1_tests_handoff.log",
+    "entrance_checks": 182,
+    "focused_log": "b5f1_entrance_checks_handoff.log",
+    "fixture_endpoint_ticks": 538,
+    "endpoint_includes_one_offscreen_pause": true,
+    "trace_rows": 1600,
+    "trace_fields": 58,
+    "rates": [
+      30,
+      60,
+      100,
+      120,
+      144
+    ],
+    "cycles_per_fixture": 2,
+    "completion_trace": "b5f1_completion_final_trace_100.tsv",
+    "old_trace_comparisons": 20,
+    "old_traces_byte_identical": true,
+    "trace_comparison": "b5f1_handoff_trace_comparison.json",
+    "cli": "b5f1_cli_checks.log"
+  },
+  "evidence": {
+    "bundle": "b5f1_evidence_16.json",
+    "records": 84,
+    "old_exact_selectors_reproduced": 35,
+    "provider": "ghidra",
+    "version": "12.1.4",
+    "exe_sha256": "425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b",
+    "closed_without_snapshot_or_annotations": true,
+    "historical_constant_reuse": {
+      "address": "0x60d188",
+      "bundle": "b5d2_evidence_03.json",
+      "evidence_id": "ev_08c127a1cb53d9dc51d57f43f9bfd452c6e93703824954d1e6efc7eb58841755",
+      "fresh_B5f1_byte_read": false
+    }
+  },
+  "immutable": {
+    "manifest": "b5f1_immutable_hashes.json",
+    "files": 233,
+    "unchanged": true
+  },
+  "boundaries": {
+    "original_executed": false,
+    "gui_run": false,
+    "dependency_installation": false,
+    "asset_copies_or_writes": false,
+    "host_configuration_changes": false,
+    "retained_database_edits": false,
+    "original_runtime_equivalence_claimed": false,
+    "visual_acceptance": "pending",
+    "full_route": "B5f2, not started"
+  },
+  "limits": [
+    "regular cell geometry; multipart presentation provisional",
+    "particles/blink/lighting/audio/camera shake omitted",
+    "independent seed1 destruction RNG; original sharing unknown",
+    "normal map1-1 entrance mode only",
+    "menus/results/persistence deferred to B6"
+  ]
+}
