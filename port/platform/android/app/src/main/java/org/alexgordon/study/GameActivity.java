@@ -4,13 +4,14 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import java.io.File;
 import java.io.IOException;
 import org.libsdl.app.SDLActivity;
 
-/** Platform shell only; touch gameplay and lifecycle recovery belong to B7d/e. */
+/** Platform shell; native B7d touch UI, lifecycle recovery remains B7e. */
 public final class GameActivity extends SDLActivity {
     private boolean missingAssets;
     private AssetInstaller.DataLock dataLock;
@@ -68,7 +69,11 @@ public final class GameActivity extends SDLActivity {
 
     @Override
     public void onBackPressed() {
-        if (missingAssets) finish();
-        else super.onBackPressed();
+        if (missingAssets || mBrokenLibraries) finish();
+        else {
+            // Gesture/system Back follows the same native menu path as a key.
+            SDLActivity.onNativeKeyDown(KeyEvent.KEYCODE_BACK);
+            SDLActivity.onNativeKeyUp(KeyEvent.KEYCODE_BACK);
+        }
     }
 }

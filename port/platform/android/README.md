@@ -1,12 +1,14 @@
-# Private Android build (B7c)
+# Private Android build (B7d)
 
-Current build adds manual ZIP import before SDL starts. See the
+Current build adds landscape D-pad/J/W/C touch controls and direct menu taps.
+See the [B7d phone checklist](../../../recon/b7d_device_acceptance.md);
+manual acceptance is pending. Existing import instructions remain in the
 [B7c transfer and device checklist](../../../recon/b7c_device_acceptance.md)
 for preparing data outside the repository, installing the APK manually,
 importing with the system picker and verifying saves/settings. B7c is complete
 at user-accepted import/persistence scope: on 2026-11-10 the user reported all
 checks passed. See [B7c completion](../../../recon/b7c_completion.md) and the
-earlier [automated results](../../../recon/b7c_results.md). B7d/e remain unstarted.
+earlier [automated results](../../../recon/b7c_results.md). B7d is implemented pending phone acceptance; B7e is unstarted.
 
 Build from the repository root after approved B7a toolchain provisioning:
 
@@ -48,5 +50,5 @@ Device properties and diagnostic logs remain unverified. The earlier stepwise
 historical diagnostics; its commands were not run by the agent. B7c uses the
 manual checklist above. GameActivity is now private; the current launcher is
 `.ImportActivity`. B7b's direct GameActivity launch and missing-data notice
-checks do not apply to the B7c setup screen. Gameplay touch, lifecycle/audio
-focus and lost-context recovery remain B7d/e.
+checks do not apply to the B7c setup screen. Gameplay touch is implemented in B7d; lifecycle/audio focus and lost-context
+recovery remain B7e.

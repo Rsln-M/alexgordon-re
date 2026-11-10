@@ -5,10 +5,12 @@
 Host follow-up 2026-11-09: user cloned to CachyOS; current asset root is
 `/home/ruslan/Alex Gordon v1.0.3 RUS`. See ENVIRONMENTS.md and ignored
 `.environment.local`; historical WSL paths/tool availability are host-specific.
-Current B7c completion — 2026-11-10: user reports all acceptance checks passed.
+Current B7d implementation — 2026-11-10: touch controls implemented; manual
+phone acceptance pending. See §11.48 and recon/b7d_results.md.
+B7c completion — 2026-11-10: user reports all acceptance checks passed.
 B7c DONE at user-accepted import/persistence scope; prior synthetic15/15,
 desktop61/61 and APK checks remain recorded separately. See §11.47 and
-recon/b7c_completion.md. B7 remains OPEN; B7d/e remain unstarted.
+recon/b7c_completion.md. B7 remains OPEN; B7d acceptance pending; B7e unstarted.
 > Rule: every fact needs an address or evidence ID. Otherwise label it **inference** or **unknown**.
 
 ## 0. Target
@@ -1278,10 +1280,12 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B6d2 | Portable save storage, session continuation and Continue/menu integration | DONE — full56/56 and final focused5/5 PASS; user reports saves work | 2026-11-06 |
 | B6e | Persistent portable settings and Russian main/pause settings flow | DONE — full61/61 PASS; user settings/fullscreen/persistence review passes | 2026-11-06 |
 | B6f | Audio catalog, event projection and SDL2_mixer backend | DONE at accepted scope — mixer enabled;135 effect decodes/7 music starts, full61/61 PASS; user audible review passes; fidelity gaps deferred to B8 | 2026-11-06 |
-| B7 | Private Android packaging, staged assets, touch and lifecycle verification | IN PROGRESS — B7b/c complete at user-accepted scopes; B7d/e unstarted | 2026-11-10 |
+| B7 | Private Android packaging, staged assets, touch and lifecycle verification | IN PROGRESS — B7b/c accepted; B7d implemented, phone acceptance pending; B7e unstarted | 2026-11-10 |
 | B7a | Device baseline, approved workspace-local SDK/NDK/dependencies and native build probe | DONE — 5 SDK packages; AGP load PASS; 6 AArch64 shared libraries and 16KiB ELF alignment PASS; ADB host setup remains device-work dependency | 2026-11-06 |
 | B7b | Android SDLActivity/CMake wrapper and asset-free private APK | DONE at user-accepted shell scope — user reports notice/Back/relaunch work; full61/61 desktop PASS; device properties/logs unverified | 2026-11-09 |
 | B7c | Manual local asset import and app-private saves/settings | DONE at user-accepted scope — user reports all phone checks passed; prior synthetic15/15, desktop61/61 and APK/signature checks PASS | 2026-11-10 |
+| B7d | Landscape multi-touch controls and viewport transforms | IN PROGRESS — implemented/tested; manual phone acceptance pending | 2026-11-10 |
+| B7e | Lifecycle/audio/GLES recovery and cross-platform device verification | NOT STARTED | |
 | B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | NOT STARTED | |
 
 ### 11.4 Portable verification and transition checks
@@ -3218,3 +3222,45 @@ No code change, build/test/APK run, device/ADB operation, original/Ghidra use,
 asset modification, dependency installation or Git mutation/push. Existing
 pending path-b7 changes preserved; commit commands supplied directly in response
 as requested, not added to Markdown. STOP at B7c completion.
+
+### 11.48 B7d touch controls — 2026-11-10
+
+User authorizes the B7d plan: D-pad/action buttons and user-run manual APK
+acceptance. Git read-only: clean path-b7 at753f462; Git remains user-managed.
+Home selection/tool inventory retained. No B7e/B8 authorization.
+
+B7d1 portable controller and primitive overlay implemented as portable UI policy,
+not original-game behavior. Device/finger identities, sliding, newest horizontal
+press arbitration, multi-touch action aggregation and reset-until-release covered.
+Desktop build PASS (recon/b7d1_build.log); focused touch_input_unit PASS.
+Coordinate tests include logical/wide/high-DPI/portrait viewports and margins;
+synthetic input projections agree at five render schedules. This checks input
+mapping, not original runtime equivalence or phone ergonomics.
+
+B7d2 integrated direct SDL finger events, mouse synthesis suppression, existing
+menu click dispatch/Back navigation and Android-only overlay. Keyboard actions
+merge through the same controller; screen/focus/size transitions clear actions
+while retaining blocked fingers. Desktop integration build PASS without warnings
+(recon/b7d2_build.log). Phone input/presentation remain unverified.
+
+Final review corrected Android Back routing: trap SDL Back events and route
+system/gesture Back through native key down/up instead of Activity finish.
+Pinned SDL source inspection confirms ACTION_CANCEL emits pointer-up events;
+full platform lifecycle recovery remains B7e. No original binary facts added.
+
+B7d3 final verification: Debug build PASS without warnings; final full62/62
+CTest PASS37.42s; focused3/3 PASS;5062 touch checks PASS (including identical
+hero physics at five simulated render schedules); importer15/15 PASS3.362s.
+All30 accepted traces and231 present immutable hashes agree; baseline remains
+INCOMPLETE only for absent original exe/frozen bass.dll, unchanged from home.
+Final offline APK build PASS11s; checker/apksigner PASS, six arm64 libraries,
+asset-free, SDL_main/closure/API26/35/no permissions and16KiB ELF/ZIP alignment.
+VersionCode3/0.1-b7d artifact at the existing app-debug.apk output path.
+First sandbox Gradle local-socket failure preserved; explicitly approved offline
+retries succeeded. No new downloads/installations. Results/logs recon/b7d_*.
+Manual checklist recon/b7d_device_acceptance.md and RESUME/README updated.
+B7d remains OPEN for user-run touch/Back/ergonomics/persistence acceptance;
+B7e/B8 unstarted. Device model/API/page size and real event delivery remain
+unverified; no runtime equivalence/device16KiB claim. No agent phone/ADB,
+original/Ghidra run, asset/frozen-source change or Git mutation/push. Stop for
+manual acceptance; provide user-managed commit commands directly in response.

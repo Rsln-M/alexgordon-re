@@ -1,0 +1,11 @@
+Environment: home (CachyOS / native Linux)
+Assets: /home/ruslan/Alex Gordon v1.0.3 RUS
+Build: /home/ruslan/re/alexgordon/port/build-home
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/ruslan/re/alexgordon/port/build-home
+[1/5] Building CXX object CMakeFiles/touch_input.dir/src/touch_input.cpp.o
+[2/5] Building CXX object CMakeFiles/touch_input_tests.dir/tests/touch_input.cpp.o
+[3/5] Linking CXX static library libtouch_input.a
+[4/5] Linking CXX executable touch_input_tests
+[5/5] Linking CXX executable alexgordon_hero

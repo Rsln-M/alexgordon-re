@@ -1,0 +1,132 @@
+Environment: home (CachyOS / native Linux)
+Assets: /home/ruslan/Alex Gordon v1.0.3 RUS
+Build: /home/ruslan/re/alexgordon/port/build-home
+Test project /home/ruslan/re/alexgordon/port/build-home
+      Start  1: touch_input_unit
+ 1/62 Test  #1: touch_input_unit .................   Passed    0.01 sec
+      Start  2: audio_unit
+ 2/62 Test  #2: audio_unit .......................   Passed    0.00 sec
+      Start  3: settings_unit
+ 3/62 Test  #3: settings_unit ....................   Passed    0.02 sec
+      Start  4: portable_save_unit
+ 4/62 Test  #4: portable_save_unit ...............   Passed    0.02 sec
+      Start  5: pickup_effect_unit
+ 5/62 Test  #5: pickup_effect_unit ...............   Passed    0.01 sec
+      Start  6: water_unit
+ 6/62 Test  #6: water_unit .......................   Passed    0.01 sec
+      Start  7: player_flow_unit
+ 7/62 Test  #7: player_flow_unit .................   Passed    0.00 sec
+      Start  8: gameplay_hud_unit
+ 8/62 Test  #8: gameplay_hud_unit ................   Passed    0.00 sec
+      Start  9: bitmap_font_unit
+ 9/62 Test  #9: bitmap_font_unit .................   Passed    0.01 sec
+      Start 10: guidance_unit
+10/62 Test #10: guidance_unit ....................   Passed    0.00 sec
+      Start 11: guidance_overlay_unit
+11/62 Test #11: guidance_overlay_unit ............   Passed    0.00 sec
+      Start 12: entrance_unit
+12/62 Test #12: entrance_unit ....................   Passed    0.01 sec
+      Start 13: turtle_combat_unit
+13/62 Test #13: turtle_combat_unit ...............   Passed    0.01 sec
+      Start 14: turtle_unit
+14/62 Test #14: turtle_unit ......................   Passed    0.00 sec
+      Start 15: hero_lifecycle_unit
+15/62 Test #15: hero_lifecycle_unit ..............   Passed    0.00 sec
+      Start 16: hero_hazard_unit
+16/62 Test #16: hero_hazard_unit .................   Passed    0.00 sec
+      Start 17: checkpoint_unit
+17/62 Test #17: checkpoint_unit ..................   Passed    0.00 sec
+      Start 18: object_contact_unit
+18/62 Test #18: object_contact_unit ..............   Passed    0.00 sec
+      Start 19: pickup_unit
+19/62 Test #19: pickup_unit ......................   Passed    0.01 sec
+      Start 20: session_unit
+20/62 Test #20: session_unit .....................   Passed    0.00 sec
+      Start 21: object_scene_unit
+21/62 Test #21: object_scene_unit ................   Passed    0.08 sec
+      Start 22: collision_unit
+22/62 Test #22: collision_unit ...................   Passed    0.01 sec
+      Start 23: hero_animation_unit
+23/62 Test #23: hero_animation_unit ..............   Passed    0.00 sec
+      Start 24: hero_unit
+24/62 Test #24: hero_unit ........................   Passed    0.03 sec
+      Start 25: scene_unit
+25/62 Test #25: scene_unit .......................   Passed    0.00 sec
+      Start 26: level_unit
+26/62 Test #26: level_unit .......................   Passed    0.01 sec
+      Start 27: camera_unit
+27/62 Test #27: camera_unit ......................   Passed    0.00 sec
+      Start 28: map_unit
+28/62 Test #28: map_unit .........................   Passed    0.01 sec
+      Start 29: resource_unit
+29/62 Test #29: resource_unit ....................   Passed    0.01 sec
+      Start 30: viewer_unit
+30/62 Test #30: viewer_unit ......................   Passed    0.01 sec
+      Start 31: audio_corpus
+31/62 Test #31: audio_corpus .....................   Passed    0.71 sec
+      Start 32: audio_decode_corpus
+32/62 Test #32: audio_decode_corpus ..............   Passed    0.36 sec
+      Start 33: audio_unavailable_device
+33/62 Test #33: audio_unavailable_device .........   Passed    0.04 sec
+      Start 34: pickup_effect_corpus
+34/62 Test #34: pickup_effect_corpus .............   Passed    0.35 sec
+      Start 35: water_corpus
+35/62 Test #35: water_corpus .....................   Passed    0.08 sec
+      Start 36: player_flow_corpus
+36/62 Test #36: player_flow_corpus ...............   Passed    0.29 sec
+      Start 37: flow_menu_corpus
+37/62 Test #37: flow_menu_corpus .................   Passed    0.08 sec
+      Start 38: guidance_corpus
+38/62 Test #38: guidance_corpus ..................   Passed    0.23 sec
+      Start 39: level_route_corpus
+39/62 Test #39: level_route_corpus ...............   Passed   12.18 sec
+      Start 40: entrance_corpus
+40/62 Test #40: entrance_corpus ..................   Passed    2.85 sec
+      Start 41: turtle_combat_corpus
+41/62 Test #41: turtle_combat_corpus .............   Passed    1.50 sec
+      Start 42: turtle_corpus
+42/62 Test #42: turtle_corpus ....................   Passed    2.18 sec
+      Start 43: hero_lifecycle_corpus
+43/62 Test #43: hero_lifecycle_corpus ............   Passed    2.69 sec
+      Start 44: hero_hazard_corpus
+44/62 Test #44: hero_hazard_corpus ...............   Passed    0.89 sec
+      Start 45: portable_save_corpus
+45/62 Test #45: portable_save_corpus .............   Passed    1.03 sec
+      Start 46: checkpoint_corpus
+46/62 Test #46: checkpoint_corpus ................   Passed    1.74 sec
+      Start 47: bitmap_font_corpus
+47/62 Test #47: bitmap_font_corpus ...............   Passed    0.11 sec
+      Start 48: gameplay_hud_corpus
+48/62 Test #48: gameplay_hud_corpus ..............   Passed    0.10 sec
+      Start 49: pickup_corpus
+49/62 Test #49: pickup_corpus ....................   Passed    0.07 sec
+      Start 50: session_corpus
+50/62 Test #50: session_corpus ...................   Passed    1.92 sec
+      Start 51: object_scene_corpus
+51/62 Test #51: object_scene_corpus ..............   Passed    0.20 sec
+      Start 52: collision_corpus
+52/62 Test #52: collision_corpus .................   Passed    0.02 sec
+      Start 53: hero_animation_corpus
+53/62 Test #53: hero_animation_corpus ............   Passed    0.08 sec
+      Start 54: hero_corpus
+54/62 Test #54: hero_corpus ......................   Passed    0.23 sec
+      Start 55: hero_trace_rates
+55/62 Test #55: hero_trace_rates .................   Passed    1.06 sec
+      Start 56: scene_corpus
+56/62 Test #56: scene_corpus .....................   Passed    0.05 sec
+      Start 57: level_corpus
+57/62 Test #57: level_corpus .....................   Passed    0.11 sec
+      Start 58: map_corpus
+58/62 Test #58: map_corpus .......................   Passed    0.13 sec
+      Start 59: map_oracle
+59/62 Test #59: map_oracle .......................   Passed    2.92 sec
+      Start 60: resource_oracle
+60/62 Test #60: resource_oracle ..................   Passed    0.11 sec
+      Start 61: resource_corpus
+61/62 Test #61: resource_corpus ..................   Passed    0.33 sec
+      Start 62: viewer_corpus
+62/62 Test #62: viewer_corpus ....................   Passed    2.45 sec
+
+100% tests passed out of 62
+
+Total Test time (real) =  37.42 sec

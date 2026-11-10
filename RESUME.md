@@ -1,5 +1,19 @@
 # RESUME.md
 
+## Current B7d implementation handoff — 2026-11-10
+
+User authorized B7d D-pad/action-button plan with manual APK acceptance.
+Implemented portable multi-touch controller, direct menu taps, Android gameplay
+overlay and Back navigation. B7d remains OPEN pending user phone results;
+B7e/B8 unstarted. Read recon/b7d_results.md and b7d_device_acceptance.md,
+then NOTES §11.48. No new import is needed when updating the existing app.
+Git remains user-managed on path-b7 at753f462; no commits/push by agent.
+Current home setup retained. No original/Ghidra execution, asset/frozen-source
+modification, dependency installation or agent device/ADB operation.
+Review manual results and fix focused failures; close B7d only after acceptance,
+update tracker/handoff and provide terminal commit commands, then STOP.
+Earlier handoffs below remain historical.
+
 ## Current B7c completion handoff — 2026-11-10
 
 User reports "All checks passed" for the B7c manual acceptance checklist and

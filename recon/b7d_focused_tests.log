@@ -1,0 +1,11 @@
+Test project /home/ruslan/re/alexgordon/port/build-home
+    Start  1: touch_input_unit
+1/3 Test  #1: touch_input_unit .................   Passed    0.01 sec
+    Start  7: player_flow_unit
+2/3 Test  #7: player_flow_unit .................   Passed    0.01 sec
+    Start 55: hero_trace_rates
+3/3 Test #55: hero_trace_rates .................   Passed    1.15 sec
+
+100% tests passed out of 3
+
+Total Test time (real) =   1.17 sec

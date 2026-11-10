@@ -8,6 +8,7 @@
 #include "alexgordon/pickup_effects.hpp"
 #include "alexgordon/water.hpp"
 #include "alexgordon/gameplay_audio.hpp"
+#include "alexgordon/touch_input.hpp"
 #include <SDL.h>
 #ifdef __ANDROID__
 #include <SDL_system.h>
@@ -80,6 +81,7 @@ struct Platform {
     SDL_Window* window=nullptr;SDL_GLContext context=nullptr;
     ~Platform(){if(context)SDL_GL_DeleteContext(context);if(window)SDL_DestroyWindow(window);SDL_Quit();}
     void init() {
+        SDL_SetHint(SDL_HINT_ANDROID_TRAP_BACK_BUTTON,"1");
         if(SDL_Init(SDL_INIT_VIDEO)!=0)throw std::runtime_error(std::string("SDL video: ")+SDL_GetError());
         const auto* driver=SDL_GetCurrentVideoDriver();
         if(!driver || std::string(driver)=="offscreen" || std::string(driver)=="dummy")
@@ -122,7 +124,7 @@ void follow(ag::Camera& camera,const ag::HeroLevel& hero,const ag::MapFile& map)
 bool draw(const ag::LevelScene& level,const ag::LevelSession& session,ag::QuadRenderer& renderer,
           const ag::Camera& camera,SDL_Window* window,const ag::GameplayHud& hud,unsigned oxygen_ticks,
           const ag::WaterScene& water,const ag::PickupEffects& pickup_effects,
-          const ag::FlowMenu* menu=nullptr,const ag::PlayerFlow* flow=nullptr) {
+          const ag::FlowMenu* menu=nullptr,const ag::PlayerFlow* flow=nullptr,const ag::TouchInput* touch=nullptr) {
     int width=0,height=0;SDL_GL_GetDrawableSize(window,&width,&height);
     if(width<=0 || height<=0)return false;
     auto actors=session.quads(camera);auto water_quads=water.quads(camera,session.hero().state().tick);
@@ -135,6 +137,9 @@ bool draw(const ag::LevelScene& level,const ag::LevelSession& session,ag::QuadRe
     const auto collection=pickup_effects.quads();quads.insert(quads.end(),collection.begin(),collection.end());
     if(menu&&flow) {
         const auto panel=menu->frame(*flow);quads.insert(quads.end(),panel.begin(),panel.end());
+    }
+    if(touch&&flow&&flow->playing()) {
+        const auto controls=touch->quads();quads.insert(quads.end(),controls.begin(),controls.end());
     }
     renderer.draw(quads,ag::Viewport::fit(width,height),width,height);
     SDL_GL_SwapWindow(window);
@@ -209,7 +214,15 @@ int main(int argc,char** argv) {
             glFinish();if(glGetError()!=GL_NO_ERROR)throw std::runtime_error("Hero draw GL error");
             std::cout<<"B5e1 graphical smoke PASS (portable draw; original runtime unobserved)\n";return 0;
         }
-        const ag::FlowMenu menu(assets);ag::PlayerFlow flow;
+        const ag::FlowMenu menu(assets);ag::PlayerFlow flow;ag::TouchInput touch;
+        const ag::TouchInput* touch_overlay=nullptr;
+#ifdef __ANDROID__
+        touch_overlay=&touch;
+#endif
+        // Use direct fingers for menus; generated mouse events would double-dispatch.
+        SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS,"0");
+        SDL_SetHint(SDL_HINT_MOUSE_TOUCH_EVENTS,"0");
+        std::array<int,4> touch_dimensions{};
         auto audio=ag::make_audio(assets);
         std::unique_ptr<ag::GameplayAudio> gameplay_audio;
         std::string audio_config_status;
@@ -300,20 +313,43 @@ int main(int argc,char** argv) {
             else if(effect==ag::FlowEffect::Quit)running=false;
         };
         while(running) {
+            std::array<int,4> dimensions{};
+            SDL_GetWindowSize(platform.window,&dimensions[0],&dimensions[1]);
+            SDL_GL_GetDrawableSize(platform.window,&dimensions[2],&dimensions[3]);
+            if(dimensions!=touch_dimensions){touch.reset();touch_dimensions=dimensions;}
             SDL_Event event;
             while(SDL_PollEvent(&event)) {
                 const auto screen_before=flow.screen();
                 if(event.type==SDL_QUIT)apply(flow.dispatch(ag::FlowAction::Quit));
                 if(event.type==SDL_WINDOWEVENT&&
-                   (event.window.event==SDL_WINDOWEVENT_FOCUS_LOST||event.window.event==SDL_WINDOWEVENT_MINIMIZED))flow.focus_lost();
-                if(event.type==SDL_MOUSEBUTTONDOWN&&event.button.button==SDL_BUTTON_LEFT) {
+                   (event.window.event==SDL_WINDOWEVENT_FOCUS_LOST||event.window.event==SDL_WINDOWEVENT_MINIMIZED)) {
+                    touch.reset();flow.focus_lost();
+                }
+                if(event.type==SDL_WINDOWEVENT&&(event.window.event==SDL_WINDOWEVENT_SIZE_CHANGED||event.window.event==SDL_WINDOWEVENT_RESIZED))touch.reset();
+                if(event.type==SDL_APP_WILLENTERBACKGROUND){touch.reset();flow.focus_lost();}
+                bool touch_click=false;
+                if(event.type==SDL_FINGERDOWN||event.type==SDL_FINGERMOTION||event.type==SDL_FINGERUP) {
+                    const ag::TouchInput::Finger id{event.tfinger.touchId,event.tfinger.fingerId};
+                    int ww=0,wh=0,dw=0,dh=0;
+                    SDL_GetWindowSize(platform.window,&ww,&wh);SDL_GL_GetDrawableSize(platform.window,&dw,&dh);
+                    const auto point=ag::Viewport::fit(dw,dh).mouse(event.tfinger.x*ww,event.tfinger.y*wh,ww,wh,dw,dh);
+                    if(event.type==SDL_FINGERUP)touch.up(id);
+                    else if(event.type==SDL_FINGERMOTION)touch.move(id,point);
+                    else {
+                        touch.down(id,point,flow.playing()&&(SDL_GetWindowFlags(platform.window)&SDL_WINDOW_INPUT_FOCUS));
+                        // Click only existing UI buttons, once, on direct finger down.
+                        for(const auto& b:flow.buttons())if(point.inside&&point.x>=b.x&&point.y>=b.y&&point.x<b.x+b.w&&point.y<b.y+b.h){touch_click=true;break;}
+                        apply(flow.click(point));
+                    }
+                }
+                if(event.type==SDL_MOUSEBUTTONDOWN&&event.button.which!=SDL_TOUCH_MOUSEID&&event.button.button==SDL_BUTTON_LEFT) {
                     int ww=0,wh=0,dw=0,dh=0;
                     SDL_GetWindowSize(platform.window,&ww,&wh);SDL_GL_GetDrawableSize(platform.window,&dw,&dh);
                     apply(flow.click(ag::Viewport::fit(dw,dh).mouse(event.button.x,event.button.y,ww,wh,dw,dh)));
                 }
                 if(event.type==SDL_KEYDOWN && !event.key.repeat) {
                     const auto key=event.key.keysym.sym;
-                    if(key==SDLK_ESCAPE)apply(flow.escape());
+                    if(key==SDLK_ESCAPE||key==SDLK_AC_BACK)apply(flow.escape());
                     else if(!flow.playing()) {
                         if(key==SDLK_UP)flow.navigate(-1);
                         else if(key==SDLK_DOWN||key==SDLK_TAB)flow.navigate(1);
@@ -321,23 +357,24 @@ int main(int argc,char** argv) {
                         else if(key==SDLK_RIGHT)apply(flow.adjust(1));
                         else if(key==SDLK_RETURN||key==SDLK_KP_ENTER||key==SDLK_SPACE)apply(flow.activate());
                     } else {
-                        if(key==SDLK_LEFT || key==SDLK_a)last_direction=-1;
-                        if(key==SDLK_RIGHT || key==SDLK_d)last_direction=1;
+                        if(key==SDLK_LEFT || key==SDLK_a){last_direction=-1;touch.prefer(-1);}
+                        if(key==SDLK_RIGHT || key==SDLK_d){last_direction=1;touch.prefer(1);}
                     }
                 }
                 if(flow.screen()==ag::FlowScreen::Settings&&screen_before!=flow.screen())audio->clear();
-                if((event.type==SDL_MOUSEBUTTONDOWN&&event.button.button==SDL_BUTTON_LEFT)||
+                if(touch_click||(event.type==SDL_MOUSEBUTTONDOWN&&event.button.which!=SDL_TOUCH_MOUSEID&&event.button.button==SDL_BUTTON_LEFT)||
                    (event.type==SDL_KEYDOWN&&!event.key.repeat&&(event.key.keysym.sym==SDLK_RETURN||event.key.keysym.sym==SDLK_KP_ENTER||event.key.keysym.sym==SDLK_SPACE||
                        (flow.screen()==ag::FlowScreen::Settings&&(event.key.keysym.sym==SDLK_LEFT||event.key.keysym.sym==SDLK_RIGHT))))) {
                     if(screen_before!=ag::FlowScreen::Playing||!flow.playing())audio->effect("BUTTON");
                 }
+                if(screen_before!=flow.screen())touch.reset();
                 if(flow.menu_context()&&screen_before!=flow.screen())audio->clear();
             }
             const auto now=SDL_GetTicks64(),elapsed=now-previous;previous=now;
             if(!running)break;
             const auto window_flags=SDL_GetWindowFlags(platform.window);
             const bool focused=(window_flags&SDL_WINDOW_INPUT_FOCUS)&&!(window_flags&SDL_WINDOW_MINIMIZED);
-            if(!focused)flow.focus_lost();
+            if(!focused){touch.reset();flow.focus_lost();}
             audio->music(flow.menu_context()?"data/music/menu.ogg":"data/music/theme1.ogg");
             audio->paused(!focused||(!flow.playing()&&flow.screen()!=ag::FlowScreen::Settings&&!flow.menu_context()));
             if(audio_status!=audio->status()) {
@@ -356,7 +393,8 @@ int main(int argc,char** argv) {
             input.crouch=keys[SDL_SCANCODE_LCTRL]||keys[SDL_SCANCODE_RCTRL];
             input.vertical=(keys[SDL_SCANCODE_DOWN]||keys[SDL_SCANCODE_S]?1:0)-
                 (keys[SDL_SCANCODE_UP]||keys[SDL_SCANCODE_W]?1:0);
-            const bool held=left||right||input.jump||input.walk||input.crouch||input.vertical!=0;
+            input=touch.merge(input,left,right);
+            const bool held=touch.held()||left||right||input.jump||input.walk||input.crouch||input.vertical!=0;
             if(!flow.allow_input(held))input={};
             auto count=flow.ticks(elapsed*1000000ULL,focused);
             while(count-- && flow.playing()) {
@@ -390,9 +428,10 @@ int main(int argc,char** argv) {
                         <<event.position.x<<", "<<event.position.y<<'\n';
                 if(!session.completion_events().empty())
                     std::cout<<"Level complete. Use the menu to start a new session.\n";
-                flow.synchronize(session.state().phase);
+                const auto before_sync=flow.screen();flow.synchronize(session.state().phase);
+                if(before_sync!=flow.screen())touch.reset();
             }
-            follow(camera,hero,map);draw(level,session,renderer,camera,platform.window,hud,oxygen_ticks,water,pickup_effects,&menu,&flow);SDL_Delay(focused?1:16);
+            follow(camera,hero,map);draw(level,session,renderer,camera,platform.window,hud,oxygen_ticks,water,pickup_effects,&menu,&flow,touch_overlay);SDL_Delay(focused?1:16);
         }
         return 0;
     } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}

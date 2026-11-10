@@ -1,0 +1,8 @@
+Environment: home (CachyOS / native Linux)
+Assets: /home/ruslan/Alex Gordon v1.0.3 RUS
+Build: /home/ruslan/re/alexgordon/port/build-home
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/ruslan/re/alexgordon/port/build-home
+[1/2] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[2/2] Linking CXX executable alexgordon_hero
