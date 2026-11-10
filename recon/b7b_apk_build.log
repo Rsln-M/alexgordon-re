@@ -1,0 +1,195 @@
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/home/ruslan/re/alexgordon/port/build-android-tools/user-home
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:javaPreCompileDebug
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:mergeDebugResources
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:configureCMakeDebug[arm64-v8a]
+
+> Task :app:buildCMakeDebug[arm64-v8a][alexgordon_hero]
+C/C++: ninja: Entering directory `/home/ruslan/re/alexgordon/port/platform/android/app/.cxx/Debug/4x5g3o1w/arm64-v8a'
+C/C++: /home/ruslan/re/alexgordon/port/build-android-tools/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/home/ruslan/re/alexgordon/port/build-android-tools/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot  -I/home/ruslan/re/alexgordon/port/include -I/home/ruslan/re/alexgordon/port/platform/android/app/.cxx/Debug/4x5g3o1w/arm64-v8a/sdl/include -I/home/ruslan/re/alexgordon/port/platform/android/app/.cxx/Debug/4x5g3o1w/arm64-v8a/sdl/include/SDL2 -I/home/ruslan/re/alexgordon/port/platform/android/app/.cxx/Debug/4x5g3o1w/arm64-v8a/sdl/include-config-debug/SDL2 -I/home/ruslan/re/alexgordon/port/build-android-tools/sources/SDL2_image-2.8.8/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wall -Wextra -Wpedantic -std=c++17 -MD -MT CMakeFiles/turtle_core.dir/src/turtles.cpp.o -MF CMakeFiles/turtle_core.dir/src/turtles.cpp.o.d -o CMakeFiles/turtle_core.dir/src/turtles.cpp.o -c /home/ruslan/re/alexgordon/port/src/turtles.cpp
+C/C++: /home/ruslan/re/alexgordon/port/src/turtles.cpp:13:23: error: call to deleted function 'from_chars'
+C/C++:    13 |     const auto result=std::from_chars(s.data(),s.data()+s.size(),value);
+C/C++:       |                       ^~~~~~~~~~~~~~~
+C/C++: /home/ruslan/re/alexgordon/port/build-android-tools/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__charconv/from_chars_integral.h:38:19: note: candidate function has been explicitly deleted
+C/C++:    38 | from_chars_result from_chars(const char*, const char*, bool, int = 10) = delete;
+C/C++:       |                   ^
+C/C++: /home/ruslan/re/alexgordon/port/build-android-tools/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__charconv/from_chars_integral.h:224:1: note: candidate template ignored: requirement 'is_integral<float>::value' was not satisfied [with _Tp = float]
+C/C++:   224 | from_chars(const char* __first, const char* __last, _Tp& __value) {
+C/C++:       | ^
+C/C++: /home/ruslan/re/alexgordon/port/build-android-tools/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__charconv/from_chars_integral.h:230:1: note: candidate function template not viable: requires 4 arguments, but 3 were provided
+C/C++:   230 | from_chars(const char* __first, const char* __last, _Tp& __value, int __base) {
+C/C++:       | ^          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: 1 error generated.
+
+> Task :app:buildCMakeDebug[arm64-v8a][alexgordon_hero] FAILED
+> Task :app:processDebugManifestForPackage
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:buildCMakeDebug[arm64-v8a][alexgordon_hero]'.
+> com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/ruslan/re/alexgordon/port/platform/android/app/.cxx/Debug/4x5g3o1w/arm64-v8a'
+  [1/378] Generating include/SDL2/SDL_video.h
+  [2/378] Generating include/SDL2/SDL_vulkan.h
+  [3/378] Generating include/SDL2/begin_code.h
+  [4/378] Generating include/SDL2/SDL.h
+  [5/378] Generating include/SDL2/SDL_assert.h
+  [6/378] Generating include/SDL2/SDL_audio.h
+  [7/378] Generating include/SDL2/SDL_clipboard.h
+  [8/378] Generating include/SDL2/SDL_copying.h
+  [9/378] Generating include/SDL2/SDL_cpuinfo.h
+  [10/378] Generating include/SDL2/SDL_endian.h
+  [11/378] Generating include/SDL2/SDL_egl.h
+  [12/378] Generating include/SDL2/SDL_error.h
+  [13/378] Generating include/SDL2/SDL_bits.h
+  [14/378] Generating include/SDL2/SDL_blendmode.h
+  [15/378] Generating include/SDL2/SDL_atomic.h
+  [16/378] Generating include/SDL2/SDL_events.h
+  [17/378] Generating include/SDL2/SDL_filesystem.h
+  [18/378] Generating include/SDL2/SDL_gamecontroller.h
+  [19/378] Generating include/SDL2/SDL_guid.h
+  [20/378] Generating include/SDL2/SDL_gesture.h
+  [21/378] Generating include/SDL2/SDL_haptic.h
+  [22/378] Generating include/SDL2/SDL_hidapi.h
+  [23/378] Generating include/SDL2/SDL_hints.h
+  [24/378] Generating include/SDL2/SDL_joystick.h
+  [25/378] Generating include/SDL2/SDL_keyboard.h
+  [26/378] Generating include/SDL2/SDL_keycode.h
+  [27/378] Generating include/SDL2/SDL_loadso.h
+  [28/378] Generating include/SDL2/SDL_locale.h
+  [29/378] Generating include/SDL2/SDL_main.h
+  [30/378] Generating include/SDL2/SDL_log.h
+  [31/378] Generating include/SDL2/SDL_messagebox.h
+  [32/378] Generating include/SDL2/SDL_metal.h
+  [33/378] Generating include/SDL2/SDL_misc.h
+  [34/378] Generating include/SDL2/SDL_mouse.h
+  [35/378] Generating include/SDL2/SDL_mutex.h
+  [36/378] Generating include/SDL2/SDL_name.h
+  [37/378] Generating include/SDL2/SDL_opengl.h
+  [38/378] Generating include/SDL2/SDL_opengl_glext.h
+  [39/378] Generating include/SDL2/SDL_opengles.h
+  [40/378] Generating include/SDL2/SDL_opengles2.h
+  [41/378] Generating include/SDL2/SDL_opengles2_gl2.h
+  [42/378] Generating include/SDL2/SDL_opengles2_gl2ext.h
+  [43/378] Generating include/SDL2/SDL_opengles2_gl2platform.h
+  [44/378] Generating include/SDL2/SDL_opengles2_khrplatform.h
+  [45/378] Generating include/SDL2/SDL_pixels.h
+  [46/378] Generating include/SDL2/SDL_platform.h
+  [47/378] Generating include/SDL2/SDL_power.h
+  [48/378] Generating include/SDL2/SDL_quit.h
+  [49/378] Generating include/SDL2/SDL_rect.h
+  [50/378] Generating include/SDL2/SDL_render.h
+  [51/378] Generating include/SDL2/SDL_rwops.h
+  [52/378] Generating include/SDL2/SDL_scancode.h
+  [53/378] Generating include/SDL2/SDL_sensor.h
+  [54/378] Generating include/SDL2/SDL_shape.h
+  [55/378] Generating include/SDL2/SDL_stdinc.h
+  [56/378] Generating include/SDL2/SDL_surface.h
+  [57/378] Generating include/SDL2/SDL_system.h
+  [58/378] Generating include/SDL2/SDL_syswm.h
+  [59/378] Generating include/SDL2/SDL_test.h
+  [60/378] Generating include/SDL2/SDL_test_assert.h
+  [61/378] Generating include/SDL2/SDL_test_common.h
+  [62/378] Generating include/SDL2/SDL_test_compare.h
+  [63/378] Generating include/SDL2/SDL_test_crc32.h
+  [64/378] Generating include/SDL2/SDL_test_font.h
+  [65/378] Generating include/SDL2/SDL_test_fuzzer.h
+  [66/378] Generating include/SDL2/SDL_test_harness.h
+  [67/378] Generating include/SDL2/SDL_test_images.h
+  [68/378] Generating include/SDL2/SDL_test_log.h
+  [69/378] Generating include/SDL2/SDL_test_memory.h
+  [70/378] Generating include/SDL2/SDL_test_md5.h
+  [71/378] Generating include/SDL2/SDL_thread.h
+  [72/378] Generating include/SDL2/SDL_test_random.h
+  [73/378] Generating include/SDL2/SDL_timer.h
+  [74/378] Generating include/SDL2/SDL_touch.h
+  [75/378] Generating include/SDL2/SDL_version.h
+  [76/378] Generating include/SDL2/SDL_types.h
+  [77/378] Generating include/SDL2/close_code.h
+  [78/378] Building CXX object xml/CMakeFiles/tinyxml2.dir/tinyxml2.cpp.o
+  [79/378] Linking CXX shared library ../../../../build/intermediates/cxx/Debug/4x5g3o1w/obj/arm64-v8a/libtinyxml2.so
+  [80/378] Building CXX object CMakeFiles/camera_core.dir/src/camera.cpp.o
+  [81/378] Linking CXX static library libcamera_core.a
+  [82/378] Building CXX object CMakeFiles/map_core.dir/src/maps.cpp.o
+  [83/378] Linking CXX static library libmap_core.a
+  [84/378] Building CXX object CMakeFiles/scene_core.dir/src/scene.cpp.o
+  [85/378] Linking CXX static library libscene_core.a
+  [86/378] Building CXX object CMakeFiles/resource_core.dir/src/text.cpp.o
+  [87/378] Building CXX object CMakeFiles/viewer_core.dir/src/core.cpp.o
+  [88/378] Building CXX object CMakeFiles/resource_core.dir/src/ini.cpp.o
+  [89/378] Building CXX object CMakeFiles/resource_core.dir/src/dtm.cpp.o
+  [90/378] Building CXX object CMakeFiles/resource_core.dir/src/resources.cpp.o
+  [91/378] Building CXX object CMakeFiles/resource_core.dir/src/xml.cpp.o
+  [92/378] Building CXX object CMakeFiles/quad_renderer.dir/src/quad_renderer.cpp.o
+  [93/378] Building CXX object CMakeFiles/collision_core.dir/src/collision.cpp.o
+  [94/378] Linking CXX static library libcollision_core.a
+  [95/378] Building CXX object CMakeFiles/hero_core.dir/src/hero.cpp.o
+  [96/378] Linking CXX static library libhero_core.a
+  [97/378] Building CXX object CMakeFiles/bitmap_font.dir/src/bitmap_font.cpp.o
+  [98/378] Building CXX object CMakeFiles/level_scene.dir/src/level_scene.cpp.o
+  [99/378] Building CXX object CMakeFiles/hero_animation.dir/src/hero_animation.cpp.o
+  [100/378] Building CXX object CMakeFiles/checkpoint_core.dir/src/checkpoints.cpp.o
+  [101/378] Building CXX object CMakeFiles/hero_level.dir/src/hero_level.cpp.o
+  [102/378] Building CXX object CMakeFiles/pickup_core.dir/src/pickups.cpp.o
+  [103/378] Building CXX object CMakeFiles/turtle_core.dir/src/turtles.cpp.o
+  FAILED: CMakeFiles/turtle_core.dir/src/turtles.cpp.o 
+  /home/ruslan/re/alexgordon/port/build-android-tools/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/home/ruslan/re/alexgordon/port/build-android-tools/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot  -I/home/ruslan/re/alexgordon/port/include -I/home/ruslan/re/alexgordon/port/platform/android/app/.cxx/Debug/4x5g3o1w/arm64-v8a/sdl/include -I/home/ruslan/re/alexgordon/port/platform/android/app/.cxx/Debug/4x5g3o1w/arm64-v8a/sdl/include/SDL2 -I/home/ruslan/re/alexgordon/port/platform/android/app/.cxx/Debug/4x5g3o1w/arm64-v8a/sdl/include-config-debug/SDL2 -I/home/ruslan/re/alexgordon/port/build-android-tools/sources/SDL2_image-2.8.8/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wall -Wextra -Wpedantic -std=c++17 -MD -MT CMakeFiles/turtle_core.dir/src/turtles.cpp.o -MF CMakeFiles/turtle_core.dir/src/turtles.cpp.o.d -o CMakeFiles/turtle_core.dir/src/turtles.cpp.o -c /home/ruslan/re/alexgordon/port/src/turtles.cpp
+  /home/ruslan/re/alexgordon/port/src/turtles.cpp:13:23: error: call to deleted function 'from_chars'
+     13 |     const auto result=std::from_chars(s.data(),s.data()+s.size(),value);
+        |                       ^~~~~~~~~~~~~~~
+  /home/ruslan/re/alexgordon/port/build-android-tools/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__charconv/from_chars_integral.h:38:19: note: candidate function has been explicitly deleted
+     38 | from_chars_result from_chars(const char*, const char*, bool, int = 10) = delete;
+        |                   ^
+  /home/ruslan/re/alexgordon/port/build-android-tools/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__charconv/from_chars_integral.h:224:1: note: candidate template ignored: requirement 'is_integral<float>::value' was not satisfied [with _Tp = float]
+    224 | from_chars(const char* __first, const char* __last, _Tp& __value) {
+        | ^
+  /home/ruslan/re/alexgordon/port/build-android-tools/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__charconv/from_chars_integral.h:230:1: note: candidate function template not viable: requires 4 arguments, but 3 were provided
+    230 | from_chars(const char* __first, const char* __last, _Tp& __value, int __base) {
+        | ^          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  1 error generated.
+  [104/378] Building CXX object CMakeFiles/portable_save.dir/src/portable_save.cpp.o
+  [105/378] Building CXX object CMakeFiles/water_scene.dir/src/water.cpp.o
+  [106/378] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+  ninja: build stopped: subcommand failed.
+  
+  C++ build system [build] failed while executing:
+      /home/ruslan/re/alexgordon/port/build-android-tools/sdk/cmake/3.22.1/bin/ninja \
+        -C \
+        /home/ruslan/re/alexgordon/port/platform/android/app/.cxx/Debug/4x5g3o1w/arm64-v8a \
+        alexgordon_hero
+    from /home/ruslan/re/alexgordon/port/platform/android/app
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 29s
+23 actionable tasks: 23 executed

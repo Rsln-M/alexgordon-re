@@ -2,6 +2,15 @@
 
 Read this file, then NOTES.md and RESUME.md, at the start of every session.
 
+## Host selection
+
+Read ENVIRONMENTS.md and `.environment.local` (if present) at session start.
+The user can say “environment: home” (CachyOS) or “environment: work” (WSL).
+Persist an explicit selection with `python3 tools/dev.py select home|work`.
+Use that host's asset paths and package commands; recheck installed tools.
+Historical work-PC toolchain results do not imply tools exist in a fresh clone.
+Prefer `python3 tools/dev.py build|test|run` for host-specific desktop commands.
+
 ## Project
 
 Study AlexGordon.exe on a copy I own and reproduce its observable behavior in
@@ -137,4 +146,5 @@ the next phase or dependency installation.
 - Never commit the exe, game assets, extracted files, or DLLs.
 - Do not push anywhere. The repo is private and local.
 - At the end of each phase, provide the commands for committing the changes
-  (user request, 2026-11-06). Git remains user-managed per the current handoff.
+  directly in the response for terminal use, not in an .md file (user request,
+  2026-11-10). Git remains user-managed per the current handoff.

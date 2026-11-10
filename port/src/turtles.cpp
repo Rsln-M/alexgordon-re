@@ -1,7 +1,6 @@
 #include "alexgordon/turtles.hpp"
 #include "alexgordon/level_scene.hpp"
 #include <algorithm>
-#include <charconv>
 #include <cmath>
 #include <stdexcept>
 
@@ -9,11 +8,10 @@ namespace ag {
 namespace {
 float parameter(const IniFile& ini,const std::string& key) {
     const auto text=ini.get("param",key);if(!text || text->bytes.empty())return 0;
-    float value=0;const auto& s=text->bytes;
-    const auto result=std::from_chars(s.data(),s.data()+s.size(),value);
-    if(result.ec!=std::errc{} || result.ptr!=s.data()+s.size() || !std::isfinite(value) || value<0)
+    const auto value=finite_decimal(text->bytes);
+    if(!value || *value<0)
         throw std::runtime_error("Invalid turtle parameter: "+key);
-    return value;
+    return *value;
 }
 HeroAnimationClip clip(const IniFile& ini,const std::string& section) {
     for(const auto* key:{"frames","time","sprx","spry","flip_dx","flip_dy","bbx","bby","bbxs","bbys","reverse"})

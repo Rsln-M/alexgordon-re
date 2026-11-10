@@ -1,0 +1,17 @@
+# Local, explicitly provisioned sources only; never download during configure.
+if(NOT AG_ANDROID_SOURCES)
+  message(FATAL_ERROR "Set AG_ANDROID_SOURCES to the approved B7a source directory")
+endif()
+include("${CMAKE_CURRENT_LIST_DIR}/../../tools/android_toolchain_check/native_dependencies.cmake")
+add_library(ag_sdl INTERFACE)
+target_link_libraries(ag_sdl INTERFACE SDL2::SDL2 SDL2_image::SDL2_image)
+add_library(AG::SDL ALIAS ag_sdl)
+add_library(ag_gles INTERFACE)
+target_link_libraries(ag_gles INTERFACE EGL GLESv2)
+add_library(AG::GLES ALIAS ag_gles)
+add_library(AG::XML ALIAS tinyxml2)
+add_library(AG::MIXER ALIAS SDL2_mixer)
+set(MIXER_FOUND TRUE)
+# Dependencies are shared; the portable game cores are static and PIC.
+set(BUILD_SHARED_LIBS OFF)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)

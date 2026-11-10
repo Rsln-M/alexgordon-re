@@ -1,6 +1,5 @@
 #include "alexgordon/turtle_combat.hpp"
 #include <algorithm>
-#include <charconv>
 #include <cmath>
 #include <stdexcept>
 
@@ -8,10 +7,10 @@ namespace ag {
 namespace {
 float number(const IniFile& ini,const char* group,const char* key) {
     const auto v=ini.get(group,key);if(!v||v->bytes.empty())return 0;
-    float out=0;const auto& s=v->bytes;const auto r=std::from_chars(s.data(),s.data()+s.size(),out);
-    if(r.ec!=std::errc{}||r.ptr!=s.data()+s.size()||!std::isfinite(out))
+    const auto out=finite_decimal(v->bytes);
+    if(!out)
         throw std::runtime_error(std::string("Invalid turtle combat field: ")+group+"/"+key);
-    return out;
+    return *out;
 }
 unsigned random15(std::uint32_t& rng) {rng=rng*0x343fdU+0x269ec3U;return (rng>>16)&0x7fff;}
 }

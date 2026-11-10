@@ -1,6 +1,8 @@
 #include "alexgordon/resources.hpp"
 #include <algorithm>
 #include <fstream>
+#include <cmath>
+#include <locale>
 #include <iostream>
 #include <set>
 #include <stdexcept>
@@ -8,6 +10,19 @@
 namespace {
 int checks=0;
 void check(bool b,const std::string& why) {++checks;if(!b)throw std::runtime_error(why);}
+void decimal_tests() {
+    check(ag::finite_decimal(".7")==.7f,"Float fraction rounds to accepted preset");
+    check(ag::finite_decimal("-1.25e+2")==-125.f,"Signed scientific decimal");
+    const auto zero=ag::finite_decimal("-0");
+    check(zero && *zero==0 && std::signbit(*zero),"Negative zero preserved");
+    for(const auto* bad:{"", "+1", " 1", "1 ", ".", "-", "1e", "1e+", "1x", "0x1p0", "nan", "inf", "1e100", "1e-100", "1,5"})
+        check(!ag::finite_decimal(bad),std::string("Strict float rejects: ")+bad);
+    check(!ag::finite_decimal(std::string_view("1\0x",3)),"Embedded NUL rejects");
+    struct Comma:std::numpunct<char>{char do_decimal_point()const override{return ',';}};
+    struct Restore {std::locale previous;~Restore(){std::locale::global(previous);}} restore{std::locale()};
+    std::locale::global(std::locale(restore.previous,new Comma));
+    check(ag::finite_decimal(".7")==.7f && !ag::finite_decimal("0,7"),"Process locale does not alter parsing");
+}
 template<class F> void rejects(F f,const std::string& part="") {
     try {f();} catch(const std::exception& e) {
         check(std::string(e.what()).find(part)!=std::string::npos,std::string("Diagnostic: ")+e.what());return;
@@ -45,6 +60,7 @@ Bytes fixture() {
     return b;
 }
 void foundational() {
+    decimal_tests();
     auto t=ag::cp1251(std::string("\xcf\xf0\xe8\xe2\xe5\xf2\xa8\xb8\x98"));
     check(t.utf8==u8"ПриветЁё�","CP1251 Cyrillic/undefined");
     check(t.undefined_bytes==std::vector<std::size_t>{8},"Undefined source position");

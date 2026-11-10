@@ -1,0 +1,8 @@
+{
+  "same_as_previously_accepted": true,
+  "compared_with": "recon/b7a_android_sdk_license.txt",
+  "cached_sources": [
+    "port/build-android-tools/user-home/cache/sdkbin-1_b75fa71f-repository2-4_xml",
+    "port/build-android-tools/user-home/cache/sdkbin-1_b7518f9e-repository2-3_xml"
+  ]
+}

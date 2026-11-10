@@ -1,0 +1,9 @@
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=/home/ruslan/re/alexgordon/port/build-android-tools/user-home
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :checkAgp
+B7a AGP 8.9.2 loaded under Java 21.0.12.1
+
+BUILD SUCCESSFUL in 50s
+1 actionable task: 1 executed

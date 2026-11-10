@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify approved local downloads and unpack tools/sources; never downloads."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -24,6 +25,9 @@ def digest(path):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output', type=Path, default=ROOT / 'recon/b7a_download_manifest.json')
+    args = parser.parse_args()
     manifest = {"schema": 1, "artifacts": []}
     old_path = ROOT / "recon/b7a_download_manifest.json"
     old = json.loads(old_path.read_text()) if old_path.exists() else {"artifacts": []}
@@ -65,8 +69,8 @@ def main():
             archive.extractall(BASE)
         for path in (BASE / "gradle-8.11.1/bin").iterdir():
             path.chmod(0o755)
-    old_path.write_text(json.dumps(manifest, indent=2) + "\n")
-    print(f"Verified/unpacked {len(manifest['artifacts'])} archives; {old_path.relative_to(ROOT)}")
+    args.output.write_text(json.dumps(manifest, indent=2) + "\n")
+    print(f"Verified/unpacked {len(manifest['artifacts'])} archives; {args.output}")
 
 
 if __name__ == "__main__":

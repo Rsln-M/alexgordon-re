@@ -1,5 +1,154 @@
 # RESUME.md
 
+## Current B7c completion handoff — 2026-11-10
+
+User reports "All checks passed" for the B7c manual acceptance checklist and
+requests progress text updates only, with commands for committing all pending
+changes directly in the response, not in an .md file. B7c DONE at user-accepted
+manual import/launch/relaunch/save/settings persistence scope. B7 remains OPEN;
+B7d/e unstarted and require separate go-ahead. STOP here.
+
+Read recon/b7c_completion.md and NOTES §11.47. Acceptance is user-reported,
+not agent-observed; device model/ABI/API/page size/logs remain unverified.
+Prior synthetic15/15, desktop61/61 and APK/signature checks remain historical;
+no new tests, build, APK inspection or code changes in this documentation unit.
+No agent phone/ADB operation, outside-project setup, original/Ghidra run,
+asset/frozen-source modification, dependency installation or Git mutation/push.
+Existing pending path-b7 work at582c7bd preserved. Git remains user-managed.
+Provide future commit commands directly in the response, not Markdown files.
+Earlier acceptance-pending handoffs below are historical.
+
+## Earlier B7c manual ZIP import handoff — 2026-11-09
+
+User selects manual ZIP import and requests implementation of the plan.
+B7c implemented, automated checks PASS; remains OPEN for user-run phone
+import/launch/settings/checkpoint persistence acceptance. B7d/e unstarted.
+Read recon/b7c_results.md and b7c_device_acceptance.md; NOTES §11.46.
+
+Data-only ZIP helper tools/b7c_prepare_assets.py creates a size/SHA-256 manifest;
+output must be outside repo/original root. User runs real ZIP creation and
+manual transfer/install. Agent only ran read/hash-only corpus inventory:
+2364 files/100234932 bytes PASS; no real assets copied or ZIP created.
+Android ImportActivity uses a system picker/background importer, bounded
+CRC/hash/path validation, verified staging/backup recovery and Start button.
+Private/singleTask GameActivity runs in :game with an exclusive asset file lock.
+files/game is asset root; native canonical files/saves formats remain unchanged.
+
+Final synthetic15/15 PASS3.231s; home Debug build PASS and full61/61 CTest
+PASS46.31s. Final offline APK build PASS11s; APK checker and apksigner PASS:
+six arm64 libraries, asset-free, SDL_main/closure, ELF/ZIP16KiB alignment,
+API26/35/no permissions and ImportActivity launcher. Artifact:
+port/platform/android/app/build/outputs/apk/debug/app-debug.apk, versionCode2.
+Logs/reports recon/b7c_*; first sandbox Gradle socket failure retained; approved
+offline retry succeeded. No dependencies installed or new downloads needed.
+
+Next: user follows manual checklist and reports import/rendering/relaunch and
+settings/Save/Continue results. Fix focused failures if any; close B7c only after
+acceptance, update tracker/handoff and provide commit commands, then STOP.
+Actual device model/ABI/API/page size/logs remain unverified. No agent phone/ADB
+operation, outside-project setup, original/Ghidra run, asset/frozen-source change
+or Git mutation/push. Existing pending path-b7 work at582c7bd preserved; Git
+remains user-managed. Earlier B7c-e-unstarted statements below are historical.
+
+## Current B7b completion handoff — 2026-11-09
+
+User chose manual APK transfer/install instead of ADB, then reported
+“checked, it works” after the missing-assets notice/Back/relaunch checklist.
+User authorized implementing the closeout plan. B7b DONE at user-accepted
+asset-free shell scope; B7 remains OPEN; B7c-e unstarted and need approval.
+This is user-reported acceptance, not agent-observed device execution.
+Actual model/ABI/Android version/page size and diagnostic logs remain unverified;
+no device16KiB runtime claim. Earlier artifact checks remain separate evidence.
+
+Fresh home Debug configure/build PASS (no compilation needed); full61/61 CTest
+PASS42.54s. Logs recon/b7b_closeout_build.log and b7b_closeout_tests.log.
+Read recon/b7b_completion.md for scope, remaining questions and user-managed
+commit commands. No app-code change/APK rebuild, ADB/phone operation by agent,
+original execution, frozen-source/asset change, dependency install or Git mutation.
+Existing pending path-b7 changes at582c7bd preserved; no push. STOP here.
+Earlier acceptance-pending handoffs below are historical.
+
+## Earlier B7b user-run acceptance handoff — 2026-11-09
+
+User selected “I run commands” and requested implementation of the plan.
+Device checklist/log-capture commands prepared in recon/b7b_device_acceptance.md;
+Android README links it. Fresh existing-APK inspection PASS (six arm64 libraries,
+asset-free, SDL_main, closure,16KiB alignment/API/permission checks), report
+recon/b7b_acceptance_apk_verification.json; apksigner verify exit0. No app-code
+change, build or desktop regression rerun in this documentation unit.
+No ADB invocation, host ~/.android creation, phone operation or asset staging
+by agent. Actual device properties and notice/Back/relaunch observations remain
+unknown. Wait for user-run results; keep B7b OPEN and B7c-e unstarted. Review
+results, fix focused failures if needed, run full desktop suite before closeout,
+update tracker/handoff and provide user-managed commit commands, then STOP.
+Existing path-b7 pending changes preserved; no Git mutation/push.
+
+## Current B7b home Android wrapper handoff — 2026-11-09
+
+User selects home, reports desktop visual/audio checks both passed, requests
+plan implementation, approves workspace-local Android restoration and installs
+JDK. Java/javac21.0.12.1; pinned SDK/NDK/Gradle/native sources restored under
+ignored port/build-android-tools. Existing SDK agreement compared exactly and
+previous acceptance reused. Native probe316 steps PASS,5 SDK packages and6
+AArch64/16KiB libraries PASS. New evidence b7_home_* preserves old B7a files.
+
+B7b implemented: SDLActivity/Gradle/CMake wrapper, shared SDL_main, canonical
+app-private saves/settings root, asset-free missing-data screen/native wait.
+Pinned libc++ required replacing two floating from_chars readers with tested
+strict finite_decimal parser. Final desktop61/61 PASS56.85s; all30 accepted
+traces and231 present immutable hashes PASS. Baseline verifier INCOMPLETE only
+because original exe and frozen reference bass.dll are absent in this clone.
+No need to restore those files merely for portable work.
+
+Asset-free debug APK built (online33s, final offline17s):
+port/platform/android/app/build/outputs/apk/debug/app-debug.apk. APK checker
+and apksigner PASS:6 uncompressed arm64 libraries, SDL_main export, dependency
+closure,16KiB ELF/ZIP alignment, API26/35, no game assets/runtime permissions.
+Read recon/b7b_results.md, b7b_apk_verification.json and NOTES §11.43. Build
+command bash tools/android_build.sh; device commands port/platform/android/README.md.
+
+B7b remains OPEN: actual phone ABI/page size and launch/notice/Back/relaunch
+unverified. No ADB server, ~/.android creation, device install or asset staging.
+Host ADB initialization outside project and phone install require explicit
+authorization or user execution. B7c-e unstarted. Git remains user-managed on
+path-b7 at582c7bd with prior home changes preserved; commit commands in report.
+No original executable/Ghidra use, frozen-source modification, original asset
+copy/change, agent system install or Git mutation/push. Network/build-socket
+tool approvals were used after sandbox DNS/socket failures. Earlier home
+visual/audio acceptance-pending and Android-tooling-missing text is historical.
+
+## Current home desktop verification — 2026-11-09
+
+User installed prerequisites. Home Debug build PASS137 steps, full61/61 CTest
+PASS45.09s, headless hero inspection PASS. Logs: recon/home_cachyos_tests.log,
+home_cachyos_inspect.log and home_cachyos_smoke.log. GCC16.2.1, CMake4.4.5,
+SDL2-compat2.32.74, image2.8.12, mixer2.8.2, TinyXML2 11.0.0; audio enabled.
+Visible smoke failed `SDL video: No available video device` inside this session.
+User should run `python3 tools/dev.py smoke` then `python3 tools/dev.py run`
+in normal desktop terminal. Visual/audible home acceptance pending. No original
+runtime equivalence claim, phase advancement, dependencies installed by agent,
+asset/frozen-source change or Git mutation. Host selection persists per clone;
+no need to repeat each session. Earlier missing-dependency handoff below is
+historical.
+
+## Earlier host migration / desktop retest — 2026-11-09
+
+User is on home CachyOS, assets `/home/ruslan/Alex Gordon v1.0.3 RUS`.
+Read ENVIRONMENTS.md; `python3 tools/dev.py select home` persisted in ignored
+`.environment.local`. Use helper build/test/smoke/run commands. Work profile
+retains old WSL asset path. Clean starting checkpoint582c7bd on path-b7;
+Git remains user-managed, no commit/push attempted (.git read-only).
+
+First local build blocked: cmake/ninja/SDL2_image/SDL2_mixer/tinyxml2 absent.
+C++/Python/pkg-config/SDL2-compat/EGL/GLES present; external data/ readable.
+Asked user to run CachyOS pacman command in ENVIRONMENTS.md and reply installed.
+No dependency installed, original run, asset changes/copies, or GUI launch.
+After installation run helper build, full tests, inspect and visible smoke;
+then offer normal run for user review. No fresh desktop success claimed.
+Ignored Android tooling did not transfer in clone; old B7a success below applies
+to work PC only. B7b remains unstarted. New host helper/status and whitespace
+checks pass; attempted build reports missing cmake cleanly.
+
 ## Current B7a toolchain completion handoff — 2026-11-06
 
 User approves tools/native dependencies and replies “accept” to SDK agreement.

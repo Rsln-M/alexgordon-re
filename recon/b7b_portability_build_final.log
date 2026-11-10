@@ -1,0 +1,7 @@
+Environment: home (CachyOS / native Linux)
+Assets: /home/ruslan/Alex Gordon v1.0.3 RUS
+Build: /home/ruslan/re/alexgordon/port/build-home
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/ruslan/re/alexgordon/port/build-home
+ninja: no work to do.

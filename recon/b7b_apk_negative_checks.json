@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "asset-tree",
+      "expected_rejection": "Unexpected asset",
+      "status": "PASS"
+    },
+    {
+      "case": "missing-library",
+      "expected_rejection": "Unexpected native library set",
+      "status": "PASS"
+    },
+    {
+      "case": "compressed-library",
+      "expected_rejection": "Compressed native library",
+      "status": "PASS"
+    },
+    {
+      "case": "extra-abi",
+      "expected_rejection": "Unexpected native library set",
+      "status": "PASS"
+    }
+  ]
+}

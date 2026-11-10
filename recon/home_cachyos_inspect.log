@@ -1,0 +1,6 @@
+Environment: home (CachyOS / native Linux)
+Assets: /home/ruslan/Alex Gordon v1.0.3 RUS
+Build: /home/ruslan/re/alexgordon/port/build-home
+hero_instance=42 layer=26 WRF_segments=124 spawn=-5831,-57 tick_ms=10
+Hero, pickups, checkpoints, turtle combat/drops and entrance completion.
+pickups=181 checkpoints=3 turtles=5 entrances=1 tutorials=8 secrets=1 score=0 health=4

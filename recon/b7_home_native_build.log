@@ -1,0 +1,323 @@
+[1/316] Generating include/SDL2/SDL_assert.h
+[2/316] Generating include/SDL2/SDL_opengles2_gl2platform.h
+[3/316] Generating include/SDL2/SDL_opengles2_khrplatform.h
+[4/316] Generating include/SDL2/SDL.h
+[5/316] Generating include/SDL2/SDL_blendmode.h
+[6/316] Generating include/SDL2/SDL_bits.h
+[7/316] Generating include/SDL2/SDL_endian.h
+[8/316] Generating include/SDL2/SDL_clipboard.h
+[9/316] Generating include/SDL2/SDL_copying.h
+[10/316] Generating include/SDL2/SDL_egl.h
+[11/316] Generating include/SDL2/SDL_cpuinfo.h
+[12/316] Generating include/SDL2/SDL_audio.h
+[13/316] Generating include/SDL2/SDL_atomic.h
+[14/316] Generating include/SDL2/SDL_filesystem.h
+[15/316] Generating include/SDL2/SDL_error.h
+[16/316] Generating include/SDL2/SDL_events.h
+[17/316] Generating include/SDL2/SDL_gamecontroller.h
+[18/316] Generating include/SDL2/SDL_gesture.h
+[19/316] Generating include/SDL2/SDL_guid.h
+[20/316] Generating include/SDL2/SDL_haptic.h
+[21/316] Generating include/SDL2/SDL_hidapi.h
+[22/316] Generating include/SDL2/SDL_joystick.h
+[23/316] Generating include/SDL2/SDL_hints.h
+[24/316] Generating include/SDL2/SDL_keyboard.h
+[25/316] Generating include/SDL2/SDL_loadso.h
+[26/316] Generating include/SDL2/SDL_keycode.h
+[27/316] Generating include/SDL2/SDL_locale.h
+[28/316] Generating include/SDL2/SDL_log.h
+[29/316] Generating include/SDL2/SDL_main.h
+[30/316] Generating include/SDL2/SDL_messagebox.h
+[31/316] Generating include/SDL2/SDL_metal.h
+[32/316] Generating include/SDL2/SDL_misc.h
+[33/316] Generating include/SDL2/SDL_mouse.h
+[34/316] Generating include/SDL2/SDL_mutex.h
+[35/316] Generating include/SDL2/SDL_name.h
+[36/316] Generating include/SDL2/SDL_opengl.h
+[37/316] Generating include/SDL2/SDL_opengles.h
+[38/316] Generating include/SDL2/SDL_opengles2.h
+[39/316] Generating include/SDL2/SDL_opengles2_gl2.h
+[40/316] Generating include/SDL2/SDL_opengl_glext.h
+[41/316] Generating include/SDL2/SDL_opengles2_gl2ext.h
+[42/316] Generating include/SDL2/SDL_pixels.h
+[43/316] Generating include/SDL2/SDL_platform.h
+[44/316] Generating include/SDL2/SDL_power.h
+[45/316] Generating include/SDL2/SDL_quit.h
+[46/316] Generating include/SDL2/SDL_rect.h
+[47/316] Generating include/SDL2/SDL_render.h
+[48/316] Generating include/SDL2/SDL_rwops.h
+[49/316] Generating include/SDL2/SDL_sensor.h
+[50/316] Generating include/SDL2/SDL_scancode.h
+[51/316] Generating include/SDL2/SDL_stdinc.h
+[52/316] Generating include/SDL2/SDL_shape.h
+[53/316] Generating include/SDL2/SDL_surface.h
+[54/316] Generating include/SDL2/SDL_system.h
+[55/316] Generating include/SDL2/SDL_syswm.h
+[56/316] Generating include/SDL2/SDL_test.h
+[57/316] Generating include/SDL2/SDL_test_assert.h
+[58/316] Generating include/SDL2/SDL_test_common.h
+[59/316] Generating include/SDL2/SDL_test_compare.h
+[60/316] Generating include/SDL2/SDL_test_crc32.h
+[61/316] Generating include/SDL2/SDL_test_font.h
+[62/316] Generating include/SDL2/SDL_test_fuzzer.h
+[63/316] Generating include/SDL2/SDL_test_images.h
+[64/316] Generating include/SDL2/SDL_test_harness.h
+[65/316] Generating include/SDL2/SDL_test_log.h
+[66/316] Generating include/SDL2/SDL_test_md5.h
+[67/316] Generating include/SDL2/SDL_test_memory.h
+[68/316] Generating include/SDL2/SDL_test_random.h
+[69/316] Generating include/SDL2/SDL_timer.h
+[70/316] Generating include/SDL2/SDL_thread.h
+[71/316] Generating include/SDL2/SDL_touch.h
+[72/316] Generating include/SDL2/SDL_types.h
+[73/316] Generating include/SDL2/SDL_version.h
+[74/316] Generating include/SDL2/SDL_video.h
+[75/316] Generating include/SDL2/SDL_vulkan.h
+[76/316] Generating include/SDL2/begin_code.h
+[77/316] Generating include/SDL2/close_code.h
+[78/316] Building C object sdl/CMakeFiles/SDL2main.dir/src/main/android/SDL_android_main.c.o
+[79/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/e_pow.c.o
+[80/316] Linking C static library sdl/libSDL2main.a
+[81/316] Building C object sdl/CMakeFiles/SDL2.dir/src/SDL.c.o
+[82/316] Building C object sdl/CMakeFiles/SDL2.dir/src/SDL_assert.c.o
+[83/316] Building CXX object xml/CMakeFiles/tinyxml2.dir/tinyxml2.cpp.o
+[84/316] Building C object sdl/CMakeFiles/SDL2.dir/src/SDL_error.c.o
+[85/316] Building C object sdl/CMakeFiles/SDL2.dir/src/SDL_guid.c.o
+[86/316] Building C object sdl/CMakeFiles/SDL2.dir/src/SDL_hints.c.o
+[87/316] Building C object sdl/CMakeFiles/SDL2.dir/src/SDL_dataqueue.c.o
+[88/316] Building C object sdl/CMakeFiles/SDL2.dir/src/SDL_log.c.o
+[89/316] Building C object sdl/CMakeFiles/SDL2.dir/src/SDL_utils.c.o
+[90/316] Building C object sdl/CMakeFiles/SDL2.dir/src/atomic/SDL_atomic.c.o
+[91/316] Building C object sdl/CMakeFiles/SDL2.dir/src/atomic/SDL_spinlock.c.o
+[92/316] Building C object sdl/CMakeFiles/SDL2.dir/src/SDL_list.c.o
+[93/316] Building C object sdl/CMakeFiles/SDL2.dir/src/audio/SDL_audiodev.c.o
+[94/316] Building C object sdl/CMakeFiles/SDL2.dir/src/audio/SDL_audio.c.o
+[95/316] Building C object sdl/CMakeFiles/SDL2.dir/src/audio/SDL_audiotypecvt.c.o
+[96/316] Building C object sdl/CMakeFiles/SDL2.dir/src/audio/SDL_audiocvt.c.o
+[97/316] Building C object sdl/CMakeFiles/SDL2.dir/src/audio/SDL_wave.c.o
+[98/316] Building C object sdl/CMakeFiles/SDL2.dir/src/audio/SDL_mixer.c.o
+[99/316] Building C object sdl/CMakeFiles/SDL2.dir/src/dynapi/SDL_dynapi.c.o
+[100/316] Building C object sdl/CMakeFiles/SDL2.dir/src/cpuinfo/SDL_cpuinfo.c.o
+[101/316] Building C object sdl/CMakeFiles/SDL2.dir/src/events/SDL_displayevents.c.o
+[102/316] Building C object sdl/CMakeFiles/SDL2.dir/src/events/SDL_clipboardevents.c.o
+[103/316] Building C object sdl/CMakeFiles/SDL2.dir/src/events/SDL_dropevents.c.o
+[104/316] Building C object sdl/CMakeFiles/SDL2.dir/src/events/SDL_gesture.c.o
+[105/316] Building C object sdl/CMakeFiles/SDL2.dir/src/events/SDL_keysym_to_scancode.c.o
+[106/316] Building C object sdl/CMakeFiles/SDL2.dir/src/events/SDL_keyboard.c.o
+[107/316] Building CXX object CMakeFiles/b7a_probe.dir/probe.cpp.o
+[108/316] Building C object sdl/CMakeFiles/SDL2.dir/src/events/SDL_events.c.o
+[109/316] Building C object sdl/CMakeFiles/SDL2.dir/src/events/SDL_scancode_tables.c.o
+[110/316] Building C object sdl/CMakeFiles/SDL2.dir/src/events/SDL_quit.c.o
+[111/316] Building C object sdl/CMakeFiles/SDL2.dir/src/events/SDL_mouse.c.o
+[112/316] Building C object sdl/CMakeFiles/SDL2.dir/src/events/imKStoUCS.c.o
+[113/316] Building C object sdl/CMakeFiles/SDL2.dir/src/events/SDL_touch.c.o
+[114/316] Building C object sdl/CMakeFiles/SDL2.dir/src/events/SDL_windowevents.c.o
+[115/316] Building C object sdl/CMakeFiles/SDL2.dir/src/file/SDL_rwops.c.o
+[116/316] Building C object sdl/CMakeFiles/SDL2.dir/src/haptic/SDL_haptic.c.o
+[117/316] Building C object sdl/CMakeFiles/SDL2.dir/src/hidapi/SDL_hidapi.c.o
+[118/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/controller_type.c.o
+[119/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/SDL_steam_virtual_gamepad.c.o
+[120/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/e_atan2.c.o
+[121/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/e_exp.c.o
+[122/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/e_fmod.c.o
+[123/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/e_log.c.o
+[124/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/e_log10.c.o
+[125/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/SDL_gamecontroller.c.o
+[126/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/e_rem_pio2.c.o
+[127/316] Building C object sdl/CMakeFiles/SDL2.dir/src/audio/openslES/SDL_openslES.c.o
+[128/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/e_sqrt.c.o
+[129/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/k_cos.c.o
+[130/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/k_sin.c.o
+[131/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/k_rem_pio2.c.o
+[132/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/k_tan.c.o
+[133/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/s_atan.c.o
+[134/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/SDL_joystick.c.o
+[135/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/s_copysign.c.o
+[136/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/s_fabs.c.o
+[137/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/s_cos.c.o
+[138/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/s_floor.c.o
+[139/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/s_scalbn.c.o
+[140/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/s_sin.c.o
+[141/316] Building C object sdl/CMakeFiles/SDL2.dir/src/libm/s_tan.c.o
+[142/316] Building C object sdl/CMakeFiles/SDL2.dir/src/misc/SDL_url.c.o
+[143/316] Building C object sdl/CMakeFiles/SDL2.dir/src/locale/SDL_locale.c.o
+[144/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/SDL_d3dmath.c.o
+[145/316] Building C object sdl/CMakeFiles/SDL2.dir/src/power/SDL_power.c.o
+[146/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/direct3d/SDL_shaders_d3d.c.o
+[147/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/direct3d/SDL_render_d3d.c.o
+[148/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/opengl/SDL_render_gl.c.o
+[149/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/direct3d11/SDL_render_d3d11.c.o
+[150/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/direct3d11/SDL_shaders_d3d11.c.o
+[151/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/SDL_yuv_sw.c.o
+[152/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/direct3d12/SDL_render_d3d12.c.o
+[153/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/direct3d12/SDL_shaders_d3d12.c.o
+[154/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/opengl/SDL_shaders_gl.c.o
+[155/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/ps2/SDL_render_ps2.c.o
+[156/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/opengles2/SDL_shaders_gles2.c.o
+[157/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/psp/SDL_render_psp.c.o
+[158/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/opengles/SDL_render_gles.c.o
+[159/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/SDL_render.c.o
+[160/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/opengles2/SDL_render_gles2.c.o
+[161/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/software/SDL_blendfillrect.c.o
+[162/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/software/SDL_blendpoint.c.o
+[163/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/software/SDL_drawline.c.o
+[164/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/software/SDL_blendline.c.o
+[165/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/software/SDL_drawpoint.c.o
+[166/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/software/SDL_render_sw.c.o
+[167/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/software/SDL_rotate.c.o
+[168/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/vitagxm/SDL_render_vita_gxm.c.o
+[169/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.o
+[170/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.o
+[171/316] Building C object sdl/CMakeFiles/SDL2.dir/src/stdlib/SDL_crc32.c.o
+[172/316] Building C object sdl/CMakeFiles/SDL2.dir/src/stdlib/SDL_crc16.c.o
+[173/316] Building C object sdl/CMakeFiles/SDL2.dir/src/render/software/SDL_triangle.c.o
+[174/316] Building C object sdl/CMakeFiles/SDL2.dir/src/sensor/SDL_sensor.c.o
+[175/316] Building C object sdl/CMakeFiles/SDL2.dir/src/stdlib/SDL_malloc.c.o
+[176/316] Building C object sdl/CMakeFiles/SDL2.dir/src/stdlib/SDL_getenv.c.o
+[177/316] Building C object sdl/CMakeFiles/SDL2.dir/src/stdlib/SDL_iconv.c.o
+[178/316] Building C object sdl/CMakeFiles/SDL2.dir/src/stdlib/SDL_mslibc.c.o
+[179/316] Building C object sdl/CMakeFiles/SDL2.dir/src/stdlib/SDL_qsort.c.o
+[180/316] Building C object sdl/CMakeFiles/SDL2.dir/src/stdlib/SDL_strtokr.c.o
+[181/316] Building C object sdl/CMakeFiles/SDL2.dir/src/stdlib/SDL_stdlib.c.o
+[182/316] Building C object sdl/CMakeFiles/SDL2.dir/src/stdlib/SDL_string.c.o
+[183/316] Building C object sdl/CMakeFiles/SDL2.dir/src/thread/SDL_thread.c.o
+[184/316] Building C object sdl/CMakeFiles/SDL2.dir/src/timer/SDL_timer.c.o
+[185/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_blit.c.o
+[186/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_blit_0.c.o
+[187/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_RLEaccel.c.o
+[188/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_blit_1.c.o
+[189/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_blit_A.c.o
+[190/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_blit_copy.c.o
+[191/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_blit_N.c.o
+[192/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_blit_slow.c.o
+[193/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_bmp.c.o
+[194/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_clipboard.c.o
+[195/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_blit_auto.c.o
+[196/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_egl.c.o
+[197/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_rect.c.o
+[198/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_fillrect.c.o
+[199/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_pixels.c.o
+[200/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_shape.c.o
+[201/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_stretch.c.o
+[202/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_vulkan_utils.c.o
+[203/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_surface.c.o
+[204/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.o
+[205/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/yuv2rgb/yuv_rgb_sse.c.o
+[206/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_yuv.c.o
+[207/316] Building C object sdl/CMakeFiles/SDL2.dir/src/audio/dummy/SDL_dummyaudio.c.o
+[208/316] Building C object sdl/CMakeFiles/SDL2.dir/src/audio/disk/SDL_diskaudio.c.o
+[209/316] Building C object sdl/CMakeFiles/SDL2.dir/src/loadso/dlopen/SDL_sysloadso.c.o
+[210/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/SDL_video.c.o
+[211/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/yuv2rgb/yuv_rgb_std.c.o
+[212/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/dummy/SDL_nullevents.c.o
+[213/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/virtual/SDL_virtualjoystick.c.o
+[214/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/dummy/SDL_nullframebuffer.c.o
+[215/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/offscreen/SDL_offscreenevents.c.o
+[216/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/offscreen/SDL_offscreenframebuffer.c.o
+[217/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/dummy/SDL_nullvideo.c.o
+[218/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/offscreen/SDL_offscreenopengles.c.o
+[219/316] Building C object sdl/CMakeFiles/SDL2.dir/home/ruslan/re/alexgordon/port/build-android-tools/sdk/ndk/28.2.13676358/sources/android/cpufeatures/cpu-features.c.o
+[220/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/offscreen/SDL_offscreenvideo.c.o
+[221/316] Building C object sdl/CMakeFiles/SDL2.dir/src/core/android/SDL_android.c.o
+[222/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/offscreen/SDL_offscreenwindow.c.o
+[223/316] Building C object sdl/CMakeFiles/SDL2.dir/src/misc/android/SDL_sysurl.c.o
+[224/316] Building C object sdl/CMakeFiles/SDL2.dir/src/audio/android/SDL_androidaudio.c.o
+[225/316] Building C object sdl/CMakeFiles/SDL2.dir/src/audio/aaudio/SDL_aaudio.c.o
+[226/316] Building C object sdl/CMakeFiles/SDL2.dir/src/haptic/android/SDL_syshaptic.c.o
+[227/316] Building C object sdl/CMakeFiles/SDL2.dir/src/filesystem/android/SDL_sysfilesystem.c.o
+[228/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_combined.c.o
+[229/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_luna.c.o
+[230/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_gamecube.c.o
+[231/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.o
+[232/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.o
+[233/316] Building CXX object sdl/CMakeFiles/SDL2.dir/src/hidapi/android/hid.cpp.o
+[234/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.o
+[235/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.o
+[236/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_shield.c.o
+[237/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_wii.c.o
+[238/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.o
+[239/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_steam.c.o
+[240/316] Building C object sdl/CMakeFiles/SDL2.dir/src/power/android/SDL_syspower.c.o
+[241/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_steamdeck.c.o
+[242/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c.o
+[243/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.c.o
+[244/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_switch.c.o
+[245/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c.o
+[246/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/steam/SDL_steamcontroller.c.o
+[247/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/android/SDL_sysjoystick.c.o
+[248/316] Building C object sdl/CMakeFiles/SDL2.dir/src/joystick/hidapi/SDL_hidapijoystick.c.o
+[249/316] Building C object sdl/CMakeFiles/SDL2.dir/src/locale/android/SDL_syslocale.c.o
+[250/316] Building C object sdl/CMakeFiles/SDL2.dir/src/timer/unix/SDL_systimer.c.o
+[251/316] Building C object sdl/CMakeFiles/SDL2.dir/src/sensor/android/SDL_androidsensor.c.o
+/home/ruslan/re/alexgordon/port/build-android-tools/sources/SDL2-2.32.10/src/sensor/android/SDL_androidsensor.c:56:26: warning: 'ASensorManager_getInstance' is deprecated: first deprecated in Android 26 - Use ASensorManager_getInstanceForPackage instead [-Wdeprecated-declarations]
+   56 |     SDL_sensor_manager = ASensorManager_getInstance();
+      |                          ^
+/home/ruslan/re/alexgordon/port/build-android-tools/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/android/sensor.h:751:17: note: 'ASensorManager_getInstance' has been explicitly marked deprecated here
+  751 | ASensorManager* ASensorManager_getInstance()
+      |                 ^
+1 warning generated.
+[252/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/android/SDL_androidclipboard.c.o
+[253/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/android/SDL_androidevents.c.o
+[254/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/android/SDL_androidgl.c.o
+[255/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/android/SDL_androidmouse.c.o
+[256/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/android/SDL_androidmessagebox.c.o
+[257/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/android/SDL_androidkeyboard.c.o
+[258/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/android/SDL_androidtouch.c.o
+[259/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/android/SDL_androidvulkan.c.o
+[260/316] Building C object sdl/CMakeFiles/SDL2.dir/src/thread/pthread/SDL_systhread.c.o
+[261/316] Building C object sdl/CMakeFiles/SDL2.dir/src/thread/pthread/SDL_sysmutex.c.o
+[262/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/android/SDL_androidwindow.c.o
+[263/316] Building C object sdl/CMakeFiles/SDL2.dir/src/thread/pthread/SDL_syscond.c.o
+[264/316] Building C object sdl/CMakeFiles/SDL2.dir/src/thread/pthread/SDL_systls.c.o
+[265/316] Building C object sdl/CMakeFiles/SDL2.dir/src/thread/pthread/SDL_syssem.c.o
+[266/316] Building C object sdl/CMakeFiles/SDL2.dir/src/video/android/SDL_androidvideo.c.o
+[267/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_WIC.c.o
+[268/316] Linking CXX shared library sdl/libSDL2.so
+[269/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG.c.o
+[270/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_avif.c.o
+[271/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_bmp.c.o
+[272/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_gif.c.o
+[273/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_jpg.c.o
+[274/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_jxl.c.o
+[275/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_lbm.c.o
+[276/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_pcx.c.o
+[277/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_qoi.c.o
+[278/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_pnm.c.o
+[279/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_png.c.o
+[280/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_svg.c.o
+[281/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_tga.c.o
+[282/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_tif.c.o
+[283/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_webp.c.o
+[284/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_xcf.c.o
+[285/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/load_aiff.c.o
+[286/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_stb.c.o
+[287/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_xpm.c.o
+[288/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/load_voc.c.o
+[289/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_cmd.c.o
+[290/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_flac.c.o
+[291/316] Building C object image/CMakeFiles/SDL2_image.dir/src/IMG_xv.c.o
+[292/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_drflac.c.o
+[293/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_fluidsynth.c.o
+[294/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_gme.c.o
+[295/316] Linking C shared library image/libSDL2_image.so
+[296/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_minimp3.c.o
+[297/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_modplug.c.o
+[298/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/mp3utils.c.o
+[299/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_mpg123.c.o
+[300/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_ogg.c.o
+[301/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_nativemidi.c.o
+[302/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_opus.c.o
+[303/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_timidity.c.o
+[304/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_wavpack.c.o
+[305/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_xmp.c.o
+[306/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/effect_stereoreverse.c.o
+[307/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_wav.c.o
+[308/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/effects_internal.c.o
+[309/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/effect_position.c.o
+[310/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/utils.c.o
+[311/316] Linking CXX shared library xml/libtinyxml2.so
+[312/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/music.c.o
+[313/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/mixer.c.o
+[314/316] Building C object mixer/CMakeFiles/SDL2_mixer.dir/src/codecs/music_ogg_stb.c.o
+[315/316] Linking C shared library mixer/libSDL2_mixer.so
+[316/316] Linking CXX shared library libb7a_probe.so

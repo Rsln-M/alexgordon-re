@@ -1,6 +1,9 @@
 #include "alexgordon/resources.hpp"
 #include <algorithm>
 #include <limits>
+#include <cmath>
+#include <locale>
+#include <sstream>
 #include <stdexcept>
 
 // Saved phase3_formats §3.4 / 0x48d210: CP1251 resource input (high
@@ -63,5 +66,30 @@ std::int32_t decimal_prefix(std::string_view s) {
         n = n*10+digit;
     }
     return static_cast<std::int32_t>(neg ? -static_cast<std::int64_t>(n) : static_cast<std::int64_t>(n));
+}
+std::optional<float> finite_decimal(std::string_view s) {
+    // The pinned NDK lacks floating from_chars. Use the classic locale for
+    // conversion, with explicit grammar to retain strict whole-field parsing.
+    std::size_t i=0,digits=0;bool nonzero=false;
+    if(i<s.size() && s[i]=='-')++i;
+    const auto significand=[&] {
+        while(i<s.size() && s[i]>='0' && s[i]<='9') {
+            nonzero=nonzero || s[i]!='0';++digits;++i;
+        }
+    };
+    significand();
+    if(i<s.size() && s[i]=='.'){++i;significand();}
+    if(!digits)return {};
+    if(i<s.size() && (s[i]=='e' || s[i]=='E')) {
+        ++i;if(i<s.size() && (s[i]=='+' || s[i]=='-'))++i;
+        const auto start=i;
+        while(i<s.size() && s[i]>='0' && s[i]<='9')++i;
+        if(i==start)return {};
+    }
+    if(i!=s.size())return {};
+    std::istringstream input{std::string(s)};input.imbue(std::locale::classic());
+    float value=0;input>>std::noskipws>>value;
+    if(!input || !input.eof() || !std::isfinite(value) || (value==0 && nonzero))return {};
+    return value;
 }
 } // namespace ag

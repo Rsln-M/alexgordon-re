@@ -1,0 +1,20 @@
+test_checksum_and_missing_entries_preserve_installation (__main__.ImportTests.test_checksum_and_missing_entries_preserve_installation) ... ok
+test_crc_failure (__main__.ImportTests.test_crc_failure) ... ok
+test_incomplete_stage_is_not_launchable (__main__.ImportTests.test_incomplete_stage_is_not_launchable) ... ok
+test_interrupt_lowspace_and_lock_then_retry (__main__.ImportTests.test_interrupt_lowspace_and_lock_then_retry) ... ok
+test_manifest_size_limits (__main__.ImportTests.test_manifest_size_limits) ... ok
+test_missing_manifest (__main__.ImportTests.test_missing_manifest) ... ok
+test_missing_required_file (__main__.ImportTests.test_missing_required_file) ... ok
+test_paths_and_duplicates (__main__.ImportTests.test_paths_and_duplicates) ... ok
+test_prepare_data_only_and_round_trip (__main__.ImportTests.test_prepare_data_only_and_round_trip) ... ok
+test_prepare_source_change_leaves_no_archive (__main__.ImportTests.test_prepare_source_change_leaves_no_archive) ... ok
+test_recover_after_rename_and_remove_stale_stage (__main__.ImportTests.test_recover_after_rename_and_remove_stale_stage) ... ok
+test_stale_symlink_does_not_delete_target (__main__.ImportTests.test_stale_symlink_does_not_delete_target) ... ok
+test_total_and_entry_count_limits (__main__.ImportTests.test_total_and_entry_count_limits) ... ok
+test_truncated_zip (__main__.ImportTests.test_truncated_zip) ... ok
+test_valid_and_reimport_preserve_saves (__main__.ImportTests.test_valid_and_reimport_preserve_saves) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 3.231s
+
+OK

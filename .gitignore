@@ -12,6 +12,7 @@
 AlexGordon.exe
 Thumbs.db
 __pycache__/
+.environment.local
 data/
 extracted/
 sexy/

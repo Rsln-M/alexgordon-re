@@ -22,6 +22,9 @@ const ResourceText& property(const Properties&, const std::string& key);
 // Decimal prefix conversion matching documented atol usage for in-range values.
 // No digits -> zero; overflow is an explicit portable error.
 std::int32_t decimal_prefix(std::string_view value);
+// Strict finite decimal/scientific input, independent of the process locale.
+// Rejects leading '+', whitespace, trailing bytes, overflow and underflow to zero.
+std::optional<float> finite_decimal(std::string_view value);
 struct Module {
     ResourceText name;
     std::uint32_t type = 0, subtype = 0;

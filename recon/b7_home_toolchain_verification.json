@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "packages": {
+    "platforms/android-35": {
+      "Pkg.Desc": "Android SDK Platform 15",
+      "Pkg.UserSrc": "false",
+      "Platform.Version": "15",
+      "Platform.CodeName": "",
+      "Pkg.Revision": "2",
+      "AndroidVersion.ApiLevel": "35",
+      "AndroidVersion.ExtensionLevel": "13",
+      "AndroidVersion.IsBaseSdk": "true",
+      "Layoutlib.Api": "15",
+      "Layoutlib.Revision": "1",
+      "Platform.MinToolsRev": "22"
+    },
+    "build-tools/35.0.0": {
+      "Pkg.UserSrc": "false",
+      "Pkg.Revision": "35.0.0"
+    },
+    "ndk/28.2.13676358": {
+      "Pkg.Desc": "Android NDK",
+      "Pkg.Revision": "28.2.13676358",
+      "Pkg.BaseRevision": "28.2.13676358",
+      "Pkg.ReleaseName": "r28c"
+    },
+    "cmake/3.22.1": {
+      "Pkg.Revision": "3.22.1",
+      "Pkg.Path": "cmake;3.22.1",
+      "Pkg.Desc": "CMake 3.22.1"
+    },
+    "platform-tools": {
+      "Pkg.UserSrc": "false",
+      "Pkg.Revision": "37.0.1"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "port/build-android-tools/native-check/image/libSDL2_image.so",
+      "sha256": "a7dba2f98be3687fd1f14a05973dc7fa8601c4d765aaaff871c30b08a52eadf3",
+      "machine": "AArch64",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libSDL2.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "path": "port/build-android-tools/native-check/libb7a_probe.so",
+      "sha256": "858b0363b646d441a2653b2e5ef0a13622a347e6b8abe53e84c5fe802ff15fd5",
+      "machine": "AArch64",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libSDL2_image.so",
+        "libSDL2_mixer.so",
+        "libtinyxml2.so",
+        "libGLESv2.so",
+        "libEGL.so",
+        "liblog.so",
+        "libSDL2.so",
+        "libm.so",
+        "libc++_shared.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "path": "port/build-android-tools/native-check/mixer/libSDL2_mixer.so",
+      "sha256": "e0947967de2375b54f5ee95a9c2e2ea7ff31b04036c6725137322f015e5e1a66",
+      "machine": "AArch64",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libSDL2.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "path": "port/build-android-tools/native-check/sdl/libSDL2.so",
+      "sha256": "2f53f6c4a46100a313d5f4c230b69d2d438c0ec68286a98a775864180f74b6f1",
+      "machine": "AArch64",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libm.so",
+        "libOpenSLES.so",
+        "libdl.so",
+        "liblog.so",
+        "libandroid.so",
+        "libGLESv1_CM.so",
+        "libGLESv2.so",
+        "libc++_shared.so",
+        "libc.so"
+      ]
+    },
+    {
+      "path": "port/build-android-tools/native-check/xml/libtinyxml2.so",
+      "sha256": "81bda22ea8c9be2d64f926a87f782f1e369c6fc1566c50def812346d9591967c",
+      "machine": "AArch64",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libm.so",
+        "libc++_shared.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "path": "port/build-android-tools/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so",
+      "sha256": "ab4e6c71b96b851de45a8a9bd86369e7dbc2130a44b3b4520564be94847910f2",
+      "machine": "AArch64",
+      "load_alignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    }
+  ],
+  "checks": {
+    "package_pins": "PASS",
+    "aarch64": "PASS",
+    "elf_16k_load_alignment": "PASS"
+  },
+  "limits": [
+    "Build/link inspection only; probe not executed on Android",
+    "No APK ZIP alignment or device ABI/page-size verification",
+    "ADB host setup and device execution are not tested by this checker"
+  ]
+}

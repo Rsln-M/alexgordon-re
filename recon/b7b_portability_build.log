@@ -1,0 +1,96 @@
+Environment: home (CachyOS / native Linux)
+Assets: /home/ruslan/Alex Gordon v1.0.3 RUS
+Build: /home/ruslan/re/alexgordon/port/build-home
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/ruslan/re/alexgordon/port/build-home
+[1/90] Building CXX object CMakeFiles/resource_core.dir/src/text.cpp.o
+[2/90] Building CXX object CMakeFiles/resource_core.dir/src/dtm.cpp.o
+[3/90] Building CXX object CMakeFiles/resource_core.dir/src/ini.cpp.o
+[4/90] Building CXX object CMakeFiles/resource_core.dir/src/resources.cpp.o
+[5/90] Building CXX object CMakeFiles/resource_core.dir/src/xml.cpp.o
+[6/90] Linking CXX static library libresource_core.a
+[7/90] Building CXX object CMakeFiles/hero_animation.dir/src/hero_animation.cpp.o
+[8/90] Linking CXX static library libhero_animation.a
+[9/90] Building CXX object CMakeFiles/turtle_core.dir/src/turtles.cpp.o
+[10/90] Building CXX object CMakeFiles/hero_level.dir/src/hero_level.cpp.o
+[11/90] Building CXX object CMakeFiles/pickup_core.dir/src/pickups.cpp.o
+[12/90] Linking CXX static library libturtle_core.a
+[13/90] Building CXX object CMakeFiles/checkpoint_core.dir/src/checkpoints.cpp.o
+[14/90] Building CXX object CMakeFiles/guidance_core.dir/src/guidance.cpp.o
+[15/90] Building CXX object CMakeFiles/entrance_core.dir/src/entrance.cpp.o
+[16/90] Linking CXX static library libhero_level.a
+[17/90] Linking CXX static library libpickup_core.a
+[18/90] Linking CXX static library libcheckpoint_core.a
+[19/90] Building CXX object CMakeFiles/turtle_combat.dir/src/turtle_combat.cpp.o
+[20/90] Linking CXX static library libguidance_core.a
+[21/90] Linking CXX static library libentrance_core.a
+[22/90] Linking CXX static library libturtle_combat.a
+[23/90] Building CXX object CMakeFiles/bitmap_font.dir/src/bitmap_font.cpp.o
+[24/90] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[25/90] Linking CXX static library liblevel_session.a
+[26/90] Building CXX object CMakeFiles/player_flow.dir/src/player_flow.cpp.o
+[27/90] Linking CXX static library libbitmap_font.a
+[28/90] Building CXX object CMakeFiles/audio_core.dir/src/audio.cpp.o
+[29/90] Linking CXX static library libaudio_core.a
+[30/90] Building CXX object CMakeFiles/pickup_effects.dir/src/pickup_effects.cpp.o
+[31/90] Linking CXX static library libplayer_flow.a
+[32/90] Building CXX object CMakeFiles/gameplay_audio.dir/src/gameplay_audio.cpp.o
+[33/90] Building CXX object CMakeFiles/flow_menu.dir/src/flow_menu.cpp.o
+[34/90] Building CXX object CMakeFiles/gameplay_hud.dir/src/gameplay_hud.cpp.o
+[35/90] Building CXX object CMakeFiles/alexgordon_viewer.dir/src/main.cpp.o
+[36/90] Linking CXX static library libpickup_effects.a
+[37/90] Linking CXX static library libgameplay_audio.a
+[38/90] Linking CXX static library libflow_menu.a
+[39/90] Building CXX object CMakeFiles/alexgordon_resources.dir/src/inspect.cpp.o
+[40/90] Linking CXX static library libgameplay_hud.a
+[41/90] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[42/90] Building CXX object CMakeFiles/audio_tests.dir/tests/audio.cpp.o
+[43/90] Building CXX object CMakeFiles/settings_tests.dir/tests/settings.cpp.o
+[44/90] Building CXX object CMakeFiles/portable_save_tests.dir/tests/portable_save.cpp.o
+[45/90] Building CXX object CMakeFiles/pickup_effect_tests.dir/tests/pickup_effects.cpp.o
+[46/90] Building CXX object CMakeFiles/player_flow_tests.dir/tests/player_flow.cpp.o
+[47/90] Building CXX object CMakeFiles/flow_menu_tests.dir/tests/flow_menu.cpp.o
+[48/90] Building CXX object CMakeFiles/gameplay_hud_tests.dir/tests/gameplay_hud.cpp.o
+[49/90] Building CXX object CMakeFiles/bitmap_font_tests.dir/tests/bitmap_font.cpp.o
+[50/90] Building CXX object CMakeFiles/level_route_tests.dir/tests/level_route.cpp.o
+[51/90] Building CXX object CMakeFiles/guidance_tests.dir/tests/guidance.cpp.o
+[52/90] Building CXX object CMakeFiles/turtle_combat_tests.dir/tests/turtle_combat.cpp.o
+[53/90] Building CXX object CMakeFiles/entrance_tests.dir/tests/entrance.cpp.o
+[54/90] Building CXX object CMakeFiles/turtle_tests.dir/tests/turtles.cpp.o
+[55/90] Building CXX object CMakeFiles/hero_lifecycle_tests.dir/tests/hero_lifecycle.cpp.o
+[56/90] Building CXX object CMakeFiles/hero_hazard_tests.dir/tests/hero_hazards.cpp.o
+[57/90] Building CXX object CMakeFiles/checkpoint_tests.dir/tests/checkpoints.cpp.o
+[58/90] Building CXX object CMakeFiles/pickup_tests.dir/tests/pickups.cpp.o
+[59/90] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[60/90] Building CXX object CMakeFiles/hero_animation_tests.dir/tests/hero_animation.cpp.o
+[61/90] Building CXX object CMakeFiles/hero_tests.dir/tests/hero.cpp.o
+[62/90] Linking CXX executable alexgordon_viewer
+[63/90] Linking CXX executable alexgordon_resources
+[64/90] Linking CXX executable alexgordon_level
+[65/90] Linking CXX executable alexgordon_hero
+[66/90] Linking CXX executable audio_tests
+[67/90] Linking CXX executable settings_tests
+[68/90] Building CXX object CMakeFiles/resource_tests.dir/tests/resources.cpp.o
+[69/90] Linking CXX executable portable_save_tests
+[70/90] Linking CXX executable pickup_effect_tests
+[71/90] Linking CXX executable water_tests
+[72/90] Linking CXX executable player_flow_tests
+[73/90] Linking CXX executable flow_menu_tests
+[74/90] Linking CXX executable gameplay_hud_tests
+[75/90] Linking CXX executable bitmap_font_tests
+[76/90] Linking CXX executable guidance_overlay_tests
+[77/90] Linking CXX executable guidance_tests
+[78/90] Linking CXX executable level_route_tests
+[79/90] Linking CXX executable entrance_tests
+[80/90] Linking CXX executable turtle_combat_tests
+[81/90] Linking CXX executable turtle_tests
+[82/90] Linking CXX executable hero_lifecycle_tests
+[83/90] Linking CXX executable hero_hazard_tests
+[84/90] Linking CXX executable checkpoint_tests
+[85/90] Linking CXX executable pickup_tests
+[86/90] Linking CXX executable hero_animation_tests
+[87/90] Linking CXX executable session_tests
+[88/90] Linking CXX executable hero_tests
+[89/90] Linking CXX executable level_tests
+[90/90] Linking CXX executable resource_tests

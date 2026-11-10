@@ -1,0 +1,15 @@
+Test project /home/ruslan/re/alexgordon/port/build-home
+    Start 12: turtle_combat_unit
+1/5 Test #12: turtle_combat_unit ...............   Passed    0.01 sec
+    Start 13: turtle_unit
+2/5 Test #13: turtle_unit ......................   Passed    0.01 sec
+    Start 28: resource_unit
+3/5 Test #28: resource_unit ....................   Passed    0.01 sec
+    Start 40: turtle_combat_corpus
+4/5 Test #40: turtle_combat_corpus .............   Passed    2.34 sec
+    Start 41: turtle_corpus
+5/5 Test #41: turtle_corpus ....................   Passed    3.09 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =   5.46 sec

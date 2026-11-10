@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Inventory installed B7a SDK and verify native probe artifacts; no device I/O."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -18,6 +19,9 @@ def sha(path):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output-prefix', type=Path, default=ROOT / 'recon/b7a')
+    args = parser.parse_args()
     packages = {}
     for name in ["platforms/android-35", "build-tools/35.0.0", "ndk/28.2.13676358",
                  "cmake/3.22.1", "platform-tools"]:
@@ -66,9 +70,9 @@ def main():
               "checks": {"package_pins": "PASS", "aarch64": "PASS", "elf_16k_load_alignment": "PASS"},
               "limits": ["Build/link inspection only; probe not executed on Android",
                          "No APK ZIP alignment or device ABI/page-size verification",
-                         "ADB version initialization blocked by host ~/.android creation"]}
-    (ROOT / "recon/b7a_native_elf.log").write_text("\n".join(logs))
-    (ROOT / "recon/b7a_toolchain_verification.json").write_text(json.dumps(report, indent=2) + "\n")
+                         "ADB host setup and device execution are not tested by this checker"]}
+    Path(str(args.output_prefix) + '_native_elf.log').write_text("\n".join(logs))
+    Path(str(args.output_prefix) + '_toolchain_verification.json').write_text(json.dumps(report, indent=2) + "\n")
     print(f"PASS: {len(packages)} SDK packages, {len(artifacts)} AArch64 libraries, 16KiB LOAD alignment")
 
 

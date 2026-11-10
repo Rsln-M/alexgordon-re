@@ -1,0 +1,39 @@
+plugins { id 'com.android.application' }
+
+def nativeSources = file('../../../build-android-tools/sources')
+def sdlJava = new File(nativeSources, 'SDL2-2.32.10/android-project/app/src/main/java')
+if (!new File(sdlJava, 'org/libsdl/app/SDLActivity.java').isFile()) {
+    throw new GradleException('Approved SDL2 2.32.10 sources missing; restore the B7a toolchain first')
+}
+
+android {
+    namespace 'org.alexgordon.study'
+    compileSdk 35
+    ndkVersion '28.2.13676358'
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    defaultConfig {
+        applicationId 'org.alexgordon.study'
+        minSdk 26
+        targetSdk 35
+        versionCode 2
+        versionName '0.1-b7c'
+        ndk { abiFilters 'arm64-v8a' }
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_shared', '-DBUILD_TESTING=OFF',
+                    '-DCMAKE_JOB_POOLS=ag_compile=4', '-DCMAKE_JOB_POOL_COMPILE=ag_compile',
+                    "-DAG_ANDROID_SOURCES=${nativeSources.absolutePath}"
+                targets 'alexgordon_hero'
+            }
+        }
+    }
+    sourceSets.main.java.srcDir sdlJava
+    externalNativeBuild {
+        cmake { path file('../../../CMakeLists.txt'); version '3.22.1' }
+    }
+    packaging { jniLibs { useLegacyPackaging = false } }
+    buildTypes { debug { debuggable true } }
+}

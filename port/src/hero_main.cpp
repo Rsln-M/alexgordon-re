@@ -9,6 +9,10 @@
 #include "alexgordon/water.hpp"
 #include "alexgordon/gameplay_audio.hpp"
 #include <SDL.h>
+#ifdef __ANDROID__
+#include <SDL_system.h>
+#include <filesystem>
+#endif
 #include <GLES2/gl2.h>
 #include <algorithm>
 #include <cstdlib>
@@ -17,7 +21,7 @@
 
 namespace {
 struct Options {
-    std::string root,map="data/maps/map1-1.map",save_dir=AG_SAVE_ROOT;
+    std::string root,map="data/maps/map1-1.map",save_dir=AG_SAVE_ROOT,save_root=AG_SAVE_ROOT;
     bool inspect=false,trace=false,session_trace=false,turtle_trace=false,combat_trace=false,completion_trace=false,guidance_trace=false,smoke=false,help=false;
     unsigned ticks=1000,hz=60;
 };
@@ -40,6 +44,14 @@ unsigned number(const std::string& text,unsigned maximum) {
 }
 Options options(int argc,char** argv) {
     Options o;if(const auto* root=std::getenv("ALEXGORDON_ASSET_ROOT"))o.root=root;
+#ifdef __ANDROID__
+    const auto* internal=SDL_AndroidGetInternalStoragePath();
+    if(!internal || !*internal)throw std::runtime_error("Android private storage unavailable");
+    // Resolve Android's storage aliases before the stores' no-symlink checks.
+    const auto private_root=std::filesystem::canonical(internal);
+    o.root=(private_root/"game").string();
+    o.save_root=o.save_dir=(private_root/"saves").string();
+#endif
     for(int i=1;i<argc;++i) {
         const std::string arg=argv[i];
         if(arg=="--help")o.help=true;
@@ -86,6 +98,22 @@ struct Platform {
         std::cout<<"video="<<driver<<" GL_VERSION="<<glGetString(GL_VERSION)<<" renderer="<<glGetString(GL_RENDERER)<<'\n';
     }
 };
+#ifdef __ANDROID__
+int missing_assets() {
+    // Portable startup policy, not original-game behavior. Java supplies the
+    // asset-free notice; keep SDL_main alive until Back/quit without decoding.
+    Platform platform;platform.init();
+    glClearColor(0.08f,0.10f,0.14f,1.0f);glClear(GL_COLOR_BUFFER_BIT);
+    SDL_GL_SwapWindow(platform.window);
+    SDL_Log("Android asset-free native startup ready");
+    SDL_Event event;
+    for(;;) {
+        if(!SDL_WaitEvent(&event))throw std::runtime_error(SDL_GetError());
+        if(event.type==SDL_QUIT || event.type==SDL_APP_TERMINATING)return 0;
+        if(event.type==SDL_KEYDOWN && (event.key.keysym.sym==SDLK_ESCAPE || event.key.keysym.sym==SDLK_AC_BACK))return 0;
+    }
+}
+#endif
 void follow(ag::Camera& camera,const ag::HeroLevel& hero,const ag::MapFile& map) {
     // Explicit portable policy. Original camera deadzones/smoothing are pending.
     camera.set_center(hero.state().position.x,hero.state().position.y-90);
@@ -148,6 +176,9 @@ int main(int argc,char** argv) {
             return 0;
         }
         if(o.root.empty())throw std::runtime_error("--asset-root or ALEXGORDON_ASSET_ROOT required");
+#ifdef __ANDROID__
+        if(!std::filesystem::is_regular_file(std::filesystem::path(o.root)/o.map))return missing_assets();
+#endif
         ag::AssetSource assets(o.root);const auto map=ag::read_map(assets.read(o.map),o.map);
         const auto objects=ag::decode_object_scene(map);const auto& scene=objects.scene;
         ag::LevelSession session(assets,map,objects,o.map);const auto& hero=session.hero();
@@ -190,7 +221,7 @@ int main(int argc,char** argv) {
                 throw std::runtime_error(std::string("Fullscreen: ")+SDL_GetError());
         };
         try {
-            settings_store=std::make_unique<ag::SettingsStore>(o.save_dir,AG_SAVE_ROOT);
+            settings_store=std::make_unique<ag::SettingsStore>(o.save_dir,o.save_root);
             const auto settings=settings_store->load();
             flow.set_settings(settings);
             fullscreen(settings.fullscreen);
@@ -206,7 +237,7 @@ int main(int argc,char** argv) {
         if(!audio_status.empty())std::cerr<<"Audio unavailable: "<<audio_status<<'\n';
         std::unique_ptr<ag::SaveStore> saves;
         try {
-            saves=std::make_unique<ag::SaveStore>(o.save_dir,AG_SAVE_ROOT);
+            saves=std::make_unique<ag::SaveStore>(o.save_dir,o.save_root);
             if(saves->exists()) {session.validate_progress(saves->load());flow.set_continue(true);}
         } catch(const std::exception& e) {
             std::cerr<<"Save unavailable: "<<e.what()<<'\n';
