@@ -8,9 +8,13 @@ if [[ -z "${JAVA_HOME:-}" && -x /usr/lib/jvm/java-21-openjdk/bin/java ]]; then
 fi
 if [[ ! -x "$ag_tools_root/gradle-8.11.1/bin/gradle" ||
       ! -f "$ag_tools_root/sdk/platforms/android-35/android.jar" ||
+      ! -x "$ag_tools_root/sdk/build-tools/35.0.0/aapt2" ||
       ! -f "$ag_tools_root/sdk/ndk/28.2.13676358/source.properties" ]]; then
     printf 'Android toolchain missing; follow recon/b7_home_setup_proposal.md first.\n' >&2
     exit 2
 fi
+# Use the approved SDK binary instead of implicitly fetching Maven's aapt2.
 exec bash "$ag_project_root/tools/android_run.sh" gradle --no-daemon \
-    -p "$ag_project_root/port/platform/android" :app:assembleDebug "$@"
+    -p "$ag_project_root/port/platform/android" \
+    "-Pandroid.aapt2FromMavenOverride=$ag_tools_root/sdk/build-tools/35.0.0/aapt2" \
+    :app:assembleDebug "$@"

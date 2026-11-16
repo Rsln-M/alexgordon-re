@@ -5,12 +5,11 @@
 Host follow-up 2026-11-09: user cloned to CachyOS; current asset root is
 `/home/ruslan/Alex Gordon v1.0.3 RUS`. See ENVIRONMENTS.md and ignored
 `.environment.local`; historical WSL paths/tool availability are host-specific.
-Current B7d implementation — 2026-11-10: touch controls implemented; manual
-phone acceptance pending. See §11.48 and recon/b7d_results.md.
-B7c completion — 2026-11-10: user reports all acceptance checks passed.
-B7c DONE at user-accepted import/persistence scope; prior synthetic15/15,
-desktop61/61 and APK checks remain recorded separately. See §11.47 and
-recon/b7c_completion.md. B7 remains OPEN; B7d acceptance pending; B7e unstarted.
+Current B7e implementation — 2026-11-16: work profile; lifecycle/audio-focus
+and GLES recovery implemented, automated verification complete; phone acceptance
+pending. B7d DONE at user-reported core touch scope (separate-finger move/jump
+confirmed); unreported checklist details remain unverified. B7b/c remain accepted.
+See §11.49, recon/b7d_completion.md and recon/b7e_results.md. B7 remains OPEN.
 > Rule: every fact needs an address or evidence ID. Otherwise label it **inference** or **unknown**.
 
 ## 0. Target
@@ -1280,12 +1279,12 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B6d2 | Portable save storage, session continuation and Continue/menu integration | DONE — full56/56 and final focused5/5 PASS; user reports saves work | 2026-11-06 |
 | B6e | Persistent portable settings and Russian main/pause settings flow | DONE — full61/61 PASS; user settings/fullscreen/persistence review passes | 2026-11-06 |
 | B6f | Audio catalog, event projection and SDL2_mixer backend | DONE at accepted scope — mixer enabled;135 effect decodes/7 music starts, full61/61 PASS; user audible review passes; fidelity gaps deferred to B8 | 2026-11-06 |
-| B7 | Private Android packaging, staged assets, touch and lifecycle verification | IN PROGRESS — B7b/c accepted; B7d implemented, phone acceptance pending; B7e unstarted | 2026-11-10 |
+| B7 | Private Android packaging, staged assets, touch and lifecycle verification | IN PROGRESS — B7b/c accepted; B7d core touch accepted; B7e device acceptance pending | 2026-11-16 |
 | B7a | Device baseline, approved workspace-local SDK/NDK/dependencies and native build probe | DONE — 5 SDK packages; AGP load PASS; 6 AArch64 shared libraries and 16KiB ELF alignment PASS; ADB host setup remains device-work dependency | 2026-11-06 |
 | B7b | Android SDLActivity/CMake wrapper and asset-free private APK | DONE at user-accepted shell scope — user reports notice/Back/relaunch work; full61/61 desktop PASS; device properties/logs unverified | 2026-11-09 |
 | B7c | Manual local asset import and app-private saves/settings | DONE at user-accepted scope — user reports all phone checks passed; prior synthetic15/15, desktop61/61 and APK/signature checks PASS | 2026-11-10 |
-| B7d | Landscape multi-touch controls and viewport transforms | IN PROGRESS — implemented/tested; manual phone acceptance pending | 2026-11-10 |
-| B7e | Lifecycle/audio/GLES recovery and cross-platform device verification | NOT STARTED | |
+| B7d | Landscape multi-touch controls and viewport transforms | DONE at user-reported core touch scope; unreported checklist details unverified | 2026-11-16 |
+| B7e | Lifecycle/audio/GLES recovery and cross-platform device verification | IN PROGRESS — implemented; desktop/APK checks passed; phone and Android trace acceptance deferred | 2026-11-16 |
 | B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | NOT STARTED | |
 
 ### 11.4 Portable verification and transition checks
@@ -3264,3 +3263,54 @@ B7e/B8 unstarted. Device model/API/page size and real event delivery remain
 unverified; no runtime equivalence/device16KiB claim. No agent phone/ADB,
 original/Ghidra run, asset/frozen-source change or Git mutation/push. Stop for
 manual acceptance; provide user-managed commit commands directly in response.
+
+### 11.49 B7d acceptance and B7e authorization — 2026-11-16
+
+User selects environment work and confirms phone testing of the on-screen
+D-pad/action controls, including movement/jump with separate fingers: "Yes,
+tested and worked". B7d DONE at user-reported core touch acceptance scope;
+unreported ergonomics/Back/orientation checklist details remain unverified.
+Historical automated results and B7b/c acceptance retain their separate scope.
+User authorizes the B7e implementation plan, stay-paused interruption policy,
+and deferred phone acceptance (phone unavailable). B7e IN PROGRESS; B7 OPEN.
+Work profile persisted; read-only asset directory and desktop prerequisites
+present. Clean path-b7 at bd504fc; Git remains user-managed (.git read-only).
+No Git mutation, original execution, dependency install or device operation.
+
+B7e1 lifecycle/audio unit: added portable independent background/window/audio
+interruption reasons and sticky loss detection; SDL integration pauses flow,
+blocks old contacts, clears effects and discards wall time. Android AudioManager
+requests game focus, pauses on all loss/duck callbacks and abandons on pause;
+JNI publishes atomic current/pending-loss state to the SDL thread. Returning
+requires explicit Resume. These are portable host policies, not binary facts.
+Build/regression verification pending; no device behavior claimed.
+
+B7e2 graphics unit: QuadRenderer can abandon lost GL names without issuing GL
+calls and reinitialize in SDL's replacement context; CPU-backed scene images
+are uploaded lazily on subsequent frames. SDL_RENDER_DEVICE_RESET also pauses
+gameplay and refreshes owned context reference for shutdown. Added surfaceless
+EGL regression with three real context destructions/recreations and framebuffer
+comparison; lifecycle tests cover overlapping losses and rendering schedules.
+VersionCode4/0.1-b7e. Verification pending; phone unavailable.
+
+B7e3 verification/handoff: work Debug145 steps and final incremental builds
+PASS without warnings; full64/64 CTest PASS232.99s. Final startup-music adjustment
+waits for focus before starting playback; final focused6/6 PASS5.83s. Lifecycle
+677 checks; three destroyed/recreated Linux EGL contexts retain identical RGBA
+frames (Mesa26.0.8 llvmpipe/GLES3.2). Importer15/15 PASS3.019s. Final30/30 accepted
+Linux traces and233/233 immutable hashes agree, no missing files on work clone.
+Existing5 SDK package/6 native library pins PASS. Offline APK PASS41s/final10s;
+checker/apksigner PASS including JNI export, six arm64 libs, asset-free packaging,
+closure/API26/35/launcher/no permissions and16KiB ELF/ZIP alignment. No Android
+runtime/page-size/trace claim. VersionCode4/0.1-b7e artifact at normal APK path.
+
+Initial sandbox Gradle daemon-socket failure retained; explicitly approved offline
+expanded-permission retries used the local socket. Work cache lacked application
+plugin marker/Maven aapt2; resolved existing pinned AGP module directly and used
+installed SDK35.0.0 aapt2 (experimental AGP override). No downloads/installations.
+Retained SDK metadata and dependency deprecation warnings. All logs/reports under
+recon/b7e_*; updated RESUME/Android README and deferred phone checklist. B7e/B7
+remain OPEN; phone unavailable, Android traces and device lifecycle/focus/graphics
+acceptance pending. B7d core accepted separately, not every checklist detail.
+No original/Ghidra run, visible GUI/device/ADB operation, asset copy/change,
+frozen-source change or Git mutation/push. Stop at automated handoff; B8 unstarted.

@@ -1,0 +1,72 @@
+UpdateCTestConfiguration  from :/home/user/re/alexgordon/port/build-work/DartConfiguration.tcl
+Parse Config file:/home/user/re/alexgordon/port/build-work/DartConfiguration.tcl
+Test project /home/user/re/alexgordon/port/build-work
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start  1: host_lifecycle_unit
+
+1: Test command: /home/user/re/alexgordon/port/build-work/host_lifecycle_tests
+1: Working Directory: /home/user/re/alexgordon/port/build-work
+1: Test timeout computed to be: 1500
+1: host lifecycle PASS 677 checks
+1/6 Test  #1: host_lifecycle_unit ..............   Passed    0.00 sec
+test 2
+    Start  2: graphics_recovery
+
+2: Test command: /home/user/re/alexgordon/port/build-work/graphics_recovery_tests
+2: Working Directory: /home/user/re/alexgordon/port/build-work
+2: Environment variables: 
+2:  EGL_PLATFORM=surfaceless
+2: Test timeout computed to be: 1500
+2: GLES=OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3 renderer=llvmpipe (LLVM 21.1.8, 256 bits)
+2: graphics recovery PASS: 3 destroyed/recreated contexts, identical RGBA frames
+2/6 Test  #2: graphics_recovery ................   Passed    0.64 sec
+test 3
+    Start  3: touch_input_unit
+
+3: Test command: /home/user/re/alexgordon/port/build-work/touch_input_tests
+3: Working Directory: /home/user/re/alexgordon/port/build-work
+3: Test timeout computed to be: 1500
+3: 5062 touch checks PASS
+3/6 Test  #3: touch_input_unit .................   Passed    0.01 sec
+test 4
+    Start  4: audio_unit
+
+4: Test command: /home/user/re/alexgordon/port/build-work/audio_tests
+4: Working Directory: /home/user/re/alexgordon/port/build-work
+4: Test timeout computed to be: 1500
+4: audio PASS 109 checks
+4/6 Test  #4: audio_unit .......................   Passed    0.00 sec
+test 9
+    Start  9: player_flow_unit
+
+9: Test command: /home/user/re/alexgordon/port/build-work/player_flow_tests
+9: Working Directory: /home/user/re/alexgordon/port/build-work
+9: Test timeout computed to be: 1500
+9: player flow PASS 143 checks
+5/6 Test  #9: player_flow_unit .................   Passed    0.01 sec
+test 33
+    Start 33: audio_corpus
+
+33: Test command: /home/user/re/alexgordon/port/build-work/audio_tests "/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS"
+33: Working Directory: /home/user/re/alexgordon/port/build-work
+33: Test timeout computed to be: 1500
+33: audio PASS 5385 checks
+6/6 Test #33: audio_corpus .....................   Passed    5.17 sec
+
+The following tests passed:
+	host_lifecycle_unit
+	graphics_recovery
+	touch_input_unit
+	audio_unit
+	player_flow_unit
+	audio_corpus
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   5.83 sec

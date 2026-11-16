@@ -60,6 +60,10 @@ struct QuadRenderer::Impl {
 QuadRenderer::QuadRenderer():impl_(std::make_unique<Impl>()) {}
 QuadRenderer::~QuadRenderer()=default;
 void QuadRenderer::clear_textures() { impl_->clear(); }
+void QuadRenderer::abandon_context() noexcept {
+    impl_->program=0;impl_->buffer=0;impl_->maximum_texture=0;
+    impl_->textures.clear();
+}
 void QuadRenderer::init() {
     if (impl_->program) throw std::runtime_error("QuadRenderer already initialized");
     static_assert(std::is_standard_layout<QuadVertex>::value,"QuadVertex must have standard layout");

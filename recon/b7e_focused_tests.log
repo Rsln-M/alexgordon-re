@@ -1,0 +1,36 @@
+UpdateCTestConfiguration  from :/home/user/re/alexgordon/port/build-work/DartConfiguration.tcl
+Parse Config file:/home/user/re/alexgordon/port/build-work/DartConfiguration.tcl
+Test project /home/user/re/alexgordon/port/build-work
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: host_lifecycle_unit
+
+1: Test command: /home/user/re/alexgordon/port/build-work/host_lifecycle_tests
+1: Working Directory: /home/user/re/alexgordon/port/build-work
+1: Test timeout computed to be: 1500
+1: host lifecycle PASS 677 checks
+1/2 Test #1: host_lifecycle_unit ..............   Passed    0.00 sec
+test 2
+    Start 2: graphics_recovery
+
+2: Test command: /home/user/re/alexgordon/port/build-work/graphics_recovery_tests
+2: Working Directory: /home/user/re/alexgordon/port/build-work
+2: Environment variables: 
+2:  EGL_PLATFORM=surfaceless
+2: Test timeout computed to be: 1500
+2: GLES=OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3 renderer=llvmpipe (LLVM 21.1.8, 256 bits)
+2: graphics recovery PASS: 3 destroyed/recreated contexts, identical RGBA frames
+2/2 Test #2: graphics_recovery ................   Passed    0.76 sec
+
+The following tests passed:
+	host_lifecycle_unit
+	graphics_recovery
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.76 sec

@@ -1,26 +1,28 @@
-# Private Android build (B7d)
+# Private Android build (B7e)
 
-Current build adds landscape D-pad/J/W/C touch controls and direct menu taps.
-See the [B7d phone checklist](../../../recon/b7d_device_acceptance.md);
-manual acceptance is pending. Existing import instructions remain in the
-[B7c transfer and device checklist](../../../recon/b7c_device_acceptance.md)
-for preparing data outside the repository, installing the APK manually,
-importing with the system picker and verifying saves/settings. B7c is complete
-at user-accepted import/persistence scope: on 2026-11-10 the user reported all
-checks passed. See [B7c completion](../../../recon/b7c_completion.md) and the
-earlier [automated results](../../../recon/b7c_results.md). B7d is implemented pending phone acceptance; B7e is unstarted.
+Current build adds stay-paused lifecycle/audio-focus handling and GLES resource
+recovery. B7d core touch behavior is user-accepted; unreported checklist details
+remain unverified. See [B7d completion](../../../recon/b7d_completion.md),
+[B7e results](../../../recon/b7e_results.md) and the
+[deferred phone checklist](../../../recon/b7e_device_acceptance.md).
+B7e and B7 remain OPEN for device acceptance. Existing imported assets and
+explicit saves/settings retain their formats; process death does not autosave.
+The [B7c transfer checklist](../../../recon/b7c_device_acceptance.md) remains
+available if import is needed. B7b/c retain their accepted scopes.
 
 Build from the repository root after approved B7a toolchain provisioning:
 
 ```sh
-bash tools/android_build.sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk bash tools/android_run.sh python3 tools/b7b_verify_apk.py port/platform/android/app/build/outputs/apk/debug/app-debug.apk --output recon/b7c_apk_verification.json --expected-launcher org.alexgordon.study.ImportActivity
+bash tools/android_build.sh --offline
+JAVA_HOME=/usr/lib/jvm/java-21-openjdk bash tools/android_run.sh python3 tools/b7b_verify_apk.py port/platform/android/app/build/outputs/apk/debug/app-debug.apk --output recon/b7e_apk_verification.json --expected-launcher org.alexgordon.study.ImportActivity --expected-main-export Java_org_alexgordon_study_GameActivity_nativeAudioFocus
 ```
 
 The helper uses Gradle8.11.1, AGP8.9.2, NDK28.2.13676358 and SDK CMake3.22.1.
 SDK35, minimum26, arm64-v8a. Native codecs and SDL Java sources use the same
 local pinned sources as the B7a probe. No configure-time source downloads.
-Gradle needs network for its explicitly approved build artifacts on first use.
+The helper uses installed SDK35.0.0 aapt2 and resolves AGP directly from its
+pinned module, allowing offline builds with the B7a cache. Missing dependencies
+require separate provisioning approval; no automatic installation is authorized.
 Builds/caches/debug signing material are ignored. No system setup is performed.
 
 The APK has no original assets or runtime permissions. ImportActivity is the
@@ -50,5 +52,5 @@ Device properties and diagnostic logs remain unverified. The earlier stepwise
 historical diagnostics; its commands were not run by the agent. B7c uses the
 manual checklist above. GameActivity is now private; the current launcher is
 `.ImportActivity`. B7b's direct GameActivity launch and missing-data notice
-checks do not apply to the B7c setup screen. Gameplay touch is implemented in B7d; lifecycle/audio focus and lost-context
-recovery remain B7e.
+checks do not apply to the B7c setup screen. Gameplay touch is accepted at B7d core scope; B7e lifecycle/audio focus and
+lost-context recovery are implemented with device acceptance pending.

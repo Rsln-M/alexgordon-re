@@ -9,10 +9,13 @@
 #include "alexgordon/water.hpp"
 #include "alexgordon/gameplay_audio.hpp"
 #include "alexgordon/touch_input.hpp"
+#include "alexgordon/host_lifecycle.hpp"
 #include <SDL.h>
 #ifdef __ANDROID__
 #include <SDL_system.h>
 #include <filesystem>
+#include <atomic>
+#include <jni.h>
 #endif
 #include <GLES2/gl2.h>
 #include <algorithm>
@@ -20,6 +23,18 @@
 #include <iostream>
 #include <stdexcept>
 
+#ifdef __ANDROID__
+namespace {
+// bit 0: current focus; bit 1: a loss pending consumption on the SDL thread.
+std::atomic<unsigned> android_audio_focus{0};
+}
+extern "C" JNIEXPORT void JNICALL
+Java_org_alexgordon_study_GameActivity_nativeAudioFocus(JNIEnv*, jclass, jboolean gained) {
+    if(gained)android_audio_focus.fetch_or(1);
+    else {unsigned previous=android_audio_focus.load();
+        while(!android_audio_focus.compare_exchange_weak(previous,(previous&~1u)|2u)) {}}
+}
+#endif
 namespace {
 struct Options {
     std::string root,map="data/maps/map1-1.map",save_dir=AG_SAVE_ROOT,save_root=AG_SAVE_ROOT;
@@ -224,6 +239,26 @@ int main(int argc,char** argv) {
         SDL_SetHint(SDL_HINT_MOUSE_TOUCH_EVENTS,"0");
         std::array<int,4> touch_dimensions{};
         auto audio=ag::make_audio(assets);
+#ifdef __ANDROID__
+        // No startup music until the activity has obtained Android audio focus.
+        audio->paused(true);
+#endif
+        ag::HostLifecycle lifecycle;
+        bool renderer_reset=false;
+        auto interrupt=[&] {
+            if(lifecycle.take_interruption()) {
+                touch.reset();flow.focus_lost();audio->paused(true);audio->clear();
+                SDL_Log("Host interrupted: gameplay held, controls/effects cleared");
+            }
+        };
+        auto host_event=[&](ag::HostLifecycle::Event event) {lifecycle.signal(event);interrupt();};
+#ifdef __ANDROID__
+        auto poll_audio_focus=[&] {
+            const auto state=android_audio_focus.fetch_and(1u);
+            if((state&2u)||!(state&1u))host_event(ag::HostLifecycle::Event::AudioLost);
+            if(state&1u)lifecycle.signal(ag::HostLifecycle::Event::AudioGained);
+        };
+#endif
         std::unique_ptr<ag::GameplayAudio> gameplay_audio;
         std::string audio_config_status;
         try {gameplay_audio=std::make_unique<ag::GameplayAudio>(assets);gameplay_audio->reset(ag::audio_tick(session));}
@@ -244,7 +279,7 @@ int main(int argc,char** argv) {
             std::cerr<<"Settings: "<<e.what()<<'\n';
             flow.notify("Настройки недоступны. Используются начальные значения.");
         }
-        audio->volumes(flow.settings());audio->music("data/music/menu.ogg");
+        audio->volumes(flow.settings());
         std::string audio_status=audio->status();
         flow.audio_available(audio_status.empty()&&audio_config_status.empty());
         if(!audio_status.empty())std::cerr<<"Audio unavailable: "<<audio_status<<'\n';
@@ -317,16 +352,38 @@ int main(int argc,char** argv) {
             SDL_GetWindowSize(platform.window,&dimensions[0],&dimensions[1]);
             SDL_GL_GetDrawableSize(platform.window,&dimensions[2],&dimensions[3]);
             if(dimensions!=touch_dimensions){touch.reset();touch_dimensions=dimensions;}
+#ifdef __ANDROID__
+            poll_audio_focus();
+#endif
             SDL_Event event;
             while(SDL_PollEvent(&event)) {
+#ifdef __ANDROID__
+                poll_audio_focus();
+#endif
                 const auto screen_before=flow.screen();
+                if(event.type==SDL_APP_TERMINATING){running=false;break;}
                 if(event.type==SDL_QUIT)apply(flow.dispatch(ag::FlowAction::Quit));
+                if(event.type==SDL_RENDER_DEVICE_RESET) {
+                    renderer.abandon_context();renderer_reset=true;
+                    // SDL owns Android context replacement; don't delete its old name.
+                    platform.context=SDL_GL_GetCurrentContext();
+                    host_event(ag::HostLifecycle::Event::GraphicsReset);
+                }
+                if(event.type==SDL_APP_WILLENTERBACKGROUND||event.type==SDL_APP_DIDENTERBACKGROUND)
+                    host_event(ag::HostLifecycle::Event::Background);
+                if(event.type==SDL_APP_DIDENTERFOREGROUND)
+                    lifecycle.signal(ag::HostLifecycle::Event::Foreground);
+                if(event.type==SDL_WINDOWEVENT&&event.window.event==SDL_WINDOWEVENT_FOCUS_GAINED)
+                    lifecycle.signal(ag::HostLifecycle::Event::FocusGained);
                 if(event.type==SDL_WINDOWEVENT&&
                    (event.window.event==SDL_WINDOWEVENT_FOCUS_LOST||event.window.event==SDL_WINDOWEVENT_MINIMIZED)) {
-                    touch.reset();flow.focus_lost();
+                    host_event(ag::HostLifecycle::Event::FocusLost);
                 }
                 if(event.type==SDL_WINDOWEVENT&&(event.window.event==SDL_WINDOWEVENT_SIZE_CHANGED||event.window.event==SDL_WINDOWEVENT_RESIZED))touch.reset();
-                if(event.type==SDL_APP_WILLENTERBACKGROUND){touch.reset();flow.focus_lost();}
+                if(!lifecycle.active()) {
+                    if(event.type==SDL_FINGERUP)touch.up({event.tfinger.touchId,event.tfinger.fingerId});
+                    continue;
+                }
                 bool touch_click=false;
                 if(event.type==SDL_FINGERDOWN||event.type==SDL_FINGERMOTION||event.type==SDL_FINGERUP) {
                     const ag::TouchInput::Finger id{event.tfinger.touchId,event.tfinger.fingerId};
@@ -374,15 +431,24 @@ int main(int argc,char** argv) {
             if(!running)break;
             const auto window_flags=SDL_GetWindowFlags(platform.window);
             const bool focused=(window_flags&SDL_WINDOW_INPUT_FOCUS)&&!(window_flags&SDL_WINDOW_MINIMIZED);
-            if(!focused){touch.reset();flow.focus_lost();}
-            audio->music(flow.menu_context()?"data/music/menu.ogg":"data/music/theme1.ogg");
-            audio->paused(!focused||(!flow.playing()&&flow.screen()!=ag::FlowScreen::Settings&&!flow.menu_context()));
+            if(!focused)host_event(ag::HostLifecycle::Event::FocusLost);
+            else lifecycle.signal(ag::HostLifecycle::Event::FocusGained);
+            const bool active=focused&&lifecycle.active();
+            audio->paused(!active||(!flow.playing()&&flow.screen()!=ag::FlowScreen::Settings&&!flow.menu_context()));
+            if(active)audio->music(flow.menu_context()?"data/music/menu.ogg":"data/music/theme1.ogg");
             if(audio_status!=audio->status()) {
                 audio_status=audio->status();flow.audio_available(audio_status.empty()&&audio_config_status.empty());
                 if(!audio_status.empty())std::cerr<<"Audio: "<<audio_status<<'\n';
             }
-            if(window_flags&SDL_WINDOW_MINIMIZED) {
+            int drawable_width=0,drawable_height=0;
+            SDL_GL_GetDrawableSize(platform.window,&drawable_width,&drawable_height);
+            if(!lifecycle.foreground()||(window_flags&SDL_WINDOW_MINIMIZED)||drawable_width<=0||drawable_height<=0) {
                 flow.ticks(elapsed*1000000ULL,false);SDL_Delay(16);continue;
+            }
+            if(renderer_reset) {
+                if(!SDL_GL_GetCurrentContext())throw std::runtime_error("Graphics recovery: no current GLES context");
+                renderer.init();renderer_reset=false;
+                SDL_Log("Graphics resources rebuilt in restored context");
             }
             const auto* keys=SDL_GetKeyboardState(nullptr);ag::HeroInput input;
             const bool left=keys[SDL_SCANCODE_LEFT]||keys[SDL_SCANCODE_A];
@@ -396,7 +462,7 @@ int main(int argc,char** argv) {
             input=touch.merge(input,left,right);
             const bool held=touch.held()||left||right||input.jump||input.walk||input.crouch||input.vertical!=0;
             if(!flow.allow_input(held))input={};
-            auto count=flow.ticks(elapsed*1000000ULL,focused);
+            auto count=flow.ticks(elapsed*1000000ULL,active);
             while(count-- && flow.playing()) {
                 const auto previous_damage=hero.state().damage_count;
                 session.tick(input);

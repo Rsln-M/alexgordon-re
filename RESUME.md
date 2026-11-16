@@ -1,5 +1,36 @@
 # RESUME.md
 
+## Current B7e automated handoff — 2026-11-16
+
+User selects work and confirms previously tested B7d core D-pad/action touch
+behavior (separate-finger movement/jump worked). B7d DONE at that user-reported
+scope; unreported checklist details remain unverified. User authorizes B7e
+implementation with stay-paused interruption policy and phone checks deferred.
+Read recon/b7d_completion.md, b7e_results.md and b7e_device_acceptance.md, then
+NOTES §11.49. B7e implemented; B7e/B7 OPEN, B8 unstarted.
+
+Work selection persisted. Full64/64 CTest PASS232.99s; final build and focused
+6/6 PASS;677 lifecycle checks; three actual Linux EGL context replacements with
+identical RGBA output; importer15/15; final30/30 traces and233/233 immutable
+hashes agree with no missing files. These are desktop checks, not phone evidence.
+Offline asset-free APK versionCode4/0.1-b7e built and checker/signature PASS,
+including audio-focus JNI export and16KiB ELF/ZIP alignment. Artifact:
+port/platform/android/app/build/outputs/apk/debug/app-debug.apk. Home/work debug
+key compatibility is unknown; if update fails for signing mismatch, preserve
+existing installation/data and report rather than uninstalling.
+
+Work B7a cache lacks the application plugin marker and Maven aapt2; build now
+uses cached pinned AGP module and installed SDK35.0.0 aapt2. Approved offline
+Gradle daemon socket retries used expanded permissions after sandbox failure.
+No dependency download/install, device/ADB operation, original/Ghidra execution,
+asset/frozen-source modification or Git mutation/push. Git user-managed on
+path-b7 at bd504fc. Persistent logs/reports recon/b7e_*.
+
+Next: await phone checklist results; actual Android traces/focus/lifecycle/GLES
+acceptance remain deferred. Preserve explicit saves and require Resume on return.
+Stop here; B7e/B7 completion and B8 advancement are not established.
+Earlier handoffs below remain historical.
+
 ## Current B7d implementation handoff — 2026-11-10
 
 User authorized B7d D-pad/action-button plan with manual APK acceptance.

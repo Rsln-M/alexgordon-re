@@ -17,6 +17,8 @@ def main():
     parser.add_argument('apk', type=Path)
     parser.add_argument('--output', type=Path, default=ROOT / 'recon/b7b_apk_verification.json')
     parser.add_argument('--expected-launcher', help='Optional full activity name for later asset-free shells')
+    parser.add_argument('--expected-main-export', action='append', default=[],
+                        help='Additional required libmain.so JNI export (repeatable)')
     args = parser.parse_args()
     reader = TOOLS / 'sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf'
     build_tools = TOOLS / 'sdk/build-tools/35.0.0'
@@ -60,6 +62,10 @@ def main():
                 raise RuntimeError(f'Unpackaged dependency for {name}: {needed}')
             if name.endswith('/libmain.so') and not re.search(r'\bGLOBAL\s+DEFAULT\s+(?!UND\b)\S+\s+SDL_main\b', output):
                 raise RuntimeError('Missing exported SDL_main entry point')
+            if name.endswith('/libmain.so'):
+                for symbol in args.expected_main_export:
+                    if not re.search(r'\bGLOBAL\s+DEFAULT\s+(?!UND\b)\S+\s+' + re.escape(symbol) + r'\b', output):
+                        raise RuntimeError('Missing required libmain export: ' + symbol)
             artifacts.append(dict(name=name, sha256=hashlib.sha256(content).hexdigest(),
                                   load_alignments=segments, needed=needed))
     alignment = subprocess.check_output([build_tools / 'zipalign', '-c', '-P', '16', '-v', '4', args.apk], text=True)
@@ -78,6 +84,7 @@ def main():
                   limits=['Artifact inspection only; no device execution, decoding or gameplay comparison'])
     if args.expected_launcher:
         report['checks'].append('launcher: ' + args.expected_launcher)
+    report['checks'].extend('libmain export: ' + symbol for symbol in args.expected_main_export)
     args.output.write_text(json.dumps(report, indent=2) + '\n')
     print(f'PASS: asset-free APK, {len(artifacts)} arm64 libraries, ELF/ZIP 16KiB alignment')
 

@@ -1,0 +1,173 @@
+Environment: work (Ubuntu / WSL on Windows)
+Assets: /mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS
+Build: /home/user/re/alexgordon/port/build-work
+-- The C compiler identification is GNU 15.2.0
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found PkgConfig: /usr/bin/pkg-config (found version "2.5.1")
+-- Checking for modules 'sdl2;SDL2_image'
+--   Found sdl2, version 2.32.10
+--   Found SDL2_image, version 2.8.8
+-- Checking for modules 'egl;glesv2'
+--   Found egl, version 1.5
+--   Found glesv2, version 3.2
+-- Checking for module 'tinyxml2'
+--   Found tinyxml2, version 11.0.0
+-- Found Python3: /usr/bin/python3 (found version "3.14.4") found components: Interpreter
+-- Configuring done (2.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/user/re/alexgordon/port/build-work
+[1/145] Building CXX object CMakeFiles/map_core.dir/src/maps.cpp.o
+[2/145] Building CXX object CMakeFiles/resource_core.dir/src/text.cpp.o
+[3/145] Building CXX object CMakeFiles/viewer_core.dir/src/core.cpp.o
+[4/145] Linking CXX static library libviewer_core.a
+[5/145] Building CXX object CMakeFiles/resource_core.dir/src/ini.cpp.o
+[6/145] Building CXX object CMakeFiles/resource_core.dir/src/dtm.cpp.o
+[7/145] Building CXX object CMakeFiles/resource_core.dir/src/resources.cpp.o
+[8/145] Linking CXX static library libmap_core.a
+[9/145] Building CXX object CMakeFiles/resource_core.dir/src/xml.cpp.o
+[10/145] Building CXX object CMakeFiles/camera_core.dir/src/camera.cpp.o
+[11/145] Building CXX object CMakeFiles/quad_renderer.dir/src/quad_renderer.cpp.o
+[12/145] Linking CXX static library libresource_core.a
+[13/145] Linking CXX static library libcamera_core.a
+[14/145] Linking CXX static library libquad_renderer.a
+[15/145] Building CXX object CMakeFiles/scene_core.dir/src/scene.cpp.o
+[16/145] Linking CXX static library libscene_core.a
+[17/145] Building CXX object CMakeFiles/collision_core.dir/src/collision.cpp.o
+[18/145] Building CXX object CMakeFiles/level_scene.dir/src/level_scene.cpp.o
+[19/145] Linking CXX static library liblevel_scene.a
+[20/145] Linking CXX static library libcollision_core.a
+[21/145] Building CXX object CMakeFiles/hero_animation.dir/src/hero_animation.cpp.o
+[22/145] Linking CXX static library libhero_animation.a
+[23/145] Building CXX object CMakeFiles/hero_core.dir/src/hero.cpp.o
+[24/145] Linking CXX static library libhero_core.a
+[25/145] Building CXX object CMakeFiles/turtle_core.dir/src/turtles.cpp.o
+[26/145] Building CXX object CMakeFiles/hero_level.dir/src/hero_level.cpp.o
+[27/145] Building CXX object CMakeFiles/pickup_core.dir/src/pickups.cpp.o
+[28/145] Linking CXX static library libturtle_core.a
+[29/145] Building CXX object CMakeFiles/checkpoint_core.dir/src/checkpoints.cpp.o
+[30/145] Building CXX object CMakeFiles/portable_save.dir/src/portable_save.cpp.o
+[31/145] Building CXX object CMakeFiles/guidance_core.dir/src/guidance.cpp.o
+[32/145] Building CXX object CMakeFiles/guidance_core.dir/src/guidance_overlay.cpp.o
+[33/145] Building CXX object CMakeFiles/turtle_combat.dir/src/turtle_combat.cpp.o
+[34/145] Building CXX object CMakeFiles/entrance_core.dir/src/entrance.cpp.o
+[35/145] Linking CXX static library libhero_level.a
+[36/145] Linking CXX static library libpickup_core.a
+[37/145] Linking CXX static library libcheckpoint_core.a
+[38/145] Linking CXX static library libportable_save.a
+[39/145] Building CXX object CMakeFiles/object_contacts.dir/src/object_contacts.cpp.o
+[40/145] Linking CXX static library libguidance_core.a
+[41/145] Linking CXX static library libentrance_core.a
+[42/145] Linking CXX static library libturtle_combat.a
+[43/145] Linking CXX static library libobject_contacts.a
+[44/145] Building CXX object CMakeFiles/settings_core.dir/src/settings.cpp.o
+[45/145] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[46/145] Linking CXX static library liblevel_session.a
+[47/145] Linking CXX static library libsettings_core.a
+[48/145] Building CXX object CMakeFiles/bitmap_font.dir/src/bitmap_font.cpp.o
+[49/145] Building CXX object CMakeFiles/player_flow.dir/src/player_flow.cpp.o
+[50/145] Linking CXX static library libbitmap_font.a
+[51/145] Building CXX object CMakeFiles/audio_core.dir/src/audio.cpp.o
+[52/145] Building CXX object CMakeFiles/pickup_effects.dir/src/pickup_effects.cpp.o
+[53/145] Linking CXX static library libaudio_core.a
+[54/145] Building CXX object CMakeFiles/water_scene.dir/src/water.cpp.o
+[55/145] Linking CXX static library libplayer_flow.a
+[56/145] Building CXX object CMakeFiles/touch_input.dir/src/touch_input.cpp.o
+[57/145] Building CXX object CMakeFiles/gameplay_audio.dir/src/gameplay_audio.cpp.o
+[58/145] Building CXX object CMakeFiles/flow_menu.dir/src/flow_menu.cpp.o
+[59/145] Building CXX object CMakeFiles/gameplay_hud.dir/src/gameplay_hud.cpp.o
+[60/145] Building CXX object CMakeFiles/alexgordon_resources.dir/src/inspect.cpp.o
+[61/145] Building CXX object CMakeFiles/alexgordon_viewer.dir/src/main.cpp.o
+[62/145] Building CXX object CMakeFiles/alexgordon_maps.dir/src/maps_inspect.cpp.o
+[63/145] Building CXX object CMakeFiles/alexgordon_level.dir/src/level_main.cpp.o
+[64/145] Linking CXX static library libpickup_effects.a
+[65/145] Linking CXX static library libwater_scene.a
+[66/145] Linking CXX static library libgameplay_audio.a
+[67/145] Linking CXX static library libtouch_input.a
+[68/145] Linking CXX static library libflow_menu.a
+[69/145] Building CXX object CMakeFiles/alexgordon_level.dir/src/quad_smoke.cpp.o
+[70/145] Building CXX object CMakeFiles/alexgordon_hero.dir/src/quad_smoke.cpp.o
+[71/145] Linking CXX static library libgameplay_hud.a
+[72/145] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[73/145] Building CXX object CMakeFiles/host_lifecycle_tests.dir/tests/host_lifecycle.cpp.o
+[74/145] Building CXX object CMakeFiles/graphics_recovery_tests.dir/tests/graphics_recovery.cpp.o
+[75/145] Building CXX object CMakeFiles/touch_input_tests.dir/tests/touch_input.cpp.o
+[76/145] Building CXX object CMakeFiles/settings_tests.dir/tests/settings.cpp.o
+[77/145] Building CXX object CMakeFiles/audio_tests.dir/tests/audio.cpp.o
+[78/145] Building CXX object CMakeFiles/portable_save_tests.dir/tests/portable_save.cpp.o
+[79/145] Building CXX object CMakeFiles/pickup_effect_tests.dir/tests/pickup_effects.cpp.o
+[80/145] Building CXX object CMakeFiles/water_tests.dir/tests/water.cpp.o
+[81/145] Building CXX object CMakeFiles/player_flow_tests.dir/tests/player_flow.cpp.o
+[82/145] Building CXX object CMakeFiles/flow_menu_tests.dir/tests/flow_menu.cpp.o
+[83/145] Building CXX object CMakeFiles/gameplay_hud_tests.dir/tests/gameplay_hud.cpp.o
+[84/145] Building CXX object CMakeFiles/bitmap_font_tests.dir/tests/bitmap_font.cpp.o
+[85/145] Building CXX object CMakeFiles/guidance_overlay_tests.dir/tests/guidance_overlay.cpp.o
+[86/145] Building CXX object CMakeFiles/guidance_tests.dir/tests/guidance.cpp.o
+[87/145] Building CXX object CMakeFiles/level_route_tests.dir/tests/level_route.cpp.o
+[88/145] Building CXX object CMakeFiles/entrance_tests.dir/tests/entrance.cpp.o
+[89/145] Building CXX object CMakeFiles/turtle_combat_tests.dir/tests/turtle_combat.cpp.o
+[90/145] Building CXX object CMakeFiles/turtle_tests.dir/tests/turtles.cpp.o
+[91/145] Building CXX object CMakeFiles/hero_lifecycle_tests.dir/tests/hero_lifecycle.cpp.o
+[92/145] Building CXX object CMakeFiles/hero_hazard_tests.dir/tests/hero_hazards.cpp.o
+[93/145] Building CXX object CMakeFiles/checkpoint_tests.dir/tests/checkpoints.cpp.o
+[94/145] Building CXX object CMakeFiles/object_contact_tests.dir/tests/object_contacts.cpp.o
+[95/145] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[96/145] Building CXX object CMakeFiles/pickup_tests.dir/tests/pickups.cpp.o
+[97/145] Building CXX object CMakeFiles/collision_tests.dir/tests/collision.cpp.o
+[98/145] Building CXX object CMakeFiles/object_scene_tests.dir/tests/object_scene.cpp.o
+[99/145] Building CXX object CMakeFiles/hero_animation_tests.dir/tests/hero_animation.cpp.o
+[100/145] Building CXX object CMakeFiles/hero_tests.dir/tests/hero.cpp.o
+[101/145] Building CXX object CMakeFiles/scene_tests.dir/tests/scene.cpp.o
+[102/145] Building CXX object CMakeFiles/camera_tests.dir/tests/camera.cpp.o
+[103/145] Building CXX object CMakeFiles/map_tests.dir/tests/maps.cpp.o
+[104/145] Building CXX object CMakeFiles/level_tests.dir/tests/level_scene.cpp.o
+[105/145] Building CXX object CMakeFiles/resource_tests.dir/tests/resources.cpp.o
+[106/145] Building CXX object CMakeFiles/viewer_tests.dir/tests/tests.cpp.o
+[107/145] Linking CXX executable alexgordon_viewer
+[108/145] Linking CXX executable alexgordon_resources
+[109/145] Linking CXX executable alexgordon_maps
+[110/145] Linking CXX executable alexgordon_level
+[111/145] Linking CXX executable host_lifecycle_tests
+[112/145] Linking CXX executable alexgordon_hero
+[113/145] Linking CXX executable graphics_recovery_tests
+[114/145] Linking CXX executable touch_input_tests
+[115/145] Linking CXX executable settings_tests
+[116/145] Linking CXX executable audio_tests
+[117/145] Linking CXX executable portable_save_tests
+[118/145] Linking CXX executable pickup_effect_tests
+[119/145] Linking CXX executable water_tests
+[120/145] Linking CXX executable player_flow_tests
+[121/145] Linking CXX executable flow_menu_tests
+[122/145] Linking CXX executable bitmap_font_tests
+[123/145] Linking CXX executable gameplay_hud_tests
+[124/145] Linking CXX executable guidance_overlay_tests
+[125/145] Linking CXX executable guidance_tests
+[126/145] Linking CXX executable level_route_tests
+[127/145] Linking CXX executable entrance_tests
+[128/145] Linking CXX executable turtle_combat_tests
+[129/145] Linking CXX executable turtle_tests
+[130/145] Linking CXX executable hero_lifecycle_tests
+[131/145] Linking CXX executable hero_hazard_tests
+[132/145] Linking CXX executable object_contact_tests
+[133/145] Linking CXX executable checkpoint_tests
+[134/145] Linking CXX executable pickup_tests
+[135/145] Linking CXX executable session_tests
+[136/145] Linking CXX executable object_scene_tests
+[137/145] Linking CXX executable collision_tests
+[138/145] Linking CXX executable hero_animation_tests
+[139/145] Linking CXX executable hero_tests
+[140/145] Linking CXX executable scene_tests
+[141/145] Linking CXX executable level_tests
+[142/145] Linking CXX executable camera_tests
+[143/145] Linking CXX executable map_tests
+[144/145] Linking CXX executable resource_tests
+[145/145] Linking CXX executable viewer_tests

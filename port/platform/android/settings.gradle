@@ -1,5 +1,14 @@
 pluginManagement {
     repositories { google(); mavenCentral(); gradlePluginPortal() }
+    resolutionStrategy {
+        eachPlugin {
+            // The B7a probe caches the pinned AGP module, but may only cache
+            // the library-plugin marker. Both plugins ship in the same module.
+            if (requested.id.id == 'com.android.application') {
+                useModule("com.android.tools.build:gradle:${requested.version}")
+            }
+        }
+    }
 }
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)

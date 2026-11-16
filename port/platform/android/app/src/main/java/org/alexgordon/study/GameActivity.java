@@ -2,6 +2,11 @@ package org.alexgordon.study;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -11,10 +16,48 @@ import java.io.File;
 import java.io.IOException;
 import org.libsdl.app.SDLActivity;
 
-/** Platform shell; native B7d touch UI, lifecycle recovery remains B7e. */
+/** Platform shell; portable B7e interruption policy, SDL owns surface lifecycle. */
 public final class GameActivity extends SDLActivity {
     private boolean missingAssets;
     private AssetInstaller.DataLock dataLock;
+    private AudioManager audioManager;
+    private AudioFocusRequest audioRequest;
+    private boolean resumed;
+    private static native void nativeAudioFocus(boolean gained);
+
+    private void prepareAudioFocus() {
+        audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
+        audioRequest = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+            .setAudioAttributes(new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_GAME)
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+            .setWillPauseWhenDucked(true)
+            .setOnAudioFocusChangeListener(change -> {
+                nativeAudioFocus(resumed && change == AudioManager.AUDIOFOCUS_GAIN);
+                Log.i("AlexGordon", "Audio focus change=" + change);
+            }, new Handler(Looper.getMainLooper())).build();
+    }
+
+    @Override
+    protected void onResume() {
+        if (!mBrokenLibraries) {
+            if (audioRequest == null) prepareAudioFocus();
+            resumed = true;
+            boolean granted = audioManager != null &&
+                audioManager.requestAudioFocus(audioRequest) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+            nativeAudioFocus(granted);
+            Log.i("AlexGordon", "Audio focus granted=" + granted);
+        }
+        super.onResume();
+    }
+
+    @Override
+    protected void onPause() {
+        resumed = false;
+        if (!mBrokenLibraries) nativeAudioFocus(false);
+        if (audioManager != null && audioRequest != null) audioManager.abandonAudioFocusRequest(audioRequest);
+        super.onPause();
+    }
 
     @Override
     protected String[] getLibraries() {

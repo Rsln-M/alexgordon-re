@@ -30,6 +30,9 @@ public:
     QuadRenderer& operator=(const QuadRenderer&) = delete;
     void init();
     void clear_textures();
+    // Context was destroyed: forget names WITHOUT issuing GL deletion calls.
+    // Safe with no current context. Call init() in the replacement context.
+    void abandon_context() noexcept;
     void draw(const std::vector<DrawQuad>&, const Viewport&, int drawable_width, int drawable_height);
 private:
     struct Impl;
