@@ -1,5 +1,27 @@
 # RESUME.md
 
+## Current B7e / B7 completion handoff — 2026-12-07
+
+B7e and B7 are **DONE at user-reported partial phone-acceptance scope**.
+User checked steps 1–4, 6, and 7 of `recon/b7e_device_acceptance.md` on the
+`versionCode 4 / 0.1-b7e` APK and reported they passed (noting not all checks
+could be performed reliably). User also confirmed settings (`settings.agc`) stay
+independent when loading a checkpoint (`continue.ags`). Step 5 (real Android
+audio-focus interruption), actual GLES context-loss occurrence, device
+properties/16 KiB runtime page size/logcat, and Android-side deterministic
+traces remain unverified/deferred.
+
+Read `recon/b7e_completion.md` and `NOTES.md §11.50`. Historical automated
+verification (64/64 CTest, 677 lifecycle checks, surfaceless EGL 3-context
+regression, 15/15 importer, 30/30 Linux traces, 233/233 immutable hashes, and
+offline APK/signature checks in `recon/b7e_results.md`) was not rerun in this
+documentation-only closeout.
+
+No code, `src/`, `port/`, asset, build, test, APK, ADB, original-executable,
+Ghidra, or Git mutations. Base `path-b7` at `0d78cfa`; Git remains
+user-managed. **B8** is next (`NOT STARTED`) and requires separate go-ahead.
+Earlier handoffs below remain historical.
+
 ## Current B7e automated handoff — 2026-11-16
 
 User selects work and confirms previously tested B7d core D-pad/action touch

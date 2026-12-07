@@ -5,11 +5,12 @@
 Host follow-up 2026-11-09: user cloned to CachyOS; current asset root is
 `/home/ruslan/Alex Gordon v1.0.3 RUS`. See ENVIRONMENTS.md and ignored
 `.environment.local`; historical WSL paths/tool availability are host-specific.
-Current B7e implementation — 2026-11-16: work profile; lifecycle/audio-focus
-and GLES recovery implemented, automated verification complete; phone acceptance
-pending. B7d DONE at user-reported core touch scope (separate-finger move/jump
-confirmed); unreported checklist details remain unverified. B7b/c remain accepted.
-See §11.49, recon/b7d_completion.md and recon/b7e_results.md. B7 remains OPEN.
+Current B7e / B7 completion — 2026-12-07: B7e and B7 DONE at user-reported
+partial phone-acceptance scope (steps 1–4, 6–7 checked; step 5 audio-focus,
+actual GLES context loss, device properties/16 KiB runtime page size, and
+Android traces unverified/deferred). Independent settings (`settings.agc`) vs.
+checkpoint saves (`continue.ags`) confirmed. See §11.50 and
+recon/b7e_completion.md. B8 remains NOT STARTED.
 > Rule: every fact needs an address or evidence ID. Otherwise label it **inference** or **unknown**.
 
 ## 0. Target
@@ -1279,12 +1280,12 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B6d2 | Portable save storage, session continuation and Continue/menu integration | DONE — full56/56 and final focused5/5 PASS; user reports saves work | 2026-11-06 |
 | B6e | Persistent portable settings and Russian main/pause settings flow | DONE — full61/61 PASS; user settings/fullscreen/persistence review passes | 2026-11-06 |
 | B6f | Audio catalog, event projection and SDL2_mixer backend | DONE at accepted scope — mixer enabled;135 effect decodes/7 music starts, full61/61 PASS; user audible review passes; fidelity gaps deferred to B8 | 2026-11-06 |
-| B7 | Private Android packaging, staged assets, touch and lifecycle verification | IN PROGRESS — B7b/c accepted; B7d core touch accepted; B7e device acceptance pending | 2026-11-16 |
+| B7 | Private Android packaging, staged assets, touch and lifecycle verification | DONE at user-accepted scope — B7a–e complete; B7e steps 1–4, 6–7 user-reported pass; step 5 audio-focus and Android traces unverified/deferred | 2026-12-07 |
 | B7a | Device baseline, approved workspace-local SDK/NDK/dependencies and native build probe | DONE — 5 SDK packages; AGP load PASS; 6 AArch64 shared libraries and 16KiB ELF alignment PASS; ADB host setup remains device-work dependency | 2026-11-06 |
 | B7b | Android SDLActivity/CMake wrapper and asset-free private APK | DONE at user-accepted shell scope — user reports notice/Back/relaunch work; full61/61 desktop PASS; device properties/logs unverified | 2026-11-09 |
 | B7c | Manual local asset import and app-private saves/settings | DONE at user-accepted scope — user reports all phone checks passed; prior synthetic15/15, desktop61/61 and APK/signature checks PASS | 2026-11-10 |
 | B7d | Landscape multi-touch controls and viewport transforms | DONE at user-reported core touch scope; unreported checklist details unverified | 2026-11-16 |
-| B7e | Lifecycle/audio/GLES recovery and cross-platform device verification | IN PROGRESS — implemented; desktop/APK checks passed; phone and Android trace acceptance deferred | 2026-11-16 |
+| B7e | Lifecycle/audio/GLES recovery and cross-platform device verification | DONE at user-reported partial phone scope — steps 1–4, 6–7 user-checked; step 5 audio-focus, actual GLES context loss and Android traces unverified/deferred | 2026-12-07 |
 | B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | NOT STARTED | |
 
 ### 11.4 Portable verification and transition checks
@@ -3314,3 +3315,33 @@ remain OPEN; phone unavailable, Android traces and device lifecycle/focus/graphi
 acceptance pending. B7d core accepted separately, not every checklist detail.
 No original/Ghidra run, visible GUI/device/ADB operation, asset copy/change,
 frozen-source change or Git mutation/push. Stop at automated handoff; B8 unstarted.
+
+### 11.50 B7e and B7 completion — 2026-12-07
+
+User reports running the `recon/b7e_device_acceptance.md` checks on device:
+steps 1–4, 6, and 7 were checked and passed (with the note that not all checks
+could be performed reliably), while step 5 (real audio-focus interruption) was
+not tested. User also observed that saving at volume 50, changing volume to 80,
+and loading the save keeps volume at 80, which is confirmed as intended
+behavior (`settings.agc` is stored independently of checkpoint saves in
+`continue.ags`).
+
+User approved closing B7e and B7 at this partial phone-acceptance scope
+(recording step 5 audio-focus and Android traces as unverified/deferred). See
+`recon/b7e_completion.md`.
+
+Preserved historical automated evidence (not rerun in this documentation-only
+closeout; see §11.49 and `recon/b7e_results.md`): work Debug build without
+warnings, full 64/64 CTest, 677 lifecycle checks, surfaceless EGL 3-context
+regression, 15/15 importer tests, 30/30 Linux traces, 233/233 immutable hashes,
+and offline `versionCode 4 / 0.1-b7e` APK checker/`apksigner` checks.
+
+Remaining unverified/deferred items: step 5 (Android audio-focus interruption,
+ducking, overlapping background/focus, denial/reacquisition), actual Android
+GLES context-loss occurrence, Android-side deterministic traces, device model/
+Android version/ABI/16 KiB runtime page-size/logcat evidence, and earlier
+unreported B7d checklist details.
+
+Documentation-only closeout on clean `path-b7` at `0d78cfa`: no code, `src/`,
+`port/`, asset, build, test, APK, ADB, original-executable, Ghidra, or Git
+mutations. **B8** remains `NOT STARTED` pending separate approval.
