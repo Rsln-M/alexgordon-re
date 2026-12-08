@@ -1,5 +1,26 @@
 # RESUME.md
 
+## Current B8a completion handoff — 2026-12-08
+
+**B8a** (corpus-wide inventory, progression & localization audit) is **DONE**
+on `work` profile; **B8** is `IN PROGRESS` (`B8b`–`B8g` queued, **B8b** next
+pending user go-ahead).
+
+Read `recon/b8a_corpus_inventory.md` and `NOTES.md §11.51`. Generated
+`tools/inventory_b8a.py` and `recon/b8a_corpus_inventory.json` from saved
+repository evidence (`recon/map_parse.jsonl`, `recon/dtm_parse.json`,
+`tools/data_inventory.json`, `recon/phase3_formats.md` `0x40d460`) plus
+`port/src/` inspection:
+- 51 maps audited: 38 distinct `n2_types` (11 `implemented`, 6 `partial`, 21
+  `unimplemented`). `level_session.cpp` currently locks saves to `map1-1.map`
+  and rejects `map.header[1]`/`header[5]` modes.
+- 29 DTM `blockA` modules: 3 `implemented`, 6 `partial`, 20 `unimplemented`.
+- Localization: `v1.0.3 RUS` ships only 290 CP1251 Russian strings in
+  `Resources.dtm` `blockC`; B8f needs a portable English string table and
+  `settings.agc` language toggle.
+- Sandbox note: `/mnt/c/...` and `rea`/Ghidra are outside the sandbox mount;
+  no `src/` or `port/` code, assets, or Git commits were modified.
+
 ## Current B7e / B7 completion handoff — 2026-12-07
 
 B7e and B7 are **DONE at user-reported partial phone-acceptance scope**.

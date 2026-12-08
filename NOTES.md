@@ -1286,7 +1286,8 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B7c | Manual local asset import and app-private saves/settings | DONE at user-accepted scope — user reports all phone checks passed; prior synthetic15/15, desktop61/61 and APK/signature checks PASS | 2026-11-10 |
 | B7d | Landscape multi-touch controls and viewport transforms | DONE at user-reported core touch scope; unreported checklist details unverified | 2026-11-16 |
 | B7e | Lifecycle/audio/GLES recovery and cross-platform device verification | DONE at user-reported partial phone scope — steps 1–4, 6–7 user-checked; step 5 audio-focus, actual GLES context loss and Android traces unverified/deferred | 2026-12-07 |
-| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | NOT STARTED | |
+| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | IN PROGRESS — B8a DONE; B8b–B8g queued | 2026-12-08 |
+| B8a | Corpus-wide inventory, progression & localization audit | DONE — 51 maps/38 n2_types (11 implemented, 6 partial, 21 unimplemented), 29 DTM modules, 2,364 files audited; `recon/b8a_corpus_inventory.md` | 2026-12-08 |
 
 ### 11.4 Portable verification and transition checks
 
@@ -3345,3 +3346,30 @@ unreported B7d checklist details.
 Documentation-only closeout on clean `path-b7` at `0d78cfa`: no code, `src/`,
 `port/`, asset, build, test, APK, ADB, original-executable, Ghidra, or Git
 mutations. **B8** remains `NOT STARTED` pending separate approval.
+
+### 11.51 B8a corpus inventory and implementation queue — 2026-12-08
+
+User confirmed `work` environment and approved the B8 subphase plan (`B8a`–`B8g`).
+Implemented read-only `tools/inventory_b8a.py` and generated
+`recon/b8a_corpus_inventory.json` and `recon/b8a_corpus_inventory.md` from saved
+repository evidence (`recon/map_parse.jsonl`, `recon/dtm_parse.json`,
+`tools/data_inventory.json`, `recon/phase3_formats.md` `0x40d460`) plus direct
+inspection of `port/src/`.
+
+Key findings:
+- **51 maps (`map.map` + `map1-1`..`map5-10`):** 38 distinct `n2_types` observed
+  (11 `implemented`, 6 `partial`, 21 `unimplemented` in `port/`). `level_session.cpp`
+  currently restricts `save_supported_` to `map1-1.map` and rejects `map.header[1]`
+  (collection-goal completion) and `map.header[5]` (special pickup-spawn mode).
+- **29 DTM `blockA` modules:** 3 `implemented`, 6 `partial`, 20 `unimplemented`.
+- **Localization:** Shipped `v1.0.3 RUS` `Resources.dtm` `blockC` stores 290 CP1251
+  Russian strings with no shipped English string table; `port/` UI strings are also
+  hardcoded UTF-8 Russian. Existing 8 font atlases map UTF-8 to CP1251 slots, so
+  B8f needs a portable English string table + `settings.agc` language option.
+- **Audio & effects:** 7 music tracks (`menu`, `bonus`, `theme1`..`theme5`), 139 SFX
+  `.ogg` + 1 `.ini` in `data/sound/`.
+
+Sandbox note: `/mnt/c/...` and `rea`/Ghidra CLI are outside the current sandbox
+mount, so live per-type instance counts and fresh disassembly remain deferred;
+`tools/inventory_b8a.py --asset-root <path>` is ready for user-terminal execution.
+No `src/` or `port/` code changes were made. **B8b** is next pending approval.

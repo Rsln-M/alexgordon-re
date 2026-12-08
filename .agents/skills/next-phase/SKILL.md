@@ -23,7 +23,10 @@ description: Resume the next unfinished phase efficiently and prepare a plan.
 - Use concise summaries of tool output.
 - Run focused tests during development and full regression
   suites at milestone completion.
-- Reuse existing findings before invoking REA/Ghidra.
+- Reuse existing findings before invoking the `rea` CLI (Ghidra provider).
+- Run `rea` directly via bash (never register the REA MCP server) and save
+  verbose outputs or evidence bundles to `recon/` instead of dumping them
+  into context.
 - Do not repeat completed investigations.
 - Keep reports concise, but preserve necessary evidence.
 - Follow all safety and verification rules in AGENTS.md.
