@@ -128,9 +128,9 @@ void corpus(const char* root) {
         check(real.state().collected>0,"real demonstration path collects pickups");
         if(reference.empty())reference=trace;else check(trace==reference,"hero/object/session per-tick trace agrees at all schedules");
     }
-    auto bad=map;bad.header[5]=1;bool rejected=false;
-    try{ag::LevelSession unsupported(assets,bad,objects,"data/maps/map1-1.map");}catch(const std::runtime_error&){rejected=true;}
-    check(rejected,"special pickup-spawn map mode rejected");
+    auto wave_map=map;wave_map.header[5]=1;
+    ag::LevelSession wave(assets,wave_map,objects,"data/maps/map1-1.map");
+    check(wave.wave_spawn_count()==1&&!wave.pickups().front().enabled,"special pickup-spawn map mode accepted and starts disabled");
 }
 }
 int main(int argc,char** argv) {

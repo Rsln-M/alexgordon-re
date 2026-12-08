@@ -5,12 +5,11 @@
 Host follow-up 2026-11-09: user cloned to CachyOS; current asset root is
 `/home/ruslan/Alex Gordon v1.0.3 RUS`. See ENVIRONMENTS.md and ignored
 `.environment.local`; historical WSL paths/tool availability are host-specific.
-Current B7e / B7 completion — 2026-12-07: B7e and B7 DONE at user-reported
-partial phone-acceptance scope (steps 1–4, 6–7 checked; step 5 audio-focus,
-actual GLES context loss, device properties/16 KiB runtime page size, and
-Android traces unverified/deferred). Independent settings (`settings.agc`) vs.
-checkpoint saves (`continue.ags`) confirmed. See §11.50 and
-recon/b7e_completion.md. B8 remains NOT STARTED.
+Current B8b completion — 2026-12-08: B8b DONE on `work` profile (`path-b8`).
+All 19 pickup kinds (`0..18`), `map.header[1]`/`header[5]` modes, 50-level
+`map.map` catalog & progression, versioned portable saves (v1+v2), and
+multi-level flow/music are implemented; full 66/66 CTest PASS (0 warnings).
+See §11.52 and `recon/b8b_results.md`. B8c–B8g remain queued (`B8c` next).
 > Rule: every fact needs an address or evidence ID. Otherwise label it **inference** or **unknown**.
 
 ## 0. Target
@@ -1286,8 +1285,9 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B7c | Manual local asset import and app-private saves/settings | DONE at user-accepted scope — user reports all phone checks passed; prior synthetic15/15, desktop61/61 and APK/signature checks PASS | 2026-11-10 |
 | B7d | Landscape multi-touch controls and viewport transforms | DONE at user-reported core touch scope; unreported checklist details unverified | 2026-11-16 |
 | B7e | Lifecycle/audio/GLES recovery and cross-platform device verification | DONE at user-reported partial phone scope — steps 1–4, 6–7 user-checked; step 5 audio-focus, actual GLES context loss and Android traces unverified/deferred | 2026-12-07 |
-| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | IN PROGRESS — B8a DONE; B8b–B8g queued | 2026-12-08 |
+| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | IN PROGRESS — B8a–B8b DONE; B8c–B8g queued | 2026-12-08 |
 | B8a | Corpus-wide inventory, progression & localization audit | DONE — 51 maps/38 n2_types (11 implemented, 6 partial, 21 unimplemented), 29 DTM modules, 2,364 files audited; `recon/b8a_corpus_inventory.md` | 2026-12-08 |
+| B8b | Multi-level loading, `header[1]`/`header[5]` modes, overworld catalog & save v2 | DONE — 19 pickup kinds, 50/50 levels load & tick, v1+v2 saves, 66/66 CTest PASS; `recon/b8b_results.md` | 2026-12-08 |
 
 ### 11.4 Portable verification and transition checks
 
@@ -3373,3 +3373,37 @@ Sandbox note: `/mnt/c/...` and `rea`/Ghidra CLI are outside the current sandbox
 mount, so live per-type instance counts and fresh disassembly remain deferred;
 `tools/inventory_b8a.py --asset-root <path>` is ready for user-terminal execution.
 No `src/` or `port/` code changes were made. **B8b** is next pending approval.
+
+### 11.52 B8b multi-level loading, map modes, progression & save v2 — 2026-12-08
+
+Implemented **B8b** on `work` profile (`path-b8`) using binary evidence in
+`recon/b8b_progression_evidence.md` (`0x40a580`, `0x40ab30`, `0x40bee0`, `0x4103d0`,
+`0x410590`, `0x410980`) and `ev_181de919faf55e9743937f792152ae3b60246c27ebb30108edaab825d962e081`
+(`0x4101c0`/`0x5f0380..0x5f042c`):
+
+- **19 pickup kinds (`0..18`):** Expanded `pickups.cpp`, `pickup_effects.cpp`,
+  `gameplay_audio.cpp`, and `hero_main.cpp` to all 19 verified `bonus.ini`
+  kinds; updated `tests/pickups.cpp` (`780` checks PASS).
+- **Multi-level `LevelSession` & map modes:** Added `skip_other_variants` in
+  `turtles.cpp` for non-turtle `cWarrior` variants (`tag 145 != 7` or `tag 55 != 0`);
+  enabled `save_supported_` on all maps; implemented `map.header[1]` collection-goal
+  completion + `header[2]` bonus countdown and `map.header[5]` wave-spawn mode
+  ordered by `(tag 157, original_index)` with `header[4] * 10` tick lifetime;
+  allowed `cFolder`-parented actors and nested/unfoldered `map3-7.map` entrances;
+  decoded `type 211` (`cMapPoint`) in `scene.cpp`.
+- **Overworld catalog & progression:** Added `port/include/alexgordon/level_catalog.hpp`
+  and `port/src/level_catalog.cpp` decoding all 50 `cMapPoint` nodes from
+  `data/maps/map.map` (`9/10/11/10/10` per world, `theme1..5.ogg` / `bonus.ogg`).
+- **Versioned portable saves (v1 + v2):** Extended `PortableSave` with
+  `map_path`, `total_stars`, and `completed_levels`, emitting v1 for default
+  `map1-1` saves and v2 otherwise (`539` checks PASS).
+- **Multi-level flow & tests:** Added `FlowAction::NextLevel` / `ActiveLevel`
+  reload in `player_flow.cpp` and `hero_main.cpp`, plus `port/tests/level_catalog.cpp`
+  (`31` checks PASS, loading and stepping all 50 levels `map1-1`..`map5-10`,
+  `map1-7`, `map2-10` 5-rate determinism, and `map1-2` v2 save/restore).
+- **Verification:** `python3 tools/dev.py build` PASS with 0 warnings
+  (`recon/b8b_build.log`); `python3 tools/dev.py test` `66/66` CTest PASS in
+  `278.68s` (`recon/b8b_tests.log`), including `hero_trace_rates`.
+- **Deferred:** `cDynamicCoin` (`1118`) physics/rendering (`B8c2`), `mnMapMenu`
+  interactive overworld and `cGame` bonus tally (`B8f`), and remaining `B8c`–`B8g`
+  work. **B8c** is next pending user go-ahead.

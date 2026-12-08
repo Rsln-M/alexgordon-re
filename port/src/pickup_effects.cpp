@@ -53,12 +53,12 @@ void PickupEffects::spawn(std::uint8_t kind,const HeroAnimationClip& clip,int fr
     if(clip.frames<1||clip.frames>65535||clip.duration_ticks<1||clip.duration_ticks>65535||frame<0||frame>=clip.frames)
         throw std::runtime_error("Invalid pickup effect animation");
     CameraPoint destination;
+    if(kind>=19)throw std::runtime_error("Unsupported pickup effect kind");
     switch(kind) {
-    case 0:case 1:destination=targets_.score;break;
     case 12:destination=targets_.life;break;
     case 13:destination=targets_.health;break;
     case 18:destination=targets_.star;break;
-    default:throw std::runtime_error("Unsupported pickup effect kind");
+    default:destination=targets_.score;break;
     }
     if(!std::isfinite(destination.x)||!std::isfinite(destination.y))throw std::runtime_error("Invalid pickup effect target");
     // 0x42c130/0x42c690: bounded100-slot pool replaces the oldest entry.

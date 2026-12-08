@@ -1,5 +1,28 @@
 # RESUME.md
 
+## Current B8b completion handoff — 2026-12-08
+
+**B8b** (multi-level loading, `map.header[1]`/`header[5]` modes, overworld
+catalog & progression, versioned portable save v1+v2) is **DONE** on `work`
+profile (`path-b8`); **B8** remains `IN PROGRESS` (`B8c`–`B8g` queued,
+**B8c** next pending user go-ahead).
+
+Read `recon/b8b_results.md`, `recon/b8b_progression_evidence.md`, and
+`NOTES.md §11.52`:
+- All 19 pickup kinds (`0..18`), `map.header[1]`/`header[2]` collection-goal
+  bonus mode, `map.header[5]`/`header[4]` wave-spawn mode (ordered by `tag 157`),
+  50-level `map.map` catalog (`level_catalog.hpp/.cpp`), versioned `PortableSave`
+  (v1 backward-compatible + v2 multi-level/progression), and `FlowAction::NextLevel`
+  / `ActiveLevel` reload (`theme1..5.ogg` / `bonus.ogg`) are implemented.
+- **Verification:** `python3 tools/dev.py build` PASS with 0 warnings
+  (`recon/b8b_build.log`); `python3 tools/dev.py test` `66/66` CTest PASS in
+  `278.68s` (`recon/b8b_tests.log`), including `hero_trace_rates`,
+  `level_catalog_unit`/`corpus` (all 50 levels loaded & ticked),
+  `portable_save_unit`/`corpus`, `pickup_unit`/`corpus`, `checkpoint_corpus`,
+  and `session_corpus`.
+- Git remains user-managed on `path-b8`; no `src/` or original assets were
+  modified.
+
 ## Current B8a completion handoff — 2026-12-08
 
 **B8a** (corpus-wide inventory, progression & localization audit) is **DONE**

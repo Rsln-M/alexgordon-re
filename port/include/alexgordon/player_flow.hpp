@@ -7,15 +7,16 @@ namespace ag {
 // Portable B6b navigation/host policy, not a reconstruction of the original
 // widget hierarchy. Evidence and differences: recon/b6b_menu_evidence.md.
 enum class FlowScreen { Main, Playing, Paused, Retry, GameOver, Completed, Confirm, Settings };
-enum class FlowAction { Start, Continue, Save, Resume, Pause, Retry, Restart, Menu, Quit, Accept, Cancel,
+enum class FlowAction { Start, Continue, Save, Resume, Pause, Retry, Restart, NextLevel, Menu, Quit, Accept, Cancel,
     Settings, Fullscreen, MusicVolume, EffectsVolume, ApplySettings, CancelSettings };
-enum class FlowEffect { None, Reset, Retry, Load, Save, Quit, PreviewSettings, ApplySettings, CancelSettings };
+enum class FlowEffect { None, Reset, Retry, NextLevel, Load, Save, Quit, PreviewSettings, ApplySettings, CancelSettings };
 struct FlowButton { FlowAction action; std::string label; double x,y,w,h; };
 class PlayerFlow {
 public:
     const std::string& notice() const {return notice_;}
     void notify(std::string text) {notice_=std::move(text);}
     void set_continue(bool available) {continue_=available;selection_=0;}
+    void set_next_level(bool available) {has_next_level_=available;}
     void loaded() {set(FlowScreen::Playing);}
     void load_failed() {set(FlowScreen::Main);continue_=false;}
     FlowScreen screen() const { return screen_; }
@@ -51,7 +52,7 @@ private:
     FlowAction pending_=FlowAction::Quit;
     std::string notice_;
     unsigned selection_=0;
-    bool barrier_=true,release_=true,continue_=false;
+    bool barrier_=true,release_=true,continue_=false,has_next_level_=false;
     bool audio_available_=true;
     SimulationClock clock_;
     void set(FlowScreen);

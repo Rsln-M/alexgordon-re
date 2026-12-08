@@ -1,16 +1,20 @@
 #pragma once
 #include <cstdint>
 #include <filesystem>
+#include <string>
 #include <vector>
 
 namespace ag {
-// Portable B6d checkpoint policy: recon/b6d1_save_contract.md. No legacy import.
+// Portable B6d/B8b checkpoint policy: recon/b6d1_save_contract.md. No legacy import.
 struct PortableSave {
     std::uint64_t content=0;
     std::uint32_t score=0,collected=0,stars=0,star_bits=0,lives=3;
     float health=4;
     std::uint32_t checkpoint=UINT32_MAX;
     std::vector<std::uint32_t> pickups,checkpoints,turtles,secrets;
+    std::string map_path="data/maps/map1-1.map";
+    std::uint32_t total_stars=0;
+    std::vector<std::string> completed_levels;
 };
 std::uint64_t save_fingerprint(const std::vector<std::uint8_t>&);
 std::vector<std::uint8_t> encode_save(const PortableSave&);

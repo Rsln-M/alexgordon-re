@@ -32,7 +32,10 @@ std::vector<FlowButton> PlayerFlow::buttons() const {
         add(FlowAction::EffectsVolume,"Звуки: "+std::to_string(draft_.effects));
         add(FlowAction::ApplySettings,"Применить");add(FlowAction::CancelSettings,"Отмена");break;
     case FlowScreen::Retry:add(FlowAction::Retry,"Повторить");add(FlowAction::Menu,"Главное меню");break;
-    case FlowScreen::GameOver:case FlowScreen::Completed:add(FlowAction::Restart,"Новая игра");add(FlowAction::Menu,"Главное меню");break;
+    case FlowScreen::GameOver:add(FlowAction::Restart,"Новая игра");add(FlowAction::Menu,"Главное меню");break;
+    case FlowScreen::Completed:
+        if(has_next_level_)add(FlowAction::NextLevel,"Следующий уровень");
+        add(FlowAction::Restart,"Новая игра");add(FlowAction::Menu,"Главное меню");break;
     case FlowScreen::Confirm:add(FlowAction::Cancel,"Отмена");add(FlowAction::Accept,"Да");break;
     default:break;
     }
@@ -97,6 +100,7 @@ FlowEffect PlayerFlow::dispatch(FlowAction a) {
     case FlowAction::Start:set(FlowScreen::Playing);return FlowEffect::Reset;
     case FlowAction::Resume:set(FlowScreen::Playing);break;
     case FlowAction::Retry:set(FlowScreen::Playing);return FlowEffect::Retry;
+    case FlowAction::NextLevel:set(FlowScreen::Playing);return FlowEffect::NextLevel;
     case FlowAction::Restart:case FlowAction::Menu:case FlowAction::Quit:
         return_=screen_;pending_=a;set(FlowScreen::Confirm);break;
     case FlowAction::Cancel:set(return_);break;

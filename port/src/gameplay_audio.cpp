@@ -12,10 +12,15 @@ AudioTick audio_tick(const LevelSession& s) {
 }
 GameplayAudio::GameplayAudio(const AssetSource& assets) {
     const auto pickups=read_ini(assets.read("data/objects/bonus/bonus.ini"));
-    for(const auto& entry:std::map<std::uint8_t,std::string>{{0,"coin_small"},{1,"coin_big"},{12,"life"},{13,"armor"},{18,"lucky_star"}}) {
-        const auto name=pickups.get(entry.second,"sound");
+    static constexpr const char* kPickupSections[19]={
+        "coin_small","coin_big","diamond1","diamond2","diamond3","diamond4",
+        "eye","ring","crown","goblet","star1","star2","life","armor",
+        "freeze","sleep","lava_boots","ice_boots","lucky_star"
+    };
+    for(std::uint8_t kind=0;kind<19;++kind) {
+        const auto name=pickups.get(kPickupSections[kind],"sound");
         if(!name)throw std::runtime_error("Missing pickup sound");
-        pickups_[entry.first]=name->utf8;
+        pickups_[kind]=name->utf8;
     }
     const auto hero=read_ini(assets.read("data/objects/hero/cat.ini"));
     const auto tutorial=read_ini(assets.read("data/objects/tutorial/tutorial.ini"));

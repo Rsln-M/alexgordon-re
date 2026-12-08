@@ -26,7 +26,14 @@ def main():
     if args.action == 'select':
         SELECTION.write_text(profile + '\n')
     label, default_assets = PROFILES[profile]
-    assets = Path(os.environ.get('ALEXGORDON_ASSET_ROOT', default_assets)).expanduser().resolve()
+    env_assets = os.environ.get('ALEXGORDON_ASSET_ROOT')
+    if env_assets:
+        assets = Path(env_assets).expanduser().resolve()
+    else:
+        assets = Path(default_assets).expanduser().resolve()
+        local_assets = ROOT / 'local_assets'
+        if not (assets / 'data').is_dir() and (local_assets / 'data').is_dir():
+            assets = local_assets
     build = ROOT / 'port' / ('build-' + profile)
     print(f'Environment: {profile} ({label})\nAssets: {assets}\nBuild: {build}', flush=True)
     if args.action in ('select', 'status'):

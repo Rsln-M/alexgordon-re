@@ -7,15 +7,14 @@ namespace ag {
 namespace {
 const char* section(std::uint8_t kind) {
     // 0x4101c0 assembly ev_a14fe46aed66efeeb3feaaf2a60738c40467ecfc1f297b40d880526de87a514e;
-    // strings at0x5f0380..0x5f042c. 0x45b4d0 indexes the table by tag75.
-    switch(kind) {
-    case 0:return "coin_small";
-    case 1:return "coin_big";
-    case 12:return "life";
-    case 13:return "armor";
-    case 18:return "lucky_star";
-    default:throw std::runtime_error("Unsupported pickup kind: "+std::to_string(kind));
-    }
+    // strings at 0x5f0380..0x5f042c. 0x45b4d0 indexes the table by tag75.
+    static constexpr const char* kSections[19]={
+        "coin_small","coin_big","diamond1","diamond2","diamond3","diamond4",
+        "eye","ring","crown","goblet","star1","star2","life","armor",
+        "freeze","sleep","lava_boots","ice_boots","lucky_star"
+    };
+    if(kind>=19)throw std::runtime_error("Unsupported pickup kind: "+std::to_string(kind));
+    return kSections[kind];
 }
 void numeric(const IniFile& ini,const std::string& group,const std::string& key) {
     const auto value=ini.get(group,key);
@@ -52,7 +51,7 @@ PickupDefinition read_pickup_definition(const IniFile& ini,std::uint8_t kind) {
 PickupDefinitions::PickupDefinitions(const AssetSource& assets) {
     constexpr const char* path="data/objects/bonus/bonus.ini";
     const auto ini=read_ini(assets.read(path),path);
-    for(const std::uint8_t kind:{0,1,12,13,18}) {
+    for(std::uint8_t kind=0;kind<19;++kind) {
         auto value=read_pickup_definition(ini,kind);
         value.animation.image=load_map_image(assets,value.animation.path).image;
         value.animation.frame_width();value.animation.frame_height();

@@ -99,7 +99,9 @@ full reconstruction of every class before implementing playable slices.
 10. Do not run AlexGordon.exe. Do not modify anything outside this project
     folder without asking me first. Do not use full-access or sandbox-bypass modes.
     Do not modify original game assets. Do not install dependencies without
-    approval. Never copy original game assets into the repository.
+    approval. Never commit original game assets; a user-created gitignored
+    read-only copy under local_assets/ is permitted for sandboxed builds/tests,
+    while keeping the original external copy untouched.
 11. When a phase is done: update the phase tracker and session log in NOTES.md,
     give a short summary plus the top unresolved questions, then STOP and wait
     for my go-ahead.

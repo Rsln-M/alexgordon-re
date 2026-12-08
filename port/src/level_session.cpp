@@ -38,16 +38,18 @@ void apply_pickup(LevelSessionState& state,const PickupDefinition& definition,st
     }
 }
 LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const ObjectScene& objects,const std::string& path)
-    :definitions_(assets),checkpoint_definitions_(assets),turtle_definitions_(assets),hero_(assets,map,objects.scene,path),width_(map.width),height_(map.height) {
-    save_supported_=path=="data/maps/map1-1.map";
+    :definitions_(assets),checkpoint_definitions_(assets),turtle_definitions_(assets),hero_(assets,map,objects.scene,path),
+     map_path_(path),collection_goal_mode_(map.header[1]!=0),
+     bonus_duration_ticks_(static_cast<unsigned>(map.header[2])*100U),
+     wave_spawn_count_(map.header[5]),
+     wave_lifetime_ticks_(map.header[4]?static_cast<unsigned>(map.header[4])*10U:1000U),
+     width_(map.width),height_(map.height) {
+    save_supported_=true;
     auto content=assets.read(path);const auto wrf=assets.read(std::filesystem::path(path).replace_extension(".wrf").generic_string());
     const auto map_size=content.size();for(unsigned n=0;n<8;++n)content.push_back(static_cast<std::uint8_t>(std::uint64_t(map_size)>>(8*n)));
     content.insert(content.end(),wrf.begin(),wrf.end());save_content_=save_fingerprint(content);
     combat_parameters_=read_turtle_combat(read_ini(assets.read("data/objects/turtle/turtle.ini")));
     instance_count_=objects.scene.instances.size();map_flags_=map.header[0];
-    // 0x40a580: special maps disable static pickups and use a different spawn
-    // lifecycle. Reject rather than reinterpret that unimplemented capability.
-    if(map.header[5])throw std::runtime_error("Special pickup-spawn map mode is outside B5c1");
     if(objects.links.size()!=objects.scene.instances.size() || objects.prototype_flags.size()!=objects.scene.prototypes.size())
         throw std::runtime_error("Object scene link/flag count mismatch");
     // 0x40c6d0: unit-parallax grid count floor(extent/256)+1. Original
@@ -62,7 +64,10 @@ LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const Ob
     const auto validate=[&](std::size_t index,bool hero) {
         const auto& instance=objects.scene.instances.at(index);const auto& link=objects.links.at(index);
         const auto flags=objects.prototype_flags.at(instance.prototype_index);
-        if(!instance.header || instance.header->parent_ref || !link.layer ||
+        const bool parent_ok=instance.header->parent_ref
+            ?(link.parent&&objects.scene.instances.at(*link.parent).type==100)
+            :!link.parent;
+        if(!instance.header || !parent_ok || !link.layer ||
            objects.scene.layers.at(*link.layer).parallax!=std::array<float,2>{1,1} || instance.geometry[6]!=0 ||
            !(flags&1) || !(flags&8) || (flags&0x1000) || static_cast<bool>(flags&2)!=hero)
             throw std::runtime_error("Unsupported B5c1 parent/layer/solid/registration configuration");
@@ -80,14 +85,13 @@ LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const Ob
         p.layer=*objects.links[spawn.original_index].layer;
         checkpoint_for_instance_[spawn.original_index]=checkpoints_.size();checkpoints_.push_back(p);
     }
-    for(const auto& spawn:decode_turtle_spawns(objects)) {
+    for(const auto& spawn:decode_turtle_spawns(objects,true)) {
         validate(spawn.original_index,false);
         SessionTurtle p;p.spawn=spawn;p.original_index=spawn.original_index;p.position=spawn.position;
         p.layer=*objects.links[spawn.original_index].layer;
         turtle_for_instance_[spawn.original_index]=turtles_.size();turtles_.push_back(p);
     }
     for(const auto& spawn:decode_entrance_spawns(objects)) {
-        if(map.header[1])throw std::runtime_error("Collection-goal completion mode is outside B5f1 normal entrance flow");
         if(!entrance_definitions_)entrance_definitions_=std::make_unique<EntranceDefinitions>(assets);
         SessionEntrance e;e.spawn=spawn;
         e.door.original_index=spawn.entrance;e.flag.original_index=spawn.flag;
@@ -130,6 +134,14 @@ LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const Ob
         for(int y=p.cells[1];y<=p.cells[3];++y)for(int x=p.cells[0];x<=p.cells[2];++x)
             cells_[static_cast<std::size_t>(y*columns_+x)].push_back(id);
     }
+    if(wave_spawn_count_>0) {
+        wave_order_.resize(pickups_.size());
+        for(std::size_t i=0;i<pickups_.size();++i)wave_order_[i]=i;
+        std::sort(wave_order_.begin(),wave_order_.end(),[&](std::size_t a,std::size_t b){
+            if(pickups_[a].spawn.star_id!=pickups_[b].spawn.star_id)return pickups_[a].spawn.star_id<pickups_[b].spawn.star_id;
+            return pickups_[a].original_index<pickups_[b].original_index;
+        });
+    }
     guidance_=std::make_unique<GuidanceSystem>(assets,objects);
     reset();
 }
@@ -164,8 +176,10 @@ void LevelSession::reset() {
     if(hero_.state().swimming)state_.air=state_.maximum_air;
     events_.clear();checkpoint_events_.clear();lifecycle_events_.clear();retry_requested_=false;
     checkpoint_rng_=1;registered_={hero_.instance_index()};
+    bonus_ticks_remaining_=bonus_duration_ticks_;
+    wave_cursor_=0;wave_active_count_=0;wave_ticks_remaining_.assign(pickups_.size(),0);
     for(auto& p:pickups_) {
-        p.enabled=true;p.active=false;p.registered=false;
+        p.enabled=(wave_spawn_count_==0);p.active=false;p.registered=false;
         p.animation.select(definitions_.definition(p.spawn.kind).animation,true,false,true);
     }
     for(auto& p:checkpoints_) {
@@ -192,17 +206,17 @@ void LevelSession::reset() {
 PortableSave LevelSession::save_progress() const {
     if(!save_supported_||state_.phase!=SessionPhase::Playing||hero_.state().death_requested||state_.health<=0||!state_.lives)
         throw std::runtime_error("Save requires a living normal map1-1 session");
-    PortableSave s;s.content=save_content_;s.score=state_.score;s.collected=state_.collected;
+    PortableSave s;s.content=save_content_;s.map_path=map_path_;s.score=state_.score;s.collected=state_.collected;
     s.stars=state_.stars;s.star_bits=state_.star_bits;s.lives=state_.lives;s.health=state_.health;
     if(state_.checkpoint)s.checkpoint=static_cast<std::uint32_t>(*state_.checkpoint);
-    for(const auto& p:pickups_)if(!p.enabled)s.pickups.push_back(static_cast<std::uint32_t>(p.original_index));
+    if(wave_spawn_count_==0)for(const auto& p:pickups_)if(!p.enabled)s.pickups.push_back(static_cast<std::uint32_t>(p.original_index));
     for(const auto& p:checkpoints_)if(p.activated)s.checkpoints.push_back(static_cast<std::uint32_t>(p.original_index));
     for(const auto& t:turtles_)if(!t.enabled||t.simulation.state().phase==TurtlePhase::Defeated)s.turtles.push_back(static_cast<std::uint32_t>(t.original_index));
     for(const auto& a:guidance_->secrets())if(!a.enabled)s.secrets.push_back(static_cast<std::uint32_t>(a.spawn.original_index));
     validate_progress(s);return s;
 }
 void LevelSession::validate_progress(const PortableSave& s) const {
-    if(!save_supported_||s.content!=save_content_)throw std::runtime_error("Save belongs to different map/WRF content");
+    if(!save_supported_||s.content!=save_content_||s.map_path!=map_path_)throw std::runtime_error("Save belongs to different map/WRF content");
     (void)encode_save(s); // Shared scalar/list invariants, even for in-memory callers.
     const auto identities=[](const auto& ids,const auto& actors,const auto& identity) {
         for(auto id:ids)if(std::none_of(actors.begin(),actors.end(),[&](const auto& a){return identity(a)==id;}))
@@ -335,10 +349,15 @@ void LevelSession::contacts(const HeroState& h,const HeroAnimationClip& clip) {
             }
             continue;
         }
-        auto& p=pickups_.at(*pickup_for_instance_.at(id));
+        const auto pickup_index=*pickup_for_instance_.at(id);
+        auto& p=pickups_.at(pickup_index);
         if(!p.enabled)continue;
         apply_pickup(state_,definitions_.definition(p.spawn.kind),p.spawn.star_id);
         events_.push_back({id,p.spawn.kind,p.spawn.star_id});p.enabled=false;
+        if(wave_spawn_count_>0) {
+            if(wave_active_count_>0)--wave_active_count_;
+            wave_ticks_remaining_[pickup_index]=0;
+        }
     }
 }
 unsigned LevelSession::spawn_drops(const SessionTurtle& t) {
@@ -387,6 +406,23 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
     guidance_->clear_events();
     // Portable terminal boundary replaces the B6 game-over menu transition.
     if(state_.phase==SessionPhase::GameOver||state_.phase==SessionPhase::Completed)return;
+    if(wave_spawn_count_>0&&state_.phase==SessionPhase::Playing) {
+        for(std::size_t i=0;i<pickups_.size();++i) {
+            if(pickups_[i].enabled&&wave_ticks_remaining_[i]>0) {
+                if(--wave_ticks_remaining_[i]==0){pickups_[i].enabled=false;if(wave_active_count_>0)--wave_active_count_;}
+            }
+        }
+        if(wave_active_count_==0&&!wave_order_.empty()&&(!collection_goal_mode_||state_.collected<pickups_.size())) {
+            std::size_t count=wave_spawn_count_;
+            if(collection_goal_mode_)count=std::min(count,pickups_.size()-state_.collected);
+            for(std::size_t k=0;k<count;++k) {
+                const auto idx=wave_order_[wave_cursor_%wave_order_.size()];++wave_cursor_;
+                auto& p=pickups_[idx];p.enabled=true;p.active=false;p.registered=false;
+                p.animation.select(definitions_.definition(p.spawn.kind).animation,true,false,true);
+                wave_ticks_remaining_[idx]=wave_lifetime_ticks_;++wave_active_count_;
+            }
+        }
+    }
     discover(view);const auto v=viewport_bounds(view);
     for(const auto id:registered_)if(id!=hero_.instance_index()) {
         auto& p=actor(id);if(!p.enabled)continue;
@@ -446,6 +482,13 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
     if(state_.phase==SessionPhase::Winning&&hero_.state().win_complete) {
         state_.phase=SessionPhase::Completed;const auto& e=entrances_.at(selected_entrance_.value());
         completion_events_.push_back({e.spawn.entrance,e.spawn.flag});
+    }
+    if(collection_goal_mode_&&state_.phase==SessionPhase::Playing) {
+        if(!pickups_.empty()&&state_.collected>=pickups_.size()) {
+            state_.phase=SessionPhase::Completed;completion_events_.push_back({0,0});
+        } else if(bonus_ticks_remaining_>0&&--bonus_ticks_remaining_==0) {
+            state_.phase=SessionPhase::Completed;completion_events_.push_back({0,0});
+        }
     }
     for(auto& t:turtles_)if(t.registered && t.enabled && t.active) {
         t.simulation.collide_and_integrate(hero_.collision_world());t.position=t.simulation.state().position;

@@ -69,6 +69,11 @@ public:
     void tick(const HeroInput&);
     void tick(const HeroInput&,const Camera& viewport); // Explicit unit-parallax camera trace.
     bool damage(const HeroDamage& request) {return hero_.damage(state_,request);}
+    const std::string& map_path() const {return map_path_;}
+    bool collection_goal_mode() const {return collection_goal_mode_;}
+    std::size_t total_goal_coins() const {return pickups_.size();}
+    unsigned bonus_ticks_remaining() const {return bonus_ticks_remaining_;}
+    std::uint8_t wave_spawn_count() const {return wave_spawn_count_;}
     const HeroLevel& hero() const {return hero_;}
     const LevelSessionState& state() const {return state_;}
     const std::vector<SessionPickup>& pickups() const {return pickups_;}
@@ -121,6 +126,15 @@ private:
     std::vector<PickupEvent> events_;
     std::vector<LifecycleEvent> lifecycle_events_;
     bool retry_requested_=false;
+    std::string map_path_;
+    bool collection_goal_mode_=false;
+    unsigned bonus_duration_ticks_=0,bonus_ticks_remaining_=0;
+    std::uint8_t wave_spawn_count_=0;
+    unsigned wave_lifetime_ticks_=0;
+    std::vector<std::size_t> wave_order_;
+    std::size_t wave_cursor_=0;
+    unsigned wave_active_count_=0;
+    std::vector<unsigned> wave_ticks_remaining_;
     std::uint64_t save_content_=0;
     bool save_supported_=false;
     std::uint32_t width_=0,height_=0;

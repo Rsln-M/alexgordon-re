@@ -27,7 +27,7 @@ struct TurtleSpawn {
     std::uint32_t initial_delay_ms=0,idle_ms=0;
     bool mirrored=false;
 };
-std::vector<TurtleSpawn> decode_turtle_spawns(const ObjectScene&);
+std::vector<TurtleSpawn> decode_turtle_spawns(const ObjectScene&,bool skip_other_variants=false);
 enum class TurtlePhase {Idle=3,Move=4,Defeated=16};
 struct TurtleState {
     CollisionVec position,velocity;
