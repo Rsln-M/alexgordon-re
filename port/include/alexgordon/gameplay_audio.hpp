@@ -12,6 +12,7 @@ struct AudioTick {
     std::vector<EntrancePhase> entrances;
     std::vector<std::string> platform_sounds;
     std::vector<std::string> enemy_sounds;
+    std::vector<std::string> hazard_sounds;
     std::string tutorial;
 };
 AudioTick audio_tick(const LevelSession&);

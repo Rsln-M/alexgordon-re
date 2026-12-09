@@ -40,6 +40,7 @@ void apply_pickup(LevelSessionState& state,const PickupDefinition& definition,st
 LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const ObjectScene& objects,const std::string& path)
     :definitions_(assets),checkpoint_definitions_(assets),turtle_definitions_(assets),jumpad_definitions_(assets),
      enemy_definitions_(assets),
+     hazard_definitions_(assets),
      hero_(assets,map,objects.scene,path),
      map_path_(path),collection_goal_mode_(map.header[1]!=0),
      bonus_duration_ticks_(static_cast<unsigned>(map.header[2])*100U),
@@ -155,6 +156,12 @@ LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const Ob
     for(auto& sp:decode_warrior_spawns(objects)){WarriorEnemyState st;st.spawn=std::move(sp);warriors_.push_back(std::move(st));}
     for(auto& sp:decode_fish_warrior_spawns(objects)){FishWarriorState st;st.spawn=std::move(sp);fish_warriors_.push_back(std::move(st));}
     for(auto& sp:decode_bomb_bird_spawns(objects)){BombBirdState st;st.spawn=std::move(sp);bomb_birds_.push_back(std::move(st));}
+    spikes_=decode_spikes(objects);
+    for(auto& sp:decode_press_units(assets,objects)){PressUnitState st;st.spawn=std::move(sp);press_units_.push_back(std::move(st));}
+    for(auto& sp:decode_traps(assets,objects)){TrapState st;st.spawn=std::move(sp);traps_.push_back(std::move(st));}
+    lose_triggers_=decode_lose_triggers(objects);
+    for(auto& sp:decode_rolling_hazards(assets,objects)){RollingHazardState st;st.spawn=std::move(sp);rolling_hazards_.push_back(std::move(st));}
+    for(auto& sp:decode_mines(objects)){MineState st;st.spawn=std::move(sp);mines_.push_back(std::move(st));}
     reset();
 }
 SessionActor& LevelSession::actor(std::size_t id) {
@@ -227,6 +234,11 @@ void LevelSession::reset() {
     for(auto& w:warriors_)reset_warrior(w,enemy_definitions_,construction_world,enemy_rng_);
     for(auto& f:fish_warriors_)reset_fish_warrior(f,enemy_definitions_);
     for(auto& b:bomb_birds_)reset_bomb_bird(b,enemy_definitions_,static_cast<float>(width_));
+    hazard_sounds_.clear();
+    for(auto& p:press_units_)reset_press_unit(p);
+    for(auto& t:traps_)reset_trap(t);
+    for(auto& r:rolling_hazards_)reset_rolling_hazard(r);
+    for(auto& m:mines_)reset_mine(m,hazard_definitions_);
     discover(camera());
 }
 // Portable checkpoint continuation; original save semantics are not asserted.
@@ -452,6 +464,7 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
     events_.clear();checkpoint_events_.clear();lifecycle_events_.clear();combat_events_.clear();completion_events_.clear();
     platform_sounds_.clear();
     enemy_sounds_.clear();
+    hazard_sounds_.clear();
     guidance_->clear_events();
     // Portable terminal boundary replaces the B6 game-over menu transition.
     if(state_.phase==SessionPhase::GameOver||state_.phase==SessionPhase::Completed)return;
@@ -554,6 +567,19 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
             if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
         }
         bullets_.erase(std::remove_if(bullets_.begin(),bullets_.end(),[](const BulletState& b){return !b.enabled;}),bullets_.end());
+        const auto& hs=hero_.state();const auto& hc=hero_.animation().clip();
+        const CollisionBounds hb_world{hs.position.x+static_cast<float>(hc.bounds_x),
+            hs.position.y+static_cast<float>(hc.bounds_y),
+            static_cast<float>(hc.bounds_width),static_cast<float>(hc.bounds_height)};
+        const CollisionVec hcenter{hb_world.x+hb_world.width*0.5f,hb_world.y+hb_world.height*0.5f};
+        for(auto& p:press_units_)tick_press_unit(p,hazard_sounds_);
+        for(auto& t:traps_) {
+            bool hit=false;HeroDamage dmg{};
+            tick_trap(t,hazard_definitions_,hero_.collision_world(),hcenter,hit,dmg,hb_world,hazard_sounds_);
+            if(hit)hero_.damage(state_,dmg);
+        }
+        for(auto& r:rolling_hazards_)tick_rolling_hazard(r,hero_.collision_world(),hcenter,hazard_sounds_);
+        for(auto& m:mines_)tick_mine(m,hazard_definitions_);
     }
     hero_.tick(input,state_,[&](const auto& h,const auto& clip){
         advance_lifecycle();tick_entrances(view);
@@ -649,6 +675,29 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
             }
         }
         bullets_.erase(std::remove_if(bullets_.begin(),bullets_.end(),[](const BulletState& b){return !b.enabled;}),bullets_.end());
+        const CollisionBounds hb_world{hx0,hy0,static_cast<float>(clip.bounds_width),static_cast<float>(clip.bounds_height)};
+        for(const auto& sp:spikes_) {
+            HeroDamage dmg{};
+            if(spike_hits_hero(sp,hb_world,dmg))hero_.damage(state_,dmg);
+        }
+        for(auto& r:rolling_hazards_) {
+            HeroDamage dmg{};
+            if(rolling_hazard_hits_hero(r,hb_world,h.velocity,dmg,hazard_sounds_))hero_.damage(state_,dmg);
+        }
+        for(auto& m:mines_) {
+            HeroDamage dmg{};
+            if(mine_hits_hero(m,hb_world,dmg,hazard_sounds_))hero_.damage(state_,dmg);
+        }
+        for(const auto& lt:lose_triggers_) {
+            if(lose_trigger_hits_hero(lt,hb_world)) {
+                if(collection_goal_mode_) {
+                    state_.phase=SessionPhase::Completed;completion_events_.push_back({0,0});
+                } else {
+                    hero_.damage(state_,{-100.0f,{0.0f,-8.0f},1126,0,false});
+                }
+                break;
+            }
+        }
     },ready);
     if(!hero_.state().climbing&&!hero_.state().death_requested&&!hero_.state().win_phase) {
         const auto& hs=hero_.state();const auto& hc=hero_.animation().clip();
@@ -684,6 +733,15 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
                     if(hit_destroy_surface_group(g,snd)&&!snd.empty())platform_sounds_.push_back(std::move(snd));
                     break;
                 }
+            }
+        }
+        for(const auto& p:press_units_) {
+            const auto pb=press_unit_bounds(p);
+            if(try_land(pb.x,pb.y,pb.x+pb.width,p.velocity))break;
+            if(p.velocity.y>0.0f&&hx1>pb.x&&hx0<pb.x+pb.width&&
+               hy1>pb.y+pb.height&&hs.position.y+hc.bounds_y<pb.y+pb.height) {
+                hero_.damage(state_,{-1.0f,{0.0f,4.0f},1110,0,false});
+                break;
             }
         }
     }
@@ -730,6 +788,10 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
         for(auto& w:warriors_)if(w.phase!=WarriorPhase::Defeated)reset_warrior(w,enemy_definitions_,hero_.collision_world(),enemy_rng_);
         for(auto& f:fish_warriors_)if(f.phase!=FishPhase::Defeated)reset_fish_warrior(f,enemy_definitions_);
         for(auto& b:bomb_birds_)if(b.phase!=BombBirdPhase::Defeated)reset_bomb_bird(b,enemy_definitions_,static_cast<float>(width_));
+        for(auto& p:press_units_)reset_press_unit(p);
+        for(auto& t:traps_)reset_trap(t);
+        for(auto& r:rolling_hazards_)reset_rolling_hazard(r);
+        for(auto& m:mines_)reset_mine(m,hazard_definitions_);
         state_.phase=SessionPhase::Playing;retry_requested_=false;
         lifecycle_events_.push_back(LifecycleEvent::Restart);
     }
@@ -820,6 +882,7 @@ std::vector<SceneActorQuad> LevelSession::quads(const Camera& view) const {
         emit_box_quad(b.image,b.position.x-b.image->width*0.5,b.position.y-b.image->height*0.5,
             b.image->width,b.image->height,b.layer,b.owner_index,b.mirrored);
     }
+    append_hazard_quads(press_units_,traps_,rolling_hazards_,mines_,view,out);
     for(const auto& e:entrances_) {
         const auto& s=e.simulation.state();const auto& def=*entrance_definitions_;
         const auto emit=[&](const std::shared_ptr<const Image>& image,double x,double y,double width,double height,

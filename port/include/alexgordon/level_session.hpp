@@ -10,6 +10,7 @@
 #include "alexgordon/level_scene.hpp"
 #include "alexgordon/platforms.hpp"
 #include "alexgordon/enemies.hpp"
+#include "alexgordon/hazards.hpp"
 
 namespace ag {
 // B5c1 context subset, 0x410980/0x4108d0/0x47d9a0. This is a fresh portable
@@ -96,6 +97,13 @@ public:
     const std::vector<BombBirdState>& bomb_birds() const {return bomb_birds_;}
     const std::vector<BulletState>& bullets() const {return bullets_;}
     const std::vector<std::string>& enemy_sounds() const {return enemy_sounds_;}
+    const std::vector<SpikeState>& spikes() const {return spikes_;}
+    const std::vector<PressUnitState>& press_units() const {return press_units_;}
+    const std::vector<TrapState>& traps() const {return traps_;}
+    const std::vector<LoseTriggerState>& lose_triggers() const {return lose_triggers_;}
+    const std::vector<RollingHazardState>& rolling_hazards() const {return rolling_hazards_;}
+    const std::vector<MineState>& mines() const {return mines_;}
+    const std::vector<std::string>& hazard_sounds() const {return hazard_sounds_;}
     const GuidanceSystem& guidance() const {return *guidance_;}
     const std::vector<CompletionEvent>& completion_events() const {return completion_events_;}
     const std::vector<CombatEvent>& combat_events() const {return combat_events_;}
@@ -116,6 +124,7 @@ private:
     TurtleCombatParameters combat_parameters_;
     JumpadDefinitions jumpad_definitions_;
     EnemyDefinitions enemy_definitions_;
+    HazardDefinitions hazard_definitions_;
     HeroLevel hero_;
     std::unique_ptr<EntranceDefinitions> entrance_definitions_;
     std::unique_ptr<GuidanceSystem> guidance_;
@@ -135,6 +144,13 @@ private:
     std::vector<BulletState> bullets_;
     std::uint32_t enemy_rng_=1;
     std::vector<std::string> enemy_sounds_;
+    std::vector<SpikeState> spikes_;
+    std::vector<PressUnitState> press_units_;
+    std::vector<TrapState> traps_;
+    std::vector<LoseTriggerState> lose_triggers_;
+    std::vector<RollingHazardState> rolling_hazards_;
+    std::vector<MineState> mines_;
+    std::vector<std::string> hazard_sounds_;
     std::vector<SessionEntrance> entrances_;
     std::vector<std::optional<std::size_t>> entrance_for_instance_;
     std::optional<std::size_t> selected_entrance_;

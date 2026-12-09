@@ -109,9 +109,10 @@ namespace {
 bool known_object(std::uint16_t type) {
     // Factory0x40d460, vtable Read slot4 and property slot0 verified in B5b.
     switch(type) {
-    case 10:case 100:case 201:case 202:case 203:case 204:case 207:case 208:case 209:
+    case 10:case 100:case 201:case 202:case 203:case 204:case 206:case 207:case 208:case 209:
     case 211:case 212:case 213:case 1001:case 1101:case 1102:case 1103:case 1104:
-    case 1105:case 1106:case 1107:case 1109:case 1116:case 1117:case 1119:case 1122:case 1127:return true;
+    case 1105:case 1106:case 1107:case 1109:case 1110:case 1111:case 1112:case 1113:
+    case 1116:case 1117:case 1119:case 1122:case 1124:case 1126:case 1127:return true;
     default:return false;
     }
 }
