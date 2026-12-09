@@ -9,6 +9,7 @@
 #include "alexgordon/guidance.hpp"
 #include "alexgordon/level_scene.hpp"
 #include "alexgordon/platforms.hpp"
+#include "alexgordon/enemies.hpp"
 
 namespace ag {
 // B5c1 context subset, 0x410980/0x4108d0/0x47d9a0. This is a fresh portable
@@ -90,6 +91,11 @@ public:
     const std::vector<BoxState>& boxes() const {return boxes_;}
     const std::vector<StairChain>& stairs() const {return stairs_;}
     const std::vector<std::string>& platform_sounds() const {return platform_sounds_;}
+    const std::vector<WarriorEnemyState>& warriors() const {return warriors_;}
+    const std::vector<FishWarriorState>& fish_warriors() const {return fish_warriors_;}
+    const std::vector<BombBirdState>& bomb_birds() const {return bomb_birds_;}
+    const std::vector<BulletState>& bullets() const {return bullets_;}
+    const std::vector<std::string>& enemy_sounds() const {return enemy_sounds_;}
     const GuidanceSystem& guidance() const {return *guidance_;}
     const std::vector<CompletionEvent>& completion_events() const {return completion_events_;}
     const std::vector<CombatEvent>& combat_events() const {return combat_events_;}
@@ -109,6 +115,7 @@ private:
     TurtleDefinitions turtle_definitions_;
     TurtleCombatParameters combat_parameters_;
     JumpadDefinitions jumpad_definitions_;
+    EnemyDefinitions enemy_definitions_;
     HeroLevel hero_;
     std::unique_ptr<EntranceDefinitions> entrance_definitions_;
     std::unique_ptr<GuidanceSystem> guidance_;
@@ -122,6 +129,12 @@ private:
     std::vector<BoxState> boxes_;
     std::vector<StairChain> stairs_;
     std::vector<std::string> platform_sounds_;
+    std::vector<WarriorEnemyState> warriors_;
+    std::vector<FishWarriorState> fish_warriors_;
+    std::vector<BombBirdState> bomb_birds_;
+    std::vector<BulletState> bullets_;
+    std::uint32_t enemy_rng_=1;
+    std::vector<std::string> enemy_sounds_;
     std::vector<SessionEntrance> entrances_;
     std::vector<std::optional<std::size_t>> entrance_for_instance_;
     std::optional<std::size_t> selected_entrance_;

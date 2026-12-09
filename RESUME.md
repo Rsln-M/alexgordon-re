@@ -1,5 +1,63 @@
 # RESUME.md
 
+## Current B8c2 completion handoff — 2026-12-09
+
+**B8c2** (World 1–5 non-turtle `cWarrior` `1107`, `cFishWarrior` `1119`,
+`cBombBird` `1122`, `cBullet`, and `cDynamicCoin` `1118` drops) is **DONE** on
+`work` profile (`path-b8`); **B8** remains `IN PROGRESS` (**B8c3**–**B8g**
+queued, **B8c3** next pending user go-ahead).
+
+Read `recon/b8c2_results.md`, `recon/b8c2_evidence.md`, and `NOTES.md §11.55`:
+- `1119` and `1122` are registered in `port/src/scene.cpp`; `enemies_core`
+  (`port/include/alexgordon/enemies.hpp` / `port/src/enemies.cpp`) implements
+  `EnemyDefinitions`, `BulletState`, `spawn_enemy_drops`, non-turtle `cWarrior`
+  (`267` instances; `78` variant `7` turtles remain untouched in `turtles.cpp`),
+  `cFishWarrior` (`141` instances), and `cBombBird` (`34` instances).
+- Integrated into `LevelSession`, `GameplayAudio`, and `PortableSave` (defeated
+  enemies persist across checkpoint saves and survive death retries).
+- **Verification:** `python3 tools/dev.py build` PASS with `0` warnings
+  (`recon/b8c2_build.log`); `./port/build-work/enemies_tests` PASS (`9` unit +
+  `42` corpus checks); `python3 tools/dev.py test` `70/70` CTest PASS in
+  `958.21s` (`recon/b8c2_tests.log`), including `hero_trace_rates`.
+- Git remains user-managed on `path-b8`; no `src/` or original assets were
+  modified.
+
+## Historical B8c2.1 handoff — 2026-12-09
+
+**B8c2.1** (corpus tag scan, `.ini` dump, and binary evidence extraction for
+World 1–5 enemies and dynamic spawns) is **DONE** on `work` profile
+(`path-b8`); **B8c2** remains `IN PROGRESS` (**B8c2.2–B8c2.5** ready to
+implement in a fresh session without re-running `rea`).
+
+Read `recon/b8c2_map_tags.json`, `recon/b8c2_object_inis.txt`,
+`recon/b8c2_evidence_01.json`..`22.json`, and `NOTES.md §11.54`:
+- **Corpus counts (`51` maps):** `1107` (`cWarrior`) = `345` across 30 maps
+  (`tag 145` in `0..8`, no `tag 55` on any instance; `78` are variant `7`
+  turtles, `267` are non-turtle variants); `1119` (`cFishWarrior`) = `141`
+  across 10 maps (`tag 139` in `0..4`); `1122` (`cBombBird`) = `34` across
+  7 maps (`tag 139` in `0..2`).
+- **Recovered variant tables (`rea@7.0.0` + Ghidra `12.2`):**
+  - `cWarrior` (`0x44a530`): `0=dog` (`1.2`), `1=panda`, `2=hiena` (`1.3`),
+    `3=archer` (`throw_id=2` `arrow.tga`), `4=hippo` (`throw_id=1` `stone1.tga`),
+    `5=beaver`, `6=hedgehog` (`damage_on_contact=1`), `7=turtle` (keep in
+    `turtles.cpp` untouched), `8=bars/bars.ini`.
+  - `cFishWarrior` (`0x443040`): `0=fish.ini` (`0.9`), `1=shark.ini`,
+    `2=fly_bird.ini`, `3=jump_fish.ini`, `4=kamikaze.ini` (`0.65`).
+  - `cBombBird` (`0x43b950`): `0=ride_bomb.ini` (drops `bomb.tga` `cBullet`),
+    `1=ride_bird.ini`, `2=ride_fish.ini` (`0.9`), `3=ride_shark.ini`.
+  - `cBullet` (`0x43e550`/`0x4401e0`) and `cBox::Contact` (`0x456420` in
+    `recon/b8c1_evidence_27.json`) recovered.
+- **Host tool note:** `rea@7.0.0` requires
+  `JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 GHIDRA_INSTALL_DIR=/home/user/tools/ghidra_12.2_PUBLIC`
+  (keep system default Java 21 untouched for Android Gradle).
+- **State:** No `src/`, `port/`, or original asset files were modified; no
+  builds/tests were run in this unit (`68/68` B8c1 CTest remains latest);
+  Git remains user-managed on `path-b8`.
+- **Next:** Summarize `recon/b8c2_evidence.md` from `01..22.json`, then
+  implement **B8c2.2** (`cBullet`/`cDynamicCoin`), **B8c2.3** (non-turtle
+  `cWarrior`), **B8c2.4** (`cFishWarrior`/`cBombBird`), and **B8c2.5**
+  (`LevelSession`/`GameplayAudio`/`PortableSave`/tests/full verification).
+
 ## Current B8c1 completion handoff — 2026-12-09
 
 **B8c1** (World 1 completion & interactive platforms/surfaces: `cDestroySurface`

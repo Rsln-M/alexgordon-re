@@ -39,6 +39,7 @@ void apply_pickup(LevelSessionState& state,const PickupDefinition& definition,st
 }
 LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const ObjectScene& objects,const std::string& path)
     :definitions_(assets),checkpoint_definitions_(assets),turtle_definitions_(assets),jumpad_definitions_(assets),
+     enemy_definitions_(assets),
      hero_(assets,map,objects.scene,path),
      map_path_(path),collection_goal_mode_(map.header[1]!=0),
      bonus_duration_ticks_(static_cast<unsigned>(map.header[2])*100U),
@@ -151,6 +152,9 @@ LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const Ob
     destroy_surfaces_=decode_destroy_surfaces(assets,objects,crack_image_);
     for(auto& sp:decode_box_spawns(assets,objects)) {BoxState st;st.spawn=std::move(sp);boxes_.push_back(std::move(st));}
     stairs_=decode_stair_chains(assets,objects);
+    for(auto& sp:decode_warrior_spawns(objects)){WarriorEnemyState st;st.spawn=std::move(sp);warriors_.push_back(std::move(st));}
+    for(auto& sp:decode_fish_warrior_spawns(objects)){FishWarriorState st;st.spawn=std::move(sp);fish_warriors_.push_back(std::move(st));}
+    for(auto& sp:decode_bomb_bird_spawns(objects)){BombBirdState st;st.spawn=std::move(sp);bomb_birds_.push_back(std::move(st));}
     reset();
 }
 SessionActor& LevelSession::actor(std::size_t id) {
@@ -210,12 +214,19 @@ void LevelSession::reset() {
     }
     fall_rng_=1;
     platform_sounds_.clear();
+    enemy_sounds_.clear();
     for(auto& j:jumpads_)reset_jumpad(j,jumpad_definitions_);
     for(auto& e:elevators_)reset_elevator(e);
     for(auto& f:fall_surfaces_)reset_fall_surface(f);
     for(auto& g:destroy_surfaces_)reset_destroy_surface_group(g);
     for(auto& b:boxes_)reset_box(b);
     for(auto& s:stairs_)reset_stair_chain(s);
+    enemy_rng_=1;
+    bullets_.clear();
+    enemy_sounds_.clear();
+    for(auto& w:warriors_)reset_warrior(w,enemy_definitions_,construction_world,enemy_rng_);
+    for(auto& f:fish_warriors_)reset_fish_warrior(f,enemy_definitions_);
+    for(auto& b:bomb_birds_)reset_bomb_bird(b,enemy_definitions_,static_cast<float>(width_));
     discover(camera());
 }
 // Portable checkpoint continuation; original save semantics are not asserted.
@@ -228,6 +239,10 @@ PortableSave LevelSession::save_progress() const {
     if(wave_spawn_count_==0)for(const auto& p:pickups_)if(!p.enabled)s.pickups.push_back(static_cast<std::uint32_t>(p.original_index));
     for(const auto& p:checkpoints_)if(p.activated)s.checkpoints.push_back(static_cast<std::uint32_t>(p.original_index));
     for(const auto& t:turtles_)if(!t.enabled||t.simulation.state().phase==TurtlePhase::Defeated)s.turtles.push_back(static_cast<std::uint32_t>(t.original_index));
+    for(const auto& w:warriors_)if(w.phase==WarriorPhase::Defeated)s.turtles.push_back(static_cast<std::uint32_t>(w.spawn.original_index));
+    for(const auto& f:fish_warriors_)if(f.phase==FishPhase::Defeated)s.turtles.push_back(static_cast<std::uint32_t>(f.spawn.original_index));
+    for(const auto& b:bomb_birds_)if(b.phase==BombBirdPhase::Defeated)s.turtles.push_back(static_cast<std::uint32_t>(b.spawn.original_index));
+    std::sort(s.turtles.begin(),s.turtles.end());
     for(const auto& a:guidance_->secrets())if(!a.enabled)s.secrets.push_back(static_cast<std::uint32_t>(a.spawn.original_index));
     validate_progress(s);return s;
 }
@@ -239,7 +254,14 @@ void LevelSession::validate_progress(const PortableSave& s) const {
             throw std::runtime_error("Save identity does not belong to expected actor family");
     };
     const auto actor_id=[](const auto& p){return p.original_index;};
-    identities(s.pickups,pickups_,actor_id);identities(s.checkpoints,checkpoints_,actor_id);identities(s.turtles,turtles_,actor_id);
+    identities(s.pickups,pickups_,actor_id);identities(s.checkpoints,checkpoints_,actor_id);
+    for(auto id:s.turtles) {
+        const bool ok=std::any_of(turtles_.begin(),turtles_.end(),[&](const auto& a){return a.original_index==id;}) ||
+            std::any_of(warriors_.begin(),warriors_.end(),[&](const auto& a){return a.spawn.original_index==id;}) ||
+            std::any_of(fish_warriors_.begin(),fish_warriors_.end(),[&](const auto& a){return a.spawn.original_index==id;}) ||
+            std::any_of(bomb_birds_.begin(),bomb_birds_.end(),[&](const auto& a){return a.spawn.original_index==id;});
+        if(!ok)throw std::runtime_error("Save identity does not belong to expected actor family");
+    }
     identities(s.secrets,guidance_->secrets(),[](const auto& a){return a.spawn.original_index;});
     if(s.collected<s.pickups.size())throw std::runtime_error("Save pickup total is inconsistent");
     if(s.checkpoint==UINT32_MAX&&!s.checkpoints.empty())throw std::runtime_error("Save lacks latest activated checkpoint");
@@ -255,6 +277,15 @@ void LevelSession::restore_progress(const PortableSave& s) {
     }
     for(auto& t:turtles_)if(std::binary_search(s.turtles.begin(),s.turtles.end(),t.original_index)) {
         t.simulation.defeat();t.enabled=false;
+    }
+    for(auto& w:warriors_)if(std::binary_search(s.turtles.begin(),s.turtles.end(),w.spawn.original_index)) {
+        w.phase=WarriorPhase::Defeated;w.position.y=static_cast<float>(height_)+200.0f;
+    }
+    for(auto& f:fish_warriors_)if(std::binary_search(s.turtles.begin(),s.turtles.end(),f.spawn.original_index)) {
+        f.phase=FishPhase::Defeated;f.position.y=static_cast<float>(height_)+200.0f;
+    }
+    for(auto& b:bomb_birds_)if(std::binary_search(s.turtles.begin(),s.turtles.end(),b.spawn.original_index)) {
+        b.phase=BombBirdPhase::Defeated;b.active=false;
     }
     guidance_->restore_secrets(s.secrets);
     hero_.respawn(state_.respawn_position,state_);state_.health=s.health;
@@ -420,6 +451,7 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
         throw std::runtime_error("B5c1 requires a finite unit-parallax viewport");
     events_.clear();checkpoint_events_.clear();lifecycle_events_.clear();combat_events_.clear();completion_events_.clear();
     platform_sounds_.clear();
+    enemy_sounds_.clear();
     guidance_->clear_events();
     // Portable terminal boundary replaces the B6 game-over menu transition.
     if(state_.phase==SessionPhase::GameOver||state_.phase==SessionPhase::Completed)return;
@@ -503,6 +535,26 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
         if(!snd.empty())platform_sounds_.push_back(std::move(snd));
     }
     for(auto& s:stairs_)tick_stair_chain(s);
+    const bool ready_enemies=selected_entrance_&&entrances_[*selected_entrance_].simulation.state().phase==EntrancePhase::Open;
+    if(ready_enemies&&state_.phase==SessionPhase::Playing) {
+        for(auto& w:warriors_) {
+            std::string snd;
+            tick_warrior(w,enemy_definitions_,hero_.collision_world(),hero_.state(),static_cast<float>(height_),enemy_rng_,bullets_,snd);
+            if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
+        }
+        for(auto& f:fish_warriors_)tick_fish_warrior(f,enemy_definitions_,hero_.state(),static_cast<float>(height_));
+        for(auto& b:bomb_birds_) {
+            std::string snd;
+            tick_bomb_bird(b,enemy_definitions_,hero_.state(),static_cast<float>(width_),static_cast<float>(height_),bullets_,snd);
+            if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
+        }
+        for(auto& bul:bullets_) {
+            std::string snd;
+            tick_bullet(bul,hero_.collision_world(),static_cast<float>(width_),static_cast<float>(height_),snd);
+            if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
+        }
+        bullets_.erase(std::remove_if(bullets_.begin(),bullets_.end(),[](const BulletState& b){return !b.enabled;}),bullets_.end());
+    }
     hero_.tick(input,state_,[&](const auto& h,const auto& clip){
         advance_lifecycle();tick_entrances(view);
         guidance_->tick(h.position,{static_cast<float>(clip.bounds_x),static_cast<float>(clip.bounds_y),
@@ -548,6 +600,55 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
         }
         if(!h.climbing&&touching_stair&&input.vertical!=0)hero_.set_climbing(true,touching_rope);
         else if(h.climbing&&!touching_stair)hero_.set_climbing(false);
+        const CollisionBounds hb{static_cast<float>(clip.bounds_x),static_cast<float>(clip.bounds_y),
+            static_cast<float>(clip.bounds_width),static_cast<float>(clip.bounds_height)};
+        const auto spawn_drops_for=[&](CollisionVec center,std::size_t layer,const EnemyCombatParams& cp) {
+            for(const auto& motion:spawn_enemy_drops(center,cp,state_.lives,state_.health,drop_rng_,drop_kind_rng_)) {
+                SessionDrop d;d.original_index=instance_count_+drops_.size();d.position=motion.position;d.layer=layer;d.motion=motion;
+                d.animation.select(definitions_.definition(motion.kind).animation,true,false,true);
+                drops_.push_back(d);
+            }
+        };
+        for(auto& w:warriors_) {
+            bool defeated=false;float bvel=0;unsigned bms=0;HeroDamage dmg{};std::string snd;
+            if(warrior_hero_contact(w,enemy_definitions_,h,hb,defeated,bvel,bms,dmg,snd)) {
+                if(defeated) {
+                    const auto wb=warrior_bounds(w,enemy_definitions_);
+                    spawn_drops_for({w.position.x+wb.x+wb.width*0.5f,w.position.y+wb.y+wb.height*0.5f},w.spawn.layer,enemy_definitions_.warrior(w.spawn.variant).combat);
+                    hero_.bounce(bvel,bms);
+                } else hero_.damage(state_,dmg);
+                if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
+            }
+        }
+        for(auto& f:fish_warriors_) {
+            bool defeated=false;float bvel=0;unsigned bms=0;HeroDamage dmg{};std::string snd;
+            if(fish_warrior_hero_contact(f,enemy_definitions_,h,hb,defeated,bvel,bms,dmg,snd)) {
+                if(defeated) {
+                    const auto fb=fish_warrior_bounds(f,enemy_definitions_);
+                    spawn_drops_for({f.position.x+fb.x+fb.width*0.5f,f.position.y+fb.y+fb.height*0.5f},f.spawn.layer,enemy_definitions_.fish_warrior(f.spawn.variant).combat);
+                    hero_.bounce(bvel,bms);
+                } else hero_.damage(state_,dmg);
+                if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
+            }
+        }
+        for(auto& b:bomb_birds_) {
+            bool defeated=false;float bvel=0;unsigned bms=0;HeroDamage dmg{};std::string snd;
+            if(bomb_bird_hero_contact(b,enemy_definitions_,h,hb,defeated,bvel,bms,dmg,snd)) {
+                if(defeated) {
+                    const auto bb=bomb_bird_bounds(b,enemy_definitions_);
+                    spawn_drops_for({b.position.x+bb.x+bb.width*0.5f,b.position.y+bb.y+bb.height*0.5f},b.spawn.layer,enemy_definitions_.bomb_bird(b.spawn.variant).combat);
+                    hero_.bounce(bvel,bms);
+                } else hero_.damage(state_,dmg);
+                if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
+            }
+        }
+        for(auto& bul:bullets_) {
+            HeroDamage dmg{};
+            if(bullet_hits_hero(bul,h,hb,dmg)) {
+                hero_.damage(state_,dmg);
+            }
+        }
+        bullets_.erase(std::remove_if(bullets_.begin(),bullets_.end(),[](const BulletState& b){return !b.enabled;}),bullets_.end());
     },ready);
     if(!hero_.state().climbing&&!hero_.state().death_requested&&!hero_.state().win_phase) {
         const auto& hs=hero_.state();const auto& hc=hero_.animation().clip();
@@ -625,6 +726,10 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
         for(auto& e:elevators_)reset_elevator(e);
         for(auto& f:fall_surfaces_)reset_fall_surface(f);
         for(auto& s:stairs_)reset_stair_chain(s);
+        bullets_.clear();
+        for(auto& w:warriors_)if(w.phase!=WarriorPhase::Defeated)reset_warrior(w,enemy_definitions_,hero_.collision_world(),enemy_rng_);
+        for(auto& f:fish_warriors_)if(f.phase!=FishPhase::Defeated)reset_fish_warrior(f,enemy_definitions_);
+        for(auto& b:bomb_birds_)if(b.phase!=BombBirdPhase::Defeated)reset_bomb_bird(b,enemy_definitions_,static_cast<float>(width_));
         state_.phase=SessionPhase::Playing;retry_requested_=false;
         lifecycle_events_.push_back(LifecycleEvent::Restart);
     }
@@ -642,6 +747,24 @@ std::vector<SceneActorQuad> LevelSession::quads(const Camera& view) const {
     }
     for(const auto& d:drops_)if(d.registered&&d.enabled&&drop_visible(d.motion))out.push_back({
         make_hero_quad(d.animation.clip(),d.animation.frame(),d.position.x,d.position.y,false,view),d.layer,d.original_index});
+    for(const auto& w:warriors_) {
+        if(w.position.y>static_cast<float>(height_)+150.0f)continue;
+        const float sc=enemy_definitions_.warrior(w.spawn.variant).scale;
+        out.push_back({make_hero_quad(w.animation.clip(),w.animation.frame(),w.position.x,w.position.y,w.direction>0,view,0,sc,sc),
+            w.spawn.layer,w.spawn.original_index});
+    }
+    for(const auto& f:fish_warriors_) {
+        if(f.position.y>static_cast<float>(height_)+150.0f)continue;
+        const float sc=enemy_definitions_.fish_warrior(f.spawn.variant).scale;
+        out.push_back({make_hero_quad(f.animation.clip(),f.animation.frame(),f.position.x,f.position.y,f.direction>0,view,0,sc,sc),
+            f.spawn.layer,f.spawn.original_index});
+    }
+    for(const auto& b:bomb_birds_) {
+        if(!b.active)continue;
+        const float sc=enemy_definitions_.bomb_bird(b.spawn.variant).scale;
+        out.push_back({make_hero_quad(b.animation.clip(),b.animation.frame(),b.position.x,b.position.y,b.direction>0,view,0,sc,sc),
+            b.spawn.layer,b.spawn.original_index});
+    }
     const auto emit_box_quad=[&](const std::shared_ptr<const Image>& img,double x,double y,double w,double h,
                                  std::size_t layer,std::size_t id,bool mirror_x=false,std::uint8_t alpha=255,
                                  float u0=0,float v0=0,float u1=1,float v1=1) {
@@ -692,6 +815,11 @@ std::vector<SceneActorQuad> LevelSession::quads(const Camera& view) const {
     for(const auto& chain:stairs_)for(const auto& n:chain.nodes)
         emit_box_quad(n.image,n.position.x+n.authored_bounds.x,n.position.y+n.authored_bounds.y,
             n.authored_bounds.width,n.authored_bounds.height,n.layer,n.original_index);
+    for(const auto& b:bullets_) {
+        if(!b.enabled||!b.image)continue;
+        emit_box_quad(b.image,b.position.x-b.image->width*0.5,b.position.y-b.image->height*0.5,
+            b.image->width,b.image->height,b.layer,b.owner_index,b.mirrored);
+    }
     for(const auto& e:entrances_) {
         const auto& s=e.simulation.state();const auto& def=*entrance_definitions_;
         const auto emit=[&](const std::shared_ptr<const Image>& image,double x,double y,double width,double height,

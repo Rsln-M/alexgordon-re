@@ -8,6 +8,7 @@ AudioTick audio_tick(const LevelSession& s) {
     out.combat=s.combat_events();
     for(const auto& e:s.entrances())out.entrances.push_back(e.simulation.state().phase);
     out.platform_sounds=s.platform_sounds();
+    out.enemy_sounds=s.enemy_sounds();
     if(const auto* p=s.guidance().prompt())out.tutorial=p->key;
     return out;
 }
@@ -69,6 +70,7 @@ std::vector<std::string> GameplayAudio::advance(const AudioTick& tick) {
         else if(phase==EntrancePhase::Open)out.push_back("WIN_FINISH_DESTRUCTION");
     }
     for(const auto& snd:tick.platform_sounds)out.push_back(snd);
+    for(const auto& snd:tick.enemy_sounds)out.push_back(snd);
     auto feedback=[&](const std::string& key,bool active) {
         auto& f=feedback_.at(key);
         if(active&&h.tick-f.last>=f.period){out.push_back(f.key);f.last=h.tick;return true;}

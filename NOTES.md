@@ -5,7 +5,13 @@
 Host follow-up 2026-11-09: user cloned to CachyOS; current asset root is
 `/home/ruslan/Alex Gordon v1.0.3 RUS`. See ENVIRONMENTS.md and ignored
 `.environment.local`; historical WSL paths/tool availability are host-specific.
-Current B8c1 completion — 2026-12-09: B8c1 DONE on `work` profile (`path-b8`).
+Current B8c2 completion — 2026-12-09: B8c2 DONE on `work` profile (`path-b8`).
+Non-turtle `cWarrior` (`1107`, `267` instances), `cFishWarrior` (`1119`, `141`),
+`cBombBird` (`1122`, `34`), `cBullet`, and generalized `cDynamicCoin` (`1118`)
+drops are implemented in `enemies_core`, integrated into `LevelSession` /
+`GameplayAudio` / `PortableSave`, and verified (`70/70` CTest PASS, `0` build
+warnings). See §11.55 and `recon/b8c2_results.md`. **B8c3** is next pending go-ahead.
+Historical B8c1 completion — 2026-12-09: B8c1 DONE on `work` profile (`path-b8`).
 All 7 interactive platform/surface/jumpad/box/stair families (`208`, `209`, `1101`,
 `1102`, `1109`, `1116`, `1117`) are decoded, integrated into `LevelSession` /
 `HeroSimulation` / `GameplayAudio`, and verified across all 51 maps; full
@@ -1286,10 +1292,11 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B7c | Manual local asset import and app-private saves/settings | DONE at user-accepted scope — user reports all phone checks passed; prior synthetic15/15, desktop61/61 and APK/signature checks PASS | 2026-11-10 |
 | B7d | Landscape multi-touch controls and viewport transforms | DONE at user-reported core touch scope; unreported checklist details unverified | 2026-11-16 |
 | B7e | Lifecycle/audio/GLES recovery and cross-platform device verification | DONE at user-reported partial phone scope — steps 1–4, 6–7 user-checked; step 5 audio-focus, actual GLES context loss and Android traces unverified/deferred | 2026-12-07 |
-| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | IN PROGRESS — B8a–B8c1 DONE; B8c2–B8g queued | 2026-12-08 |
+| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | IN PROGRESS — B8a–B8c2 DONE; B8c3–B8g queued | 2026-12-08 |
 | B8a | Corpus-wide inventory, progression & localization audit | DONE — 51 maps/38 n2_types (11 implemented, 6 partial, 21 unimplemented), 29 DTM modules, 2,364 files audited; `recon/b8a_corpus_inventory.md` | 2026-12-08 |
 | B8b | Multi-level loading, `header[1]`/`header[5]` modes, overworld catalog & save v2 | DONE — 19 pickup kinds, 50/50 levels load & tick, v1+v2 saves, 66/66 CTest PASS; `recon/b8b_results.md` | 2026-12-08 |
 | B8c1 | World 1 completion & interactive platforms/surfaces (`208`, `209`, `1101`, `1102`, `1109`, `1116`, `1117`) | DONE — 41 `rea` bundles, `platforms.hpp/.cpp`, hero/session/audio integration, `68/68` CTest PASS; `recon/b8c1_results.md` | 2026-12-09 |
+| B8c2 | World 1–5 enemies (`1107` non-turtle, `1119`, `1122`), `cBullet`, & `cDynamicCoin` (`1118`) drops | DONE — 22 `rea` bundles, `enemies.hpp/.cpp`, session/audio/save integration, `70/70` CTest PASS; `recon/b8c2_results.md` | 2026-12-09 |
 
 ### 11.4 Portable verification and transition checks
 
@@ -3439,3 +3446,53 @@ Implemented **B8c1** on `work` profile (`path-b8`) using binary evidence in
 - **Deferred:** `B8c2` (non-turtle `cWarrior` variants, `cFishWarrior`,
   `cBombBird`, `cDynamicCoin`, `cBullet`), `B8c3` (hazards/traps), and `B8d`–`B8g`.
   **B8c2** is next pending user go-ahead.
+
+### 11.54 B8c2.1 enemy/projectile corpus & binary evidence (paused before B8c2.2) — 2026-12-09
+
+Completed read-only **B8c2.1** investigation on `work` profile (`path-b8`):
+- **Corpus & `.ini` inventory:** Saved `recon/b8c2_map_tags.json` (`1107`: 345
+  across 30 maps with `tag 145` in `0..8` and no `tag 55`; `1119`: 141 across
+  10 maps with `tag 139` in `0..4`; `1122`: 34 across 7 maps with `tag 139` in
+  `0..2`) and `recon/b8c2_object_inis.txt`.
+- **Ghidra `12.2` / `rea@7.0.0` evidence (`recon/b8c2_evidence_01.json`..`22.json`):**
+  Decompiled `cWarrior` (`0x44a530`, `0x44f080`, `0x44a7a0`, `0x44f750`,
+  `0x44e970`, `0x44efb0`, `0x44aec0`), `cFishWarrior` (`0x444350`, `0x443040`,
+  `0x443150`, `0x4438d0`, `0x4442d0`, `0x447b00`), `cBombBird` (`0x43b950`,
+  `0x43ba70`, `0x43bd50`, `0x43da30`, `0x43bab0`, `0x43dbc0`, `0x43e110`), and
+  `cBullet` (`0x43e550`, `0x4401e0`), plus `cBox::Contact` (`0x456420` in
+  `recon/b8c1_evidence_27.json`).
+- **Tooling note:** `rea@7.0.0` requires `JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64`
+  and `GHIDRA_INSTALL_DIR=/home/user/tools/ghidra_12.2_PUBLIC` (installed by
+  user; keep system default Java 21 for Android Gradle).
+- **State:** No `src/`, `port/`, or asset files were modified; `68/68` B8c1 CTest
+  baseline is untouched. Next session writes `recon/b8c2_evidence.md` and
+  implements **B8c2.2–B8c2.5**.
+
+### 11.55 B8c2 completion: World 1–5 enemies, projectiles & dynamic coins — 2026-12-09
+
+Implemented **B8c2 (B8c2.2–B8c2.5)** on `work` profile (`path-b8`) from saved
+evidence (`recon/b8c2_evidence.md`, `recon/b8c2_evidence_01.json`..`22.json`,
+`recon/b8c1_evidence_27.json`):
+
+- **Scene & `enemies_core`:** Registered `1119` (`cFishWarrior`) and `1122`
+  (`cBombBird`) in `port/src/scene.cpp`. Added `port/include/alexgordon/enemies.hpp`
+  and `port/src/enemies.cpp` (`enemies_core` in `port/CMakeLists.txt`), including
+  `EnemyDefinitions` (8 non-turtle `cWarrior` variants `0..6, 8`, 5 `cFishWarrior`
+  variants `0..4`, 4 `cBombBird` variants `0..3`, plus `arrow.tga`, `stone1.tga`,
+  `bomb.tga`), `BulletState` (`Arrow`, `Stone`, `Bomb`), `spawn_enemy_drops`
+  (reusing `DropState` / `turtle_drop_kind`), and full decode/update/contact logic.
+  Variant `7` turtles remain untouched in `turtles.cpp`.
+- **`LevelSession`, `GameplayAudio` & `PortableSave`:** Integrated enemy/bullet
+  ticks, hero contacts, drop spawns, death-retry resets, scaled quads, `enemy_sounds`
+  forwarding (`gameplay_audio.hpp/.cpp`), and `PortableSave` defeated-enemy
+  persistence/validation/restoration (`level_session.hpp/.cpp`).
+- **Verification:** Added `port/tests/enemies.cpp` (`enemies_unit`: `9` checks
+  PASS; `enemies_corpus`: `42` checks PASS, exact corpus counts `78` turtles +
+  `267` non-turtle `cWarrior` = `345`, `141` `cFishWarrior`, `34` `cBombBird`,
+  multi-world determinism on `map1-2`/`1-3`/`1-6`/`3-8`/`4-1`/`5-4`, `PortableSave`
+  v2 round-trip, `GameplayAudio`). `python3 tools/dev.py build` PASS with `0`
+  warnings (`recon/b8c2_build.log`); `python3 tools/dev.py test` `70/70` CTest
+  PASS in `958.21s` (`recon/b8c2_tests.log`), including `hero_trace_rates`.
+- **Deferred:** Exact melee/lunge sub-function curves, ambient `[snd_step]`
+  footsteps, and bomb explosion particles (`B8e`). **B8c3** (hazards/traps) is
+  next pending user go-ahead.
