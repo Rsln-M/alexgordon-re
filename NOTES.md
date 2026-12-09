@@ -5,7 +5,15 @@
 Host follow-up 2026-11-09: user cloned to CachyOS; current asset root is
 `/home/ruslan/Alex Gordon v1.0.3 RUS`. See ENVIRONMENTS.md and ignored
 `.environment.local`; historical WSL paths/tool availability are host-specific.
-Current B8c2 completion — 2026-12-09: B8c2 DONE on `work` profile (`path-b8`).
+Current B8c3 completion — 2026-12-09: B8c3 DONE on `work` profile (`path-b8`).
+All 7 World 1–5 hazard/trap/lose families (`cSpike` `206`, `cPressUnit` `1110`,
+`cRollingStone` `1111`, `cRollingBarell` `1112`, `cTrap` `1113`, `cMine` `1124`,
+`cLoseTrigger` `1126`) are registered and implemented in `hazards_core`,
+integrated into `LevelSession` / `GameplayAudio`, and verified (`72/72` CTest
+PASS, `0` build warnings). `cCannon` (`1115`) and `cLaunchStone` (`1123`)
+confirmed unused. See §11.56 and `recon/b8c3_results.md`. **B8d** is next
+pending go-ahead.
+Historical B8c2 completion — 2026-12-09: B8c2 DONE on `work` profile (`path-b8`).
 Non-turtle `cWarrior` (`1107`, `267` instances), `cFishWarrior` (`1119`, `141`),
 `cBombBird` (`1122`, `34`), `cBullet`, and generalized `cDynamicCoin` (`1118`)
 drops are implemented in `enemies_core`, integrated into `LevelSession` /
@@ -1292,11 +1300,12 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B7c | Manual local asset import and app-private saves/settings | DONE at user-accepted scope — user reports all phone checks passed; prior synthetic15/15, desktop61/61 and APK/signature checks PASS | 2026-11-10 |
 | B7d | Landscape multi-touch controls and viewport transforms | DONE at user-reported core touch scope; unreported checklist details unverified | 2026-11-16 |
 | B7e | Lifecycle/audio/GLES recovery and cross-platform device verification | DONE at user-reported partial phone scope — steps 1–4, 6–7 user-checked; step 5 audio-focus, actual GLES context loss and Android traces unverified/deferred | 2026-12-07 |
-| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | IN PROGRESS — B8a–B8c2 DONE; B8c3–B8g queued | 2026-12-08 |
+| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | IN PROGRESS — B8a–B8c3 DONE; B8d–B8g queued | 2026-12-09 |
 | B8a | Corpus-wide inventory, progression & localization audit | DONE — 51 maps/38 n2_types (11 implemented, 6 partial, 21 unimplemented), 29 DTM modules, 2,364 files audited; `recon/b8a_corpus_inventory.md` | 2026-12-08 |
 | B8b | Multi-level loading, `header[1]`/`header[5]` modes, overworld catalog & save v2 | DONE — 19 pickup kinds, 50/50 levels load & tick, v1+v2 saves, 66/66 CTest PASS; `recon/b8b_results.md` | 2026-12-08 |
 | B8c1 | World 1 completion & interactive platforms/surfaces (`208`, `209`, `1101`, `1102`, `1109`, `1116`, `1117`) | DONE — 41 `rea` bundles, `platforms.hpp/.cpp`, hero/session/audio integration, `68/68` CTest PASS; `recon/b8c1_results.md` | 2026-12-09 |
 | B8c2 | World 1–5 enemies (`1107` non-turtle, `1119`, `1122`), `cBullet`, & `cDynamicCoin` (`1118`) drops | DONE — 22 `rea` bundles, `enemies.hpp/.cpp`, session/audio/save integration, `70/70` CTest PASS; `recon/b8c2_results.md` | 2026-12-09 |
+| B8c3 | World 1–5 hazards, traps & lose triggers (`206`, `1110`, `1111`, `1112`, `1113`, `1124`, `1126`) | DONE — 44 `rea` bundles, `hazards.hpp/.cpp`, session/audio integration, `72/72` CTest PASS; `recon/b8c3_results.md` | 2026-12-09 |
 
 ### 11.4 Portable verification and transition checks
 
@@ -3496,3 +3505,33 @@ evidence (`recon/b8c2_evidence.md`, `recon/b8c2_evidence_01.json`..`22.json`,
 - **Deferred:** Exact melee/lunge sub-function curves, ambient `[snd_step]`
   footsteps, and bomb explosion particles (`B8e`). **B8c3** (hazards/traps) is
   next pending user go-ahead.
+
+### 11.56 B8c3 completion: World 1–5 hazards, traps & lose triggers — 2026-12-09
+
+Implemented **B8c3** on `work` profile (`path-b8`) from saved corpus scans
+(`recon/b8c3_map_tags.json`, `recon/b8c3_object_inis.txt`,
+`recon/b8c3_vtables.txt`) and `rea@7.0.0` / Ghidra `12.2` evidence
+(`recon/b8c3_evidence.md`, `recon/b8c3_evidence_01.json`..`44.json`):
+
+- **Scene & `hazards_core`:** Registered `206` (`cSpike`), `1110` (`cPressUnit`),
+  `1111` (`cRollingStone`), `1112` (`cRollingBarell`), `1113` (`cTrap`), `1124`
+  (`cMine`), and `1126` (`cLoseTrigger`) in `port/src/scene.cpp`. Confirmed
+  `1115` (`cCannon`) and `1123` (`cLaunchStone`) have `0` map instances and no
+  runtime spawners (`0x5f00ec`, `0x5ff714`). Added
+  `port/include/alexgordon/hazards.hpp` and `port/src/hazards.cpp` (`hazards_core`
+  in `port/CMakeLists.txt`).
+- **`LevelSession` & `GameplayAudio`:** Integrated hazard decode, per-tick
+  updates, hero contacts (damage/knockback, `cPressUnit` landing carry/crush,
+  `cRollingBarell` kick, `cMine` blast, `cLoseTrigger` life-loss / bonus-end),
+  death-retry resets, rotated/unrotated quads, and `hazard_sounds` forwarding.
+- **Verification:** Added `port/tests/hazards.cpp` (`hazards_unit` +
+  `hazards_corpus`, `61` checks PASS: exact 51-map counts `206:505`, `1110:50`,
+  `1111:10`, `1112:13`, `1113:276`, `1124:10`, `1126:48`; 5-rate determinism on
+  `map1-5`/`1-6`/`2-1`/`2-3`/`2-5`/`2-6`/`2-8`; `GameplayAudio`; `PortableSave`).
+  `python3 tools/dev.py build` PASS with `0` warnings (`recon/b8c3_build.log`);
+  `python3 tools/dev.py test` `72/72` CTest PASS in `997.15s`
+  (`recon/b8c3_tests.log`), including `hero_trace_rates`.
+- **Deferred:** Particle/glow emitters (`cSpike` variants `1`/`2`, `cTrap`
+  trails, `cMine` explosion particles, barrel/stone debris) deferred to
+  `B8d`/`B8e`. **B8d** (water/particles/special rendering effects) is next
+  pending user go-ahead.

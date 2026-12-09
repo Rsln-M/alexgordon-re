@@ -1,6 +1,28 @@
 # RESUME.md
 
-## Current B8c2 completion handoff — 2026-12-09
+## Current B8c3 completion handoff — 2026-12-09
+
+**B8c3** (World 1–5 hazards, traps & lose triggers: `cSpike` `206`,
+`cPressUnit` `1110`, `cRollingStone` `1111`, `cRollingBarell` `1112`,
+`cTrap` `1113`, `cMine` `1124`, `cLoseTrigger` `1126`) is **DONE** on `work`
+profile (`path-b8`); **B8** remains `IN PROGRESS` (**B8d**–**B8g** queued,
+**B8d** next pending user go-ahead).
+
+Read `recon/b8c3_results.md`, `recon/b8c3_evidence.md`, and `NOTES.md §11.56`:
+- All 7 B8c3 `typeId`s are registered in `port/src/scene.cpp`; `hazards_core`
+  (`port/include/alexgordon/hazards.hpp` / `port/src/hazards.cpp`) implements
+  `HazardDefinitions` (`trap.ini`, `mine.ini`) and all 7 hazard families.
+  `cCannon` (`1115`) and `cLaunchStone` (`1123`) confirmed unused.
+- Integrated into `LevelSession` (decode, tick, hero contacts, death-retry
+  resets, quads) and `GameplayAudio` (`hazard_sounds`).
+- **Verification:** `python3 tools/dev.py build` PASS with `0` warnings
+  (`recon/b8c3_build.log`); `./port/build-work/hazards_tests` PASS (`61`
+  checks); `python3 tools/dev.py test` `72/72` CTest PASS in `997.15s`
+  (`recon/b8c3_tests.log`), including `hero_trace_rates`.
+- Git remains user-managed on `path-b8`; no `src/` or original assets were
+  modified.
+
+## Historical B8c2 completion handoff — 2026-12-09
 
 **B8c2** (World 1–5 non-turtle `cWarrior` `1107`, `cFishWarrior` `1119`,
 `cBombBird` `1122`, `cBullet`, and `cDynamicCoin` `1118` drops) is **DONE** on
