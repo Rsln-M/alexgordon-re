@@ -5,11 +5,12 @@
 Host follow-up 2026-11-09: user cloned to CachyOS; current asset root is
 `/home/ruslan/Alex Gordon v1.0.3 RUS`. See ENVIRONMENTS.md and ignored
 `.environment.local`; historical WSL paths/tool availability are host-specific.
-Current B8b completion — 2026-12-08: B8b DONE on `work` profile (`path-b8`).
-All 19 pickup kinds (`0..18`), `map.header[1]`/`header[5]` modes, 50-level
-`map.map` catalog & progression, versioned portable saves (v1+v2), and
-multi-level flow/music are implemented; full 66/66 CTest PASS (0 warnings).
-See §11.52 and `recon/b8b_results.md`. B8c–B8g remain queued (`B8c` next).
+Current B8c1 completion — 2026-12-09: B8c1 DONE on `work` profile (`path-b8`).
+All 7 interactive platform/surface/jumpad/box/stair families (`208`, `209`, `1101`,
+`1102`, `1109`, `1116`, `1117`) are decoded, integrated into `LevelSession` /
+`HeroSimulation` / `GameplayAudio`, and verified across all 51 maps; full
+`68/68` CTest PASS (`0` warnings). See §11.53 and `recon/b8c1_results.md`.
+B8c2–B8g remain queued (`B8c2` next).
 > Rule: every fact needs an address or evidence ID. Otherwise label it **inference** or **unknown**.
 
 ## 0. Target
@@ -1285,9 +1286,10 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B7c | Manual local asset import and app-private saves/settings | DONE at user-accepted scope — user reports all phone checks passed; prior synthetic15/15, desktop61/61 and APK/signature checks PASS | 2026-11-10 |
 | B7d | Landscape multi-touch controls and viewport transforms | DONE at user-reported core touch scope; unreported checklist details unverified | 2026-11-16 |
 | B7e | Lifecycle/audio/GLES recovery and cross-platform device verification | DONE at user-reported partial phone scope — steps 1–4, 6–7 user-checked; step 5 audio-focus, actual GLES context loss and Android traces unverified/deferred | 2026-12-07 |
-| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | IN PROGRESS — B8a–B8b DONE; B8c–B8g queued | 2026-12-08 |
+| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | IN PROGRESS — B8a–B8c1 DONE; B8c2–B8g queued | 2026-12-08 |
 | B8a | Corpus-wide inventory, progression & localization audit | DONE — 51 maps/38 n2_types (11 implemented, 6 partial, 21 unimplemented), 29 DTM modules, 2,364 files audited; `recon/b8a_corpus_inventory.md` | 2026-12-08 |
 | B8b | Multi-level loading, `header[1]`/`header[5]` modes, overworld catalog & save v2 | DONE — 19 pickup kinds, 50/50 levels load & tick, v1+v2 saves, 66/66 CTest PASS; `recon/b8b_results.md` | 2026-12-08 |
+| B8c1 | World 1 completion & interactive platforms/surfaces (`208`, `209`, `1101`, `1102`, `1109`, `1116`, `1117`) | DONE — 41 `rea` bundles, `platforms.hpp/.cpp`, hero/session/audio integration, `68/68` CTest PASS; `recon/b8c1_results.md` | 2026-12-09 |
 
 ### 11.4 Portable verification and transition checks
 
@@ -3407,3 +3409,33 @@ Implemented **B8b** on `work` profile (`path-b8`) using binary evidence in
 - **Deferred:** `cDynamicCoin` (`1118`) physics/rendering (`B8c2`), `mnMapMenu`
   interactive overworld and `cGame` bonus tally (`B8f`), and remaining `B8c`–`B8g`
   work. **B8c** is next pending user go-ahead.
+
+### 11.53 B8c1 interactive platforms, jumpads, boxes & stairs — 2026-12-09
+
+Implemented **B8c1** on `work` profile (`path-b8`) using binary evidence in
+`recon/b8c1_evidence.md` (`recon/b8c1_evidence_01.json`..`41.json`) and
+`recon/b8c1_map_tags.json`:
+
+- **Scene & `platforms` module:** Registered `208` (`cDestroySurface`), `209`
+  (`cJumpadBack`), `1101` (`cElevator`), `1102` (`cJumpad`), `1109` (`cStair`),
+  `1116` (`cBox`), and `1117` (`cFallSurface`) in `port/src/scene.cpp`. Added
+  `port/include/alexgordon/platforms.hpp` and `port/src/platforms.cpp` (`platforms_core`
+  in `port/CMakeLists.txt`), including `JumpadDefinitions` (15 variants with
+  `explode.ini` fallback for the 3 omitted `*_explode.ini` files), `cElevator`
+  4-phase state machine/sag/fade/grow, `cFallSurface` shake/fall/5000ms respawn,
+  `cDestroySurface` 3-hit folder crack (`crack.tga`), `cBox` break/drop spawn,
+  and `cStair` folder chains.
+- **Hero, `LevelSession` & audio integration:** Added `HeroSimulation::launch`,
+  `apply_platform_carry`, and `set_climbing` (`stair`/`v_rope` clips from
+  `cat.ini`) in `hero.hpp/.cpp` and `hero_level.hpp`; wired per-tick updates,
+  contacts/landings, death-restart resets, quads, and `platform_sounds`
+  forwarding in `level_session.hpp/.cpp` and `gameplay_audio.hpp/.cpp`.
+- **Verification:** Added `port/tests/platforms.cpp` (`platforms_unit` and
+  `platforms_corpus`, `85` checks PASS, exact counts `208:103`, `209:21`,
+  `1101:194`, `1102:328`, `1109:6999`, `1116:722`, `1117:183`, 5-rate determinism
+  on `map1-2`/`1-3`/`1-4`/`1-5`/`4-7`/`5-4`). `python3 tools/dev.py build` PASS
+  with 0 warnings (`recon/b8c1_build.log`); `python3 tools/dev.py test` `68/68`
+  CTest PASS in `712.67s` (`recon/b8c1_tests.log`).
+- **Deferred:** `B8c2` (non-turtle `cWarrior` variants, `cFishWarrior`,
+  `cBombBird`, `cDynamicCoin`, `cBullet`), `B8c3` (hazards/traps), and `B8d`–`B8g`.
+  **B8c2** is next pending user go-ahead.

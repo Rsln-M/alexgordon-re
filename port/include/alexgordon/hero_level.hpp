@@ -19,6 +19,12 @@ public:
     void tick(const HeroInput&,HeroVitals&,const ObjectContactStage& = {},bool entrance_ready=false);
     bool damage(HeroVitals& v,const HeroDamage& d) {return simulation_.damage(v,d);}
     bool bounce(float velocity,unsigned milliseconds);
+    bool launch(CollisionVec impulse,unsigned milliseconds) {
+        if(!simulation_.launch(impulse,milliseconds))return false;
+        player_.select(animations_.clip(state().animation),false,false,true);return true;
+    }
+    void apply_platform_carry(CollisionVec delta) {simulation_.apply_platform_carry(delta);}
+    void set_climbing(bool active,bool is_rope=false) {simulation_.set_climbing(active,is_rope);}
     bool begin_win() {
         if(!simulation_.begin_win())return false;
         player_.set_speed(1);return true; // 0x41d3c0 -> 0x410140, during contact.

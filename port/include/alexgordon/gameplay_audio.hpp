@@ -10,6 +10,7 @@ struct AudioTick {
     std::size_t checkpoints=0,secrets=0;
     std::vector<CombatEvent> combat;
     std::vector<EntrancePhase> entrances;
+    std::vector<std::string> platform_sounds;
     std::string tutorial;
 };
 AudioTick audio_tick(const LevelSession&);

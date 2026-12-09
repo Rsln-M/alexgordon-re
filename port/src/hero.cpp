@@ -68,8 +68,30 @@ bool HeroSimulation::bounce(float velocity,unsigned milliseconds) {
     auto& s=state_;if(s.death_requested||s.win_phase)return false;
     s.velocity.y-=velocity;s.boost_impulse={0,-velocity};
     s.boost_total=s.boost_remaining=milliseconds/10-1;
-    s.jumping=true;s.double_jump=false;s.animation="jump_up";
+    s.jumping=true;s.double_jump=false;s.climbing=false;s.animation="jump_up";
     s.animation_loop=false;s.animation_reverse=false;return true;
+}
+bool HeroSimulation::launch(CollisionVec impulse,unsigned milliseconds) {
+    if(!std::isfinite(impulse.x)||!std::isfinite(impulse.y)||milliseconds<20||milliseconds>655350)
+        throw std::runtime_error("Invalid hero launch");
+    auto& s=state_;if(s.death_requested||s.win_phase)return false;
+    s.velocity.x+=impulse.x;s.velocity.y+=impulse.y;
+    s.boost_impulse=impulse;
+    s.boost_total=s.boost_remaining=milliseconds/10-1;
+    s.jumping=true;s.double_jump=false;s.airborne=true;s.grounded=false;s.climbing=false;
+    s.animation="jump_up";s.animation_loop=false;s.animation_reverse=false;return true;
+}
+void HeroSimulation::apply_platform_carry(CollisionVec delta) {
+    auto& s=state_;
+    s.position.x+=delta.x;s.position.y+=delta.y;
+    if(s.velocity.y>=0){s.velocity.y=0;s.grounded=true;s.airborne=false;s.ticks_since_floor=0;}
+}
+void HeroSimulation::set_climbing(bool active,bool is_rope) {
+    auto& s=state_;
+    if(s.death_requested||s.win_phase)active=false;
+    s.climbing=active;s.climbing_rope=active&&is_rope;
+    if(active){s.velocity={};s.jumping=false;s.double_jump=false;s.airborne=false;s.ticks_since_floor=0;}
+    else{s.animation_speed=1.0f;}
 }
 bool HeroSimulation::begin_win() {
     if(state_.win_phase)return false;
@@ -131,7 +153,21 @@ void HeroSimulation::movement(const HeroInput& input,const HeroEnvironment& envi
         if(s.ticks_since_floor<std::numeric_limits<unsigned>::max())++s.ticks_since_floor;
         ++s.tick;return;
     }
-    if(s.swimming) {
+    if(s.climbing) {
+        if(input.direction) s.facing_left=input.direction<0;
+        if(input.jump && !previous_jump_) {
+            s.climbing=false;s.climbing_rope=false;s.animation_speed=1.0f;
+            s.jumping=true;s.double_jump=false;s.boost_remaining=50;s.boost_total=50;
+            s.boost_impulse={0,-1.7f};s.velocity.y=-3.0f;
+            s.animation="jump_up";s.animation_loop=false;s.animation_reverse=false;
+        } else {
+            s.velocity={static_cast<float>(input.direction)*2.0f,static_cast<float>(input.vertical)*2.5f};
+            s.airborne=false;s.grounded=false;s.ticks_since_floor=0;
+            s.animation=s.climbing_rope?"v_rope":"stair";
+            s.animation_loop=true;s.animation_reverse=false;
+            s.animation_speed=(input.vertical!=0||input.direction!=0)?1.0f:0.0f;
+        }
+    } else if(s.swimming) {
         swim(input,environment,vitals);
     } else {
         normal_movement(input,environment,vitals);

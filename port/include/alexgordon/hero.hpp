@@ -42,6 +42,7 @@ struct HeroState {
     CollisionVec boost_impulse{0,-1.7f};
     bool airborne = false, double_jump = false, jumping = false;
     bool grounded = false, facing_left = false, ice = false;
+    bool climbing = false, climbing_rope = false;
     std::string animation = "stand";
     bool swimming=false, in_water=false, previous_water=false;
     bool animation_loop=true, animation_reverse=false;
@@ -66,6 +67,9 @@ public:
     void movement(const HeroInput&,const HeroEnvironment&,HeroVitals&);
     bool damage(HeroVitals&,const HeroDamage&);
     bool bounce(float velocity,unsigned milliseconds); // 0x440bf0 -> 0x41bed0.
+    bool launch(CollisionVec impulse,unsigned milliseconds); // 0x470c30 -> 0x41bed0.
+    void apply_platform_carry(CollisionVec delta);
+    void set_climbing(bool active,bool is_rope=false);
     bool begin_win(); // Hero contact0x41d3c0; no collectible/death eligibility gate.
     void collide_and_integrate(const CollisionWorld&, CollisionBounds);
 private:

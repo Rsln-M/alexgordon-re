@@ -1,5 +1,27 @@
 # RESUME.md
 
+## Current B8c1 completion handoff — 2026-12-09
+
+**B8c1** (World 1 completion & interactive platforms/surfaces: `cDestroySurface`
+208, `cJumpadBack` 209, `cElevator` 1101, `cJumpad` 1102, `cStair` 1109, `cBox`
+1116, `cFallSurface` 1117) is **DONE** on `work` profile (`path-b8`); **B8**
+remains `IN PROGRESS` (`B8c2`–`B8g` queued, **B8c2** next pending user
+go-ahead).
+
+Read `recon/b8c1_results.md`, `recon/b8c1_evidence.md`, and `NOTES.md §11.53`:
+- All 7 B8c1 `typeId`s are registered in `port/src/scene.cpp` and implemented in
+  `port/include/alexgordon/platforms.hpp` / `port/src/platforms.cpp`, with
+  `HeroSimulation` (`launch`, `apply_platform_carry`, `set_climbing`),
+  `LevelSession`, and `GameplayAudio` integration.
+- **Verification:** `python3 tools/dev.py build` PASS with 0 warnings
+  (`recon/b8c1_build.log`); `./port/build-work/platforms_tests` PASS (`85` checks);
+  `python3 tools/dev.py test` `68/68` CTest PASS in `712.67s`
+  (`recon/b8c1_tests.log`), including `platforms_unit`, `platforms_corpus`,
+  `level_catalog_corpus`, `hero_trace_rates`, `checkpoint_corpus`, and
+  `session_corpus`.
+- Git remains user-managed on `path-b8`; no `src/` or original assets were
+  modified.
+
 ## Current B8b completion handoff — 2026-12-08
 
 **B8b** (multi-level loading, `map.header[1]`/`header[5]` modes, overworld

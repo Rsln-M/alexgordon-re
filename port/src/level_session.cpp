@@ -38,7 +38,8 @@ void apply_pickup(LevelSessionState& state,const PickupDefinition& definition,st
     }
 }
 LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const ObjectScene& objects,const std::string& path)
-    :definitions_(assets),checkpoint_definitions_(assets),turtle_definitions_(assets),hero_(assets,map,objects.scene,path),
+    :definitions_(assets),checkpoint_definitions_(assets),turtle_definitions_(assets),jumpad_definitions_(assets),
+     hero_(assets,map,objects.scene,path),
      map_path_(path),collection_goal_mode_(map.header[1]!=0),
      bonus_duration_ticks_(static_cast<unsigned>(map.header[2])*100U),
      wave_spawn_count_(map.header[5]),
@@ -143,6 +144,13 @@ LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const Ob
         });
     }
     guidance_=std::make_unique<GuidanceSystem>(assets,objects);
+    for(auto& sp:decode_jumpad_spawns(assets,objects)) {JumpadState st;st.spawn=std::move(sp);jumpads_.push_back(std::move(st));}
+    jumpad_backs_=decode_jumpad_back_spawns(assets,objects);
+    for(auto& sp:decode_elevator_spawns(assets,objects)) {ElevatorState st;st.spawn=std::move(sp);elevators_.push_back(std::move(st));}
+    for(auto& sp:decode_fall_surface_spawns(assets,objects)) {FallSurfaceState st;st.spawn=std::move(sp);fall_surfaces_.push_back(std::move(st));}
+    destroy_surfaces_=decode_destroy_surfaces(assets,objects,crack_image_);
+    for(auto& sp:decode_box_spawns(assets,objects)) {BoxState st;st.spawn=std::move(sp);boxes_.push_back(std::move(st));}
+    stairs_=decode_stair_chains(assets,objects);
     reset();
 }
 SessionActor& LevelSession::actor(std::size_t id) {
@@ -200,6 +208,14 @@ void LevelSession::reset() {
         std::uint32_t scratch=1;p.simulation.reset(p.spawn,turtle_definitions_,construction_world,scratch);
         p.position=p.spawn.position;
     }
+    fall_rng_=1;
+    platform_sounds_.clear();
+    for(auto& j:jumpads_)reset_jumpad(j,jumpad_definitions_);
+    for(auto& e:elevators_)reset_elevator(e);
+    for(auto& f:fall_surfaces_)reset_fall_surface(f);
+    for(auto& g:destroy_surfaces_)reset_destroy_surface_group(g);
+    for(auto& b:boxes_)reset_box(b);
+    for(auto& s:stairs_)reset_stair_chain(s);
     discover(camera());
 }
 // Portable checkpoint continuation; original save semantics are not asserted.
@@ -403,6 +419,7 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
     if(view.zoom()!=1 || !std::isfinite(static_cast<float>(view.center_x())) || !std::isfinite(static_cast<float>(view.center_y())))
         throw std::runtime_error("B5c1 requires a finite unit-parallax viewport");
     events_.clear();checkpoint_events_.clear();lifecycle_events_.clear();combat_events_.clear();completion_events_.clear();
+    platform_sounds_.clear();
     guidance_->clear_events();
     // Portable terminal boundary replaces the B6 game-over menu transition.
     if(state_.phase==SessionPhase::GameOver||state_.phase==SessionPhase::Completed)return;
@@ -473,12 +490,102 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
         }
     }
     const bool ready=selected_entrance_&&entrances_[*selected_entrance_].simulation.state().phase==EntrancePhase::Open;
+    for(auto& j:jumpads_)tick_jumpad(j,jumpad_definitions_);
+    for(auto& e:elevators_)tick_elevator(e,platform_sounds_);
+    for(auto& f:fall_surfaces_) {
+        std::string snd;
+        tick_fall_surface(f,static_cast<float>(height_),fall_rng_,snd);
+        if(!snd.empty())platform_sounds_.push_back(std::move(snd));
+    }
+    for(auto& g:destroy_surfaces_) {
+        std::string snd;
+        tick_destroy_surface_group(g,snd);
+        if(!snd.empty())platform_sounds_.push_back(std::move(snd));
+    }
+    for(auto& s:stairs_)tick_stair_chain(s);
     hero_.tick(input,state_,[&](const auto& h,const auto& clip){
         advance_lifecycle();tick_entrances(view);
         guidance_->tick(h.position,{static_cast<float>(clip.bounds_x),static_cast<float>(clip.bounds_y),
             static_cast<float>(clip.bounds_width),static_cast<float>(clip.bounds_height)},view);
         contacts(h,clip);
+        const float hx0=h.position.x+clip.bounds_x,hy0=h.position.y+clip.bounds_y;
+        const float hx1=hx0+clip.bounds_width,hy1=hy0+clip.bounds_height;
+        const auto overlaps=[&](float px0,float py0,float px1,float py1){
+            return hx1>px0&&hx0<px1&&hy1>py0&&hy0<py1;
+        };
+        for(auto& j:jumpads_) {
+            if(!j.enabled)continue;
+            const float jx0=j.position.x+j.spawn.authored_bounds.x,jy0=j.position.y+j.spawn.authored_bounds.y;
+            if(overlaps(jx0,jy0,jx0+j.spawn.authored_bounds.width,jy0+j.spawn.authored_bounds.height)) {
+                CollisionVec imp;unsigned bms=0;std::string snd;
+                if(trigger_jumpad(j,jumpad_definitions_,imp,bms,snd)) {
+                    hero_.launch(imp,bms);
+                    if(!snd.empty())platform_sounds_.push_back(std::move(snd));
+                }
+            }
+        }
+        for(auto& b:boxes_) {
+            if(!b.enabled)continue;
+            const float bx0=b.spawn.position.x+b.spawn.authored_bounds.x,by0=b.spawn.position.y+b.spawn.authored_bounds.y;
+            if(overlaps(bx0,by0,bx0+b.spawn.authored_bounds.width,by0+b.spawn.authored_bounds.height)) {
+                b.enabled=false;
+                hero_.bounce(1.7f,100);
+                const CollisionVec center{bx0+b.spawn.authored_bounds.width*.5f,by0+b.spawn.authored_bounds.height*.5f};
+                for(const auto& motion:turtle_drops(center,combat_parameters_,state_.lives,state_.health,drop_rng_,drop_kind_rng_)) {
+                    SessionDrop d;d.original_index=instance_count_+drops_.size();d.position=motion.position;d.layer=b.spawn.layer;d.motion=motion;
+                    d.animation.select(definitions_.definition(motion.kind).animation,true,false,true);
+                    drops_.push_back(d);
+                }
+                platform_sounds_.emplace_back("BOX");
+            }
+        }
+        bool touching_stair=false,touching_rope=false;
+        for(const auto& s:stairs_) {
+            if(s.nodes.size()<2)continue;
+            if(overlaps(s.min_x,s.min_y,s.max_x,s.max_y)) {
+                touching_stair=true;if(s.is_rope)touching_rope=true;break;
+            }
+        }
+        if(!h.climbing&&touching_stair&&input.vertical!=0)hero_.set_climbing(true,touching_rope);
+        else if(h.climbing&&!touching_stair)hero_.set_climbing(false);
     },ready);
+    if(!hero_.state().climbing&&!hero_.state().death_requested&&!hero_.state().win_phase) {
+        const auto& hs=hero_.state();const auto& hc=hero_.animation().clip();
+        const float hx0=hs.position.x+hc.bounds_x,hx1=hx0+hc.bounds_width;
+        const float hy1=hs.position.y+hc.bounds_y+hc.bounds_height;
+        const auto try_land=[&](float px0,float py0,float px1,CollisionVec carry) {
+            if(hx1>px0&&hx0<px1&&hs.velocity.y>=0&&hy1>=py0-2.f&&hy1<=py0+18.f) {
+                hero_.apply_platform_carry({carry.x,(py0-hy1)+carry.y});
+                return true;
+            }
+            return false;
+        };
+        for(auto& e:elevators_) {
+            if(!e.solid)continue;
+            const float ex0=e.position.x+e.bounds.x,ey0=e.position.y+e.bounds.y;
+            if(try_land(ex0,ey0,ex0+e.bounds.width,e.delta)) {e.hero_on=true;break;}
+        }
+        for(auto& f:fall_surfaces_) {
+            if(!f.solid)continue;
+            const float fx0=f.position.x+f.spawn.authored_bounds.x,fy0=f.position.y+f.spawn.authored_bounds.y;
+            if(try_land(fx0,fy0,fx0+f.spawn.authored_bounds.width,{})) {
+                std::string snd;
+                if(trigger_fall_surface(f,snd)&&!snd.empty())platform_sounds_.push_back(std::move(snd));
+                break;
+            }
+        }
+        for(auto& g:destroy_surfaces_) {
+            if(g.destroyed)continue;
+            for(const auto& tile:g.tiles) {
+                const float tx0=tile.position.x+tile.authored_bounds.x,ty0=tile.position.y+tile.authored_bounds.y;
+                if(try_land(tx0,ty0,tx0+tile.authored_bounds.width,{})) {
+                    std::string snd;
+                    if(hit_destroy_surface_group(g,snd)&&!snd.empty())platform_sounds_.push_back(std::move(snd));
+                    break;
+                }
+            }
+        }
+    }
     if(state_.phase==SessionPhase::Winning&&hero_.state().win_complete) {
         state_.phase=SessionPhase::Completed;const auto& e=entrances_.at(selected_entrance_.value());
         completion_events_.push_back({e.spawn.entrance,e.spawn.flag});
@@ -514,6 +621,10 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
         // 0x47b020 handles confirmation AFTER the map tick. 0x47d9a0 resets
         // vitals and only the hero; actors, totals, activation and RNG survive.
         hero_.respawn(state_.respawn_position,state_);
+        for(auto& j:jumpads_)reset_jumpad(j,jumpad_definitions_);
+        for(auto& e:elevators_)reset_elevator(e);
+        for(auto& f:fall_surfaces_)reset_fall_surface(f);
+        for(auto& s:stairs_)reset_stair_chain(s);
         state_.phase=SessionPhase::Playing;retry_requested_=false;
         lifecycle_events_.push_back(LifecycleEvent::Restart);
     }
@@ -531,6 +642,56 @@ std::vector<SceneActorQuad> LevelSession::quads(const Camera& view) const {
     }
     for(const auto& d:drops_)if(d.registered&&d.enabled&&drop_visible(d.motion))out.push_back({
         make_hero_quad(d.animation.clip(),d.animation.frame(),d.position.x,d.position.y,false,view),d.layer,d.original_index});
+    const auto emit_box_quad=[&](const std::shared_ptr<const Image>& img,double x,double y,double w,double h,
+                                 std::size_t layer,std::size_t id,bool mirror_x=false,std::uint8_t alpha=255,
+                                 float u0=0,float v0=0,float u1=1,float v1=1) {
+        if(!img)return;
+        if(mirror_x)std::swap(u0,u1);
+        const std::array<CameraPoint,4> world{{{x,y},{x+w,y},{x+w,y+h},{x,y+h}}};
+        const std::array<std::array<float,2>,4> uv{{{u0,v0},{u1,v0},{u1,v1},{u0,v1}}};
+        DrawQuad q;q.image=img;
+        for(std::size_t i=0;i<4;++i){
+            const auto p=view.world_to_screen(world[i].x,world[i].y);
+            q.vertices[i]=QuadVertex{static_cast<float>(p.x),static_cast<float>(p.y),uv[i][0],uv[i][1],{255,255,255,alpha}};
+        }
+        out.push_back({std::move(q),layer,id});
+    };
+    for(const auto& jb:jumpad_backs_)emit_box_quad(jb.image,jb.position.x+jb.authored_bounds.x,
+        jb.position.y+jb.authored_bounds.y,jb.authored_bounds.width,jb.authored_bounds.height,jb.layer,jb.original_index);
+    for(const auto& j:jumpads_)if(j.enabled) {
+        const auto& img=j.animation.clip().image?j.animation.clip().image:j.spawn.image;
+        const int frames=std::max(1,j.animation.clip().frames);
+        const int frame=std::clamp(j.animation.frame(),0,frames-1);
+        const float u0=static_cast<float>(frame)/static_cast<float>(frames);
+        const float u1=static_cast<float>(frame+1)/static_cast<float>(frames);
+        emit_box_quad(img,j.position.x+j.spawn.authored_bounds.x,j.position.y+j.spawn.authored_bounds.y,
+            j.spawn.authored_bounds.width,j.spawn.authored_bounds.height,j.spawn.layer,j.spawn.original_index,false,255,u0,0,u1,1);
+    }
+    for(const auto& e:elevators_)if(e.alpha>0&&e.bounds.width>0&&e.bounds.height>0)
+        emit_box_quad(e.spawn.image,e.position.x+e.bounds.x,e.position.y+e.bounds.y,
+            e.bounds.width,e.bounds.height,e.spawn.layer,e.spawn.original_index,e.mirror_x,e.alpha);
+    for(const auto& f:fall_surfaces_)if(f.visible)
+        emit_box_quad(f.spawn.image,f.position.x+f.visual_offset.x+f.spawn.authored_bounds.x,
+            f.position.y+f.visual_offset.y+f.spawn.authored_bounds.y,
+            f.spawn.authored_bounds.width,f.spawn.authored_bounds.height,f.spawn.layer,f.spawn.original_index);
+    for(const auto& g:destroy_surfaces_)if(!g.destroyed) {
+        for(const auto& tile:g.tiles) {
+            const double x=tile.position.x+tile.authored_bounds.x,y=tile.position.y+tile.authored_bounds.y;
+            emit_box_quad(tile.image,x,y,tile.authored_bounds.width,tile.authored_bounds.height,tile.layer,tile.original_index);
+            if(g.crack_timer>0&&g.crack_timer<500&&crack_image_) {
+                const int frame=std::clamp((g.crack_timer*9)/500,0,8);
+                emit_box_quad(crack_image_,x,y,tile.authored_bounds.width,tile.authored_bounds.height,
+                    tile.layer,tile.original_index,false,255,static_cast<float>(frame)/9.f,0.f,static_cast<float>(frame+1)/9.f,1.f);
+            }
+        }
+    }
+    for(const auto& b:boxes_)if(b.enabled)
+        emit_box_quad(b.spawn.image,b.spawn.position.x+b.spawn.authored_bounds.x,
+            b.spawn.position.y+b.spawn.authored_bounds.y,
+            b.spawn.authored_bounds.width,b.spawn.authored_bounds.height,b.spawn.layer,b.spawn.original_index);
+    for(const auto& chain:stairs_)for(const auto& n:chain.nodes)
+        emit_box_quad(n.image,n.position.x+n.authored_bounds.x,n.position.y+n.authored_bounds.y,
+            n.authored_bounds.width,n.authored_bounds.height,n.layer,n.original_index);
     for(const auto& e:entrances_) {
         const auto& s=e.simulation.state();const auto& def=*entrance_definitions_;
         const auto emit=[&](const std::shared_ptr<const Image>& image,double x,double y,double width,double height,

@@ -8,6 +8,7 @@
 #include "alexgordon/entrance.hpp"
 #include "alexgordon/guidance.hpp"
 #include "alexgordon/level_scene.hpp"
+#include "alexgordon/platforms.hpp"
 
 namespace ag {
 // B5c1 context subset, 0x410980/0x4108d0/0x47d9a0. This is a fresh portable
@@ -81,6 +82,14 @@ public:
     const std::vector<SessionTurtle>& turtles() const {return turtles_;}
     const std::vector<SessionDrop>& drops() const {return drops_;}
     const std::vector<SessionEntrance>& entrances() const {return entrances_;}
+    const std::vector<JumpadState>& jumpads() const {return jumpads_;}
+    const std::vector<JumpadBackSpawn>& jumpad_backs() const {return jumpad_backs_;}
+    const std::vector<ElevatorState>& elevators() const {return elevators_;}
+    const std::vector<FallSurfaceState>& fall_surfaces() const {return fall_surfaces_;}
+    const std::vector<DestroySurfaceGroup>& destroy_surfaces() const {return destroy_surfaces_;}
+    const std::vector<BoxState>& boxes() const {return boxes_;}
+    const std::vector<StairChain>& stairs() const {return stairs_;}
+    const std::vector<std::string>& platform_sounds() const {return platform_sounds_;}
     const GuidanceSystem& guidance() const {return *guidance_;}
     const std::vector<CompletionEvent>& completion_events() const {return completion_events_;}
     const std::vector<CombatEvent>& combat_events() const {return combat_events_;}
@@ -99,9 +108,20 @@ private:
     CheckpointDefinitions checkpoint_definitions_;
     TurtleDefinitions turtle_definitions_;
     TurtleCombatParameters combat_parameters_;
+    JumpadDefinitions jumpad_definitions_;
     HeroLevel hero_;
     std::unique_ptr<EntranceDefinitions> entrance_definitions_;
     std::unique_ptr<GuidanceSystem> guidance_;
+    std::vector<JumpadState> jumpads_;
+    std::vector<JumpadBackSpawn> jumpad_backs_;
+    std::vector<ElevatorState> elevators_;
+    std::vector<FallSurfaceState> fall_surfaces_;
+    std::uint32_t fall_rng_=1;
+    std::shared_ptr<const Image> crack_image_;
+    std::vector<DestroySurfaceGroup> destroy_surfaces_;
+    std::vector<BoxState> boxes_;
+    std::vector<StairChain> stairs_;
+    std::vector<std::string> platform_sounds_;
     std::vector<SessionEntrance> entrances_;
     std::vector<std::optional<std::size_t>> entrance_for_instance_;
     std::optional<std::size_t> selected_entrance_;
