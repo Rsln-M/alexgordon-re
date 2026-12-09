@@ -1,6 +1,28 @@
 # RESUME.md
 
-## Current B8c3 completion handoff — 2026-12-09
+## Current B8d completion handoff — 2026-12-09
+
+**B8d** (Water, particles & special rendering effects: `cSkewTile` `204`,
+`cWaterfall` `205`, `cBlinkLight` `210`, `cEffectSource` `214`,
+`cBubbleSource` `1120`, `cWaterCaustic` `1127`, `ParticlePool`, and B8c2/B8c3
+deferred particle bursts) is **DONE** on `work` profile (`path-b8`); **B8**
+remains `IN PROGRESS` (**B8e**–**B8g** queued, **B8e** next pending user go-ahead).
+
+Read `recon/b8d_results.md`, `recon/b8d_evidence.md`, and `NOTES.md §11.57`:
+- `205`, `210`, `214`, and `1120` are registered in `port/src/scene.cpp` (`204`
+  and `1127` already whitelisted); `effects_core`
+  (`port/include/alexgordon/effects.hpp` / `port/src/effects.cpp`) implements
+  all B8d visual actors and the bounded visual-RNG `ParticlePool`.
+- Integrated into `LevelSession` (decode, tick, death-retry/reset, B8c2/B8c3
+  bursts) and `port/src/hero_main.cpp` `draw(...)` alongside `WaterScene`.
+- **Verification:** `python3 tools/dev.py build` PASS with `0` warnings
+  (`recon/b8d_build.log`); `effects_unit` (`4` checks) and `effects_corpus`
+  (`719` checks across all 51 maps) PASS; `python3 tools/dev.py test`
+  **74/74** CTest PASS in `1216.72s` (`recon/b8d_tests.log`).
+- Git remains user-managed on `path-b8`; no `src/` or original assets were
+  modified.
+
+## Historical B8c3 completion handoff — 2026-12-09
 
 **B8c3** (World 1–5 hazards, traps & lose triggers: `cSpike` `206`,
 `cPressUnit` `1110`, `cRollingStone` `1111`, `cRollingBarell` `1112`,

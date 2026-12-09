@@ -162,6 +162,7 @@ LevelSession::LevelSession(const AssetSource& assets,const MapFile& map,const Ob
     lose_triggers_=decode_lose_triggers(objects);
     for(auto& sp:decode_rolling_hazards(assets,objects)){RollingHazardState st;st.spawn=std::move(sp);rolling_hazards_.push_back(std::move(st));}
     for(auto& sp:decode_mines(objects)){MineState st;st.spawn=std::move(sp);mines_.push_back(std::move(st));}
+    effects_=std::make_unique<EffectsScene>(assets,objects);
     reset();
 }
 SessionActor& LevelSession::actor(std::size_t id) {
@@ -239,6 +240,7 @@ void LevelSession::reset() {
     for(auto& t:traps_)reset_trap(t);
     for(auto& r:rolling_hazards_)reset_rolling_hazard(r);
     for(auto& m:mines_)reset_mine(m,hazard_definitions_);
+    if(effects_)effects_->reset();
     discover(camera());
 }
 // Portable checkpoint continuation; original save semantics are not asserted.
@@ -562,9 +564,13 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
             if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
         }
         for(auto& bul:bullets_) {
+            const bool was_enabled=bul.enabled;
             std::string snd;
             tick_bullet(bul,hero_.collision_world(),static_cast<float>(width_),static_cast<float>(height_),snd);
             if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
+            if(was_enabled&&!bul.enabled&&bul.kind==BulletKind::Bomb&&effects_) {
+                effects_->spawn_burst(ParticlePreset::BombExplosion,bul.position.x,bul.position.y,bul.layer,bul.owner_index);
+            }
         }
         bullets_.erase(std::remove_if(bullets_.begin(),bullets_.end(),[](const BulletState& b){return !b.enabled;}),bullets_.end());
         const auto& hs=hero_.state();const auto& hc=hero_.animation().clip();
@@ -577,9 +583,17 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
             bool hit=false;HeroDamage dmg{};
             tick_trap(t,hazard_definitions_,hero_.collision_world(),hcenter,hit,dmg,hb_world,hazard_sounds_);
             if(hit)hero_.damage(state_,dmg);
+            if(t.projectile.active&&effects_&&effects_->particles().active_particle_count()<256) {
+                effects_->spawn_burst(ParticlePreset::TrapTrail,t.projectile.position.x,t.projectile.position.y,
+                                      t.spawn.layer,t.spawn.original_index);
+            }
         }
         for(auto& r:rolling_hazards_)tick_rolling_hazard(r,hero_.collision_world(),hcenter,hazard_sounds_);
         for(auto& m:mines_)tick_mine(m,hazard_definitions_);
+        if(effects_) {
+            effects_->tick(hs.position,hs.velocity,{static_cast<float>(hc.bounds_x),static_cast<float>(hc.bounds_y),
+                static_cast<float>(hc.bounds_width),static_cast<float>(hc.bounds_height)});
+        }
     }
     hero_.tick(input,state_,[&](const auto& h,const auto& clip){
         advance_lifecycle();tick_entrances(view);
@@ -672,6 +686,9 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
             HeroDamage dmg{};
             if(bullet_hits_hero(bul,h,hb,dmg)) {
                 hero_.damage(state_,dmg);
+                if(bul.kind==BulletKind::Bomb&&effects_) {
+                    effects_->spawn_burst(ParticlePreset::BombExplosion,bul.position.x,bul.position.y,bul.layer,bul.owner_index);
+                }
             }
         }
         bullets_.erase(std::remove_if(bullets_.begin(),bullets_.end(),[](const BulletState& b){return !b.enabled;}),bullets_.end());
@@ -682,11 +699,22 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
         }
         for(auto& r:rolling_hazards_) {
             HeroDamage dmg{};
-            if(rolling_hazard_hits_hero(r,hb_world,h.velocity,dmg,hazard_sounds_))hero_.damage(state_,dmg);
+            if(rolling_hazard_hits_hero(r,hb_world,h.velocity,dmg,hazard_sounds_)) {
+                hero_.damage(state_,dmg);
+                if(effects_) {
+                    effects_->spawn_burst(r.spawn.is_stone?ParticlePreset::StoneDebris:ParticlePreset::WoodDebris,
+                                          r.position.x,r.position.y,r.spawn.layer,r.spawn.original_index);
+                }
+            }
         }
         for(auto& m:mines_) {
             HeroDamage dmg{};
-            if(mine_hits_hero(m,hb_world,dmg,hazard_sounds_))hero_.damage(state_,dmg);
+            if(mine_hits_hero(m,hb_world,dmg,hazard_sounds_)) {
+                hero_.damage(state_,dmg);
+                if(effects_) {
+                    effects_->spawn_burst(ParticlePreset::MineBlast,m.position.x,m.position.y,m.spawn.layer,m.spawn.original_index);
+                }
+            }
         }
         for(const auto& lt:lose_triggers_) {
             if(lose_trigger_hits_hero(lt,hb_world)) {
@@ -792,6 +820,7 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
         for(auto& t:traps_)reset_trap(t);
         for(auto& r:rolling_hazards_)reset_rolling_hazard(r);
         for(auto& m:mines_)reset_mine(m,hazard_definitions_);
+        if(effects_)effects_->reset();
         state_.phase=SessionPhase::Playing;retry_requested_=false;
         lifecycle_events_.push_back(LifecycleEvent::Restart);
     }

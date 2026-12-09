@@ -177,6 +177,8 @@ bool draw(const ag::LevelScene& level,const ag::LevelSession& session,ag::QuadRe
     if(width<=0 || height<=0)return false;
     auto actors=session.quads(camera);auto water_quads=water.quads(camera,session.hero().state().tick);
     actors.insert(actors.end(),water_quads.begin(),water_quads.end());
+    auto effect_quads=session.effects().quads(camera);
+    actors.insert(actors.end(),effect_quads.begin(),effect_quads.end());
     auto quads=level.quads(camera,std::move(actors));
     auto presentation=ag::hud_state(session,oxygen_ticks,world,level_num);
     if(flow&&!flow->playing()) {presentation.phase=ag::SessionPhase::Playing;presentation.prompt=nullptr;}

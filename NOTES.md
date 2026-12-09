@@ -5,7 +5,14 @@
 Host follow-up 2026-11-09: user cloned to CachyOS; current asset root is
 `/home/ruslan/Alex Gordon v1.0.3 RUS`. See ENVIRONMENTS.md and ignored
 `.environment.local`; historical WSL paths/tool availability are host-specific.
-Current B8c3 completion — 2026-12-09: B8c3 DONE on `work` profile (`path-b8`).
+Current B8d completion — 2026-12-09: B8d DONE on `work` profile (`path-b8`).
+All B8d visual effect & particle families (`cSkewTile` `204`, `cWaterfall` `205`,
+`cBlinkLight` `210`, `cEffectSource` `214`, `cBubbleSource` `1120`,
+`cWaterCaustic` `1127`, `ParticlePool`, and B8c2/B8c3 deferred bursts) are
+registered and implemented in `effects_core`, integrated into `LevelSession` /
+`hero_main.cpp`, and verified (`74/74` CTest PASS, `0` build warnings). See §11.57
+and `recon/b8d_results.md`. **B8e** is next pending go-ahead.
+Historical B8c3 completion — 2026-12-09: B8c3 DONE on `work` profile (`path-b8`).
 All 7 World 1–5 hazard/trap/lose families (`cSpike` `206`, `cPressUnit` `1110`,
 `cRollingStone` `1111`, `cRollingBarell` `1112`, `cTrap` `1113`, `cMine` `1124`,
 `cLoseTrigger` `1126`) are registered and implemented in `hazards_core`,
@@ -1300,12 +1307,13 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B7c | Manual local asset import and app-private saves/settings | DONE at user-accepted scope — user reports all phone checks passed; prior synthetic15/15, desktop61/61 and APK/signature checks PASS | 2026-11-10 |
 | B7d | Landscape multi-touch controls and viewport transforms | DONE at user-reported core touch scope; unreported checklist details unverified | 2026-11-16 |
 | B7e | Lifecycle/audio/GLES recovery and cross-platform device verification | DONE at user-reported partial phone scope — steps 1–4, 6–7 user-checked; step 5 audio-focus, actual GLES context loss and Android traces unverified/deferred | 2026-12-07 |
-| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | IN PROGRESS — B8a–B8c3 DONE; B8d–B8g queued | 2026-12-09 |
+| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | IN PROGRESS — B8a–B8d DONE; B8e–B8g queued | 2026-12-09 |
 | B8a | Corpus-wide inventory, progression & localization audit | DONE — 51 maps/38 n2_types (11 implemented, 6 partial, 21 unimplemented), 29 DTM modules, 2,364 files audited; `recon/b8a_corpus_inventory.md` | 2026-12-08 |
 | B8b | Multi-level loading, `header[1]`/`header[5]` modes, overworld catalog & save v2 | DONE — 19 pickup kinds, 50/50 levels load & tick, v1+v2 saves, 66/66 CTest PASS; `recon/b8b_results.md` | 2026-12-08 |
 | B8c1 | World 1 completion & interactive platforms/surfaces (`208`, `209`, `1101`, `1102`, `1109`, `1116`, `1117`) | DONE — 41 `rea` bundles, `platforms.hpp/.cpp`, hero/session/audio integration, `68/68` CTest PASS; `recon/b8c1_results.md` | 2026-12-09 |
 | B8c2 | World 1–5 enemies (`1107` non-turtle, `1119`, `1122`), `cBullet`, & `cDynamicCoin` (`1118`) drops | DONE — 22 `rea` bundles, `enemies.hpp/.cpp`, session/audio/save integration, `70/70` CTest PASS; `recon/b8c2_results.md` | 2026-12-09 |
 | B8c3 | World 1–5 hazards, traps & lose triggers (`206`, `1110`, `1111`, `1112`, `1113`, `1124`, `1126`) | DONE — 44 `rea` bundles, `hazards.hpp/.cpp`, session/audio integration, `72/72` CTest PASS; `recon/b8c3_results.md` | 2026-12-09 |
+| B8d | Water, particles & special rendering effects (`204`, `205`, `210`, `214`, `1120`, `1127`, `ParticlePool`) | DONE — `rea decompile-all`, `effects.hpp/.cpp`, session/renderer integration, `74/74` CTest PASS; `recon/b8d_results.md` | 2026-12-09 |
 
 ### 11.4 Portable verification and transition checks
 
@@ -3535,3 +3543,37 @@ Implemented **B8c3** on `work` profile (`path-b8`) from saved corpus scans
   trails, `cMine` explosion particles, barrel/stone debris) deferred to
   `B8d`/`B8e`. **B8d** (water/particles/special rendering effects) is next
   pending user go-ahead.
+
+### 11.57 B8d completion: water, particles & special rendering effects — 2026-12-09
+
+Implemented **B8d** on `work` profile (`path-b8`) from 51-map scan
+(`recon/b8d_map_tags.json`), `data/fx/` inventory (`recon/b8d_effect_inis.txt`),
+vtable dump (`recon/b8d_vtables.txt`), and `rea@7.0.0` / Ghidra `12.2`
+`decompile-all` outputs (`recon/b8d_decompile_img/`, `recon/b8d_decompile_part/`,
+`recon/b8d_decompile_obj/`, synthesized in `recon/b8d_evidence.md`):
+
+- **Scene & `effects_core`:** Registered `205` (`cWaterfall`), `210`
+  (`cBlinkLight`), `214` (`cEffectSource`), and `1120` (`cBubbleSource`) in
+  `port/src/scene.cpp` (`204` and `1127` already whitelisted). Confirmed the 4
+  `Image` fork virtuals (`0x4d2130`–`0x4d2270`) are D3D quad/mesh draws requiring
+  no FBO extension to `QuadRenderer`, and `cBubble` (`0x456a60`) has `0` map
+  instances and no spawner in `cBubbleSource`. Added
+  `port/include/alexgordon/effects.hpp` and `port/src/effects.cpp` (`effects_core`
+  in `port/CMakeLists.txt`) implementing `SkewTileActor` (`204`),
+  `WaterfallActor` (`205`), `BlinkLightActor` (`210`), `WaterCausticActor`
+  (`1127`), `BubbleSourceActor` (`1120`), `EffectSourceActor` (`214`), and
+  bounded visual-RNG `ParticlePool` (`kMaxParticles = 512`, `kMaxEmitters = 128`).
+- **`LevelSession` & `hero_main.cpp`:** Integrated `EffectsScene` decode,
+  per-tick updates, death-retry/session resets, and B8c2/B8c3 deferred bursts
+  (`BombExplosion`, `MineBlast`, `TrapTrail`, `WoodDebris`, `StoneDebris`) into
+  `LevelSession`, and appended `session.effects().quads(camera)` in
+  `port/src/hero_main.cpp` alongside `water.quads(...)` (preserving
+  `session_corpus` sole-hero quad contract).
+- **Verification:** Added `port/tests/effects.cpp` (`effects_unit` `4` checks +
+  `effects_corpus` `719` checks: exact 51-map counts `201:12`, `202:31`, `203:19`,
+  `204:3846`, `205:44`, `210:505`, `214:1`, `1120:44`, `1127:20`, finite quad
+  coordinates/UVs, and reset determinism). `python3 tools/dev.py build` PASS
+  with `0` warnings (`recon/b8d_build.log`); `python3 tools/dev.py test`
+  **74/74 CTest PASS** in `1216.72s` (`recon/b8d_tests.log`), including
+  `water_corpus`, `session_corpus`, and `hero_trace_rates`.
+- **Next:** **B8e** (deferred B6 audio fidelity) pending user go-ahead.
