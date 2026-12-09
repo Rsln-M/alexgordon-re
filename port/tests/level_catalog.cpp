@@ -14,11 +14,11 @@ void check(bool v,const char* why){++checks;if(!v)throw std::runtime_error(why);
 
 void unit() {
     const std::vector<ag::LevelEntry> catalog{
-        {1,1,"1-1","data/maps/map1-1.map","data/music/theme1.ogg",false,0},
-        {1,2,"1-2","data/maps/map1-2.map","data/music/theme1.ogg",false,0},
-        {1,3,"1-3","data/maps/map1-3.map","data/music/bonus.ogg",true,0},
-        {1,4,"1-4","data/maps/map1-4.map","data/music/bonus.ogg",true,30},
-        {2,1,"2-1","data/maps/map2-1.map","data/music/theme2.ogg",false,0},
+        {1,1,"1-1","data/maps/map1-1.map","data/music/theme1.ogg",false,0,"map1-1","1-1",0,0},
+        {1,2,"1-2","data/maps/map1-2.map","data/music/theme1.ogg",false,0,"map1-2","1-2",0,0},
+        {1,3,"1-3","data/maps/map1-3.map","data/music/bonus.ogg",true,0,"map1-3","1-3",0,0},
+        {1,4,"1-4","data/maps/map1-4.map","data/music/bonus.ogg",true,30,"map1-4","1-4",0,0},
+        {2,1,"2-1","data/maps/map2-1.map","data/music/theme2.ogg",false,0,"map2-1","2-1",0,0},
     };
     ag::CampaignProgress p;
     check(ag::is_level_unlocked(catalog,p,"data/maps/map1-1.map"),"1-1 always unlocked");

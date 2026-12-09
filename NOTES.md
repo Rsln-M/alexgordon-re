@@ -5,7 +5,13 @@
 Host follow-up 2026-11-09: user cloned to CachyOS; current asset root is
 `/home/ruslan/Alex Gordon v1.0.3 RUS`. See ENVIRONMENTS.md and ignored
 `.environment.local`; historical WSL paths/tool availability are host-specific.
-Current B8e completion — 2026-12-09: B8e DONE on `work` profile (`path-b8`).
+Current B8f completion — 2026-12-09: B8f DONE on `work` profile (`path-b8`).
+RU/EN localization (`localization_core`), `settings.agc` v1/v2 `Language` toggle,
+Overworld (`FlowScreen::Overworld`), Island Shop (`shop_core`, `FlowScreen::Shop`,
+`PortableSave` v3), Level-Complete tally, Controls, Credits, and Ending (`final0..6`)
+are implemented and verified (`76/76` CTest PASS, `0` build warnings). See §11.59
+and `recon/b8f_results.md`. **B8g** is next pending user go-ahead.
+Historical B8e completion — 2026-12-09: B8e DONE on `work` profile (`path-b8`).
 Spatial audio attenuation/panning (`0x4964d0`/`0x496b60`), `music_fade`,
 continuous `HERO_WATER_IDLE`/`HERO_AIR_CHARGE` loops (`0x413900`/`0x496c80`),
 and remaining `cat.ini`/water-entry cues (`HERO_STAIR`, `HERO_ROPE`,
@@ -3595,3 +3601,13 @@ Implemented **B8e** on `work` profile (`path-b8`) from [b8e_evidence.md](recon/b
 - **World Positions, Loops & Additional Cues (`level_session.hpp/.cpp`, `gameplay_audio.hpp/.cpp`, `hero_main.cpp`):** Threaded `PositionedSound`, `PickupEvent::position`, `CombatEvent::position`, hero listener position, and `air`/`maximum_air` through `LevelSession` → `audio_tick(...)` → `GameplayAudio`. Added `advance_spatial(...)`, `loops(...)` (`HERO_WATER_IDLE`, `HERO_AIR_CHARGE` per `0x413900`/`0x496c80`), `HERO_WATER_DROP`, `HERO_STAIR` (`260 ms`), `HERO_ROPE` (`260 ms`), and `HERO_AIR_WARNING` (`500 ms`); wired `hero_main.cpp` with `500 ms` `music_fade`.
 - **Verification:** `python3 tools/dev.py build` PASS with `0` warnings (`recon/b8e_build.log`); focused `audio` CTests (`4/4`) PASS; `python3 tools/dev.py test` **74/74 CTest PASS** in `1209.05s` (`recon/b8e_tests.log`), including `hero_trace_rates` and `session_corpus`.
 - **Next:** **B8f** (English localization & remaining UI/menu/shop flow) pending user go-ahead.
+
+### 11.59 B8f completion: English localization & remaining UI/menu/shop flow — 2026-12-09
+
+Implemented **B8f** on `work` profile (`path-b8`) from [b8f_evidence.md](recon/b8f_evidence.md) (`recon/b8f_evidence_01.json`..`13.json`, `recon/b8f_dtm_strings.json`):
+
+- **Localization & `settings.agc` v2 (`settings.hpp/.cpp`, `localization.hpp/.cpp`):** Added `Language` (`Russian = 0`, `English = 1`) with backward-compatible v1 (8-byte) / v2 (9-byte) `settings.agc` codec, and `localization_core` (`ui_text`, `localized_dtm_string`) covering all `UiText`, 50 `mapW-L` names, 80 `tu_*` strings, and `final0..6`.
+- **Overworld, Shop & `PortableSave` v3 (`scene.cpp`, `level_catalog.hpp/.cpp`, `shop.hpp/.cpp`, `portable_save.hpp/.cpp`):** Registered `1125` (`cMapHero`) in `scene.cpp`; extended `LevelEntry` with `name_key`, `russian_name`, `(map_x, map_y)`, `levels_in_world`, and `is_final_level`; added `shop_core` (4 categories × 5 tiers at verified `_iCost` prices `3000/9000/15000/21000/27000`) and `PortableSave` v3 (`shop_coins`, `shop_tiers`).
+- **UI Flow, HUD & Host (`player_flow.hpp/.cpp`, `flow_menu.cpp`, `gameplay_hud.hpp/.cpp`, `hero_main.cpp`):** Added live Language toggle in Settings, `FlowScreen::Overworld`, `Shop`, `Controls`, `Credits`, `Ending`, and `LevelSummary` tally on `Completed`; wired `SelectLevel`, `BuyUpgrade`, and RU/EN `GameplayHud` + host notices.
+- **Verification:** Added `port/tests/b8f_ui.cpp` (`b8f_ui_unit` `243` checks + `b8f_ui_corpus` `0` missing glyphs on all EN strings and all 13 `FlowScreen`s in RU & EN). `python3 tools/dev.py build` PASS with `0` warnings (`recon/b8f_build.log`); focused `12/12` PASS; `python3 tools/dev.py test` **76/76 CTest PASS** in `1003.34s` (`recon/b8f_tests.log`), including `hero_trace_rates` and `session_corpus`.
+- **Next:** **B8g** (cross-platform regression, offline Android APK rebuild, and deferred B7e checks) pending user go-ahead.

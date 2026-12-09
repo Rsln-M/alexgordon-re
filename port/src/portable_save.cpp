@@ -51,6 +51,7 @@ void validate(const PortableSave& s) {
        std::adjacent_find(s.completed_levels.begin(),s.completed_levels.end())!=s.completed_levels.end())
         throw std::runtime_error("Invalid save completed levels");
     for(const auto& id:s.completed_levels)if(!valid_level_id(id))throw std::runtime_error("Invalid save completed level id");
+    for(const auto tier:s.shop_tiers)if(tier>5)throw std::runtime_error("Invalid save shop tier");
 }
 bool beneath(const std::filesystem::path& p,const std::filesystem::path& root) {
     auto i=p.begin();for(auto r=root.begin();r!=root.end();++r,++i)if(i==p.end()||*i!=*r)return false;return true;
@@ -65,7 +66,8 @@ std::vector<std::uint8_t> encode_save(const PortableSave& s) {
     for(auto v:{s.score,s.collected,s.stars,s.star_bits,s.lives})u32(payload,v);
     std::uint32_t health;std::memcpy(&health,&s.health,4);u32(payload,health);u32(payload,s.checkpoint);
     for(const auto* list:{&s.pickups,&s.checkpoints,&s.turtles,&s.secrets}){u32(payload,static_cast<std::uint32_t>(list->size()));for(auto id:*list)u32(payload,id);}
-    const bool v2=s.map_path!="data/maps/map1-1.map"||s.total_stars!=0||!s.completed_levels.empty();
+    const bool v3=s.shop_coins!=0||std::any_of(s.shop_tiers.begin(),s.shop_tiers.end(),[](std::uint8_t t){return t!=0;});
+    const bool v2=v3||s.map_path!="data/maps/map1-1.map"||s.total_stars!=0||!s.completed_levels.empty();
     if(v2) {
         u32(payload,static_cast<std::uint32_t>(s.map_path.size()));
         payload.insert(payload.end(),s.map_path.begin(),s.map_path.end());
@@ -76,7 +78,12 @@ std::vector<std::uint8_t> encode_save(const PortableSave& s) {
             payload.insert(payload.end(),id.begin(),id.end());
         }
     }
-    std::vector<std::uint8_t> out{'A','G','S','A','V','E','0','1'};u32(out,v2?2U:1U);u64(out,s.content);u32(out,static_cast<std::uint32_t>(payload.size()));
+    if(v3) {
+        u32(payload,s.shop_coins);
+        for(const auto tier:s.shop_tiers)payload.push_back(tier);
+    }
+    const std::uint32_t version=v3?3U:v2?2U:1U;
+    std::vector<std::uint8_t> out{'A','G','S','A','V','E','0','1'};u32(out,version);u64(out,s.content);u32(out,static_cast<std::uint32_t>(payload.size()));
     out.insert(out.end(),payload.begin(),payload.end());u64(out,save_fingerprint(payload));
     if(out.size()>limit)throw std::runtime_error("Portable save exceeds byte limit");
     return out;
@@ -84,7 +91,7 @@ std::vector<std::uint8_t> encode_save(const PortableSave& s) {
 PortableSave decode_save(const std::vector<std::uint8_t>& bytes) {
     const std::vector<std::uint8_t> magic{'A','G','S','A','V','E','0','1'};
     if(bytes.size()<32||bytes.size()>limit||!std::equal(magic.begin(),magic.end(),bytes.begin()))throw std::runtime_error("Invalid portable save header/size");
-    Reader r{bytes,8};const auto version=r.word();if(version!=1&&version!=2)throw std::runtime_error("Unsupported portable save version");
+    Reader r{bytes,8};const auto version=r.word();if(version!=1&&version!=2&&version!=3)throw std::runtime_error("Unsupported portable save version");
     PortableSave s;s.content=r.wide();const auto size=r.word();
     if(size!=bytes.size()-32)throw std::runtime_error("Portable save length mismatch");
     const std::vector<std::uint8_t> payload(bytes.begin()+24,bytes.end()-8);Reader p{payload};
@@ -95,11 +102,16 @@ PortableSave decode_save(const std::vector<std::uint8_t>& bytes) {
         const auto n=p.word();if(n>4096||n>(payload.size()-p.pos)/4)throw std::runtime_error("Portable save list exceeds bounds");
         for(std::uint32_t i=0;i<n;++i)list->push_back(p.word());
     }
-    if(version==2) {
+    if(version>=2) {
         s.map_path=p.str(256);
         s.total_stars=p.word();
         const auto n=p.word();if(n>64||n>(payload.size()-p.pos)/4)throw std::runtime_error("Portable save completed levels exceed bounds");
         for(std::uint32_t i=0;i<n;++i)s.completed_levels.push_back(p.str(16));
+    }
+    if(version==3) {
+        s.shop_coins=p.word();
+        if(payload.size()-p.pos<4)throw std::runtime_error("Truncated portable save shop tiers");
+        for(unsigned i=0;i<4;++i)s.shop_tiers[i]=payload[p.pos++];
     }
     if(p.pos!=payload.size())throw std::runtime_error("Portable save trailing payload");
     validate(s);return s;

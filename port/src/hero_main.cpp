@@ -9,6 +9,8 @@
 #include "alexgordon/pickup_effects.hpp"
 #include "alexgordon/water.hpp"
 #include "alexgordon/gameplay_audio.hpp"
+#include "alexgordon/localization.hpp"
+#include "alexgordon/shop.hpp"
 #include "alexgordon/touch_input.hpp"
 #include "alexgordon/host_lifecycle.hpp"
 #include <SDL.h>
@@ -181,6 +183,7 @@ bool draw(const ag::LevelScene& level,const ag::LevelSession& session,ag::QuadRe
     actors.insert(actors.end(),effect_quads.begin(),effect_quads.end());
     auto quads=level.quads(camera,std::move(actors));
     auto presentation=ag::hud_state(session,oxygen_ticks,world,level_num);
+    if(flow)presentation.language=flow->active_language();
     if(flow&&!flow->playing()) {presentation.phase=ag::SessionPhase::Playing;presentation.prompt=nullptr;}
     const auto overlay=hud.frame(presentation);
     quads.insert(quads.end(),overlay.quads.begin(),overlay.quads.end());
@@ -250,6 +253,7 @@ int main(int argc,char** argv) {
         std::vector<ag::LevelEntry> catalog;
         try {catalog=ag::load_level_catalog(assets);} catch(const std::exception&) {}
         ag::CampaignProgress progress;
+        ag::ShopState shop;
         auto active_level=std::make_unique<ActiveLevel>(assets,o.map,catalog);
         const ag::GameplayHud hud(assets);unsigned oxygen_ticks=0;
         ag::PickupEffects pickup_effects(assets,ag::read_pickup_effect_targets(ag::read_ini(assets.read("data/game_menu.ini"))));
@@ -268,6 +272,10 @@ int main(int argc,char** argv) {
             std::cout<<"B5e1 graphical smoke PASS (portable draw; original runtime unobserved)\n";return 0;
         }
         const ag::FlowMenu menu(assets);ag::PlayerFlow flow;ag::TouchInput touch;
+        if(!catalog.empty())flow.set_campaign(&catalog,&progress);
+        flow.set_shop(&shop);
+        flow.set_final_level(ag::is_final_level(active_level->map_path));
+        flow.set_next_level(ag::next_normal_level(catalog,active_level->map_path)!=nullptr);
         const ag::TouchInput* touch_overlay=nullptr;
 #ifdef __ANDROID__
         touch_overlay=&touch;
@@ -315,7 +323,7 @@ int main(int argc,char** argv) {
             flow.set_settings({});
             SDL_SetWindowFullscreen(platform.window,0);
             std::cerr<<"Settings: "<<e.what()<<'\n';
-            flow.notify("Настройки недоступны. Используются начальные значения.");
+            flow.notify(ag::ui_text(flow.active_language(),ag::UiText::NoticeSettingsUnavailable));
         }
         audio->volumes(flow.settings());
         std::string audio_status=audio->status();
@@ -332,7 +340,7 @@ int main(int argc,char** argv) {
             }
         } catch(const std::exception& e) {
             std::cerr<<"Save unavailable: "<<e.what()<<'\n';
-            flow.notify("Сохранение недоступно. Можно начать новую игру.");
+            flow.notify(ag::ui_text(flow.active_language(),ag::UiText::NoticeSaveUnavailable));
         }
         // Present before checking focus: desktop activation must not be a
         // prerequisite for submitting the window's first frame.
@@ -348,6 +356,14 @@ int main(int argc,char** argv) {
         std::cout<<"Left/right or A/D move; Space/Up/W jump; Shift walk; Ctrl crouch; Escape pauses; Enter selects/retries; arrows navigate menus; mouse clicks select.\n";
         bool running=true;int last_direction=1;auto previous=SDL_GetTicks64();
         std::string last_prompt;
+        auto switch_level=[&](const std::string& path) {
+            active_level=std::make_unique<ActiveLevel>(assets,path,catalog);
+            pickup_effects.reset();oxygen_ticks=0;last_direction=1;last_prompt.clear();
+            audio->clear();if(gameplay_audio)gameplay_audio->reset(ag::audio_tick(active_level->session));
+            flow.set_final_level(ag::is_final_level(active_level->map_path));
+            flow.set_next_level(ag::next_normal_level(catalog,active_level->map_path)!=nullptr);
+            follow(camera,active_level->session.hero(),active_level->map);
+        };
         auto apply=[&](ag::FlowEffect effect) {
             if(effect==ag::FlowEffect::PreviewSettings) {
                 audio->volumes(flow.draft_settings());
@@ -360,21 +376,32 @@ int main(int argc,char** argv) {
                     fullscreen(flow.draft_settings().fullscreen);
                     settings_store->write(flow.draft_settings());
                     audio->volumes(flow.draft_settings());
-                    flow.settings_applied();flow.notify("Настройки сохранены.");
+                    flow.settings_applied();flow.notify(ag::ui_text(flow.active_language(),ag::UiText::NoticeSettingsSaved));
                 } catch(const std::exception& e) {
                     std::cerr<<"Settings apply: "<<e.what()<<'\n';
                     if(SDL_SetWindowFullscreen(platform.window,previous_settings.fullscreen?SDL_WINDOW_FULLSCREEN_DESKTOP:0)!=0)
                         std::cerr<<"Fullscreen rollback: "<<SDL_GetError()<<'\n';
-                    flow.notify("Не удалось применить настройки.");
+                    flow.notify(ag::ui_text(flow.active_language(),ag::UiText::NoticeSettingsApplyFailed));
                 }
             }
             else if(effect==ag::FlowEffect::Reset) {active_level->session.reset();pickup_effects.reset();oxygen_ticks=0;last_direction=1;last_prompt.clear();audio->clear();if(gameplay_audio)gameplay_audio->reset(ag::audio_tick(active_level->session));}
             else if(effect==ag::FlowEffect::NextLevel) {
                 if(const auto* next=ag::next_normal_level(catalog,active_level->map_path)) {
-                    active_level=std::make_unique<ActiveLevel>(assets,next->map_path,catalog);
-                    pickup_effects.reset();oxygen_ticks=0;last_direction=1;last_prompt.clear();
-                    audio->clear();if(gameplay_audio)gameplay_audio->reset(ag::audio_tick(active_level->session));
-                    follow(camera,active_level->session.hero(),active_level->map);
+                    switch_level(next->map_path);
+                }
+            }
+            else if(effect==ag::FlowEffect::SelectLevel) {
+                if(!flow.selected_map_path().empty())switch_level(flow.selected_map_path());
+            }
+            else if(effect==ag::FlowEffect::BuyUpgrade) {
+                const auto cat=flow.selected_shop_category();
+                const auto lang=flow.active_language();
+                if(cat<ag::kShopCategories&&shop.tiers[cat]>=ag::kShopMaxTier) {
+                    flow.notify(ag::ui_text(lang,ag::UiText::NoticeShopMaxed));
+                } else if(ag::buy_upgrade(shop,cat)) {
+                    flow.notify(ag::ui_text(lang,ag::UiText::NoticeShopPurchased));
+                } else {
+                    flow.notify(ag::ui_text(lang,ag::UiText::NoticeShopNotEnoughCoins));
                 }
             }
             else if(effect==ag::FlowEffect::Save||effect==ag::FlowEffect::Load) {
@@ -383,8 +410,9 @@ int main(int argc,char** argv) {
                     if(effect==ag::FlowEffect::Save) {
                         auto saved=active_level->session.save_progress();
                         saved.total_stars=progress.total_stars;saved.completed_levels=progress.completed_levels;
+                        saved.shop_coins=shop.coins;saved.shop_tiers=shop.tiers;
                         saves->write(saved);flow.set_continue(true);
-                        flow.notify("Сохранено. Продолжение с контрольной точки.");
+                        flow.notify(ag::ui_text(flow.active_language(),ag::UiText::NoticeSaved));
                         std::cout<<"Saved "<<saves->path()<<'\n';
                     } else {
                         const auto saved=saves->load();
@@ -396,6 +424,9 @@ int main(int argc,char** argv) {
                             active_level->session.restore_progress(saved);
                         }
                         progress.total_stars=saved.total_stars;progress.completed_levels=saved.completed_levels;
+                        shop.coins=saved.shop_coins;shop.tiers=saved.shop_tiers;
+                        flow.set_final_level(ag::is_final_level(active_level->map_path));
+                        flow.set_next_level(ag::next_normal_level(catalog,active_level->map_path)!=nullptr);
                         pickup_effects.reset();oxygen_ticks=0;
                         last_direction=1;last_prompt.clear();flow.loaded();
                         audio->clear();if(gameplay_audio)gameplay_audio->reset(ag::audio_tick(active_level->session));
@@ -404,7 +435,7 @@ int main(int argc,char** argv) {
                 } catch(const std::exception& e) {
                     std::cerr<<"Portable save: "<<e.what()<<'\n';
                     if(effect==ag::FlowEffect::Load)flow.load_failed();
-                    flow.notify(effect==ag::FlowEffect::Load?"Не удалось загрузить сохранение.":"Не удалось сохранить игру.");
+                    flow.notify(ag::ui_text(flow.active_language(),effect==ag::FlowEffect::Load?ag::UiText::NoticeLoadFailed:ag::UiText::NoticeSaveFailed));
                 }
             }
             else if(effect==ag::FlowEffect::Retry){audio->clear();active_level->session.request_retry();}
@@ -568,6 +599,12 @@ int main(int argc,char** argv) {
                         <<event.position.x<<", "<<event.position.y<<'\n';
                 if(!session.completion_events().empty()) {
                     ag::record_level_completion(progress,active_level->id,session.state().stars);
+                    shop.coins+=session.state().score;
+                    flow.set_level_summary({active_level->id,active_level->map.header[1]!=0,
+                        session.state().score,session.state().collected,
+                        static_cast<std::uint32_t>(session.pickups().size()),
+                        session.state().stars,session.guidance().secret_count()});
+                    flow.set_final_level(ag::is_final_level(active_level->map_path));
                     flow.set_next_level(ag::next_normal_level(catalog,active_level->map_path)!=nullptr);
                     std::cout<<"Level complete. Use the menu to start a new session.\n";
                 }

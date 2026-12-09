@@ -1,6 +1,7 @@
 #pragma once
 #include "alexgordon/bitmap_font.hpp"
 #include "alexgordon/level_session.hpp"
+#include "alexgordon/settings.hpp"
 
 namespace ag {
 // Read-only presentation projection. Authored HUD/tutorial geometry and numeric
@@ -14,6 +15,7 @@ struct HudState {
     unsigned oxygen_ticks=0; // Visual-only fade, 0..20, independent of rendering.
     const GuidanceSpawn* prompt=nullptr;
     unsigned prompt_ticks=0;
+    Language language=Language::Russian;
 };
 struct HudLabel {std::string role,text;double x=0,baseline=0;};
 struct HudFrame {

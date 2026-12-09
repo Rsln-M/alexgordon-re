@@ -1,4 +1,5 @@
 #include "alexgordon/gameplay_hud.hpp"
+#include "alexgordon/localization.hpp"
 #include <algorithm>
 #include <cmath>
 #include <iomanip>
@@ -118,21 +119,22 @@ HudFrame GameplayHud::frame(const HudState& s) const {
         const double x=number(tutorial_,"main","plate_x")+number(tutorial_,"main","text_x");
         const double y=number(tutorial_,"main","plate_y")+number(tutorial_,"main","text_y");
         const double w=number(tutorial_,"main","text_size_x"),h=number(tutorial_,"main","text_size_y");
-        TextStyle st;st.max_width=w;st.line_step=20;const auto measured=layout_text(text_,s.prompt->text,st);
+        const auto prompt_text=localized_dtm_string(s.language,s.prompt->key,s.prompt->text);
+        TextStyle st;st.max_width=w;st.line_step=20;const auto measured=layout_text(text_,prompt_text,st);
         // The tutorial consumer uses an explicit20px line step (0x488750).
         // 0x4d43a0/0x4d4740: first baseline uses ascent-padding; measured
         // height returns final baseline offset + descent - line step.
         const double height=measured.lines?text_.line_height()-text_.ascent_padding()+(measured.lines-1)*20.:0;
         const double baseline=y+std::trunc((h-height)/2)+text_.ascent()-text_.ascent_padding();
-        label("tutorial",s.prompt->text,text_,x,baseline,w,TextClip{x,y,w,h},alpha);
+        label("tutorial",prompt_text,text_,x,baseline,w,TextClip{x,y,w,h},alpha);
         out.quads.push_back(rectangle(backing(),180,45,610,32));
-        label("controls","A/D: движение; W/S: плавание; Пробел: прыжок",text_,188,68,594,TextClip{188,47,594,27});
+        label("controls",ui_text(s.language,UiText::HudControlsBar),text_,188,68,594,TextClip{188,47,594,27});
     }
     std::string status;
     switch(s.phase) {
-    case SessionPhase::AwaitingRetry:status="Жизнь потеряна. Enter: продолжить. R: начать заново.";break;
-    case SessionPhase::GameOver:status="Игра окончена. R: начать заново.";break;
-    case SessionPhase::Completed:status="Уровень пройден! R: играть снова.";break;
+    case SessionPhase::AwaitingRetry:status=ui_text(s.language,UiText::HudRetryStatus);break;
+    case SessionPhase::GameOver:status=ui_text(s.language,UiText::HudGameOverStatus);break;
+    case SessionPhase::Completed:status=ui_text(s.language,UiText::HudCompletedStatus);break;
     default:break;
     }
     if(!status.empty()) {

@@ -1,6 +1,16 @@
 # RESUME.md
 
-## Current B8e completion handoff — 2026-12-09
+## Current B8f completion handoff — 2026-12-09
+
+**B8f** (English localization, `settings.agc` v2 `Language` toggle, Overworld `FlowScreen::Overworld`, Island Shop `shop_core` + `PortableSave` v3, Level-Complete tally, Controls, Credits, and Ending `final0..6`) is **DONE** on `work` profile (`path-b8`); **B8** remains `IN PROGRESS` (**B8g** queued next pending user go-ahead).
+
+Read `recon/b8f_results.md`, `recon/b8f_evidence.md`, and `NOTES.md §11.59`:
+- `settings.hpp/.cpp` and `localization.hpp/.cpp` (`localization_core`) provide RU/EN switching (`Language`) with v1/v2 `settings.agc` compatibility.
+- `shop.hpp/.cpp` (`shop_core`), `portable_save.hpp/.cpp` (v1/v2/v3), `level_catalog.hpp/.cpp`, `player_flow.hpp/.cpp`, `flow_menu.cpp`, `gameplay_hud.hpp/.cpp`, and `hero_main.cpp` implement Overworld, Shop, Tally, Controls, Credits, and Ending.
+- **Verification:** `python3 tools/dev.py build` PASS with `0` warnings (`recon/b8f_build.log`); focused UI/settings/save/catalog CTests (`12/12`) PASS; `python3 tools/dev.py test` **76/76** CTest PASS in `1003.34s` (`recon/b8f_tests.log`).
+- Git remains user-managed on `path-b8`; no `src/` or original assets were modified.
+
+## Historical B8e completion handoff — 2026-12-09
 
 **B8e** (Deferred B6 audio fidelity: spatial attenuation/panning `0x4964d0`/`0x496b60`, `music_fade`, `HERO_WATER_IDLE`/`HERO_AIR_CHARGE` loops `0x413900`/`0x496c80`, and `HERO_STAIR`/`HERO_ROPE`/`HERO_AIR_WARNING`/`HERO_WATER_DROP` cues) is **DONE** on `work` profile (`path-b8`); **B8** remains `IN PROGRESS` (**B8f**–**B8g** queued, **B8f** next pending user go-ahead).
 

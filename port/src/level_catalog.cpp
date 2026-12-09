@@ -18,6 +18,12 @@ std::uint32_t byte_tag(const SceneInstance& instance,std::uint16_t id) {
 std::vector<LevelEntry> load_level_catalog(const AssetSource& assets) {
     const auto map=read_map(assets.read("data/maps/map.map"),"data/maps/map.map");
     const auto objects=decode_object_scene(map);
+    ResourceDatabase db;
+    bool has_db=false;
+    try {
+        db=read_dtm(assets.read("data/Resources.dtm"));
+        has_db=true;
+    } catch(const std::exception&) {}
     std::vector<LevelEntry> entries;
     std::set<std::string> seen;
     for(const auto& instance:objects.scene.instances) {
@@ -35,6 +41,15 @@ std::vector<LevelEntry> load_level_catalog(const AssetSource& assets) {
         entry.id=id;
         entry.map_path="data/maps/map"+id+".map";
         entry.music_path=bonus?"data/music/bonus.ogg":"data/music/theme"+std::to_string(world)+".ogg";
+        entry.name_key="map"+id;
+        entry.russian_name=id;
+        if(has_db) {
+            try {entry.russian_name=db.string(entry.name_key).text.utf8;} catch(const std::exception&) {}
+        }
+        if(const auto pos=instance.position()) {
+            entry.map_x=(*pos)[0];
+            entry.map_y=(*pos)[1];
+        }
         entry.bonus=bonus;
         entry.stars_required=stars_required;
         entries.push_back(std::move(entry));
@@ -45,6 +60,14 @@ std::vector<LevelEntry> load_level_catalog(const AssetSource& assets) {
         return a.level<b.level;
     });
     return entries;
+}
+std::vector<const LevelEntry*> levels_in_world(const std::vector<LevelEntry>& catalog,unsigned world) {
+    std::vector<const LevelEntry*> out;
+    for(const auto& entry:catalog)if(entry.world==world)out.push_back(&entry);
+    return out;
+}
+bool is_final_level(const std::string& map_path) {
+    return map_path=="data/maps/map5-10.map";
 }
 const LevelEntry* find_level_by_path(const std::vector<LevelEntry>& catalog,const std::string& map_path) {
     for(const auto& entry:catalog)if(entry.map_path==map_path)return &entry;
