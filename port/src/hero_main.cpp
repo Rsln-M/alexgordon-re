@@ -498,7 +498,7 @@ int main(int argc,char** argv) {
             else lifecycle.signal(ag::HostLifecycle::Event::FocusGained);
             const bool active=focused&&lifecycle.active();
             audio->paused(!active||(!flow.playing()&&flow.screen()!=ag::FlowScreen::Settings&&!flow.menu_context()));
-            if(active)audio->music(flow.menu_context()?"data/music/menu.ogg":active_level->music_path);
+            if(active)audio->music_fade(flow.menu_context()?"data/music/menu.ogg":active_level->music_path,500u);
             if(audio_status!=audio->status()) {
                 audio_status=audio->status();flow.audio_available(audio_status.empty()&&audio_config_status.empty());
                 if(!audio_status.empty())std::cerr<<"Audio: "<<audio_status<<'\n';
@@ -531,7 +531,16 @@ int main(int argc,char** argv) {
                 const auto& hero=session.hero();
                 const auto previous_damage=hero.state().damage_count;
                 session.tick(input);
-                if(gameplay_audio)for(const auto& cue:gameplay_audio->advance(ag::audio_tick(session)))audio->effect(cue);
+                if(gameplay_audio) {
+                    const auto snap=ag::audio_tick(session);
+                    for(const auto& cue:gameplay_audio->advance_spatial(snap)) {
+                        if(cue.positional)audio->effect_at(cue.key,cue.dx,cue.dy);
+                        else audio->effect(cue.key);
+                    }
+                    const auto lp=gameplay_audio->loops(snap);
+                    audio->set_loop("water_idle","HERO_WATER_IDLE",lp.water_idle);
+                    audio->set_loop("air_charge","HERO_AIR_CHARGE",lp.air_charge);
+                }
                 pickup_effects.collect(session,camera);pickup_effects.tick();
                 oxygen_ticks=ag::advance_oxygen_fade(oxygen_ticks,hero.state().swimming);
                 const auto* prompt=session.guidance().prompt();

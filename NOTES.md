@@ -5,7 +5,15 @@
 Host follow-up 2026-11-09: user cloned to CachyOS; current asset root is
 `/home/ruslan/Alex Gordon v1.0.3 RUS`. See ENVIRONMENTS.md and ignored
 `.environment.local`; historical WSL paths/tool availability are host-specific.
-Current B8d completion — 2026-12-09: B8d DONE on `work` profile (`path-b8`).
+Current B8e completion — 2026-12-09: B8e DONE on `work` profile (`path-b8`).
+Spatial audio attenuation/panning (`0x4964d0`/`0x496b60`), `music_fade`,
+continuous `HERO_WATER_IDLE`/`HERO_AIR_CHARGE` loops (`0x413900`/`0x496c80`),
+and remaining `cat.ini`/water-entry cues (`HERO_STAIR`, `HERO_ROPE`,
+`HERO_AIR_WARNING`, `HERO_WATER_DROP`) are implemented, wired into
+`LevelSession`/`GameplayAudio`/`hero_main.cpp`, and verified (`74/74` CTest
+PASS, `0` build warnings). See §11.58 and `recon/b8e_results.md`. **B8f** is
+next pending go-ahead.
+Historical B8d completion — 2026-12-09: B8d DONE on `work` profile (`path-b8`).
 All B8d visual effect & particle families (`cSkewTile` `204`, `cWaterfall` `205`,
 `cBlinkLight` `210`, `cEffectSource` `214`, `cBubbleSource` `1120`,
 `cWaterCaustic` `1127`, `ParticlePool`, and B8c2/B8c3 deferred bursts) are
@@ -1307,13 +1315,14 @@ or evidence IDs. Saved reports were reviewed, not freshly verified in Ghidra.
 | B7c | Manual local asset import and app-private saves/settings | DONE at user-accepted scope — user reports all phone checks passed; prior synthetic15/15, desktop61/61 and APK/signature checks PASS | 2026-11-10 |
 | B7d | Landscape multi-touch controls and viewport transforms | DONE at user-reported core touch scope; unreported checklist details unverified | 2026-11-16 |
 | B7e | Lifecycle/audio/GLES recovery and cross-platform device verification | DONE at user-reported partial phone scope — steps 1–4, 6–7 user-checked; step 5 audio-focus, actual GLES context loss and Android traces unverified/deferred | 2026-12-07 |
-| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | IN PROGRESS — B8a–B8d DONE; B8e–B8g queued | 2026-12-09 |
+| B8 | Remaining levels/object families/effects, deferred B6 audio fidelity and cross-platform fidelity | IN PROGRESS — B8a–B8e DONE; B8f–B8g queued | 2026-12-09 |
 | B8a | Corpus-wide inventory, progression & localization audit | DONE — 51 maps/38 n2_types (11 implemented, 6 partial, 21 unimplemented), 29 DTM modules, 2,364 files audited; `recon/b8a_corpus_inventory.md` | 2026-12-08 |
 | B8b | Multi-level loading, `header[1]`/`header[5]` modes, overworld catalog & save v2 | DONE — 19 pickup kinds, 50/50 levels load & tick, v1+v2 saves, 66/66 CTest PASS; `recon/b8b_results.md` | 2026-12-08 |
 | B8c1 | World 1 completion & interactive platforms/surfaces (`208`, `209`, `1101`, `1102`, `1109`, `1116`, `1117`) | DONE — 41 `rea` bundles, `platforms.hpp/.cpp`, hero/session/audio integration, `68/68` CTest PASS; `recon/b8c1_results.md` | 2026-12-09 |
 | B8c2 | World 1–5 enemies (`1107` non-turtle, `1119`, `1122`), `cBullet`, & `cDynamicCoin` (`1118`) drops | DONE — 22 `rea` bundles, `enemies.hpp/.cpp`, session/audio/save integration, `70/70` CTest PASS; `recon/b8c2_results.md` | 2026-12-09 |
 | B8c3 | World 1–5 hazards, traps & lose triggers (`206`, `1110`, `1111`, `1112`, `1113`, `1124`, `1126`) | DONE — 44 `rea` bundles, `hazards.hpp/.cpp`, session/audio integration, `72/72` CTest PASS; `recon/b8c3_results.md` | 2026-12-09 |
 | B8d | Water, particles & special rendering effects (`204`, `205`, `210`, `214`, `1120`, `1127`, `ParticlePool`) | DONE — `rea decompile-all`, `effects.hpp/.cpp`, session/renderer integration, `74/74` CTest PASS; `recon/b8d_results.md` | 2026-12-09 |
+| B8e | Deferred B6 audio fidelity (spatial attenuation/pan, `music_fade`, `HERO_WATER_IDLE`/`HERO_AIR_CHARGE` loops, `cat.ini` cues) | DONE — `b8e_evidence.md`, `audio`/`gameplay_audio`/`level_session`/`hero_main` integration, `74/74` CTest PASS; `recon/b8e_results.md` | 2026-12-09 |
 
 ### 11.4 Portable verification and transition checks
 
@@ -3577,3 +3586,12 @@ vtable dump (`recon/b8d_vtables.txt`), and `rea@7.0.0` / Ghidra `12.2`
   **74/74 CTest PASS** in `1216.72s` (`recon/b8d_tests.log`), including
   `water_corpus`, `session_corpus`, and `hero_trace_rates`.
 - **Next:** **B8e** (deferred B6 audio fidelity) pending user go-ahead.
+
+### 11.58 B8e completion: deferred B6 audio fidelity — 2026-12-09
+
+Implemented **B8e** on `work` profile (`path-b8`) from [b8e_evidence.md](recon/b8e_evidence.md) (synthesized from `recon/b6f_evidence_03.json` and `data/sound/sound.ini` / `data/objects/hero/cat.ini`):
+
+- **Spatial Audio & Mixer Backend (`port/include/alexgordon/audio.hpp`, `port/src/audio.cpp`):** Extended `SoundCatalog` to parse `min_vol`, `range`, and `pan_range` (`0x4964d0`); added `compute_spatial_mix(...)` implementing squared-distance culling, linear-in-`dist_sq` gain attenuation, and clamped stereo panning (`0x496b60`) via `Mix_SetPanning`. Added `effect_at`, `music_fade` (`Mix_FadeInMusic`), and bounded `set_loop` channel management to `AudioBackend` / `DeviceAudio` / `SilentAudio`.
+- **World Positions, Loops & Additional Cues (`level_session.hpp/.cpp`, `gameplay_audio.hpp/.cpp`, `hero_main.cpp`):** Threaded `PositionedSound`, `PickupEvent::position`, `CombatEvent::position`, hero listener position, and `air`/`maximum_air` through `LevelSession` → `audio_tick(...)` → `GameplayAudio`. Added `advance_spatial(...)`, `loops(...)` (`HERO_WATER_IDLE`, `HERO_AIR_CHARGE` per `0x413900`/`0x496c80`), `HERO_WATER_DROP`, `HERO_STAIR` (`260 ms`), `HERO_ROPE` (`260 ms`), and `HERO_AIR_WARNING` (`500 ms`); wired `hero_main.cpp` with `500 ms` `music_fade`.
+- **Verification:** `python3 tools/dev.py build` PASS with `0` warnings (`recon/b8e_build.log`); focused `audio` CTests (`4/4`) PASS; `python3 tools/dev.py test` **74/74 CTest PASS** in `1209.05s` (`recon/b8e_tests.log`), including `hero_trace_rates` and `session_corpus`.
+- **Next:** **B8f** (English localization & remaining UI/menu/shop flow) pending user go-ahead.

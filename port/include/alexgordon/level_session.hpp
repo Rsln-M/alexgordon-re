@@ -25,10 +25,15 @@ struct LevelSessionState : HeroVitals {
     unsigned lives=3; // Fresh normal profile default, 0x478a90.
     SessionPhase phase=SessionPhase::Playing;
 };
+struct PositionedSound {
+    std::string key;
+    CollisionVec position{};
+};
 struct PickupEvent {
     std::size_t original_index=0;
     std::uint8_t kind=0;
     std::uint16_t star_id=0;
+    CollisionVec position{};
 };
 // Numeric callback separated from detection so original definition effects can
 // be checked independently of collision and rendering.
@@ -46,7 +51,7 @@ struct SessionPickup : SessionActor {PickupSpawn spawn;};
 struct SessionCheckpoint : SessionActor {CheckpointSpawn spawn;bool activated=false;};
 struct SessionTurtle : SessionActor {TurtleSpawn spawn;TurtleSimulation simulation;std::uint16_t offscreen_ticks=0;};
 struct SessionDrop : SessionActor {DropState motion;std::uint16_t offscreen_ticks=0;};
-struct CombatEvent {std::size_t turtle=0;bool defeated=false,hero_damaged=false;unsigned drops=0;};
+struct CombatEvent {std::size_t turtle=0;bool defeated=false,hero_damaged=false;unsigned drops=0;CollisionVec position{};};
 struct CheckpointEvent {std::size_t original_index=0;CollisionVec position;};
 struct CompletionEvent {std::size_t entrance=0,flag=0;};
 struct SessionEntrance {
@@ -105,6 +110,7 @@ public:
     const std::vector<RollingHazardState>& rolling_hazards() const {return rolling_hazards_;}
     const std::vector<MineState>& mines() const {return mines_;}
     const std::vector<std::string>& hazard_sounds() const {return hazard_sounds_;}
+    const std::vector<PositionedSound>& positioned_sounds() const {return positioned_sounds_;}
     const EffectsScene& effects() const {return *effects_;}
     const GuidanceSystem& guidance() const {return *guidance_;}
     const std::vector<CompletionEvent>& completion_events() const {return completion_events_;}
@@ -153,6 +159,7 @@ private:
     std::vector<RollingHazardState> rolling_hazards_;
     std::vector<MineState> mines_;
     std::vector<std::string> hazard_sounds_;
+    std::vector<PositionedSound> positioned_sounds_;
     std::unique_ptr<EffectsScene> effects_;
     std::vector<SessionEntrance> entrances_;
     std::vector<std::optional<std::size_t>> entrance_for_instance_;

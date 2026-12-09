@@ -1,5 +1,6 @@
 #include "alexgordon/gameplay_audio.hpp"
 #include <algorithm>
+#include <cmath>
 #include <iostream>
 #include <stdexcept>
 #ifdef AG_TEST_HAS_MIXER
@@ -26,6 +27,30 @@ void units() {
     audio.paused(true);audio.effect("HERO_JUMP");check(audio.events.size()==1,"paused backend ignores new effects");
     audio.paused(false);audio.effect("HERO_JUMP");check(audio.events.size()==2,"resume accepts new effects");
     audio.clear();check(audio.events.empty()&&audio.track=="menu","clear resets transients only");
+    // B8e spatial mix, min_vol/range parsing, SilentAudio spatial/loop/fade tracking.
+    const auto spatial_ini=ag::read_ini(bytes("[SPATIAL]\nvol=.8\nmin_vol=.2\npan=1\nrange=400\npan_range=400\n[CENTER]\nvol=1\npan=0\n"));
+    ag::Manifest spatial_manifest;spatial_manifest.entries={{"Game","Sound","SOUND_SPATIAL","data/one.ogg",{}},{"Game","Sound","SOUND_CENTER","data/two.ogg",{}}};
+    ag::SoundCatalog spatial_cat(spatial_manifest,spatial_ini);
+    const auto sp_clip=spatial_cat.select("SPATIAL");
+    check(std::abs(sp_clip.min_volume-0.2)<1e-9&&std::abs(sp_clip.range-400.0)<1e-9,"min_vol and range parsed");
+    rejects([&]{ag::SoundCatalog bad(spatial_manifest,ag::read_ini(bytes("[SPATIAL]\nmin_vol=2\n")));},"out of range min_vol rejected");
+    rejects([&]{ag::SoundCatalog bad(spatial_manifest,ag::read_ini(bytes("[SPATIAL]\nrange=0\n")));},"non-positive range rejected");
+    const auto m0=ag::compute_spatial_mix(sp_clip,0.0,0.0);
+    check(m0.audible&&std::abs(m0.gain-0.8)<1e-9&&m0.left==255&&m0.right==255,"origin mix uses full clip vol centered");
+    const auto m_right=ag::compute_spatial_mix(sp_clip,400.0,0.0);
+    check(m_right.audible&&std::abs(m_right.gain-0.2)<1e-9&&std::abs(m_right.pan-1.0)<1e-9&&m_right.left==0&&m_right.right==255,"max right range attenuates to min_vol and pans hard right");
+    const auto m_left=ag::compute_spatial_mix(sp_clip,-200.0,0.0);
+    check(m_left.audible&&std::abs(m_left.pan+0.5)<1e-9&&m_left.left==255&&m_left.right==128,"left offset pans left channel");
+    const auto m_far=ag::compute_spatial_mix(sp_clip,401.0,0.0);
+    check(!m_far.audible,"beyond range culled");
+    const auto m_center=ag::compute_spatial_mix(spatial_cat.select("CENTER"),200.0,0.0);
+    check(m_center.audible&&m_center.left==255&&m_center.right==255,"zero pan coefficient stays centered");
+    audio.effect_at("SPATIAL",100.0,-50.0);
+    audio.music_fade("theme2",500u);
+    audio.set_loop("water_idle","HERO_WATER_IDLE",true);
+    check(audio.spatial_events.size()==1&&audio.spatial_events[0].positional&&audio.last_fade_ms==500u&&audio.active_loops.at("water_idle")=="HERO_WATER_IDLE","silent backend captures spatial, fade, and loop state");
+    audio.clear();
+    check(audio.spatial_events.empty()&&audio.active_loops.empty()&&audio.track=="theme2","clear resets spatial events and loops while retaining music");
 }
 void projection(const ag::AssetSource& assets) {
     ag::GameplayAudio cues(assets);ag::AudioTick a;a.entrances={ag::EntrancePhase::Idle};cues.reset(a);
@@ -53,6 +78,25 @@ void projection(const ag::AssetSource& assets) {
     check(speeches==1,"tutorial gate eventually plays once per prompt");
     talk.hero.tick=201;talk.tutorial.clear();cues.advance(talk);talk.hero.tick=202;talk.tutorial="one";
     check(cues.advance(talk)==std::vector<std::string>{"TUTORIAL_SPEECH"},"new prompt visit can speak again");
+    // B8e water entry, climbing feedback, low-air warning, and continuous loop state.
+    ag::AudioTick water_tick;water_tick.hero.tick=0;cues.reset(water_tick);
+    water_tick.hero.tick=1;water_tick.hero.in_water=true;
+    check(cues.advance(water_tick)==std::vector<std::string>{"HERO_WATER_DROP"},"water entry emits HERO_WATER_DROP");
+    water_tick.hero.swimming=true;water_tick.hero.animation="swim_idle";
+    check(cues.loops(water_tick).water_idle&&!cues.loops(water_tick).air_charge,"swim_idle activates water_idle loop");
+    water_tick.hero.tick=2;water_tick.air=5000.0f;water_tick.maximum_air=40000.0f;
+    cues.advance(water_tick);
+    water_tick.hero.tick=3;water_tick.air=15000.0f;
+    check(cues.loops(water_tick).air_charge,"increasing air while swimming activates air_charge loop");
+    ag::AudioTick climb;climb.hero.climbing=true;climb.hero.climbing_rope=false;cues.reset(climb);
+    for(unsigned n=1;n<=52;++n){climb.hero.tick=n;climb.hero.position.y-=1.0f;const auto res=cues.advance(climb);
+        check((n%26==0)?res==std::vector<std::string>{"HERO_STAIR"}:res.empty(),"stair feedback uses 260ms cadence");}
+    climb.hero.tick=0;climb.hero.climbing_rope=true;cues.reset(climb);
+    for(unsigned n=1;n<=26;++n){climb.hero.tick=n;climb.hero.position.x+=1.0f;const auto res=cues.advance(climb);
+        check((n==26)?res==std::vector<std::string>{"HERO_ROPE"}:res.empty(),"rope feedback uses 260ms cadence");}
+    ag::AudioTick low_air;low_air.hero.swimming=true;low_air.air=5000.0f;low_air.maximum_air=40000.0f;cues.reset(low_air);
+    for(unsigned n=1;n<=50;++n){low_air.hero.tick=n;const auto res=cues.advance(low_air);
+        check((n==50)?res==std::vector<std::string>{"HERO_AIR_WARNING"}:res.empty(),"low-air warning uses 500ms cadence");}
     const auto map=ag::read_map(assets.read("data/maps/map1-1.map"));const auto objects=ag::decode_object_scene(map);
     std::vector<std::string> reference;
     for(unsigned hz:{30u,60u,100u,120u,144u}) {
@@ -108,6 +152,31 @@ void corpus(const char* root,bool device) {
         check(Mix_Playing(-1)==32&&audio->status().empty(),"channel exhaustion drops excess cues without error");
         audio->clear();audio->music("");audio->paused(false);
         check(!Mix_Playing(-1)&&!Mix_PlayingMusic(),"clear and empty track stop playback");
+        // B8e positional cull/attenuation, loop lifecycle, and music fade on mixer.
+        audio->volumes({false,100,100});
+        audio->effect_at("BOX",401.0,0.0);
+        check(Mix_Playing(-1)==0,"out-of-range positional cue is culled without channel allocation");
+        audio->paused(true);
+        audio->effect_at("PRESS_START",400.0,0.0);
+        check(Mix_Playing(-1)==0,"paused positional cue is ignored");
+        audio->paused(false);
+        audio->effect_at("PRESS_START",400.0,0.0);
+        check(Mix_Playing(-1)==1&&Mix_Volume(0,-1)<=static_cast<int>(0.35*MIX_MAX_VOLUME),"in-range positional cue attenuates toward min_vol");
+        audio->clear();
+        audio->set_loop("water_idle","HERO_WATER_IDLE",true);
+        check(Mix_Playing(-1)==1,"set_loop starts looping channel");
+        audio->paused(true);
+        check(Mix_Paused(-1)==1,"paused(true) holds active loop channel");
+        audio->paused(false);
+        check(Mix_Paused(-1)==0,"paused(false) resumes active loop channel");
+        audio->set_loop("water_idle","HERO_WATER_IDLE",false);
+        check(Mix_Playing(-1)==0,"set_loop(..., false) halts looping channel");
+        audio->set_loop("water_idle","HERO_WATER_IDLE",true);
+        audio->music_fade("data/music/theme2.ogg",200u);
+        check(Mix_PlayingMusic(),"music_fade starts music cleanly");
+        audio->clear();
+        check(Mix_Playing(-1)==0&&Mix_PlayingMusic(),"clear halts active loops while retaining faded music");
+        audio->music("");
 #endif
         audio->volumes({false,0,0});audio->paused(true);audio->clear();audio->paused(false);
         check(audio->status().empty(),"mute/pause/reset controls succeed");

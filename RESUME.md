@@ -1,6 +1,16 @@
 # RESUME.md
 
-## Current B8d completion handoff — 2026-12-09
+## Current B8e completion handoff — 2026-12-09
+
+**B8e** (Deferred B6 audio fidelity: spatial attenuation/panning `0x4964d0`/`0x496b60`, `music_fade`, `HERO_WATER_IDLE`/`HERO_AIR_CHARGE` loops `0x413900`/`0x496c80`, and `HERO_STAIR`/`HERO_ROPE`/`HERO_AIR_WARNING`/`HERO_WATER_DROP` cues) is **DONE** on `work` profile (`path-b8`); **B8** remains `IN PROGRESS` (**B8f**–**B8g** queued, **B8f** next pending user go-ahead).
+
+Read `recon/b8e_results.md`, `recon/b8e_evidence.md`, and `NOTES.md §11.58`:
+- `SoundCatalog` / `AudioBackend` (`port/include/alexgordon/audio.hpp`, `port/src/audio.cpp`) implement `compute_spatial_mix(...)`, `effect_at(...)`, `music_fade(...)`, and `set_loop(...)`.
+- `LevelSession`, `GameplayAudio`, and `port/src/hero_main.cpp` thread world positions, `air`/`maximum_air`, loops, and `500 ms` music fades.
+- **Verification:** `python3 tools/dev.py build` PASS with `0` warnings (`recon/b8e_build.log`); focused `audio` CTests (`4/4`) PASS; `python3 tools/dev.py test` **74/74** CTest PASS in `1209.05s` (`recon/b8e_tests.log`).
+- Git remains user-managed on `path-b8`; no `src/` or original assets were modified.
+
+## Historical B8d completion handoff — 2026-12-09
 
 **B8d** (Water, particles & special rendering effects: `cSkewTile` `204`,
 `cWaterfall` `205`, `cBlinkLight` `210`, `cEffectSource` `214`,

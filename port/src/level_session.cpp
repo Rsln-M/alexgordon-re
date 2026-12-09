@@ -223,6 +223,7 @@ void LevelSession::reset() {
     fall_rng_=1;
     platform_sounds_.clear();
     enemy_sounds_.clear();
+    positioned_sounds_.clear();
     for(auto& j:jumpads_)reset_jumpad(j,jumpad_definitions_);
     for(auto& e:elevators_)reset_elevator(e);
     for(auto& f:fall_surfaces_)reset_fall_surface(f);
@@ -376,7 +377,7 @@ void LevelSession::contacts(const HeroState& h,const HeroAnimationClip& clip) {
             auto& d=drops_.at(id-instance_count_);
             if(drop_contact(d.motion)) {
                 apply_pickup(state_,definitions_.definition(d.motion.kind),0);d.enabled=false;
-                events_.push_back({id,d.motion.kind,0});
+                events_.push_back({id,d.motion.kind,0,d.motion.position});
             }
             continue;
         }
@@ -395,7 +396,7 @@ void LevelSession::contacts(const HeroState& h,const HeroAnimationClip& clip) {
             const auto outcome=turtle_contact(t.simulation.state().position,
                 {static_cast<float>(tc.bounds_x),static_cast<float>(tc.bounds_y),static_cast<float>(tc.bounds_width),static_cast<float>(tc.bounds_height)},
                 hs,{static_cast<float>(hc.bounds_x),static_cast<float>(hc.bounds_y),static_cast<float>(hc.bounds_width),static_cast<float>(hc.bounds_height)},combat_parameters_);
-            CombatEvent e;e.turtle=id;e.defeated=outcome.defeat;
+            CombatEvent e;e.turtle=id;e.defeated=outcome.defeat;e.position=t.simulation.state().position;
             if(outcome.defeat) {
                 if(t.simulation.defeat())e.drops=spawn_drops(t);
                 hero_.bounce(combat_parameters_.bounce_velocity,combat_parameters_.bounce_ms);
@@ -414,7 +415,7 @@ void LevelSession::contacts(const HeroState& h,const HeroAnimationClip& clip) {
         auto& p=pickups_.at(pickup_index);
         if(!p.enabled)continue;
         apply_pickup(state_,definitions_.definition(p.spawn.kind),p.spawn.star_id);
-        events_.push_back({id,p.spawn.kind,p.spawn.star_id});p.enabled=false;
+        events_.push_back({id,p.spawn.kind,p.spawn.star_id,p.position});p.enabled=false;
         if(wave_spawn_count_>0) {
             if(wave_active_count_>0)--wave_active_count_;
             wave_ticks_remaining_[pickup_index]=0;
@@ -467,6 +468,7 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
     platform_sounds_.clear();
     enemy_sounds_.clear();
     hazard_sounds_.clear();
+    positioned_sounds_.clear();
     guidance_->clear_events();
     // Portable terminal boundary replaces the B6 game-over menu transition.
     if(state_.phase==SessionPhase::GameOver||state_.phase==SessionPhase::Completed)return;
@@ -538,16 +540,27 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
     }
     const bool ready=selected_entrance_&&entrances_[*selected_entrance_].simulation.state().phase==EntrancePhase::Open;
     for(auto& j:jumpads_)tick_jumpad(j,jumpad_definitions_);
-    for(auto& e:elevators_)tick_elevator(e,platform_sounds_);
+    const auto push_positioned=[&](std::vector<std::string>& vec,std::size_t before,CollisionVec pos) {
+        for(std::size_t i=before;i<vec.size();++i)positioned_sounds_.push_back({vec[i],pos});
+    };
+    for(auto& e:elevators_) {
+        const auto before=platform_sounds_.size();
+        tick_elevator(e,platform_sounds_);
+        push_positioned(platform_sounds_,before,e.position);
+    }
     for(auto& f:fall_surfaces_) {
         std::string snd;
         tick_fall_surface(f,static_cast<float>(height_),fall_rng_,snd);
-        if(!snd.empty())platform_sounds_.push_back(std::move(snd));
+        if(!snd.empty()){positioned_sounds_.push_back({snd,f.position});platform_sounds_.push_back(std::move(snd));}
     }
     for(auto& g:destroy_surfaces_) {
         std::string snd;
         tick_destroy_surface_group(g,snd);
-        if(!snd.empty())platform_sounds_.push_back(std::move(snd));
+        if(!snd.empty()) {
+            const CollisionVec pos=g.tiles.empty()?CollisionVec{}:g.tiles.front().position;
+            positioned_sounds_.push_back({snd,pos});
+            platform_sounds_.push_back(std::move(snd));
+        }
     }
     for(auto& s:stairs_)tick_stair_chain(s);
     const bool ready_enemies=selected_entrance_&&entrances_[*selected_entrance_].simulation.state().phase==EntrancePhase::Open;
@@ -555,19 +568,19 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
         for(auto& w:warriors_) {
             std::string snd;
             tick_warrior(w,enemy_definitions_,hero_.collision_world(),hero_.state(),static_cast<float>(height_),enemy_rng_,bullets_,snd);
-            if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
+            if(!snd.empty()){positioned_sounds_.push_back({snd,w.position});enemy_sounds_.push_back(std::move(snd));}
         }
         for(auto& f:fish_warriors_)tick_fish_warrior(f,enemy_definitions_,hero_.state(),static_cast<float>(height_));
         for(auto& b:bomb_birds_) {
             std::string snd;
             tick_bomb_bird(b,enemy_definitions_,hero_.state(),static_cast<float>(width_),static_cast<float>(height_),bullets_,snd);
-            if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
+            if(!snd.empty()){positioned_sounds_.push_back({snd,b.position});enemy_sounds_.push_back(std::move(snd));}
         }
         for(auto& bul:bullets_) {
             const bool was_enabled=bul.enabled;
             std::string snd;
             tick_bullet(bul,hero_.collision_world(),static_cast<float>(width_),static_cast<float>(height_),snd);
-            if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
+            if(!snd.empty()){positioned_sounds_.push_back({snd,bul.position});enemy_sounds_.push_back(std::move(snd));}
             if(was_enabled&&!bul.enabled&&bul.kind==BulletKind::Bomb&&effects_) {
                 effects_->spawn_burst(ParticlePreset::BombExplosion,bul.position.x,bul.position.y,bul.layer,bul.owner_index);
             }
@@ -578,17 +591,27 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
             hs.position.y+static_cast<float>(hc.bounds_y),
             static_cast<float>(hc.bounds_width),static_cast<float>(hc.bounds_height)};
         const CollisionVec hcenter{hb_world.x+hb_world.width*0.5f,hb_world.y+hb_world.height*0.5f};
-        for(auto& p:press_units_)tick_press_unit(p,hazard_sounds_);
+        for(auto& p:press_units_) {
+            const auto before=hazard_sounds_.size();
+            tick_press_unit(p,hazard_sounds_);
+            push_positioned(hazard_sounds_,before,p.position);
+        }
         for(auto& t:traps_) {
             bool hit=false;HeroDamage dmg{};
+            const auto before=hazard_sounds_.size();
             tick_trap(t,hazard_definitions_,hero_.collision_world(),hcenter,hit,dmg,hb_world,hazard_sounds_);
+            push_positioned(hazard_sounds_,before,t.spawn.position);
             if(hit)hero_.damage(state_,dmg);
             if(t.projectile.active&&effects_&&effects_->particles().active_particle_count()<256) {
                 effects_->spawn_burst(ParticlePreset::TrapTrail,t.projectile.position.x,t.projectile.position.y,
                                       t.spawn.layer,t.spawn.original_index);
             }
         }
-        for(auto& r:rolling_hazards_)tick_rolling_hazard(r,hero_.collision_world(),hcenter,hazard_sounds_);
+        for(auto& r:rolling_hazards_) {
+            const auto before=hazard_sounds_.size();
+            tick_rolling_hazard(r,hero_.collision_world(),hcenter,hazard_sounds_);
+            push_positioned(hazard_sounds_,before,r.position);
+        }
         for(auto& m:mines_)tick_mine(m,hazard_definitions_);
         if(effects_) {
             effects_->tick(hs.position,hs.velocity,{static_cast<float>(hc.bounds_x),static_cast<float>(hc.bounds_y),
@@ -612,7 +635,7 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
                 CollisionVec imp;unsigned bms=0;std::string snd;
                 if(trigger_jumpad(j,jumpad_definitions_,imp,bms,snd)) {
                     hero_.launch(imp,bms);
-                    if(!snd.empty())platform_sounds_.push_back(std::move(snd));
+                    if(!snd.empty()){positioned_sounds_.push_back({snd,j.position});platform_sounds_.push_back(std::move(snd));}
                 }
             }
         }
@@ -628,6 +651,7 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
                     d.animation.select(definitions_.definition(motion.kind).animation,true,false,true);
                     drops_.push_back(d);
                 }
+                positioned_sounds_.push_back({"BOX",b.spawn.position});
                 platform_sounds_.emplace_back("BOX");
             }
         }
@@ -657,7 +681,7 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
                     spawn_drops_for({w.position.x+wb.x+wb.width*0.5f,w.position.y+wb.y+wb.height*0.5f},w.spawn.layer,enemy_definitions_.warrior(w.spawn.variant).combat);
                     hero_.bounce(bvel,bms);
                 } else hero_.damage(state_,dmg);
-                if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
+                if(!snd.empty()){positioned_sounds_.push_back({snd,w.position});enemy_sounds_.push_back(std::move(snd));}
             }
         }
         for(auto& f:fish_warriors_) {
@@ -668,7 +692,7 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
                     spawn_drops_for({f.position.x+fb.x+fb.width*0.5f,f.position.y+fb.y+fb.height*0.5f},f.spawn.layer,enemy_definitions_.fish_warrior(f.spawn.variant).combat);
                     hero_.bounce(bvel,bms);
                 } else hero_.damage(state_,dmg);
-                if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
+                if(!snd.empty()){positioned_sounds_.push_back({snd,f.position});enemy_sounds_.push_back(std::move(snd));}
             }
         }
         for(auto& b:bomb_birds_) {
@@ -679,7 +703,7 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
                     spawn_drops_for({b.position.x+bb.x+bb.width*0.5f,b.position.y+bb.y+bb.height*0.5f},b.spawn.layer,enemy_definitions_.bomb_bird(b.spawn.variant).combat);
                     hero_.bounce(bvel,bms);
                 } else hero_.damage(state_,dmg);
-                if(!snd.empty())enemy_sounds_.push_back(std::move(snd));
+                if(!snd.empty()){positioned_sounds_.push_back({snd,b.position});enemy_sounds_.push_back(std::move(snd));}
             }
         }
         for(auto& bul:bullets_) {
@@ -699,7 +723,9 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
         }
         for(auto& r:rolling_hazards_) {
             HeroDamage dmg{};
+            const auto before=hazard_sounds_.size();
             if(rolling_hazard_hits_hero(r,hb_world,h.velocity,dmg,hazard_sounds_)) {
+                push_positioned(hazard_sounds_,before,r.position);
                 hero_.damage(state_,dmg);
                 if(effects_) {
                     effects_->spawn_burst(r.spawn.is_stone?ParticlePreset::StoneDebris:ParticlePreset::WoodDebris,
@@ -709,7 +735,9 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
         }
         for(auto& m:mines_) {
             HeroDamage dmg{};
+            const auto before=hazard_sounds_.size();
             if(mine_hits_hero(m,hb_world,dmg,hazard_sounds_)) {
+                push_positioned(hazard_sounds_,before,m.position);
                 hero_.damage(state_,dmg);
                 if(effects_) {
                     effects_->spawn_burst(ParticlePreset::MineBlast,m.position.x,m.position.y,m.spawn.layer,m.spawn.original_index);
@@ -748,7 +776,7 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
             const float fx0=f.position.x+f.spawn.authored_bounds.x,fy0=f.position.y+f.spawn.authored_bounds.y;
             if(try_land(fx0,fy0,fx0+f.spawn.authored_bounds.width,{})) {
                 std::string snd;
-                if(trigger_fall_surface(f,snd)&&!snd.empty())platform_sounds_.push_back(std::move(snd));
+                if(trigger_fall_surface(f,snd)&&!snd.empty()){positioned_sounds_.push_back({snd,f.position});platform_sounds_.push_back(std::move(snd));}
                 break;
             }
         }
@@ -758,7 +786,7 @@ void LevelSession::tick(const HeroInput& input,const Camera& view) {
                 const float tx0=tile.position.x+tile.authored_bounds.x,ty0=tile.position.y+tile.authored_bounds.y;
                 if(try_land(tx0,ty0,tx0+tile.authored_bounds.width,{})) {
                     std::string snd;
-                    if(hit_destroy_surface_group(g,snd)&&!snd.empty())platform_sounds_.push_back(std::move(snd));
+                    if(hit_destroy_surface_group(g,snd)&&!snd.empty()){positioned_sounds_.push_back({snd,tile.position});platform_sounds_.push_back(std::move(snd));}
                     break;
                 }
             }
