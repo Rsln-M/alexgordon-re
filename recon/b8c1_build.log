@@ -1,0 +1,7 @@
+Environment: work (Ubuntu / WSL on Windows)
+Assets: /mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS
+Build: /home/user/re/alexgordon/port/build-work
+-- Configuring done (0.6s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/user/re/alexgordon/port/build-work
+ninja: no work to do.

@@ -1,0 +1,29 @@
+Environment: work (Ubuntu / WSL on Windows)
+Assets: /mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS
+Build: /home/user/re/alexgordon/port/build-work
+-- Configuring done (0.5s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/user/re/alexgordon/port/build-work
+[1/23] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[2/23] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[3/23] Linking CXX static library liblevel_session.a
+[4/23] Linking CXX executable host_lifecycle_tests
+[5/23] Linking CXX executable touch_input_tests
+[6/23] Linking CXX executable alexgordon_hero
+[7/23] Linking CXX executable settings_tests
+[8/23] Linking CXX executable audio_tests
+[9/23] Linking CXX executable portable_save_tests
+[10/23] Linking CXX executable pickup_effect_tests
+[11/23] Linking CXX executable player_flow_tests
+[12/23] Linking CXX executable flow_menu_tests
+[13/23] Linking CXX executable gameplay_hud_tests
+[14/23] Linking CXX executable guidance_tests
+[15/23] Linking CXX executable level_catalog_tests
+[16/23] Linking CXX executable level_route_tests
+[17/23] Linking CXX executable entrance_tests
+[18/23] Linking CXX executable turtle_combat_tests
+[19/23] Linking CXX executable turtle_tests
+[20/23] Linking CXX executable hero_lifecycle_tests
+[21/23] Linking CXX executable hero_hazard_tests
+[22/23] Linking CXX executable checkpoint_tests
+[23/23] Linking CXX executable session_tests

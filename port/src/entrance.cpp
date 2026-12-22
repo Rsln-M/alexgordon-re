@@ -34,26 +34,35 @@ std::vector<EntranceSpawn> decode_entrance_spawns(const ObjectScene& objects) {
     for(std::size_t n=0;n<objects.scene.instances.size();++n) {
         const auto& i=objects.scene.instances[n];if(i.type!=1105)continue;
         validate(objects,n);const auto parent=objects.links[n].parent;
-        if(!parent||*parent>=objects.scene.instances.size()||objects.scene.instances[*parent].type!=100||
-           !objects.scene.instances[*parent].decoded||objects.links[*parent].parent)
-            throw std::runtime_error("Entrance requires an authored root folder");
-        const auto& children=objects.links[*parent].children;
-        if(std::count(children.begin(),children.end(),n)!=1)throw std::runtime_error("Entrance folder child mismatch");
-        std::vector<std::size_t> flags;
-        for(const auto id:children) {
-            if(id>=objects.scene.instances.size())throw std::runtime_error("Entrance folder child out of range");
-            if(objects.scene.instances[id].type==1106)flags.push_back(id);
+        std::size_t flag=0,folder_id=0;
+        if(!parent) {
+            if(n+1>=objects.scene.instances.size()||objects.scene.instances[n+1].type!=1106||
+               objects.links[n+1].parent||std::find(used.begin(),used.end(),n+1)!=used.end())
+                throw std::runtime_error("Entrance requires an authored root folder");
+            flag=n+1;validate(objects,flag);
+        } else {
+            if(*parent>=objects.scene.instances.size()||objects.scene.instances[*parent].type!=100||
+               !objects.scene.instances[*parent].decoded)
+                throw std::runtime_error("Entrance requires an authored root folder");
+            folder_id=*parent;
+            const auto& children=objects.links[*parent].children;
+            if(std::count(children.begin(),children.end(),n)!=1)throw std::runtime_error("Entrance folder child mismatch");
+            std::vector<std::size_t> flags;
+            for(const auto id:children) {
+                if(id>=objects.scene.instances.size())throw std::runtime_error("Entrance folder child out of range");
+                if(objects.scene.instances[id].type==1106)flags.push_back(id);
+            }
+            // Original selects first matching child; reject ambiguous authored data
+            // as portable policy instead of inventing a proximity/link repair.
+            if(flags.size()!=1)throw std::runtime_error("Entrance requires exactly one flag in its folder");
+            flag=flags.front();validate(objects,flag);
+            if(children.size()!=2||children[0]!=n||children[1]!=flag||objects.scene.instances[*parent].geometry_present||objects.links[*parent].layer)
+                throw std::runtime_error("Unsupported entrance folder order/placement/members");
+            if(objects.links[flag].parent!=parent||std::find(used.begin(),used.end(),flag)!=used.end())
+                throw std::runtime_error("Entrance flag has inconsistent/shared folder link");
+            if(i.header->parent_ref!=*parent+1||objects.scene.instances[flag].header->parent_ref!=*parent+1)
+                throw std::runtime_error("Entrance serialized parent mismatch");
         }
-        // Original selects first matching child; reject ambiguous authored data
-        // as portable policy instead of inventing a proximity/link repair.
-        if(flags.size()!=1)throw std::runtime_error("Entrance requires exactly one flag in its folder");
-        const auto flag=flags.front();validate(objects,flag);
-        if(children.size()!=2||children[0]!=n||children[1]!=flag||objects.scene.instances[*parent].geometry_present||objects.links[*parent].layer)
-            throw std::runtime_error("Unsupported entrance folder order/placement/members");
-        if(objects.links[flag].parent!=parent||std::find(used.begin(),used.end(),flag)!=used.end())
-            throw std::runtime_error("Entrance flag has inconsistent/shared folder link");
-        if(i.header->parent_ref!=*parent+1||objects.scene.instances[flag].header->parent_ref!=*parent+1)
-            throw std::runtime_error("Entrance serialized parent mismatch");
         used.push_back(flag);const auto& f=objects.scene.instances[flag];
         const auto& door=objects.scene.prototypes.at(i.prototype_index).image_path;
         const auto& stick=objects.scene.prototypes.at(f.prototype_index).image_path;
@@ -79,7 +88,7 @@ std::vector<EntranceSpawn> decode_entrance_spawns(const ObjectScene& objects) {
         if(min_x>=max_x||min_y>=max_y||points[0].x!=points[1].x||points[1].y!=points[2].y||
            points[2].x!=points[3].x||points[3].y!=points[0].y||points[4].x!=points[3].x||points[4].y!=points[3].y)
             throw std::runtime_error("Unsupported nonrectangular entrance polygon");
-        out.push_back({n,flag,*parent,*objects.links[n].layer,*objects.links[flag].layer,i.geometry,f.geometry,door,stick,
+        out.push_back({n,flag,folder_id,*objects.links[n].layer,*objects.links[flag].layer,i.geometry,f.geometry,door,stick,
             {min_x,min_y,max_x-min_x,max_y-min_y}});
     }
     for(const auto& i:objects.scene.instances)if(i.type==1106&&std::find(used.begin(),used.end(),i.original_index)==used.end())

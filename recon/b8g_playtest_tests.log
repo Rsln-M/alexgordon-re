@@ -1,0 +1,31 @@
+Test project /home/user/re/alexgordon/port/build-work
+      Start 48: b8g_regression_corpus
+      Start 53: hazards_corpus
+      Start 51: platforms_corpus
+      Start 52: enemies_corpus
+ 1/13 Test #52: enemies_corpus ...................   Passed   65.63 sec
+      Start 66: session_corpus
+ 2/13 Test #66: session_corpus ...................   Passed   40.70 sec
+      Start 71: hero_trace_rates
+ 3/13 Test #71: hero_trace_rates .................   Passed   22.17 sec
+      Start 68: collision_corpus
+ 4/13 Test #68: collision_corpus .................   Passed    0.17 sec
+      Start 19: hazards_unit
+ 5/13 Test #19: hazards_unit .....................   Passed    0.01 sec
+      Start 29: session_unit
+ 6/13 Test #29: session_unit .....................   Passed    0.01 sec
+      Start 18: enemies_unit
+ 7/13 Test #18: enemies_unit .....................   Passed    0.01 sec
+      Start 31: collision_unit
+ 8/13 Test #31: collision_unit ...................   Passed    0.00 sec
+      Start 17: platforms_unit
+ 9/13 Test #17: platforms_unit ...................   Passed    0.01 sec
+      Start 11: b8g_regression_unit
+10/13 Test #11: b8g_regression_unit ..............   Passed    0.00 sec
+11/13 Test #53: hazards_corpus ...................   Passed  160.22 sec
+12/13 Test #51: platforms_corpus .................   Passed  179.29 sec
+13/13 Test #48: b8g_regression_corpus ............   Passed  412.69 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) = 412.70 sec

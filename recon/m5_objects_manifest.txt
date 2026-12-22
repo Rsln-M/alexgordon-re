@@ -1,0 +1,100 @@
+evidence_id: ev_9a2ee3a7a5377f36e0f0e67663540833da785fd9edb23feae1f8524d22cd3824
+evidence_format: 2
+subject:
+  identity:
+    kind: file
+    sha256: 425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b
+    selection: null
+    format: pe
+    architecture: x86
+  name: AlexGordon.exe
+  local_path: /home/user/re/alexgordon/AlexGordon.exe
+provider:
+  id: rea-workflow
+  name: REA composed investigation workflow
+  version: "1"
+analysis_profile:
+  provider:
+    id: rea-workflow
+    name: REA composed investigation workflow
+    version: "1"
+  parameters:
+    upstream_analysis_profile:
+      provider:
+        id: ghidra
+        name: Ghidra
+        version: "12.2"
+      parameters:
+        target_kind: executable
+        target_format: pe
+        executable_role: application
+        managed: false
+        native_aot_metadata:
+          source_bytes: 134217728
+          base_work_units: 67108864
+          work_units_per_source_byte: 8
+          working_memory_bytes: 67108864
+          report_bytes: 4194304
+        architecture: x86
+        available_architectures[1]: x86
+        import_mode: ephemeral-source-immutable
+        producer:
+          rea_version: 7.0.0
+          sources_sha256: 421293b926bfa9813211da076b29f501b53c382db659370dd71c812e1b7b2ead
+        annotation_policy: atomic-function-entry-metadata
+        loader_relocation_semantics: volatile-unapplied-relocation-destinations
+        no_return_repair: returning-imports-decoded-return
+        process_launch: inspected-jvm-launch-support
+        decompiler_jump_loads: true
+        loader: auto-from-header
+        language_id: auto-from-header
+        compiler_spec_id: auto-default
+        analyzer_preset: ghidra-default
+        function_coordinate_context:
+          kind: native-function-coordinate-context-v1
+          selected_image: null
+          mapping_sha256: 55a7964dc0bcdf067484a281c658e6ca8457a49405e0ea9dbd080366ee4c3198
+      digest: bd30f670777314b7c04bf712ce8028ecc40bb3ccb5e281e3e225c111922719e9
+    source_limitations: provider-operation-caveats-v1
+    workflow_revision: 1
+  digest: 71de6a7d191b9e14881eeb567f1dc101b344722d781e3922641d1888210f242a
+predicate_type: rea.analysis
+operation: decompile_all
+parameters:
+  output_directory: /home/user/re/alexgordon/recon/m5_decompile_objects
+  address_start: 0x458f00
+  address_end: 0x461600
+caller_input_path: AlexGordon.exe
+raw_result: null
+normalized_result:
+  output_directory: /home/user/re/alexgordon/recon/m5_decompile_objects
+  index_path: /home/user/re/alexgordon/recon/m5_decompile_objects/decompile-index.json
+  layout: address
+  layout_status: address
+  counts:
+    selected: 65
+    excluded: 6795
+    requested: 65
+    written: 65
+    failed: 0
+    external: 0
+    skipped: 0
+    remaining: 0
+  failures: []
+  failures_omitted: 0
+  provider:
+    id: ghidra
+    name: Ghidra
+    version: "12.2"
+  analysis_profile_digest: bd30f670777314b7c04bf712ce8028ecc40bb3ccb5e281e3e225c111922719e9
+  target_sha256: 425f60b1143b24ca0beda30e044931401094b30da687e7cf8d1bb56f172d767b
+  inventory_limitations[6]: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.,"Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).","Cancelling an active Ghidra read request stops only that request when Ghidra answers it within 2000 ms, as a decompilation does (REA_GHIDRA_CANCEL_GRACE_MS, default). Cancelling an active edit (annotate_native_function, define_native_data_types, set_address_name, set_addresses_names), or a read Ghidra does not answer in time, terminates the ephemeral database and discards session annotations; the selected target remains open and the next provider query imports the original artifact again.","Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",External functions and local thunks are distinct; procedure metadata identifies both and preserves a thunk target when Ghidra resolves one.,"The inventory lists Ghidra functions. Code Ghidra disassembled without creating a function, such as main in a stripped ELF, is absent: list_names reports it as a label, and procedure_pseudo_code decompiles it by address."
+  limitations: []
+  resume: false
+confidence: derived
+authority: shipped-artifact
+environment: null
+limitations[12]: Derived by an REA composed workflow.,"Ghidra (ghidra 12.2) list_procedures, procedure_info, procedure_pseudo_code: Cancelling an active Ghidra read request stops only that request when Ghidra answers it within 2000 ms, as a decompilation does (REA_GHIDRA_CANCEL_GRACE_MS, default). Cancelling an active edit (annotate_native_function, define_native_data_types, set_address_name, set_addresses_names), or a read Ghidra does not answer in time, terminates the ephemeral database and discards session annotations; the selected target remains open and the next provider query imports the original artifact again.","Ghidra (ghidra 12.2) list_procedures, procedure_info, procedure_pseudo_code: Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.","Ghidra (ghidra 12.2) list_procedures, procedure_info, procedure_pseudo_code: Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).","Ghidra (ghidra 12.2) list_procedures, procedure_info, procedure_pseudo_code: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.","Ghidra (ghidra 12.2) list_procedures: External functions and local thunks are distinct; procedure metadata identifies both and preserves a thunk target when Ghidra resolves one.","Ghidra (ghidra 12.2) list_procedures: The inventory lists Ghidra functions. Code Ghidra disassembled without creating a function, such as main in a stripped ELF, is absent: list_names reports it as a label, and procedure_pseudo_code decompiles it by address.","Ghidra (ghidra 12.2) procedure_info, procedure_pseudo_code: Ghidra Listing reports a terminal call at 0x45adcc to 0x408410 FUN_00408410 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.","Ghidra (ghidra 12.2) procedure_info, procedure_pseudo_code: Ghidra Listing reports a terminal call at 0x45b669 to 0x408410 FUN_00408410 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.","Ghidra (ghidra 12.2) procedure_pseudo_code: External functions and functions without an analyzable body return null; other decompiler failures remain explicit.","Ghidra (ghidra 12.2) procedure_pseudo_code: Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",6 per-item provider limitation observations were omitted from this answer; decompile-index.json keeps the latest record for each function; decompile-journal.jsonl keeps each attempt and its caveats.
+relationship_coverage: null
+locations: []
+evidence_links: []

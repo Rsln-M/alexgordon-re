@@ -1,0 +1,10 @@
+Environment: work (Ubuntu / WSL on Windows)
+Assets: /mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS
+Build: /home/user/re/alexgordon/port/build-work
+-- Configuring done (0.8s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/user/re/alexgordon/port/build-work
+[1/4] Building CXX object CMakeFiles/hero_tests.dir/tests/hero.cpp.o
+[2/4] Linking CXX executable hero_tests
+[3/4] Building CXX object CMakeFiles/level_catalog_tests.dir/tests/level_catalog.cpp.o
+[4/4] Linking CXX executable level_catalog_tests

@@ -39,7 +39,12 @@ public:
     CollisionResult solve(CollisionVec position, CollisionVec velocity,
         CollisionBounds bounds, std::uint16_t mask=0x60,
         float restitution=0, float friction=0, double restitution_decay=1) const;
+    // Binary 0x4502b0 -> 0x40ba50: disable static WRF collision segments owned by a broken
+    // cDestroySurface (setting bit 0x10), and restore original flags on level reset.
+    std::size_t disable_segments_in_bounds(CollisionBounds box, float margin=6.0f);
+    void reset_segment_flags();
 private:
     std::vector<CollisionSegment> segments_;
+    std::vector<std::uint8_t> initial_flags_;
 };
 } // namespace ag

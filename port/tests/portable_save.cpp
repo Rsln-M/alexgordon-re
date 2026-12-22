@@ -41,6 +41,15 @@ void codec() {
     h=ag::save_fingerprint({malformed.begin()+24,malformed.end()-8});
     for(unsigned i=0;i<8;++i)malformed[malformed.size()-8+i]=static_cast<std::uint8_t>(h>>(i*8));
     rejects([&]{ag::decode_save(malformed);},"trailing payload rejected even with checksum");
+    ag::PortableSave v2=s;v2.map_path="data/maps/map1-2.map";v2.total_stars=5;v2.completed_levels={"1-1"};
+    const auto v2_bytes=ag::encode_save(v2);check(v2_bytes[8]==2,"v2 version byte emitted for multi-level/progression save");
+    const auto v2_dec=ag::decode_save(v2_bytes);
+    check(v2_dec.map_path=="data/maps/map1-2.map"&&v2_dec.total_stars==5&&v2_dec.completed_levels==std::vector<std::string>{"1-1"},"v2 roundtrip");
+    for(std::size_t i=0;i<v2_bytes.size();++i)rejects([&]{ag::decode_save({v2_bytes.begin(),v2_bytes.begin()+i});},"v2 truncation rejected");
+    for(std::size_t i=24;i<v2_bytes.size();++i){auto c=v2_bytes;c[i]^=1;rejects([&]{ag::decode_save(c);},"v2 byte corruption rejected");}
+    auto bad_v2=v2;bad_v2.map_path="data/maps/../map1-2.map";rejects([&]{ag::encode_save(bad_v2);},"traversal map_path rejected");
+    bad_v2=v2;bad_v2.completed_levels={"1-2","1-1"};rejects([&]{ag::encode_save(bad_v2);},"unsorted completed_levels rejected");
+    bad_v2=v2;bad_v2.completed_levels={"1-1","1-1"};rejects([&]{ag::encode_save(bad_v2);},"duplicate completed_levels rejected");
 }
 struct Directory {
     std::filesystem::path p=std::filesystem::path(AG_SAVE_ROOT)/("test-"+std::to_string(::getpid()));

@@ -1,0 +1,95 @@
+Test project /home/user/re/alexgordon/port/build-work
+      Start  4: audio_unit
+ 1/26 Test  #4: audio_unit .......................   Passed    0.00 sec
+      Start  9: player_flow_unit
+ 2/26 Test  #9: player_flow_unit .................   Passed    0.00 sec
+      Start 10: b8f_ui_unit
+ 3/26 Test #10: b8f_ui_unit ......................   Passed    0.02 sec
+      Start 11: b8g_regression_unit
+ 4/26 Test #11: b8g_regression_unit ..............   Passed    0.00 sec
+      Start 12: gameplay_hud_unit
+ 5/26 Test #12: gameplay_hud_unit ................   Passed    0.00 sec
+      Start 14: guidance_unit
+ 6/26 Test #14: guidance_unit ....................   Passed    0.00 sec
+      Start 16: level_catalog_unit
+ 7/26 Test #16: level_catalog_unit ...............   Passed    0.00 sec
+      Start 18: enemies_unit
+ 8/26 Test #18: enemies_unit .....................   Passed    0.00 sec
+      Start 21: entrance_unit
+ 9/26 Test #21: entrance_unit ....................   Passed    0.00 sec
+      Start 26: checkpoint_unit
+10/26 Test #26: checkpoint_unit ..................   Passed    0.00 sec
+      Start 28: pickup_unit
+11/26 Test #28: pickup_unit ......................   Passed    0.01 sec
+      Start 29: session_unit
+12/26 Test #29: session_unit .....................   Passed    0.00 sec
+      Start 33: hero_unit
+13/26 Test #33: hero_unit ........................   Passed    0.02 sec
+      Start 40: audio_corpus
+14/26 Test #40: audio_corpus .....................   Passed   24.66 sec
+      Start 47: b8f_ui_corpus
+15/26 Test #47: b8f_ui_corpus ....................   Passed    3.79 sec
+      Start 48: b8g_regression_corpus
+16/26 Test #48: b8g_regression_corpus ............   Passed  476.02 sec
+      Start 49: guidance_corpus
+17/26 Test #49: guidance_corpus ..................   Passed    3.47 sec
+      Start 50: level_catalog_corpus
+18/26 Test #50: level_catalog_corpus .............***Failed  158.99 sec
+Missing or undecodable map image: data\objects\hiena\idle1.tga; data/objects/hiena/idle1.jpg: filesystem error: cannot get file size: Input/output error [/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS/data/objects/hiena/idle1.JPG]
+
+      Start 52: enemies_corpus
+19/26 Test #52: enemies_corpus ...................***Failed    0.07 sec
+enemies_tests failed: filesystem error: cannot make canonical path: Input/output error [/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS]
+
+      Start 56: entrance_corpus
+20/26 Test #56: entrance_corpus ..................***Failed    0.01 sec
+FAIL: filesystem error: cannot make canonical path: Input/output error [/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS]
+
+      Start 62: checkpoint_corpus
+21/26 Test #62: checkpoint_corpus ................***Failed    0.02 sec
+filesystem error: cannot make canonical path: Input/output error [/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS]
+
+      Start 64: gameplay_hud_corpus
+22/26 Test #64: gameplay_hud_corpus ..............***Failed    0.01 sec
+FAIL: filesystem error: cannot make canonical path: Input/output error [/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS]
+
+      Start 65: pickup_corpus
+23/26 Test #65: pickup_corpus ....................***Failed    0.01 sec
+filesystem error: cannot make canonical path: Input/output error [/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS]
+
+      Start 66: session_corpus
+24/26 Test #66: session_corpus ...................***Failed    0.02 sec
+filesystem error: cannot make canonical path: Input/output error [/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS]
+
+      Start 70: hero_corpus
+25/26 Test #70: hero_corpus ......................***Failed    0.02 sec
+FAIL: filesystem error: cannot make canonical path: Input/output error [/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS]
+
+      Start 71: hero_trace_rates
+26/26 Test #71: hero_trace_rates .................***Failed    0.23 sec
+Traceback (most recent call last):
+  File "/home/user/re/alexgordon/port/../tools/check_port_hero.py", line 43, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/re/alexgordon/port/../tools/check_port_hero.py", line 21, in main
+    run = subprocess.run(command, capture_output=True, check=True, timeout=90)
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/user/re/alexgordon/port/build-work/alexgordon_hero', '--asset-root', '/mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS', '--trace', '--ticks', '1000', '--render-hz', '30']' returned non-zero exit status 1.
+
+
+65% tests passed, 9 tests failed out of 26
+
+Total Test time (real) = 667.42 sec
+
+The following tests FAILED:
+	 50 - level_catalog_corpus (Failed)
+	 52 - enemies_corpus (Failed)
+	 56 - entrance_corpus (Failed)
+	 62 - checkpoint_corpus (Failed)
+	 64 - gameplay_hud_corpus (Failed)
+	 65 - pickup_corpus (Failed)
+	 66 - session_corpus (Failed)
+	 70 - hero_corpus (Failed)
+	 71 - hero_trace_rates (Failed)

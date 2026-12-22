@@ -1,0 +1,103 @@
+Environment: work (Ubuntu / WSL on Windows)
+Assets: /mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS
+Build: /home/user/re/alexgordon/port/build-work
+-- Configuring done (0.6s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/user/re/alexgordon/port/build-work
+[1/97] Building CXX object CMakeFiles/hero_core.dir/src/hero.cpp.o
+[2/97] Building CXX object CMakeFiles/collision_core.dir/src/collision.cpp.o
+[3/97] Linking CXX static library libcollision_core.a
+[4/97] Linking CXX static library libhero_core.a
+[5/97] Building CXX object CMakeFiles/turtle_core.dir/src/turtles.cpp.o
+[6/97] Linking CXX static library libturtle_core.a
+[7/97] Building CXX object CMakeFiles/turtle_combat.dir/src/turtle_combat.cpp.o
+[8/97] Building CXX object CMakeFiles/hero_level.dir/src/hero_level.cpp.o
+[9/97] Building CXX object CMakeFiles/guidance_core.dir/src/guidance.cpp.o
+[10/97] Linking CXX static library libturtle_combat.a
+[11/97] Building CXX object CMakeFiles/entrance_core.dir/src/entrance.cpp.o
+[12/97] Building CXX object CMakeFiles/platforms_core.dir/src/platforms.cpp.o
+[13/97] Building CXX object CMakeFiles/enemies_core.dir/src/enemies.cpp.o
+[14/97] Building CXX object CMakeFiles/hazards_core.dir/src/hazards.cpp.o
+[15/97] Building CXX object CMakeFiles/object_contacts.dir/src/object_contacts.cpp.o
+[16/97] Linking CXX static library libhero_level.a
+[17/97] Building CXX object CMakeFiles/effects_core.dir/src/effects.cpp.o
+[18/97] Linking CXX static library libguidance_core.a
+[19/97] Linking CXX static library libentrance_core.a
+[20/97] Linking CXX static library libplatforms_core.a
+[21/97] Linking CXX static library libenemies_core.a
+[22/97] Linking CXX static library libhazards_core.a
+[23/97] Linking CXX static library libeffects_core.a
+[24/97] Linking CXX static library libobject_contacts.a
+[25/97] Building CXX object CMakeFiles/player_flow.dir/src/player_flow.cpp.o
+[26/97] Building CXX object CMakeFiles/pickup_effects.dir/src/pickup_effects.cpp.o
+[27/97] Building CXX object CMakeFiles/level_session.dir/src/level_session.cpp.o
+[28/97] Linking CXX static library liblevel_session.a
+[29/97] Linking CXX static library libplayer_flow.a
+[30/97] Building CXX object CMakeFiles/gameplay_audio.dir/src/gameplay_audio.cpp.o
+[31/97] Building CXX object CMakeFiles/touch_input.dir/src/touch_input.cpp.o
+[32/97] Building CXX object CMakeFiles/flow_menu.dir/src/flow_menu.cpp.o
+[33/97] Linking CXX static library libpickup_effects.a
+[34/97] Linking CXX static library libgameplay_audio.a
+[35/97] Linking CXX static library libtouch_input.a
+[36/97] Linking CXX static library libflow_menu.a
+[37/97] Building CXX object CMakeFiles/gameplay_hud.dir/src/gameplay_hud.cpp.o
+[38/97] Linking CXX static library libgameplay_hud.a
+[39/97] Building CXX object CMakeFiles/host_lifecycle_tests.dir/tests/host_lifecycle.cpp.o
+[40/97] Building CXX object CMakeFiles/touch_input_tests.dir/tests/touch_input.cpp.o
+[41/97] Building CXX object CMakeFiles/alexgordon_hero.dir/src/hero_main.cpp.o
+[42/97] Building CXX object CMakeFiles/settings_tests.dir/tests/settings.cpp.o
+[43/97] Building CXX object CMakeFiles/audio_tests.dir/tests/audio.cpp.o
+[44/97] Building CXX object CMakeFiles/portable_save_tests.dir/tests/portable_save.cpp.o
+[45/97] Building CXX object CMakeFiles/pickup_effect_tests.dir/tests/pickup_effects.cpp.o
+[46/97] Building CXX object CMakeFiles/player_flow_tests.dir/tests/player_flow.cpp.o
+[47/97] Building CXX object CMakeFiles/flow_menu_tests.dir/tests/flow_menu.cpp.o
+[48/97] Building CXX object CMakeFiles/b8f_ui_tests.dir/tests/b8f_ui.cpp.o
+[49/97] Building CXX object CMakeFiles/gameplay_hud_tests.dir/tests/gameplay_hud.cpp.o
+[50/97] Building CXX object CMakeFiles/b8g_regression_tests.dir/tests/b8g_corpus_regression.cpp.o
+[51/97] Building CXX object CMakeFiles/guidance_tests.dir/tests/guidance.cpp.o
+[52/97] Building CXX object CMakeFiles/level_catalog_tests.dir/tests/level_catalog.cpp.o
+[53/97] Building CXX object CMakeFiles/platforms_tests.dir/tests/platforms.cpp.o
+[54/97] Building CXX object CMakeFiles/enemies_tests.dir/tests/enemies.cpp.o
+[55/97] Building CXX object CMakeFiles/hazards_tests.dir/tests/hazards.cpp.o
+[56/97] Building CXX object CMakeFiles/effects_tests.dir/tests/effects.cpp.o
+[57/97] Building CXX object CMakeFiles/level_route_tests.dir/tests/level_route.cpp.o
+[58/97] Building CXX object CMakeFiles/entrance_tests.dir/tests/entrance.cpp.o
+[59/97] Building CXX object CMakeFiles/turtle_combat_tests.dir/tests/turtle_combat.cpp.o
+[60/97] Building CXX object CMakeFiles/turtle_tests.dir/tests/turtles.cpp.o
+[61/97] Building CXX object CMakeFiles/hero_lifecycle_tests.dir/tests/hero_lifecycle.cpp.o
+[62/97] Building CXX object CMakeFiles/hero_hazard_tests.dir/tests/hero_hazards.cpp.o
+[63/97] Building CXX object CMakeFiles/object_contact_tests.dir/tests/object_contacts.cpp.o
+[64/97] Building CXX object CMakeFiles/checkpoint_tests.dir/tests/checkpoints.cpp.o
+[65/97] Building CXX object CMakeFiles/collision_tests.dir/tests/collision.cpp.o
+[66/97] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[67/97] Building CXX object CMakeFiles/hero_tests.dir/tests/hero.cpp.o
+[68/97] Linking CXX executable alexgordon_hero
+[69/97] Linking CXX executable host_lifecycle_tests
+[70/97] Linking CXX executable touch_input_tests
+[71/97] Linking CXX executable settings_tests
+[72/97] Linking CXX executable audio_tests
+[73/97] Linking CXX executable portable_save_tests
+[74/97] Linking CXX executable pickup_effect_tests
+[75/97] Linking CXX executable flow_menu_tests
+[76/97] Linking CXX executable player_flow_tests
+[77/97] Linking CXX executable b8f_ui_tests
+[78/97] Linking CXX executable b8g_regression_tests
+[79/97] Linking CXX executable gameplay_hud_tests
+[80/97] Linking CXX executable guidance_overlay_tests
+[81/97] Linking CXX executable guidance_tests
+[82/97] Linking CXX executable level_catalog_tests
+[83/97] Linking CXX executable platforms_tests
+[84/97] Linking CXX executable enemies_tests
+[85/97] Linking CXX executable hazards_tests
+[86/97] Linking CXX executable level_route_tests
+[87/97] Linking CXX executable effects_tests
+[88/97] Linking CXX executable turtle_combat_tests
+[89/97] Linking CXX executable entrance_tests
+[90/97] Linking CXX executable hero_lifecycle_tests
+[91/97] Linking CXX executable turtle_tests
+[92/97] Linking CXX executable checkpoint_tests
+[93/97] Linking CXX executable hero_hazard_tests
+[94/97] Linking CXX executable object_contact_tests
+[95/97] Linking CXX executable collision_tests
+[96/97] Linking CXX executable session_tests
+[97/97] Linking CXX executable hero_tests

@@ -16,9 +16,20 @@ public:
     // 0x40acc0: movement/animation, object contacts, static WRF, integration.
     using ObjectContactStage=std::function<void(const HeroState&,const HeroAnimationClip&)>;
     void tick(const HeroInput&,const ObjectContactStage& = {});
-    void tick(const HeroInput&,HeroVitals&,const ObjectContactStage& = {},bool entrance_ready=false);
+    void tick(const HeroInput&,HeroVitals&,const ObjectContactStage& = {},bool entrance_ready=false,bool boots_protection=false);
     bool damage(HeroVitals& v,const HeroDamage& d) {return simulation_.damage(v,d);}
     bool bounce(float velocity,unsigned milliseconds);
+    bool launch(CollisionVec impulse,unsigned milliseconds) {
+        if(!simulation_.launch(impulse,milliseconds))return false;
+        player_.select(animations_.clip(state().animation),false,false,true);return true;
+    }
+    void apply_platform_carry(CollisionVec delta) {simulation_.apply_platform_carry(delta);}
+    void set_climbing(bool active,bool is_rope=false) {simulation_.set_climbing(active,is_rope);}
+    void drive_climb(CollisionVec velocity,const std::string& animation,bool facing_left,bool moving) {
+        simulation_.drive_climb(velocity,animation,facing_left,moving);
+        player_.select(animations_.clip(state().animation),true,false);
+    }
+    void add_velocity(CollisionVec delta) {simulation_.add_velocity(delta);}
     bool begin_win() {
         if(!simulation_.begin_win())return false;
         player_.set_speed(1);return true; // 0x41d3c0 -> 0x410140, during contact.
@@ -29,6 +40,7 @@ public:
     std::size_t instance_index() const {return instance_;}
     std::size_t segment_count() const {return world_.segments().size();}
     const CollisionWorld& collision_world() const {return world_;}
+    CollisionWorld& mutable_collision_world() {return world_;}
     DrawQuad quad(const Camera&) const;
     std::string trace_row() const;
 private:

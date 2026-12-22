@@ -1,0 +1,5215 @@
+{
+  "counts": {
+    "201": 12,
+    "202": 31,
+    "203": 19,
+    "204": 3846,
+    "205": 44,
+    "210": 505,
+    "214": 1,
+    "1120": 44,
+    "1127": 20
+  },
+  "maps_by_type": {
+    "201": {
+      "map1-1.map": 1,
+      "map1-2.map": 1,
+      "map1-3.map": 1,
+      "map1-4.map": 1,
+      "map1-5.map": 1,
+      "map1-7.map": 1,
+      "map1-9.map": 1,
+      "map2-1.map": 1,
+      "map2-5.map": 1,
+      "map2-6.map": 1,
+      "map2-7.map": 1,
+      "map2-8.map": 1
+    },
+    "202": {
+      "map1-1.map": 5,
+      "map1-2.map": 4,
+      "map1-3.map": 5,
+      "map1-4.map": 5,
+      "map1-5.map": 5,
+      "map1-7.map": 5,
+      "map1-9.map": 2
+    },
+    "203": {
+      "map1-1.map": 1,
+      "map1-2.map": 1,
+      "map1-3.map": 1,
+      "map1-4.map": 1,
+      "map1-5.map": 1,
+      "map1-7.map": 1,
+      "map1-9.map": 1,
+      "map2-1.map": 1,
+      "map2-2.map": 1,
+      "map2-3.map": 1,
+      "map2-4.map": 1,
+      "map2-5.map": 1,
+      "map2-6.map": 1,
+      "map2-7.map": 1,
+      "map2-8.map": 1,
+      "map2-9.map": 1,
+      "map3-11.map": 1,
+      "map3-7.map": 1,
+      "map3-9.map": 1
+    },
+    "204": {
+      "map1-1.map": 148,
+      "map1-2.map": 486,
+      "map1-3.map": 448,
+      "map1-4.map": 372,
+      "map1-5.map": 211,
+      "map1-6.map": 259,
+      "map1-7.map": 131,
+      "map1-8.map": 38,
+      "map1-9.map": 53,
+      "map2-1.map": 155,
+      "map3-1.map": 21,
+      "map3-10.map": 22,
+      "map3-11.map": 12,
+      "map3-2.map": 30,
+      "map3-3.map": 60,
+      "map3-4.map": 71,
+      "map3-5.map": 26,
+      "map3-6.map": 158,
+      "map3-7.map": 239,
+      "map3-8.map": 75,
+      "map3-9.map": 52,
+      "map5-1.map": 73,
+      "map5-10.map": 253,
+      "map5-3.map": 222,
+      "map5-4.map": 102,
+      "map5-5.map": 60,
+      "map5-6.map": 55,
+      "map5-7.map": 3,
+      "map5-8.map": 6,
+      "map5-9.map": 5
+    },
+    "205": {
+      "map.map": 25,
+      "map1-5.map": 14,
+      "map2-6.map": 5
+    },
+    "210": {
+      "map2-3.map": 20,
+      "map2-4.map": 22,
+      "map2-5.map": 59,
+      "map2-6.map": 45,
+      "map2-7.map": 53,
+      "map2-8.map": 27,
+      "map2-9.map": 2,
+      "map3-7.map": 60,
+      "map4-10.map": 116,
+      "map4-2.map": 9,
+      "map4-3.map": 53,
+      "map4-4.map": 1,
+      "map4-6.map": 23,
+      "map4-7.map": 15
+    },
+    "214": {
+      "map.map": 1
+    },
+    "1120": {
+      "map1-6.map": 19,
+      "map1-8.map": 7,
+      "map3-8.map": 18
+    },
+    "1127": {
+      "map1-1.map": 2,
+      "map1-2.map": 2,
+      "map1-3.map": 2,
+      "map1-4.map": 2,
+      "map1-5.map": 2,
+      "map1-6.map": 2,
+      "map1-7.map": 2,
+      "map1-8.map": 2,
+      "map1-9.map": 2,
+      "map3-8.map": 2
+    }
+  },
+  "proto_tags_by_type": {
+    "201": {
+      "12": {
+        "count": 12,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "DATA\\DESIGN1\\WATER\\WATERBACK.JPG",
+          "DATA\\DESIGN1\\WATER\\WATERBACK_EVENING.JPG",
+          "DATA\\DESIGN1\\WATER\\WATERBACK_NIGHT.JPG",
+          "DATA\\DESIGN4\\BACK\\LAVA.TGA"
+        ]
+      },
+      "13": {
+        "count": 12,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          ""
+        ]
+      },
+      "8": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "9": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "6": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "4": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "3": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "76": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "2": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "1": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "5": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "7": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "71": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "77": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "78": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "98": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "14": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "15": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "16": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "17": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "22": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "23": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "24": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "18": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "19": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "20": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "21": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "29": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "30": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "31": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "32": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "33": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "34": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "35": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "36": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "37": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "38": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "10": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "52": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "25": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "26": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "27": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "73": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "74": {
+        "count": 12,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      }
+    },
+    "202": {
+      "12": {
+        "count": 7,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "DATA\\DESIGN1\\WATER\\W1_B3_REFL.JPG",
+          "DATA\\DESIGN1\\WATER\\W1_B1_REFL_EVENING.TGA",
+          "DATA\\DESIGN1\\WATER\\REFLETION2.JPG"
+        ]
+      },
+      "13": {
+        "count": 7,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          ""
+        ]
+      },
+      "8": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "9": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "6": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "4": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "3": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "76": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "2": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "1": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "5": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "7": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "71": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "77": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "78": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "98": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "14": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "15": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "16": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "17": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "22": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "23": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "24": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "18": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "19": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "20": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "21": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "29": {
+        "count": 7,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "30": {
+        "count": 7,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "31": {
+        "count": 7,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "32": {
+        "count": 7,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "33": {
+        "count": 7,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "34": {
+        "count": 7,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "35": {
+        "count": 7,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "36": {
+        "count": 7,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "37": {
+        "count": 7,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "38": {
+        "count": 7,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "10": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "52": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "25": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "26": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "27": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "73": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "74": {
+        "count": 7,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      }
+    },
+    "203": {
+      "12": {
+        "count": 19,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "DATA\\DESIGN1\\WATER\\WATERLINE.TGA",
+          "DATA\\DESIGN1\\WATER\\WATERLINE_EVENING.TGA",
+          "DATA\\DESIGN1\\WATER\\WATERLINE_NIGHT.JPG",
+          "DATA\\DESIGN4\\BACK\\WATERLINE.TGA",
+          "DATA\\DESIGN4\\BACK\\WATERLINE.JPG",
+          "DATA\\DESIGN1\\WATER\\WATERLINE.JPG",
+          "DATA\\DESIGN1\\WATER\\WATERLINE_NIGHT.TGA"
+        ]
+      },
+      "13": {
+        "count": 19,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          ""
+        ]
+      },
+      "8": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "9": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "6": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "4": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "3": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "76": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "2": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "1": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "5": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "7": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "71": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "77": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "78": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "98": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "14": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "15": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "16": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "17": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "22": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "23": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "24": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "18": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "19": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "20": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "21": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "29": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "30": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "31": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "32": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "33": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "34": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "35": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "36": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "37": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "38": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "10": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "52": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "25": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "26": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "27": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "73": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "74": {
+        "count": 19,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      }
+    },
+    "204": {
+      "12": {
+        "count": 593,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "DATA\\DESIGN1\\DECOR\\BUSH2.TGA",
+          "DATA\\DESIGN1\\DECOR\\BUSH.TGA",
+          "DATA\\DESIGN2\\DECOR\\FLOWER_COLAR.TGA",
+          "DATA\\DESIGN1\\DECOR\\GRASS3.TGA",
+          "DATA\\DESIGN1\\DECOR\\GRASS2.TGA",
+          "DATA\\DESIGN1\\DECOR\\BUSH7.TGA",
+          "DATA\\DESIGN3\\DECOR\\GRASS4.TGA",
+          "DATA\\DESIGN1\\DECOR\\BUSH6.TGA",
+          "DATA\\DESIGN1\\DECOR\\BUSH4.TGA",
+          "DATA\\DESIGN1\\DECOR\\PALM.TGA",
+          "DATA\\DESIGN1\\DECOR\\PALM3.TGA",
+          "DATA\\DESIGN1\\DECOR\\PALM.JPG"
+        ]
+      },
+      "13": {
+        "count": 593,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          ""
+        ]
+      },
+      "8": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0,
+          1
+        ]
+      },
+      "9": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0,
+          1
+        ]
+      },
+      "6": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "4": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "3": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1,
+          0
+        ]
+      },
+      "76": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1,
+          0
+        ]
+      },
+      "2": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "1": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "5": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "7": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "71": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "77": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "78": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "98": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "14": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1,
+          -56,
+          -76,
+          -26,
+          -34,
+          -31,
+          -11,
+          -21,
+          100,
+          50,
+          -36,
+          -86
+        ]
+      },
+      "15": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1,
+          -56,
+          -76,
+          -26,
+          -34,
+          -31,
+          -16,
+          -11,
+          -21,
+          120,
+          100,
+          -36
+        ]
+      },
+      "16": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1,
+          -56,
+          -26,
+          -76,
+          -34,
+          -66,
+          -46,
+          -16,
+          -11,
+          -21,
+          -106,
+          100
+        ]
+      },
+      "17": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1,
+          -36,
+          -56,
+          -16,
+          -6,
+          -34,
+          -26,
+          -106
+        ]
+      },
+      "22": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0,
+          16,
+          32,
+          48,
+          24,
+          34,
+          30,
+          5,
+          10,
+          35,
+          20,
+          45
+        ]
+      },
+      "23": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0,
+          24,
+          32,
+          16,
+          48,
+          50,
+          30,
+          10,
+          20,
+          40,
+          15,
+          8
+        ]
+      },
+      "24": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0,
+          32,
+          24,
+          16,
+          10,
+          5,
+          20,
+          15,
+          48,
+          8,
+          40,
+          25
+        ]
+      },
+      "18": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "19": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "20": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1,
+          -106,
+          -56,
+          100,
+          0,
+          10
+        ]
+      },
+      "21": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1,
+          -106,
+          -56,
+          100,
+          0,
+          10
+        ]
+      },
+      "29": {
+        "count": 593,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "30": {
+        "count": 593,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "31": {
+        "count": 593,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "32": {
+        "count": 593,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "33": {
+        "count": 593,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "34": {
+        "count": 593,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "35": {
+        "count": 593,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "36": {
+        "count": 593,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "37": {
+        "count": 593,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "38": {
+        "count": 593,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "10": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "52": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "25": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "26": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "27": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "73": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "74": {
+        "count": 593,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      }
+    },
+    "205": {
+      "12": {
+        "count": 29,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "DATA\\DESIGN0\\LAKE_8(2_PLAN).JPG",
+          "DATA\\DESIGN0\\VULKAN_4.JPG",
+          "DATA\\DESIGN0\\SEA.JPG",
+          "DATA\\DESIGN0\\LAKE_6.JPG",
+          "DATA\\DESIGN0\\WATERFALL_3.JPG",
+          "DATA\\DESIGN0\\LAKE_7.JPG",
+          "DATA\\DESIGN0\\VULKAN_2-1.JPG",
+          "DATA\\DESIGN0\\VULKAN_2-2.JPG",
+          "DATA\\DESIGN0\\VULKAN_3.JPG",
+          "DATA\\DESIGN0\\VULKAN_1-1.JPG",
+          "DATA\\DESIGN0\\VULKAN_1-2.JPG",
+          "DATA\\DESIGN0\\LAKE_1.JPG"
+        ]
+      },
+      "13": {
+        "count": 29,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "DATA\\FX\\WATER_TEX.JPG",
+          "DATA\\FX\\LAVA_TEXTURE.TGA"
+        ]
+      },
+      "8": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "9": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "6": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "4": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "3": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "76": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "2": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "1": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "5": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "7": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "71": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "77": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "78": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "98": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "14": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "15": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "16": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "17": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "22": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "23": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "24": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "18": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "19": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "20": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "21": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "29": {
+        "count": 29,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "30": {
+        "count": 29,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "31": {
+        "count": 29,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "32": {
+        "count": 29,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "33": {
+        "count": 29,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "34": {
+        "count": 29,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "35": {
+        "count": 29,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "36": {
+        "count": 29,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "37": {
+        "count": 29,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "38": {
+        "count": 29,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "10": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "52": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "25": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "26": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "27": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "73": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "74": {
+        "count": 29,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      }
+    },
+    "210": {
+      "12": {
+        "count": 43,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "DATA\\DESIGN4\\DECOR\\LAMP_LIGHT.TGA",
+          "DATA\\FX\\GLOW_WHITE2.TGA",
+          "DATA\\DESIGN4\\DECOR\\CUP_GLOW.TGA",
+          "DATA\\DESIGN4\\DECOR\\LAVA_SM_GLOW.TGA",
+          "DATA\\DESIGN4\\DECOR\\CRATER_BALL_GLOW.JPG",
+          "DATA\\DESIGN4\\DECOR\\CUP_GLOW.JPG"
+        ]
+      },
+      "13": {
+        "count": 43,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          ""
+        ]
+      },
+      "8": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "9": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0,
+          1
+        ]
+      },
+      "6": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "4": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "3": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "76": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "2": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "1": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "5": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "7": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "71": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "77": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "78": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "98": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "14": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1,
+          -128,
+          50,
+          -106,
+          100,
+          0
+        ]
+      },
+      "15": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1,
+          0,
+          32,
+          -106,
+          100,
+          -56,
+          -76,
+          -128
+        ]
+      },
+      "16": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1,
+          50,
+          100,
+          -56,
+          0,
+          -128,
+          -106
+        ]
+      },
+      "17": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1,
+          100
+        ]
+      },
+      "22": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "23": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "24": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "18": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "19": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "20": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "21": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "29": {
+        "count": 43,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "30": {
+        "count": 43,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "31": {
+        "count": 43,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "32": {
+        "count": 43,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "33": {
+        "count": 43,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "34": {
+        "count": 43,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "35": {
+        "count": 43,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "36": {
+        "count": 43,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "37": {
+        "count": 43,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "38": {
+        "count": 43,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "10": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "52": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "25": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0,
+          -1
+        ]
+      },
+      "26": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0,
+          -1
+        ]
+      },
+      "27": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0,
+          -1
+        ]
+      },
+      "73": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "74": {
+        "count": 43,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      }
+    },
+    "214": {
+      "12": {
+        "count": 1,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "DATA\\PROXY\\COMMON\\FX.TGA"
+        ]
+      },
+      "13": {
+        "count": 1,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          ""
+        ]
+      },
+      "8": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "9": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "6": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "4": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "3": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "76": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "2": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "1": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "5": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "7": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "71": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "77": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "78": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "98": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "14": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "15": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "16": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "17": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "22": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "23": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "24": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "18": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "19": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "20": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "21": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "29": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "30": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "31": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "32": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "33": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "34": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "35": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "36": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "37": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "38": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "10": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "52": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "25": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "26": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "27": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "73": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "74": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      }
+    },
+    "1120": {
+      "12": {
+        "count": 5,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "DATA\\PROXY\\COMMON\\OXYGEN.TGA"
+        ]
+      },
+      "13": {
+        "count": 5,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          ""
+        ]
+      },
+      "8": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "9": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0,
+          1
+        ]
+      },
+      "6": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "4": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "3": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "76": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "2": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "1": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "5": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "7": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "71": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "77": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "78": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "98": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "14": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "15": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "16": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "17": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "22": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "23": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "24": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "18": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "19": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "20": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "21": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "29": {
+        "count": 5,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "30": {
+        "count": 5,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "31": {
+        "count": 5,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "32": {
+        "count": 5,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "33": {
+        "count": 5,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "34": {
+        "count": 5,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "35": {
+        "count": 5,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "36": {
+        "count": 5,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "37": {
+        "count": 5,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "38": {
+        "count": 5,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "10": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "52": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "25": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "26": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "27": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "73": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "74": {
+        "count": 5,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      }
+    },
+    "1127": {
+      "12": {
+        "count": 10,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "DATA\\FX\\WATER_CAUSTICS2.TGA"
+        ]
+      },
+      "13": {
+        "count": 10,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          ""
+        ]
+      },
+      "8": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "9": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "6": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "4": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "3": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "76": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "2": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "1": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "5": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "7": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "71": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "77": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "78": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "98": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "14": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -16
+        ]
+      },
+      "15": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -16
+        ]
+      },
+      "16": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -16
+        ]
+      },
+      "17": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "22": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "23": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "24": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "18": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "19": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "20": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "21": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "29": {
+        "count": 10,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "30": {
+        "count": 10,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "31": {
+        "count": 10,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "32": {
+        "count": 10,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "33": {
+        "count": 10,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "34": {
+        "count": 10,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "35": {
+        "count": 10,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "36": {
+        "count": 10,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "37": {
+        "count": 10,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "38": {
+        "count": 10,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "10": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "52": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "25": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "26": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "27": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -1
+        ]
+      },
+      "73": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          1
+        ]
+      },
+      "74": {
+        "count": 10,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      }
+    }
+  },
+  "tags_by_type": {
+    "201": {
+      "51": {
+        "count": 12,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "water"
+        ]
+      },
+      "39": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -401.0
+        ]
+      },
+      "40": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0,
+          -1.0
+        ]
+      },
+      "43": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          800.0
+        ]
+      },
+      "44": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          154.0
+        ]
+      },
+      "41": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "42": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "45": {
+        "count": 12,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "72": {
+        "count": 12,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1065353216
+        ]
+      }
+    },
+    "202": {
+      "51": {
+        "count": 31,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "mirror"
+        ]
+      },
+      "39": {
+        "count": 31,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -540.0,
+          260.0,
+          -1340.0,
+          -2140.0,
+          1060.0,
+          -886.0,
+          -262.0,
+          344.0,
+          973.0,
+          -445.0,
+          326.0,
+          1123.0
+        ]
+      },
+      "40": {
+        "count": 31,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0,
+          -33.0,
+          -35.0,
+          -38.0,
+          -11.0,
+          -6.0,
+          -9.0,
+          -8.0,
+          -4.0,
+          -16.0,
+          -17.0,
+          -14.0
+        ]
+      },
+      "43": {
+        "count": 31,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          800.0,
+          643.0,
+          619.0
+        ]
+      },
+      "44": {
+        "count": 31,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          116.0,
+          136.0,
+          70.0
+        ]
+      },
+      "41": {
+        "count": 31,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "42": {
+        "count": 31,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "45": {
+        "count": 31,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "72": {
+        "count": 31,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1065353216
+        ]
+      }
+    },
+    "203": {
+      "51": {
+        "count": 19,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "water_border"
+        ]
+      },
+      "39": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -401.0,
+          -399.0
+        ]
+      },
+      "40": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -16.0,
+          -30.0,
+          -22.0
+        ]
+      },
+      "43": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          800.0
+        ]
+      },
+      "44": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          48.0
+        ]
+      },
+      "41": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "42": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "45": {
+        "count": 19,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      }
+    },
+    "204": {
+      "51": {
+        "count": 3846,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "decor_back1",
+          "decor_front1",
+          "decor_front4",
+          "decor_back2",
+          "decor_front2",
+          "half_back3",
+          "half_back2",
+          "decor_front3",
+          "front3",
+          "front",
+          "front1",
+          "front4"
+        ]
+      },
+      "39": {
+        "count": 3846,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -3399.0,
+          -3270.0,
+          -3045.0,
+          -3144.0,
+          -3100.0,
+          -3432.0,
+          -1196.0,
+          -1231.0,
+          -1431.0,
+          -660.0,
+          -740.0,
+          -591.0
+        ]
+      },
+      "40": {
+        "count": 3846,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -40.0,
+          8.0,
+          36.0,
+          27.0,
+          -9.0,
+          -161.0,
+          -111.0,
+          -67.0,
+          -743.0,
+          -692.0,
+          -696.0,
+          -615.0
+        ]
+      },
+      "43": {
+        "count": 3846,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          179.0,
+          100.0,
+          80.0,
+          130.0,
+          220.0,
+          140.0,
+          199.0,
+          150.0,
+          120.0,
+          250.0,
+          201.0,
+          70.0
+        ]
+      },
+      "44": {
+        "count": 3846,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          112.0,
+          60.0,
+          50.0,
+          80.0,
+          140.0,
+          90.0,
+          144.0,
+          70.0,
+          170.0,
+          100.0,
+          120.0,
+          146.0
+        ]
+      },
+      "41": {
+        "count": 3846,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -69.0,
+          -100.0,
+          -65.0,
+          -46.0,
+          -42.0,
+          -188.0,
+          -55.0,
+          -99.0,
+          -110.0,
+          -175.0,
+          -200.0,
+          -40.0
+        ]
+      },
+      "42": {
+        "count": 3846,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -15.0,
+          -73.0,
+          -66.0,
+          -46.0,
+          -36.0,
+          -41.0,
+          0.0,
+          -268.0,
+          -62.0,
+          -72.0,
+          -125.0,
+          -150.0
+        ]
+      },
+      "45": {
+        "count": 3846,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0,
+          -35.0,
+          38.0,
+          37.0,
+          -36.0,
+          -38.0,
+          -37.0,
+          -5.0,
+          5.0,
+          15.0,
+          10.0,
+          -30.0
+        ]
+      },
+      "79": {
+        "count": 3846,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0,
+          2
+        ]
+      },
+      "80": {
+        "count": 3846,
+        "encodings": [
+          2
+        ],
+        "samples": [
+          3000,
+          5000,
+          8000,
+          0,
+          2500,
+          7000,
+          10000,
+          4000
+        ]
+      },
+      "81": {
+        "count": 3846,
+        "encodings": [
+          2
+        ],
+        "samples": [
+          0,
+          5000,
+          4000,
+          3000
+        ]
+      },
+      "82": {
+        "count": 3846,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1084227584,
+          1092616192,
+          0,
+          1090519040,
+          1103626240,
+          1109393408,
+          1106247680,
+          1101004800
+        ]
+      },
+      "83": {
+        "count": 3846,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          0,
+          1106247680,
+          1097859072,
+          1092616192
+        ]
+      },
+      "84": {
+        "count": 3846,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1101004800,
+          1092616192,
+          1097859072,
+          0,
+          1112014848
+        ]
+      },
+      "85": {
+        "count": 3846,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1084227584,
+          0,
+          1092616192
+        ]
+      },
+      "86": {
+        "count": 3846,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1056964608,
+          0,
+          1048576000
+        ]
+      },
+      "87": {
+        "count": 3846,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1056964608,
+          0,
+          1048576000
+        ]
+      },
+      "88": {
+        "count": 3846,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1036831949,
+          1028443341,
+          0
+        ]
+      },
+      "89": {
+        "count": 3846,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1014350479,
+          1000593162,
+          1008981770,
+          1020054733,
+          1028443341,
+          1017370378,
+          0,
+          1022739087,
+          1007908028
+        ]
+      },
+      "90": {
+        "count": 3846,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1064011039,
+          1064849900,
+          1064514355,
+          0,
+          1065353216,
+          1065017672
+        ]
+      }
+    },
+    "205": {
+      "51": {
+        "count": 44,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "fx_back",
+          "fx",
+          "decor_back3",
+          "decor_front4",
+          "half_back56",
+          "lava-lion"
+        ]
+      },
+      "39": {
+        "count": 44,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          2.0,
+          -941.0,
+          -1745.0,
+          -1610.0,
+          -1268.0,
+          -1267.0,
+          -1035.0,
+          -786.0,
+          -675.0,
+          -513.0,
+          -197.0,
+          -212.0
+        ]
+      },
+      "40": {
+        "count": 44,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -69.0,
+          178.0,
+          193.0,
+          173.0,
+          172.0,
+          30.0,
+          43.0,
+          218.0,
+          160.0,
+          99.0,
+          249.0,
+          195.0
+        ]
+      },
+      "43": {
+        "count": 44,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          180.0,
+          186.0,
+          414.0,
+          153.0,
+          128.0,
+          174.0,
+          288.0,
+          201.0,
+          268.0,
+          25.0,
+          42.0,
+          407.0
+        ]
+      },
+      "44": {
+        "count": 44,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          34.0,
+          80.0,
+          241.0,
+          39.0,
+          217.0,
+          237.0,
+          250.0,
+          161.0,
+          121.0,
+          110.0,
+          49.0,
+          71.0
+        ]
+      },
+      "41": {
+        "count": 44,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -90.0,
+          -93.0,
+          -207.0,
+          -76.0,
+          -64.0,
+          -87.0,
+          -144.0,
+          -100.0,
+          -134.0,
+          -12.0,
+          -21.0,
+          -203.0
+        ]
+      },
+      "42": {
+        "count": 44,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -17.0,
+          -40.0,
+          -120.0,
+          -19.0,
+          -108.0,
+          -118.0,
+          -125.0,
+          -80.0,
+          -60.0,
+          -55.0,
+          -24.0,
+          -35.0
+        ]
+      },
+      "45": {
+        "count": 44,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "92": {
+        "count": 44,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1132920832,
+          1133903872,
+          1130430464,
+          1134395392
+        ]
+      },
+      "93": {
+        "count": 44,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1073741824,
+          1065353216,
+          1082130432
+        ]
+      },
+      "94": {
+        "count": 44,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1073741824,
+          1065353216,
+          1056964608,
+          1036831949
+        ]
+      },
+      "95": {
+        "count": 44,
+        "encodings": [
+          5
+        ],
+        "samples": [
+          -15536,
+          5000,
+          30000,
+          10000,
+          3000
+        ]
+      },
+      "96": {
+        "count": 44,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          64,
+          -56
+        ]
+      }
+    },
+    "210": {
+      "51": {
+        "count": 505,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "decor_front2",
+          "swet",
+          "fres_light",
+          "decor_front3",
+          "decor_back2",
+          "decor_back3",
+          "under_decor1",
+          "lava-lion",
+          "decor_back4",
+          "ston cat",
+          "lights",
+          "under_decor2"
+        ]
+      },
+      "39": {
+        "count": 505,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -7389.0,
+          -6665.0,
+          -3109.0,
+          -3306.0,
+          -2039.0,
+          -2135.0,
+          -1194.0,
+          81.0,
+          372.0,
+          -431.0,
+          -127.0,
+          -1192.0
+        ]
+      },
+      "40": {
+        "count": 505,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -254.0,
+          -87.0,
+          -506.0,
+          -187.0,
+          -517.0,
+          -1193.0,
+          -1501.0,
+          -492.0,
+          -1302.0,
+          -1497.0,
+          -1500.0,
+          -42.0
+        ]
+      },
+      "43": {
+        "count": 505,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          159.0,
+          350.0,
+          200.0,
+          101.0,
+          400.0,
+          50.0,
+          150.0,
+          40.0,
+          250.0,
+          67.0,
+          301.0,
+          60.0
+        ]
+      },
+      "44": {
+        "count": 505,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          108.0,
+          650.0,
+          300.0,
+          101.0,
+          400.0,
+          200.0,
+          50.0,
+          150.0,
+          230.0,
+          250.0,
+          20.0,
+          350.0
+        ]
+      },
+      "41": {
+        "count": 505,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -79.0,
+          0.0,
+          -50.0,
+          -75.0,
+          -100.0,
+          -175.0,
+          -180.0,
+          -125.0
+        ]
+      },
+      "42": {
+        "count": 505,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -54.0,
+          9.0,
+          -50.0,
+          -115.0,
+          -76.0,
+          -300.0,
+          -100.0
+        ]
+      },
+      "45": {
+        "count": 505,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0,
+          -45.0,
+          30.0,
+          -50.0,
+          -100.0,
+          -120.0,
+          -60.0,
+          -110.0,
+          -70.0,
+          -40.0,
+          100.0,
+          60.0
+        ]
+      },
+      "53": {
+        "count": 505,
+        "encodings": [
+          4
+        ],
+        "samples": [
+          3000,
+          2500,
+          0,
+          100,
+          1000,
+          2000
+        ]
+      },
+      "156": {
+        "count": 505,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          -2,
+          -128,
+          64
+        ]
+      },
+      "155": {
+        "count": 505,
+        "encodings": [
+          4
+        ],
+        "samples": [
+          6000,
+          3000,
+          200,
+          1000,
+          500
+        ]
+      },
+      "147": {
+        "count": 505,
+        "encodings": [
+          1
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "148": {
+        "count": 505,
+        "encodings": [
+          1
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "149": {
+        "count": 505,
+        "encodings": [
+          1
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "150": {
+        "count": 505,
+        "encodings": [
+          1
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "151": {
+        "count": 505,
+        "encodings": [
+          1
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "152": {
+        "count": 505,
+        "encodings": [
+          1
+        ],
+        "samples": [
+          0
+        ]
+      },
+      "153": {
+        "count": 505,
+        "encodings": [
+          1
+        ],
+        "samples": [
+          0
+        ]
+      }
+    },
+    "214": {
+      "51": {
+        "count": 1,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "fx"
+        ]
+      },
+      "39": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -933.0
+        ]
+      },
+      "40": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -97.0
+        ]
+      },
+      "43": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          128.0
+        ]
+      },
+      "44": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          128.0
+        ]
+      },
+      "41": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -64.0
+        ]
+      },
+      "42": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -64.0
+        ]
+      },
+      "45": {
+        "count": 1,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "145": {
+        "count": 1,
+        "encodings": [
+          6
+        ],
+        "samples": [
+          0
+        ]
+      }
+    },
+    "1120": {
+      "51": {
+        "count": 44,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "devices"
+        ]
+      },
+      "39": {
+        "count": 44,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -1880.0,
+          -1810.0,
+          -1747.0,
+          -742.0,
+          336.0,
+          400.0,
+          -343.0,
+          1725.0,
+          2108.0,
+          2197.0,
+          2292.0,
+          2370.0
+        ]
+      },
+      "40": {
+        "count": 44,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          238.0,
+          236.0,
+          632.0,
+          484.0,
+          480.0,
+          1568.0,
+          678.0,
+          1245.0,
+          1241.0,
+          1247.0,
+          1251.0,
+          580.0
+        ]
+      },
+      "43": {
+        "count": 44,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          48.0
+        ]
+      },
+      "44": {
+        "count": 44,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          200.0
+        ]
+      },
+      "41": {
+        "count": 44,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -24.0
+        ]
+      },
+      "42": {
+        "count": 44,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -100.0
+        ]
+      },
+      "45": {
+        "count": 44,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      }
+    },
+    "1127": {
+      "51": {
+        "count": 20,
+        "encodings": [
+          9
+        ],
+        "samples": [
+          "caustic1"
+        ]
+      },
+      "39": {
+        "count": 20,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          -400.0
+        ]
+      },
+      "40": {
+        "count": 20,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          15.0,
+          -300.0
+        ]
+      },
+      "43": {
+        "count": 20,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          800.0
+        ]
+      },
+      "44": {
+        "count": 20,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          600.0
+        ]
+      },
+      "41": {
+        "count": 20,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "42": {
+        "count": 20,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "45": {
+        "count": 20,
+        "encodings": [
+          8
+        ],
+        "samples": [
+          0.0
+        ]
+      },
+      "95": {
+        "count": 20,
+        "encodings": [
+          4
+        ],
+        "samples": [
+          15000,
+          10000
+        ]
+      },
+      "53": {
+        "count": 20,
+        "encodings": [
+          4
+        ],
+        "samples": [
+          15000,
+          0
+        ]
+      },
+      "54": {
+        "count": 20,
+        "encodings": [
+          5
+        ],
+        "samples": [
+          150,
+          100
+        ]
+      },
+      "93": {
+        "count": 20,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1060320051,
+          1056964608
+        ]
+      },
+      "94": {
+        "count": 20,
+        "encodings": [
+          7
+        ],
+        "samples": [
+          1060320051,
+          1056964608
+        ]
+      }
+    }
+  }
+}

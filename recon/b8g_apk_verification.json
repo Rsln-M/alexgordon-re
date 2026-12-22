@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "apk": "port/platform/android/app/build/outputs/apk/debug/app-debug.apk",
+  "sha256": "49c49ab8a4ab24d5c3d199785067d9eb7d842153d774ebe274cbfb55e945f6c8",
+  "artifacts": [
+    {
+      "name": "lib/arm64-v8a/libSDL2.so",
+      "sha256": "6c69c38c2b0f2253bcf377ea3ee638696a2465670e492015cc66fdda78300b60",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libm.so",
+        "libOpenSLES.so",
+        "libdl.so",
+        "liblog.so",
+        "libandroid.so",
+        "libGLESv1_CM.so",
+        "libGLESv2.so",
+        "libc++_shared.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "lib/arm64-v8a/libSDL2_image.so",
+      "sha256": "8aa4caf2ca674a38ca66bc732899ce09bdb4c62bdb4323528a96b9a0a469512a",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libSDL2.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "lib/arm64-v8a/libSDL2_mixer.so",
+      "sha256": "da233b0b42ff0ae51de0cef3562ffbaec5843d9d29907243b1064a965d890077",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libSDL2.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "lib/arm64-v8a/libc++_shared.so",
+      "sha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c",
+      "load_alignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ]
+    },
+    {
+      "name": "lib/arm64-v8a/libmain.so",
+      "sha256": "9e9c2dbd787d90cbabefee31531fc839e5ceaf0c2d75702d6d85360ed8c0bbad",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libEGL.so",
+        "libGLESv2.so",
+        "libSDL2_image.so",
+        "libtinyxml2.so",
+        "libSDL2_mixer.so",
+        "libSDL2.so",
+        "libm.so",
+        "libc++_shared.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    },
+    {
+      "name": "lib/arm64-v8a/libtinyxml2.so",
+      "sha256": "74c2c3a26347523d10dfc74d320d5a56dcc14c61c0189fb542f0d33859cd47ad",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "needed": [
+        "libm.so",
+        "libc++_shared.so",
+        "libdl.so",
+        "libc.so"
+      ]
+    }
+  ],
+  "zip_alignment": "Verifying alignment of port/platform/android/app/build/outputs/apk/debug/app-debug.apk (4)...\n      87 META-INF/com/android/build/gradle/app-metadata.properties (OK - compressed)\n     180 classes.dex (OK - compressed)\n     595 classes2.dex (OK - compressed)\n   49326 classes3.dex (OK - compressed)\n   65536 lib/arm64-v8a/libSDL2.so (OK)\n 1998848 lib/arm64-v8a/libSDL2_image.so (OK)\n 2162688 lib/arm64-v8a/libSDL2_mixer.so (OK)\n 2375680 lib/arm64-v8a/libc++_shared.so (OK)\n 4734976 lib/arm64-v8a/libtinyxml2.so (OK)\n 4867577 AndroidManifest.xml (OK - compressed)\n 4868672 resources.arsc (OK)\n 3637248 lib/arm64-v8a/libmain.so (OK)\nVerification succesful\n",
+  "badging": "package: name='org.alexgordon.study' versionCode='8' versionName='0.1-b8g4' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'\nminSdkVersion:'26'\ntargetSdkVersion:'35'\napplication: label='Alex Gordon Study' icon=''\napplication-debuggable\nlaunchable-activity: name='org.alexgordon.study.ImportActivity'  label='' icon=''\nfeature-group: label=''\n  uses-gl-es: '0x20000'\n  uses-feature-not-required: name='android.hardware.touchscreen'\n  uses-feature: name='android.hardware.screen.landscape'\n  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'\nmain\nother-activities\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\nnative-code: 'arm64-v8a'\n",
+  "checks": [
+    "asset-free",
+    "arm64-v8a",
+    "SDL_main export",
+    "dependency closure",
+    "16KiB ELF/ZIP alignment",
+    "API26/35 metadata",
+    "no runtime permissions"
+  ],
+  "limits": [
+    "Artifact inspection only; no device execution, decoding or gameplay comparison"
+  ]
+}

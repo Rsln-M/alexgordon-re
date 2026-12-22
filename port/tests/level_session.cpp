@@ -128,9 +128,31 @@ void corpus(const char* root) {
         check(real.state().collected>0,"real demonstration path collects pickups");
         if(reference.empty())reference=trace;else check(trace==reference,"hero/object/session per-tick trace agrees at all schedules");
     }
-    auto bad=map;bad.header[5]=1;bool rejected=false;
-    try{ag::LevelSession unsupported(assets,bad,objects,"data/maps/map1-1.map");}catch(const std::runtime_error&){rejected=true;}
-    check(rejected,"special pickup-spawn map mode rejected");
+    auto wave_map=map;wave_map.header[5]=1;wave_map.header[4]=8;
+    ag::LevelSession wave(assets,wave_map,objects,"data/maps/map1-1.map");
+    check(wave.wave_spawn_count()==1&&!wave.pickups().front().enabled,"special pickup-spawn map mode accepted and starts disabled");
+    check(wave.wave_lifetime_ticks()==800U,"M5.3 wave lifetime uses header[4]*100 ticks (8.0s at 100 Hz, 0x410590/0x45cf90)");
+    // M5.3: timed powerup pickup durations (0x47dc60) and boots protection helper (0x47e660).
+    ag::LevelSessionState pstate;
+    ag::PickupDefinition pdef;
+    pdef.kind=14;ag::apply_pickup(pstate,pdef,0);check(pstate.freeze_ms==10000U,"freeze sets 10000 ms timer");
+    pdef.kind=15;ag::apply_pickup(pstate,pdef,0);check(pstate.sleep_ms==10000U,"sleep sets 10000 ms timer");
+    pdef.kind=16;ag::apply_pickup(pstate,pdef,0);check(pstate.lava_boots_ms==15000U&&pstate.has_boots_protection(),"lava_boots sets 15000 ms protection");
+    pstate.lava_boots_ms=0;pdef.kind=17;ag::apply_pickup(pstate,pdef,0);check(pstate.ice_boots_ms==15000U&&pstate.has_boots_protection(),"ice_boots sets 15000 ms protection");
+    // M5.3: bonus level timeout & death star penalty (0x47b9b0) without losing a life (0x4126b0).
+    auto bonus_map=map;bonus_map.header[1]=1;bonus_map.header[2]=1;bonus_map.header[3]=0; // 1 second bonus
+    ag::LevelSession bonus_timeout(assets,bonus_map,objects,"data/maps/map1-1.map");
+    check(bonus_timeout.bonus_duration_ticks()==100U&&bonus_timeout.max_pickup_score()>0,"bonus 16-bit duration and max score decoded");
+    for(unsigned t=0;t<105U&&bonus_timeout.state().phase==ag::SessionPhase::Playing;++t)bonus_timeout.tick({});
+    check(bonus_timeout.state().phase==ag::SessionPhase::Completed&&
+          bonus_timeout.state().bonus_end_reason==ag::BonusEndReason::Timeout&&
+          bonus_timeout.state().lives==3,"bonus timeout finishes with Timeout reason and preserves lives");
+    ag::LevelSession bonus_death(assets,bonus_map,objects,"data/maps/map1-1.map");
+    bonus_death.damage({-100.0f,{},1001,0,false});
+    for(unsigned t=0;t<150U&&bonus_death.state().phase!=ag::SessionPhase::Completed;++t)bonus_death.tick({});
+    check(bonus_death.state().phase==ag::SessionPhase::Completed&&
+          bonus_death.state().bonus_end_reason==ag::BonusEndReason::Died&&
+          bonus_death.state().lives==3,"bonus death finishes with Died reason and does not subtract a life");
 }
 }
 int main(int argc,char** argv) {

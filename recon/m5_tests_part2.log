@@ -1,0 +1,31 @@
+Test project /home/user/re/alexgordon/port/build-work
+    Start 50: level_catalog_corpus
+1/9 Test #50: level_catalog_corpus .............***Failed  430.71 sec
+expired wave 1 advances to coin order 2
+
+    Start 52: enemies_corpus
+2/9 Test #52: enemies_corpus ...................   Passed   88.66 sec
+    Start 56: entrance_corpus
+3/9 Test #56: entrance_corpus ..................   Passed   36.32 sec
+    Start 62: checkpoint_corpus
+4/9 Test #62: checkpoint_corpus ................   Passed   47.79 sec
+    Start 64: gameplay_hud_corpus
+5/9 Test #64: gameplay_hud_corpus ..............   Passed    1.66 sec
+    Start 65: pickup_corpus
+6/9 Test #65: pickup_corpus ....................   Passed    1.53 sec
+    Start 66: session_corpus
+7/9 Test #66: session_corpus ...................   Passed   55.47 sec
+    Start 70: hero_corpus
+8/9 Test #70: hero_corpus ......................***Failed    2.14 sec
+FAIL: boots protection cancels ice slipperiness for full acceleration (0x4131d0)
+
+    Start 71: hero_trace_rates
+9/9 Test #71: hero_trace_rates .................   Passed   21.40 sec
+
+78% tests passed, 2 tests failed out of 9
+
+Total Test time (real) = 685.68 sec
+
+The following tests FAILED:
+	 50 - level_catalog_corpus (Failed)
+	 70 - hero_corpus (Failed)

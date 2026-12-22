@@ -31,7 +31,7 @@ void unit() {
     check(d.animation.section=="coin_small"&&d.animation.frames==10&&d.animation.duration_ticks==100,"definition animation");
     check(d.animation.bounds_x==-22&&d.animation.bounds_height==44,"signed bounds");
     check(ag::read_pickup_definition(ini(),0).score==0,"absent score defaults zero");
-    fails([&]{ag::read_pickup_definition(ini(),2);},"unsupported definition kind");
+    fails([&]{ag::read_pickup_definition(ini(),19);},"unsupported definition kind");
     for(const auto* value:{"-1","65536","999999999999999999999","10oops","+"})
         fails([&]{ag::read_pickup_definition(ini(std::string("score=")+value+"\n"),0);},"malformed/range score");
     // First matching key wins; inject malformed fields before the fixture keys.
@@ -55,7 +55,7 @@ void unit() {
     fails([&]{ag::decode_pickup_spawns(bad);},"missing y rejects");
     bad=scene;bad.scene.instances[1].geometry[0]=std::numeric_limits<float>::infinity();
     fails([&]{ag::decode_pickup_spawns(bad);},"nonfinite position rejects");
-    for(const auto& t:{tag(75,5,{1,0}),tag(75,6,{}),tag(157,6,{1}),tag(157,5,{1}),tag(75,6,{2})}) {
+    for(const auto& t:{tag(75,5,{1,0}),tag(75,6,{}),tag(157,6,{1}),tag(157,5,{1}),tag(75,6,{19})}) {
         bad=scene;bad.scene.instances[1].tags={t};
         fails([&]{ag::decode_pickup_spawns(bad);},"wrong tag encoding/length/kind");
     }
@@ -85,7 +85,11 @@ void corpus(const char* root) {
     check(defs.definition(0).animation.bounds_width==44&&defs.definition(0).animation.bounds_x==-22,"small initialized bounds");
     check(defs.definition(1).animation.bounds_width==62&&defs.definition(1).animation.bounds_x==-31,"big initialized bounds");
     check(defs.definition(13).animation.bounds_width==88&&defs.definition(18).animation.bounds_height==88,"health/star initialized bounds");
-    fails([&]{defs.definition(2);},"unloaded kind rejects");
+    for(std::uint8_t kind=0;kind<19;++kind) {
+        const auto& d=defs.definition(kind);
+        check(d.kind==kind&&d.animation.frames>0,"all 19 pickup kinds load on corpus");
+    }
+    fails([&]{defs.definition(19);},"unloaded kind rejects");
 }
 }
 int main(int argc,char** argv) {

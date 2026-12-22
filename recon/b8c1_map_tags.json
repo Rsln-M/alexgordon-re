@@ -1,0 +1,3992 @@
+{
+  "208": {
+    "total_instances": 103,
+    "maps": [
+      {
+        "map": "map1-4.map",
+        "count": 23
+      },
+      {
+        "map": "map1-5.map",
+        "count": 18
+      },
+      {
+        "map": "map1-9.map",
+        "count": 45
+      },
+      {
+        "map": "map3-1.map",
+        "count": 17
+      }
+    ],
+    "proto_tags": {
+      "12:9": {
+        "tag": 12,
+        "encoding": 9,
+        "count": 17,
+        "samples": [
+          "DATA\\DESIGN1\\TILES\\UP2.TGA",
+          "DATA\\DESIGN1\\TILES\\UP3.TGA",
+          "DATA\\DESIGN1\\TILES\\UP1.TGA",
+          "DATA\\DESIGN1\\TILES\\DOWN.TGA",
+          "DATA\\DESIGN1\\TILES\\DOWN2.TGA"
+        ]
+      },
+      "13:9": {
+        "tag": 13,
+        "encoding": 9,
+        "count": 17,
+        "samples": [
+          ""
+        ]
+      },
+      "8:6": {
+        "tag": 8,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0
+        ]
+      },
+      "9:6": {
+        "tag": 9,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0
+        ]
+      },
+      "6:6": {
+        "tag": 6,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          1
+        ]
+      },
+      "4:6": {
+        "tag": 4,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0,
+          1
+        ]
+      },
+      "3:6": {
+        "tag": 3,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          1
+        ]
+      },
+      "76:6": {
+        "tag": 76,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0
+        ]
+      },
+      "2:6": {
+        "tag": 2,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0
+        ]
+      },
+      "1:6": {
+        "tag": 1,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0
+        ]
+      },
+      "5:6": {
+        "tag": 5,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0
+        ]
+      },
+      "7:6": {
+        "tag": 7,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          1
+        ]
+      },
+      "71:6": {
+        "tag": 71,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0
+        ]
+      },
+      "77:6": {
+        "tag": 77,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0
+        ]
+      },
+      "78:6": {
+        "tag": 78,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0
+        ]
+      },
+      "98:6": {
+        "tag": 98,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          1
+        ]
+      },
+      "14:6": {
+        "tag": 14,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          -1
+        ]
+      },
+      "15:6": {
+        "tag": 15,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          -1
+        ]
+      },
+      "16:6": {
+        "tag": 16,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          -1
+        ]
+      },
+      "17:6": {
+        "tag": 17,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          -1
+        ]
+      },
+      "22:6": {
+        "tag": 22,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0
+        ]
+      },
+      "23:6": {
+        "tag": 23,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0
+        ]
+      },
+      "24:6": {
+        "tag": 24,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0
+        ]
+      },
+      "18:6": {
+        "tag": 18,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          -1
+        ]
+      },
+      "19:6": {
+        "tag": 19,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          -1
+        ]
+      },
+      "20:6": {
+        "tag": 20,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          -1
+        ]
+      },
+      "21:6": {
+        "tag": 21,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          -1
+        ]
+      },
+      "29:8": {
+        "tag": 29,
+        "encoding": 8,
+        "count": 17,
+        "samples": [
+          0.0
+        ]
+      },
+      "30:8": {
+        "tag": 30,
+        "encoding": 8,
+        "count": 17,
+        "samples": [
+          15.0,
+          0.0
+        ]
+      },
+      "31:8": {
+        "tag": 31,
+        "encoding": 8,
+        "count": 17,
+        "samples": [
+          0.0
+        ]
+      },
+      "32:8": {
+        "tag": 32,
+        "encoding": 8,
+        "count": 17,
+        "samples": [
+          0.0
+        ]
+      },
+      "33:8": {
+        "tag": 33,
+        "encoding": 8,
+        "count": 17,
+        "samples": [
+          0.0
+        ]
+      },
+      "34:8": {
+        "tag": 34,
+        "encoding": 8,
+        "count": 17,
+        "samples": [
+          0.0
+        ]
+      },
+      "35:8": {
+        "tag": 35,
+        "encoding": 8,
+        "count": 17,
+        "samples": [
+          0.0
+        ]
+      },
+      "36:8": {
+        "tag": 36,
+        "encoding": 8,
+        "count": 17,
+        "samples": [
+          15.0,
+          0.0
+        ]
+      },
+      "37:8": {
+        "tag": 37,
+        "encoding": 8,
+        "count": 17,
+        "samples": [
+          0.0
+        ]
+      },
+      "38:8": {
+        "tag": 38,
+        "encoding": 8,
+        "count": 17,
+        "samples": [
+          15.0,
+          0.0
+        ]
+      },
+      "10:6": {
+        "tag": 10,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          1
+        ]
+      },
+      "52:6": {
+        "tag": 52,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0
+        ]
+      },
+      "25:6": {
+        "tag": 25,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          -1
+        ]
+      },
+      "26:6": {
+        "tag": 26,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          -1
+        ]
+      },
+      "27:6": {
+        "tag": 27,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          -1
+        ]
+      },
+      "73:6": {
+        "tag": 73,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          1
+        ]
+      },
+      "74:6": {
+        "tag": 74,
+        "encoding": 6,
+        "count": 17,
+        "samples": [
+          0
+        ]
+      }
+    },
+    "instance_tags": {
+      "51:9": {
+        "tag": 51,
+        "encoding": 9,
+        "count": 103,
+        "samples": [
+          "tiles_active"
+        ]
+      },
+      "39:8": {
+        "tag": 39,
+        "encoding": 8,
+        "count": 103,
+        "samples": [
+          -2400.0,
+          -2336.0,
+          -2272.0,
+          -2208.0,
+          -2144.0,
+          -224.0
+        ]
+      },
+      "40:8": {
+        "tag": 40,
+        "encoding": 8,
+        "count": 103,
+        "samples": [
+          -1368.0,
+          -2136.0,
+          -264.0,
+          -696.0,
+          -1800.0,
+          -2760.0
+        ]
+      },
+      "43:8": {
+        "tag": 43,
+        "encoding": 8,
+        "count": 103,
+        "samples": [
+          64.0
+        ]
+      },
+      "44:8": {
+        "tag": 44,
+        "encoding": 8,
+        "count": 103,
+        "samples": [
+          48.0
+        ]
+      },
+      "41:8": {
+        "tag": 41,
+        "encoding": 8,
+        "count": 103,
+        "samples": [
+          -32.0
+        ]
+      },
+      "42:8": {
+        "tag": 42,
+        "encoding": 8,
+        "count": 103,
+        "samples": [
+          -24.0
+        ]
+      },
+      "45:8": {
+        "tag": 45,
+        "encoding": 8,
+        "count": 103,
+        "samples": [
+          0.0
+        ]
+      }
+    },
+    "parent_types": {
+      "100": 103
+    },
+    "child_types_if_parent": {}
+  },
+  "209": {
+    "total_instances": 21,
+    "maps": [
+      {
+        "map": "map5-10.map",
+        "count": 5
+      },
+      {
+        "map": "map5-4.map",
+        "count": 12
+      },
+      {
+        "map": "map5-9.map",
+        "count": 4
+      }
+    ],
+    "proto_tags": {
+      "12:9": {
+        "tag": 12,
+        "encoding": 9,
+        "count": 3,
+        "samples": [
+          "DATA\\DESIGN6\\BARREL1_BACK.TGA"
+        ]
+      },
+      "13:9": {
+        "tag": 13,
+        "encoding": 9,
+        "count": 3,
+        "samples": [
+          ""
+        ]
+      },
+      "8:6": {
+        "tag": 8,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "9:6": {
+        "tag": 9,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "6:6": {
+        "tag": 6,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "4:6": {
+        "tag": 4,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          1
+        ]
+      },
+      "3:6": {
+        "tag": 3,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "76:6": {
+        "tag": 76,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "2:6": {
+        "tag": 2,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "1:6": {
+        "tag": 1,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "5:6": {
+        "tag": 5,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "7:6": {
+        "tag": 7,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "71:6": {
+        "tag": 71,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "77:6": {
+        "tag": 77,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "78:6": {
+        "tag": 78,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "98:6": {
+        "tag": 98,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "14:6": {
+        "tag": 14,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          -1
+        ]
+      },
+      "15:6": {
+        "tag": 15,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          -1
+        ]
+      },
+      "16:6": {
+        "tag": 16,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          -1
+        ]
+      },
+      "17:6": {
+        "tag": 17,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          -1
+        ]
+      },
+      "22:6": {
+        "tag": 22,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "23:6": {
+        "tag": 23,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "24:6": {
+        "tag": 24,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "18:6": {
+        "tag": 18,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          -1
+        ]
+      },
+      "19:6": {
+        "tag": 19,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          -1
+        ]
+      },
+      "20:6": {
+        "tag": 20,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          -1
+        ]
+      },
+      "21:6": {
+        "tag": 21,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          -1
+        ]
+      },
+      "29:8": {
+        "tag": 29,
+        "encoding": 8,
+        "count": 3,
+        "samples": [
+          0.0
+        ]
+      },
+      "30:8": {
+        "tag": 30,
+        "encoding": 8,
+        "count": 3,
+        "samples": [
+          0.0
+        ]
+      },
+      "31:8": {
+        "tag": 31,
+        "encoding": 8,
+        "count": 3,
+        "samples": [
+          0.0
+        ]
+      },
+      "32:8": {
+        "tag": 32,
+        "encoding": 8,
+        "count": 3,
+        "samples": [
+          0.0
+        ]
+      },
+      "33:8": {
+        "tag": 33,
+        "encoding": 8,
+        "count": 3,
+        "samples": [
+          0.0
+        ]
+      },
+      "34:8": {
+        "tag": 34,
+        "encoding": 8,
+        "count": 3,
+        "samples": [
+          0.0
+        ]
+      },
+      "35:8": {
+        "tag": 35,
+        "encoding": 8,
+        "count": 3,
+        "samples": [
+          0.0
+        ]
+      },
+      "36:8": {
+        "tag": 36,
+        "encoding": 8,
+        "count": 3,
+        "samples": [
+          0.0
+        ]
+      },
+      "37:8": {
+        "tag": 37,
+        "encoding": 8,
+        "count": 3,
+        "samples": [
+          0.0
+        ]
+      },
+      "38:8": {
+        "tag": 38,
+        "encoding": 8,
+        "count": 3,
+        "samples": [
+          0.0
+        ]
+      },
+      "10:6": {
+        "tag": 10,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          1
+        ]
+      },
+      "52:6": {
+        "tag": 52,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      },
+      "25:6": {
+        "tag": 25,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          -1
+        ]
+      },
+      "26:6": {
+        "tag": 26,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          -1
+        ]
+      },
+      "27:6": {
+        "tag": 27,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          -1
+        ]
+      },
+      "73:6": {
+        "tag": 73,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          1
+        ]
+      },
+      "74:6": {
+        "tag": 74,
+        "encoding": 6,
+        "count": 3,
+        "samples": [
+          0
+        ]
+      }
+    },
+    "instance_tags": {
+      "51:9": {
+        "tag": 51,
+        "encoding": 9,
+        "count": 21,
+        "samples": [
+          "decor_back4",
+          "coins"
+        ]
+      },
+      "39:8": {
+        "tag": 39,
+        "encoding": 8,
+        "count": 21,
+        "samples": [
+          -3583.0,
+          -3399.0,
+          1409.0,
+          2601.0,
+          -6999.0,
+          2658.0
+        ]
+      },
+      "40:8": {
+        "tag": 40,
+        "encoding": 8,
+        "count": 21,
+        "samples": [
+          -1008.0,
+          2640.0,
+          2648.0,
+          1728.0,
+          -3408.0,
+          -631.0
+        ]
+      },
+      "43:8": {
+        "tag": 43,
+        "encoding": 8,
+        "count": 21,
+        "samples": [
+          83.0
+        ]
+      },
+      "44:8": {
+        "tag": 44,
+        "encoding": 8,
+        "count": 21,
+        "samples": [
+          96.0
+        ]
+      },
+      "41:8": {
+        "tag": 41,
+        "encoding": 8,
+        "count": 21,
+        "samples": [
+          -41.0
+        ]
+      },
+      "42:8": {
+        "tag": 42,
+        "encoding": 8,
+        "count": 21,
+        "samples": [
+          -48.0
+        ]
+      },
+      "45:8": {
+        "tag": 45,
+        "encoding": 8,
+        "count": 21,
+        "samples": [
+          0.0
+        ]
+      }
+    },
+    "parent_types": {
+      "100": 21
+    },
+    "child_types_if_parent": {}
+  },
+  "1101": {
+    "total_instances": 194,
+    "maps": [
+      {
+        "map": "map1-4.map",
+        "count": 23
+      },
+      {
+        "map": "map2-10.map",
+        "count": 1
+      },
+      {
+        "map": "map2-2.map",
+        "count": 9
+      },
+      {
+        "map": "map2-3.map",
+        "count": 12
+      },
+      {
+        "map": "map2-4.map",
+        "count": 4
+      },
+      {
+        "map": "map2-5.map",
+        "count": 4
+      },
+      {
+        "map": "map2-6.map",
+        "count": 5
+      },
+      {
+        "map": "map2-7.map",
+        "count": 2
+      },
+      {
+        "map": "map2-9.map",
+        "count": 3
+      },
+      {
+        "map": "map3-1.map",
+        "count": 7
+      },
+      {
+        "map": "map3-2.map",
+        "count": 23
+      },
+      {
+        "map": "map3-3.map",
+        "count": 9
+      },
+      {
+        "map": "map3-4.map",
+        "count": 12
+      },
+      {
+        "map": "map3-5.map",
+        "count": 12
+      },
+      {
+        "map": "map3-6.map",
+        "count": 9
+      },
+      {
+        "map": "map3-7.map",
+        "count": 6
+      },
+      {
+        "map": "map4-4.map",
+        "count": 1
+      },
+      {
+        "map": "map4-5.map",
+        "count": 9
+      },
+      {
+        "map": "map4-6.map",
+        "count": 10
+      },
+      {
+        "map": "map5-1.map",
+        "count": 1
+      },
+      {
+        "map": "map5-10.map",
+        "count": 10
+      },
+      {
+        "map": "map5-2.map",
+        "count": 6
+      },
+      {
+        "map": "map5-3.map",
+        "count": 10
+      },
+      {
+        "map": "map5-4.map",
+        "count": 4
+      },
+      {
+        "map": "map5-5.map",
+        "count": 2
+      }
+    ],
+    "proto_tags": {
+      "12:9": {
+        "tag": 12,
+        "encoding": 9,
+        "count": 46,
+        "samples": [
+          "DATA\\DESIGN1\\ELEVATOR.TGA",
+          "DATA\\DESIGN4\\PLATFORM.TGA",
+          "DATA\\DESIGN4\\LONG_PLATFORM.TGA",
+          "DATA\\DESIGN4\\LONG_PLATFORM.JPG",
+          "DATA\\DESIGN4\\PLATFORM.JPG"
+        ]
+      },
+      "13:9": {
+        "tag": 13,
+        "encoding": 9,
+        "count": 46,
+        "samples": [
+          ""
+        ]
+      },
+      "8:6": {
+        "tag": 8,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "9:6": {
+        "tag": 9,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "6:6": {
+        "tag": 6,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "4:6": {
+        "tag": 4,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "3:6": {
+        "tag": 3,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          1
+        ]
+      },
+      "76:6": {
+        "tag": 76,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "2:6": {
+        "tag": 2,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "1:6": {
+        "tag": 1,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "5:6": {
+        "tag": 5,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "7:6": {
+        "tag": 7,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "71:6": {
+        "tag": 71,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "77:6": {
+        "tag": 77,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "78:6": {
+        "tag": 78,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "98:6": {
+        "tag": 98,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "14:6": {
+        "tag": 14,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          -1
+        ]
+      },
+      "15:6": {
+        "tag": 15,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          -1
+        ]
+      },
+      "16:6": {
+        "tag": 16,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          -1
+        ]
+      },
+      "17:6": {
+        "tag": 17,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          -1
+        ]
+      },
+      "22:6": {
+        "tag": 22,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "23:6": {
+        "tag": 23,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "24:6": {
+        "tag": 24,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "18:6": {
+        "tag": 18,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          -1
+        ]
+      },
+      "19:6": {
+        "tag": 19,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          -1
+        ]
+      },
+      "20:6": {
+        "tag": 20,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          -1
+        ]
+      },
+      "21:6": {
+        "tag": 21,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          -1
+        ]
+      },
+      "29:8": {
+        "tag": 29,
+        "encoding": 8,
+        "count": 46,
+        "samples": [
+          6.0,
+          8.0,
+          0.0
+        ]
+      },
+      "30:8": {
+        "tag": 30,
+        "encoding": 8,
+        "count": 46,
+        "samples": [
+          14.0,
+          11.0,
+          24.0,
+          30.0,
+          36.0
+        ]
+      },
+      "31:8": {
+        "tag": 31,
+        "encoding": 8,
+        "count": 46,
+        "samples": [
+          6.0,
+          8.0,
+          0.0
+        ]
+      },
+      "32:8": {
+        "tag": 32,
+        "encoding": 8,
+        "count": 46,
+        "samples": [
+          0.0
+        ]
+      },
+      "33:8": {
+        "tag": 33,
+        "encoding": 8,
+        "count": 46,
+        "samples": [
+          -6.0,
+          -10.0,
+          0.0
+        ]
+      },
+      "34:8": {
+        "tag": 34,
+        "encoding": 8,
+        "count": 46,
+        "samples": [
+          0.0
+        ]
+      },
+      "35:8": {
+        "tag": 35,
+        "encoding": 8,
+        "count": 46,
+        "samples": [
+          -6.0,
+          -10.0,
+          0.0
+        ]
+      },
+      "36:8": {
+        "tag": 36,
+        "encoding": 8,
+        "count": 46,
+        "samples": [
+          14.0,
+          11.0,
+          24.0,
+          30.0,
+          36.0
+        ]
+      },
+      "37:8": {
+        "tag": 37,
+        "encoding": 8,
+        "count": 46,
+        "samples": [
+          -6.0,
+          -10.0,
+          0.0
+        ]
+      },
+      "38:8": {
+        "tag": 38,
+        "encoding": 8,
+        "count": 46,
+        "samples": [
+          14.0,
+          11.0,
+          24.0,
+          30.0,
+          36.0
+        ]
+      },
+      "10:6": {
+        "tag": 10,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          1
+        ]
+      },
+      "52:6": {
+        "tag": 52,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      },
+      "25:6": {
+        "tag": 25,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          -1
+        ]
+      },
+      "26:6": {
+        "tag": 26,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          -1
+        ]
+      },
+      "27:6": {
+        "tag": 27,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          -1
+        ]
+      },
+      "73:6": {
+        "tag": 73,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          1
+        ]
+      },
+      "74:6": {
+        "tag": 74,
+        "encoding": 6,
+        "count": 46,
+        "samples": [
+          0
+        ]
+      }
+    },
+    "instance_tags": {
+      "51:9": {
+        "tag": 51,
+        "encoding": 9,
+        "count": 194,
+        "samples": [
+          "devices",
+          "UNDER_TILES",
+          "under_decor2",
+          "press"
+        ]
+      },
+      "39:8": {
+        "tag": 39,
+        "encoding": 8,
+        "count": 194,
+        "samples": [
+          -5090.0,
+          -5729.0,
+          -4130.0,
+          -3625.0,
+          -1578.0,
+          -1427.0
+        ]
+      },
+      "40:8": {
+        "tag": 40,
+        "encoding": 8,
+        "count": 194,
+        "samples": [
+          -154.0,
+          -819.0,
+          -1011.0,
+          -1419.0,
+          -1366.0,
+          -1608.0
+        ]
+      },
+      "43:8": {
+        "tag": 43,
+        "encoding": 8,
+        "count": 194,
+        "samples": [
+          146.0,
+          139.0,
+          200.0,
+          360.0,
+          128.0,
+          135.0
+        ]
+      },
+      "44:8": {
+        "tag": 44,
+        "encoding": 8,
+        "count": 194,
+        "samples": [
+          37.0,
+          62.0,
+          44.0,
+          76.0,
+          27.0,
+          61.0
+        ]
+      },
+      "41:8": {
+        "tag": 41,
+        "encoding": 8,
+        "count": 194,
+        "samples": [
+          -73.0,
+          -69.0,
+          -180.0,
+          -67.0,
+          -178.0,
+          -64.0
+        ]
+      },
+      "42:8": {
+        "tag": 42,
+        "encoding": 8,
+        "count": 194,
+        "samples": [
+          -18.0,
+          -31.0,
+          -22.0,
+          -38.0,
+          -24.0,
+          -30.0
+        ]
+      },
+      "45:8": {
+        "tag": 45,
+        "encoding": 8,
+        "count": 194,
+        "samples": [
+          0.0
+        ]
+      },
+      "54:2": {
+        "tag": 54,
+        "encoding": 2,
+        "count": 194,
+        "samples": [
+          0,
+          600,
+          130,
+          65406,
+          400,
+          65336
+        ]
+      },
+      "55:2": {
+        "tag": 55,
+        "encoding": 2,
+        "count": 194,
+        "samples": [
+          64886,
+          65136,
+          0,
+          65291,
+          250,
+          900
+        ]
+      },
+      "53:4": {
+        "tag": 53,
+        "encoding": 4,
+        "count": 194,
+        "samples": [
+          0,
+          2000,
+          1000
+        ]
+      },
+      "56:1": {
+        "tag": 56,
+        "encoding": 1,
+        "count": 194,
+        "samples": [
+          3000,
+          4000,
+          2500,
+          2000,
+          1000,
+          1500
+        ]
+      },
+      "61:1": {
+        "tag": 61,
+        "encoding": 1,
+        "count": 194,
+        "samples": [
+          1000,
+          700
+        ]
+      },
+      "57:6": {
+        "tag": 57,
+        "encoding": 6,
+        "count": 194,
+        "samples": [
+          1,
+          0
+        ]
+      },
+      "58:2": {
+        "tag": 58,
+        "encoding": 2,
+        "count": 194,
+        "samples": [
+          8,
+          0
+        ]
+      },
+      "59:1": {
+        "tag": 59,
+        "encoding": 1,
+        "count": 194,
+        "samples": [
+          200,
+          0
+        ]
+      },
+      "60:2": {
+        "tag": 60,
+        "encoding": 2,
+        "count": 194,
+        "samples": [
+          200
+        ]
+      },
+      "62:2": {
+        "tag": 62,
+        "encoding": 2,
+        "count": 194,
+        "samples": [
+          0,
+          65436
+        ]
+      },
+      "63:2": {
+        "tag": 63,
+        "encoding": 2,
+        "count": 194,
+        "samples": [
+          0
+        ]
+      },
+      "64:6": {
+        "tag": 64,
+        "encoding": 6,
+        "count": 194,
+        "samples": [
+          0
+        ]
+      },
+      "66:6": {
+        "tag": 66,
+        "encoding": 6,
+        "count": 194,
+        "samples": [
+          0
+        ]
+      },
+      "65:6": {
+        "tag": 65,
+        "encoding": 6,
+        "count": 194,
+        "samples": [
+          0
+        ]
+      }
+    },
+    "parent_types": {
+      "none": 136,
+      "100": 58
+    },
+    "child_types_if_parent": {}
+  },
+  "1102": {
+    "total_instances": 328,
+    "maps": [
+      {
+        "map": "map1-3.map",
+        "count": 3
+      },
+      {
+        "map": "map1-4.map",
+        "count": 8
+      },
+      {
+        "map": "map1-5.map",
+        "count": 5
+      },
+      {
+        "map": "map1-9.map",
+        "count": 2
+      },
+      {
+        "map": "map2-2.map",
+        "count": 4
+      },
+      {
+        "map": "map2-5.map",
+        "count": 24
+      },
+      {
+        "map": "map2-6.map",
+        "count": 4
+      },
+      {
+        "map": "map2-7.map",
+        "count": 5
+      },
+      {
+        "map": "map2-9.map",
+        "count": 2
+      },
+      {
+        "map": "map3-1.map",
+        "count": 21
+      },
+      {
+        "map": "map3-2.map",
+        "count": 13
+      },
+      {
+        "map": "map3-3.map",
+        "count": 18
+      },
+      {
+        "map": "map3-4.map",
+        "count": 12
+      },
+      {
+        "map": "map3-5.map",
+        "count": 14
+      },
+      {
+        "map": "map3-6.map",
+        "count": 12
+      },
+      {
+        "map": "map3-7.map",
+        "count": 3
+      },
+      {
+        "map": "map4-1.map",
+        "count": 4
+      },
+      {
+        "map": "map4-2.map",
+        "count": 7
+      },
+      {
+        "map": "map4-3.map",
+        "count": 1
+      },
+      {
+        "map": "map4-4.map",
+        "count": 6
+      },
+      {
+        "map": "map4-5.map",
+        "count": 4
+      },
+      {
+        "map": "map4-6.map",
+        "count": 14
+      },
+      {
+        "map": "map4-7.map",
+        "count": 2
+      },
+      {
+        "map": "map4-9.map",
+        "count": 27
+      },
+      {
+        "map": "map5-1.map",
+        "count": 8
+      },
+      {
+        "map": "map5-10.map",
+        "count": 50
+      },
+      {
+        "map": "map5-2.map",
+        "count": 16
+      },
+      {
+        "map": "map5-3.map",
+        "count": 5
+      },
+      {
+        "map": "map5-4.map",
+        "count": 29
+      },
+      {
+        "map": "map5-5.map",
+        "count": 1
+      },
+      {
+        "map": "map5-9.map",
+        "count": 4
+      }
+    ],
+    "proto_tags": {
+      "12:9": {
+        "tag": 12,
+        "encoding": 9,
+        "count": 64,
+        "samples": [
+          "DATA\\DESIGN1\\JUMPPAD_TOP.JPG",
+          "DATA\\DESIGN1\\JUMPPAD_TOP.TGA",
+          "DATA\\DESIGN4\\STATIC_BUBBLE.TGA",
+          "DATA\\OBJECTS\\OTHER\\JUMPPAD0.TGA",
+          "DATA\\DESIGN3\\JUMPUD1_UP.JPG"
+        ]
+      },
+      "13:9": {
+        "tag": 13,
+        "encoding": 9,
+        "count": 64,
+        "samples": [
+          ""
+        ]
+      },
+      "8:6": {
+        "tag": 8,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0,
+          1
+        ]
+      },
+      "9:6": {
+        "tag": 9,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      },
+      "6:6": {
+        "tag": 6,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      },
+      "4:6": {
+        "tag": 4,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0,
+          1
+        ]
+      },
+      "3:6": {
+        "tag": 3,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          1
+        ]
+      },
+      "76:6": {
+        "tag": 76,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      },
+      "2:6": {
+        "tag": 2,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      },
+      "1:6": {
+        "tag": 1,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          1,
+          0
+        ]
+      },
+      "5:6": {
+        "tag": 5,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      },
+      "7:6": {
+        "tag": 7,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      },
+      "71:6": {
+        "tag": 71,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      },
+      "77:6": {
+        "tag": 77,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      },
+      "78:6": {
+        "tag": 78,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      },
+      "98:6": {
+        "tag": 98,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      },
+      "14:6": {
+        "tag": 14,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          -1
+        ]
+      },
+      "15:6": {
+        "tag": 15,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          -1
+        ]
+      },
+      "16:6": {
+        "tag": 16,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          -1
+        ]
+      },
+      "17:6": {
+        "tag": 17,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          -1
+        ]
+      },
+      "22:6": {
+        "tag": 22,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      },
+      "23:6": {
+        "tag": 23,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      },
+      "24:6": {
+        "tag": 24,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      },
+      "18:6": {
+        "tag": 18,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          -1
+        ]
+      },
+      "19:6": {
+        "tag": 19,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          -1
+        ]
+      },
+      "20:6": {
+        "tag": 20,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          -1
+        ]
+      },
+      "21:6": {
+        "tag": 21,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          -1
+        ]
+      },
+      "29:8": {
+        "tag": 29,
+        "encoding": 8,
+        "count": 64,
+        "samples": [
+          2.0,
+          40.0,
+          10.0,
+          25.0,
+          4.0
+        ]
+      },
+      "30:8": {
+        "tag": 30,
+        "encoding": 8,
+        "count": 64,
+        "samples": [
+          16.0,
+          10.0,
+          20.0,
+          14.0,
+          12.0
+        ]
+      },
+      "31:8": {
+        "tag": 31,
+        "encoding": 8,
+        "count": 64,
+        "samples": [
+          2.0,
+          40.0,
+          10.0,
+          25.0,
+          4.0
+        ]
+      },
+      "32:8": {
+        "tag": 32,
+        "encoding": 8,
+        "count": 64,
+        "samples": [
+          0.0,
+          -10.0,
+          -12.0
+        ]
+      },
+      "33:8": {
+        "tag": 33,
+        "encoding": 8,
+        "count": 64,
+        "samples": [
+          -2.0,
+          -40.0,
+          -10.0,
+          -25.0,
+          -4.0
+        ]
+      },
+      "34:8": {
+        "tag": 34,
+        "encoding": 8,
+        "count": 64,
+        "samples": [
+          0.0,
+          -10.0,
+          -12.0
+        ]
+      },
+      "35:8": {
+        "tag": 35,
+        "encoding": 8,
+        "count": 64,
+        "samples": [
+          -2.0,
+          -40.0,
+          -10.0,
+          -25.0,
+          -4.0
+        ]
+      },
+      "36:8": {
+        "tag": 36,
+        "encoding": 8,
+        "count": 64,
+        "samples": [
+          16.0,
+          10.0,
+          20.0,
+          14.0,
+          12.0
+        ]
+      },
+      "37:8": {
+        "tag": 37,
+        "encoding": 8,
+        "count": 64,
+        "samples": [
+          -2.0,
+          -40.0,
+          -10.0,
+          -25.0,
+          -4.0
+        ]
+      },
+      "38:8": {
+        "tag": 38,
+        "encoding": 8,
+        "count": 64,
+        "samples": [
+          16.0,
+          10.0,
+          20.0,
+          14.0,
+          12.0
+        ]
+      },
+      "10:6": {
+        "tag": 10,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          1
+        ]
+      },
+      "52:6": {
+        "tag": 52,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      },
+      "25:6": {
+        "tag": 25,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          -1
+        ]
+      },
+      "26:6": {
+        "tag": 26,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          -1
+        ]
+      },
+      "27:6": {
+        "tag": 27,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          -1
+        ]
+      },
+      "73:6": {
+        "tag": 73,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          1
+        ]
+      },
+      "74:6": {
+        "tag": 74,
+        "encoding": 6,
+        "count": 64,
+        "samples": [
+          0
+        ]
+      }
+    },
+    "instance_tags": {
+      "51:9": {
+        "tag": 51,
+        "encoding": 9,
+        "count": 328,
+        "samples": [
+          "devices",
+          "devices1",
+          "coins",
+          "decor_front2",
+          "decor_back4"
+        ]
+      },
+      "39:8": {
+        "tag": 39,
+        "encoding": 8,
+        "count": 328,
+        "samples": [
+          -1150.0,
+          -454.0,
+          -606.0,
+          -3352.0,
+          -3642.0,
+          -3003.0
+        ]
+      },
+      "40:8": {
+        "tag": 40,
+        "encoding": 8,
+        "count": 328,
+        "samples": [
+          -377.0,
+          -609.0,
+          -89.0,
+          -477.0,
+          -1096.0,
+          -1097.0
+        ]
+      },
+      "43:8": {
+        "tag": 43,
+        "encoding": 8,
+        "count": 328,
+        "samples": [
+          132.0,
+          147.0,
+          82.0,
+          150.0,
+          128.0,
+          174.0
+        ]
+      },
+      "44:8": {
+        "tag": 44,
+        "encoding": 8,
+        "count": 328,
+        "samples": [
+          63.0,
+          65.0,
+          46.0,
+          54.0,
+          51.0,
+          104.0
+        ]
+      },
+      "41:8": {
+        "tag": 41,
+        "encoding": 8,
+        "count": 328,
+        "samples": [
+          -66.0,
+          -73.0,
+          -41.0,
+          -87.0,
+          -71.0,
+          -74.0
+        ]
+      },
+      "42:8": {
+        "tag": 42,
+        "encoding": 8,
+        "count": 328,
+        "samples": [
+          -31.0,
+          -32.0,
+          -23.0,
+          -25.0,
+          -52.0,
+          -43.0
+        ]
+      },
+      "45:8": {
+        "tag": 45,
+        "encoding": 8,
+        "count": 328,
+        "samples": [
+          0.0
+        ]
+      },
+      "67:2": {
+        "tag": 67,
+        "encoding": 2,
+        "count": 328,
+        "samples": [
+          0
+        ]
+      },
+      "68:2": {
+        "tag": 68,
+        "encoding": 2,
+        "count": 328,
+        "samples": [
+          65286,
+          65336,
+          65236,
+          65186,
+          65166,
+          65386
+        ]
+      },
+      "102:2": {
+        "tag": 102,
+        "encoding": 2,
+        "count": 328,
+        "samples": [
+          0,
+          65486
+        ]
+      },
+      "103:2": {
+        "tag": 103,
+        "encoding": 2,
+        "count": 328,
+        "samples": [
+          65286,
+          65236,
+          65186,
+          65166,
+          65136,
+          65386
+        ]
+      },
+      "69:5": {
+        "tag": 69,
+        "encoding": 5,
+        "count": 328,
+        "samples": [
+          600,
+          500,
+          700,
+          550,
+          620,
+          1000
+        ]
+      },
+      "136:5": {
+        "tag": 136,
+        "encoding": 5,
+        "count": 328,
+        "samples": [
+          0,
+          90
+        ]
+      },
+      "70:6": {
+        "tag": 70,
+        "encoding": 6,
+        "count": 328,
+        "samples": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "parent_types": {
+      "none": 307,
+      "100": 21
+    },
+    "child_types_if_parent": {}
+  },
+  "1109": {
+    "total_instances": 6999,
+    "maps": [
+      {
+        "map": "map1-2.map",
+        "count": 550
+      },
+      {
+        "map": "map3-10.map",
+        "count": 84
+      },
+      {
+        "map": "map3-2.map",
+        "count": 292
+      },
+      {
+        "map": "map3-3.map",
+        "count": 874
+      },
+      {
+        "map": "map3-4.map",
+        "count": 657
+      },
+      {
+        "map": "map3-5.map",
+        "count": 453
+      },
+      {
+        "map": "map3-6.map",
+        "count": 448
+      },
+      {
+        "map": "map3-7.map",
+        "count": 515
+      },
+      {
+        "map": "map3-9.map",
+        "count": 302
+      },
+      {
+        "map": "map4-10.map",
+        "count": 132
+      },
+      {
+        "map": "map4-2.map",
+        "count": 204
+      },
+      {
+        "map": "map4-3.map",
+        "count": 209
+      },
+      {
+        "map": "map4-4.map",
+        "count": 27
+      },
+      {
+        "map": "map4-5.map",
+        "count": 74
+      },
+      {
+        "map": "map4-6.map",
+        "count": 17
+      },
+      {
+        "map": "map4-7.map",
+        "count": 10
+      },
+      {
+        "map": "map5-1.map",
+        "count": 31
+      },
+      {
+        "map": "map5-10.map",
+        "count": 554
+      },
+      {
+        "map": "map5-2.map",
+        "count": 358
+      },
+      {
+        "map": "map5-3.map",
+        "count": 400
+      },
+      {
+        "map": "map5-4.map",
+        "count": 237
+      },
+      {
+        "map": "map5-5.map",
+        "count": 366
+      },
+      {
+        "map": "map5-6.map",
+        "count": 142
+      },
+      {
+        "map": "map5-8.map",
+        "count": 63
+      }
+    ],
+    "proto_tags": {
+      "12:9": {
+        "tag": 12,
+        "encoding": 9,
+        "count": 53,
+        "samples": [
+          "DATA\\DESIGN3\\ROPE.TGA",
+          "DATA\\DESIGN3\\ROPE.JPG",
+          "DATA\\DESIGN5\\STAIR_BORDER.TGA",
+          "DATA\\DESIGN5\\STAIR.TGA",
+          "DATA\\DESIGN5\\ROPE.TGA"
+        ]
+      },
+      "13:9": {
+        "tag": 13,
+        "encoding": 9,
+        "count": 53,
+        "samples": [
+          ""
+        ]
+      },
+      "8:6": {
+        "tag": 8,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      },
+      "9:6": {
+        "tag": 9,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0,
+          1
+        ]
+      },
+      "6:6": {
+        "tag": 6,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          1
+        ]
+      },
+      "4:6": {
+        "tag": 4,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          1
+        ]
+      },
+      "3:6": {
+        "tag": 3,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          1
+        ]
+      },
+      "76:6": {
+        "tag": 76,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      },
+      "2:6": {
+        "tag": 2,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      },
+      "1:6": {
+        "tag": 1,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      },
+      "5:6": {
+        "tag": 5,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      },
+      "7:6": {
+        "tag": 7,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      },
+      "71:6": {
+        "tag": 71,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      },
+      "77:6": {
+        "tag": 77,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      },
+      "78:6": {
+        "tag": 78,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      },
+      "98:6": {
+        "tag": 98,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      },
+      "14:6": {
+        "tag": 14,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          -1
+        ]
+      },
+      "15:6": {
+        "tag": 15,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          -1
+        ]
+      },
+      "16:6": {
+        "tag": 16,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          -1
+        ]
+      },
+      "17:6": {
+        "tag": 17,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          -1
+        ]
+      },
+      "22:6": {
+        "tag": 22,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      },
+      "23:6": {
+        "tag": 23,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      },
+      "24:6": {
+        "tag": 24,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      },
+      "18:6": {
+        "tag": 18,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          -1
+        ]
+      },
+      "19:6": {
+        "tag": 19,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          -1
+        ]
+      },
+      "20:6": {
+        "tag": 20,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          -1
+        ]
+      },
+      "21:6": {
+        "tag": 21,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          -1
+        ]
+      },
+      "29:8": {
+        "tag": 29,
+        "encoding": 8,
+        "count": 53,
+        "samples": [
+          0.0
+        ]
+      },
+      "30:8": {
+        "tag": 30,
+        "encoding": 8,
+        "count": 53,
+        "samples": [
+          0.0
+        ]
+      },
+      "31:8": {
+        "tag": 31,
+        "encoding": 8,
+        "count": 53,
+        "samples": [
+          0.0
+        ]
+      },
+      "32:8": {
+        "tag": 32,
+        "encoding": 8,
+        "count": 53,
+        "samples": [
+          0.0
+        ]
+      },
+      "33:8": {
+        "tag": 33,
+        "encoding": 8,
+        "count": 53,
+        "samples": [
+          0.0
+        ]
+      },
+      "34:8": {
+        "tag": 34,
+        "encoding": 8,
+        "count": 53,
+        "samples": [
+          0.0
+        ]
+      },
+      "35:8": {
+        "tag": 35,
+        "encoding": 8,
+        "count": 53,
+        "samples": [
+          0.0
+        ]
+      },
+      "36:8": {
+        "tag": 36,
+        "encoding": 8,
+        "count": 53,
+        "samples": [
+          0.0
+        ]
+      },
+      "37:8": {
+        "tag": 37,
+        "encoding": 8,
+        "count": 53,
+        "samples": [
+          0.0
+        ]
+      },
+      "38:8": {
+        "tag": 38,
+        "encoding": 8,
+        "count": 53,
+        "samples": [
+          0.0
+        ]
+      },
+      "10:6": {
+        "tag": 10,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          1
+        ]
+      },
+      "52:6": {
+        "tag": 52,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      },
+      "25:6": {
+        "tag": 25,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          -1
+        ]
+      },
+      "26:6": {
+        "tag": 26,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          -1
+        ]
+      },
+      "27:6": {
+        "tag": 27,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          -1
+        ]
+      },
+      "73:6": {
+        "tag": 73,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0,
+          1
+        ]
+      },
+      "74:6": {
+        "tag": 74,
+        "encoding": 6,
+        "count": 53,
+        "samples": [
+          0
+        ]
+      }
+    },
+    "instance_tags": {
+      "51:9": {
+        "tag": 51,
+        "encoding": 9,
+        "count": 6999,
+        "samples": [
+          "stair",
+          "tiles_active",
+          "rope",
+          "tiles_border",
+          "under_tiles"
+        ]
+      },
+      "39:8": {
+        "tag": 39,
+        "encoding": 8,
+        "count": 6999,
+        "samples": [
+          -4424.0,
+          -2984.0,
+          -2784.0,
+          -2568.0,
+          -1216.0,
+          496.0
+        ]
+      },
+      "40:8": {
+        "tag": 40,
+        "encoding": 8,
+        "count": 6999,
+        "samples": [
+          -1536.0,
+          -1520.0,
+          -1504.0,
+          -1552.0,
+          -1568.0,
+          -1584.0
+        ]
+      },
+      "43:8": {
+        "tag": 43,
+        "encoding": 8,
+        "count": 6999,
+        "samples": [
+          16.0,
+          64.0
+        ]
+      },
+      "44:8": {
+        "tag": 44,
+        "encoding": 8,
+        "count": 6999,
+        "samples": [
+          16.0,
+          48.0
+        ]
+      },
+      "41:8": {
+        "tag": 41,
+        "encoding": 8,
+        "count": 6999,
+        "samples": [
+          0.0,
+          -32.0
+        ]
+      },
+      "42:8": {
+        "tag": 42,
+        "encoding": 8,
+        "count": 6999,
+        "samples": [
+          0.0,
+          -24.0
+        ]
+      },
+      "45:8": {
+        "tag": 45,
+        "encoding": 8,
+        "count": 6999,
+        "samples": [
+          0.0
+        ]
+      },
+      "100:6": {
+        "tag": 100,
+        "encoding": 6,
+        "count": 6999,
+        "samples": [
+          0,
+          1
+        ]
+      },
+      "101:6": {
+        "tag": 101,
+        "encoding": 6,
+        "count": 6999,
+        "samples": [
+          1,
+          0
+        ]
+      }
+    },
+    "parent_types": {
+      "100": 6999
+    },
+    "child_types_if_parent": {}
+  },
+  "1116": {
+    "total_instances": 722,
+    "maps": [
+      {
+        "map": "map1-5.map",
+        "count": 21
+      },
+      {
+        "map": "map2-1.map",
+        "count": 16
+      },
+      {
+        "map": "map2-2.map",
+        "count": 12
+      },
+      {
+        "map": "map2-3.map",
+        "count": 26
+      },
+      {
+        "map": "map2-4.map",
+        "count": 39
+      },
+      {
+        "map": "map3-1.map",
+        "count": 36
+      },
+      {
+        "map": "map3-2.map",
+        "count": 63
+      },
+      {
+        "map": "map3-3.map",
+        "count": 69
+      },
+      {
+        "map": "map3-4.map",
+        "count": 34
+      },
+      {
+        "map": "map3-5.map",
+        "count": 25
+      },
+      {
+        "map": "map3-6.map",
+        "count": 19
+      },
+      {
+        "map": "map3-7.map",
+        "count": 6
+      },
+      {
+        "map": "map4-1.map",
+        "count": 35
+      },
+      {
+        "map": "map4-2.map",
+        "count": 44
+      },
+      {
+        "map": "map4-3.map",
+        "count": 14
+      },
+      {
+        "map": "map4-4.map",
+        "count": 9
+      },
+      {
+        "map": "map4-5.map",
+        "count": 12
+      },
+      {
+        "map": "map4-6.map",
+        "count": 2
+      },
+      {
+        "map": "map5-1.map",
+        "count": 52
+      },
+      {
+        "map": "map5-10.map",
+        "count": 25
+      },
+      {
+        "map": "map5-2.map",
+        "count": 34
+      },
+      {
+        "map": "map5-3.map",
+        "count": 21
+      },
+      {
+        "map": "map5-4.map",
+        "count": 78
+      },
+      {
+        "map": "map5-5.map",
+        "count": 1
+      },
+      {
+        "map": "map5-6.map",
+        "count": 29
+      }
+    ],
+    "proto_tags": {
+      "12:9": {
+        "tag": 12,
+        "encoding": 9,
+        "count": 31,
+        "samples": [
+          "DATA\\OBJECTS\\OTHER\\BOX2.TGA",
+          "DATA\\OBJECTS\\OTHER\\BOX2.JPG",
+          "DATA\\OBJECTS\\OTHER\\BOX1.JPG",
+          "DATA\\DESIGN5\\BOX3.TGA",
+          "DATA\\DESIGN5\\BARREL.TGA"
+        ]
+      },
+      "13:9": {
+        "tag": 13,
+        "encoding": 9,
+        "count": 31,
+        "samples": [
+          ""
+        ]
+      },
+      "8:6": {
+        "tag": 8,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "9:6": {
+        "tag": 9,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "6:6": {
+        "tag": 6,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "4:6": {
+        "tag": 4,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "3:6": {
+        "tag": 3,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          1
+        ]
+      },
+      "76:6": {
+        "tag": 76,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "2:6": {
+        "tag": 2,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "1:6": {
+        "tag": 1,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "5:6": {
+        "tag": 5,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "7:6": {
+        "tag": 7,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "71:6": {
+        "tag": 71,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "77:6": {
+        "tag": 77,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "78:6": {
+        "tag": 78,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "98:6": {
+        "tag": 98,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "14:6": {
+        "tag": 14,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          -1
+        ]
+      },
+      "15:6": {
+        "tag": 15,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          -1
+        ]
+      },
+      "16:6": {
+        "tag": 16,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          -1
+        ]
+      },
+      "17:6": {
+        "tag": 17,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          -1
+        ]
+      },
+      "22:6": {
+        "tag": 22,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "23:6": {
+        "tag": 23,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "24:6": {
+        "tag": 24,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "18:6": {
+        "tag": 18,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          -1
+        ]
+      },
+      "19:6": {
+        "tag": 19,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          -1
+        ]
+      },
+      "20:6": {
+        "tag": 20,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          -1
+        ]
+      },
+      "21:6": {
+        "tag": 21,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          -1
+        ]
+      },
+      "29:8": {
+        "tag": 29,
+        "encoding": 8,
+        "count": 31,
+        "samples": [
+          26.0,
+          10.0,
+          6.0
+        ]
+      },
+      "30:8": {
+        "tag": 30,
+        "encoding": 8,
+        "count": 31,
+        "samples": [
+          10.0
+        ]
+      },
+      "31:8": {
+        "tag": 31,
+        "encoding": 8,
+        "count": 31,
+        "samples": [
+          26.0,
+          10.0,
+          6.0
+        ]
+      },
+      "32:8": {
+        "tag": 32,
+        "encoding": 8,
+        "count": 31,
+        "samples": [
+          -8.0,
+          0.0
+        ]
+      },
+      "33:8": {
+        "tag": 33,
+        "encoding": 8,
+        "count": 31,
+        "samples": [
+          -16.0,
+          -4.0,
+          -8.0
+        ]
+      },
+      "34:8": {
+        "tag": 34,
+        "encoding": 8,
+        "count": 31,
+        "samples": [
+          -8.0,
+          0.0
+        ]
+      },
+      "35:8": {
+        "tag": 35,
+        "encoding": 8,
+        "count": 31,
+        "samples": [
+          -16.0,
+          -4.0,
+          -8.0
+        ]
+      },
+      "36:8": {
+        "tag": 36,
+        "encoding": 8,
+        "count": 31,
+        "samples": [
+          10.0
+        ]
+      },
+      "37:8": {
+        "tag": 37,
+        "encoding": 8,
+        "count": 31,
+        "samples": [
+          -16.0,
+          -4.0,
+          -8.0
+        ]
+      },
+      "38:8": {
+        "tag": 38,
+        "encoding": 8,
+        "count": 31,
+        "samples": [
+          10.0
+        ]
+      },
+      "10:6": {
+        "tag": 10,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          1
+        ]
+      },
+      "52:6": {
+        "tag": 52,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      },
+      "25:6": {
+        "tag": 25,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          -1
+        ]
+      },
+      "26:6": {
+        "tag": 26,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          -1
+        ]
+      },
+      "27:6": {
+        "tag": 27,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          -1
+        ]
+      },
+      "73:6": {
+        "tag": 73,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          1
+        ]
+      },
+      "74:6": {
+        "tag": 74,
+        "encoding": 6,
+        "count": 31,
+        "samples": [
+          0
+        ]
+      }
+    },
+    "instance_tags": {
+      "51:9": {
+        "tag": 51,
+        "encoding": 9,
+        "count": 722,
+        "samples": [
+          "devices"
+        ]
+      },
+      "39:8": {
+        "tag": 39,
+        "encoding": 8,
+        "count": 722,
+        "samples": [
+          -4793.0,
+          -4869.0,
+          -4377.0,
+          -4302.0,
+          -4222.0,
+          -3917.0
+        ]
+      },
+      "40:8": {
+        "tag": 40,
+        "encoding": 8,
+        "count": 722,
+        "samples": [
+          -892.0,
+          -894.0,
+          -891.0,
+          -889.0,
+          -888.0,
+          -744.0
+        ]
+      },
+      "43:8": {
+        "tag": 43,
+        "encoding": 8,
+        "count": 722,
+        "samples": [
+          90.0,
+          58.0,
+          113.0,
+          92.0
+        ]
+      },
+      "44:8": {
+        "tag": 44,
+        "encoding": 8,
+        "count": 722,
+        "samples": [
+          68.0,
+          53.0,
+          94.0,
+          109.0
+        ]
+      },
+      "41:8": {
+        "tag": 41,
+        "encoding": 8,
+        "count": 722,
+        "samples": [
+          -29.0,
+          -56.0,
+          -46.0
+        ]
+      },
+      "42:8": {
+        "tag": 42,
+        "encoding": 8,
+        "count": 722,
+        "samples": [
+          -26.0,
+          -47.0,
+          -54.0
+        ]
+      },
+      "45:8": {
+        "tag": 45,
+        "encoding": 8,
+        "count": 722,
+        "samples": [
+          0.0
+        ]
+      },
+      "145:6": {
+        "tag": 145,
+        "encoding": 6,
+        "count": 722,
+        "samples": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "parent_types": {
+      "none": 722
+    },
+    "child_types_if_parent": {}
+  },
+  "1117": {
+    "total_instances": 183,
+    "maps": [
+      {
+        "map": "map4-7.map",
+        "count": 71
+      },
+      {
+        "map": "map5-1.map",
+        "count": 6
+      },
+      {
+        "map": "map5-10.map",
+        "count": 30
+      },
+      {
+        "map": "map5-2.map",
+        "count": 5
+      },
+      {
+        "map": "map5-4.map",
+        "count": 18
+      },
+      {
+        "map": "map5-5.map",
+        "count": 11
+      },
+      {
+        "map": "map5-6.map",
+        "count": 16
+      },
+      {
+        "map": "map5-7.map",
+        "count": 26
+      }
+    ],
+    "proto_tags": {
+      "12:9": {
+        "tag": 12,
+        "encoding": 9,
+        "count": 8,
+        "samples": [
+          "DATA\\DESIGN5\\PLATFORM_FALLING.TGA",
+          "DATA\\DESIGN6\\PLATFORM_FALLING.TGA"
+        ]
+      },
+      "13:9": {
+        "tag": 13,
+        "encoding": 9,
+        "count": 8,
+        "samples": [
+          ""
+        ]
+      },
+      "8:6": {
+        "tag": 8,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      },
+      "9:6": {
+        "tag": 9,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      },
+      "6:6": {
+        "tag": 6,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          1
+        ]
+      },
+      "4:6": {
+        "tag": 4,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      },
+      "3:6": {
+        "tag": 3,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          1
+        ]
+      },
+      "76:6": {
+        "tag": 76,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      },
+      "2:6": {
+        "tag": 2,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      },
+      "1:6": {
+        "tag": 1,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      },
+      "5:6": {
+        "tag": 5,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      },
+      "7:6": {
+        "tag": 7,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          1
+        ]
+      },
+      "71:6": {
+        "tag": 71,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      },
+      "77:6": {
+        "tag": 77,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      },
+      "78:6": {
+        "tag": 78,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      },
+      "98:6": {
+        "tag": 98,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          1
+        ]
+      },
+      "14:6": {
+        "tag": 14,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          -1
+        ]
+      },
+      "15:6": {
+        "tag": 15,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          -1
+        ]
+      },
+      "16:6": {
+        "tag": 16,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          -1
+        ]
+      },
+      "17:6": {
+        "tag": 17,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          -1
+        ]
+      },
+      "22:6": {
+        "tag": 22,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      },
+      "23:6": {
+        "tag": 23,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      },
+      "24:6": {
+        "tag": 24,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      },
+      "18:6": {
+        "tag": 18,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          -1
+        ]
+      },
+      "19:6": {
+        "tag": 19,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          -1
+        ]
+      },
+      "20:6": {
+        "tag": 20,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          -1
+        ]
+      },
+      "21:6": {
+        "tag": 21,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          -1
+        ]
+      },
+      "29:8": {
+        "tag": 29,
+        "encoding": 8,
+        "count": 8,
+        "samples": [
+          0.0
+        ]
+      },
+      "30:8": {
+        "tag": 30,
+        "encoding": 8,
+        "count": 8,
+        "samples": [
+          14.0
+        ]
+      },
+      "31:8": {
+        "tag": 31,
+        "encoding": 8,
+        "count": 8,
+        "samples": [
+          0.0
+        ]
+      },
+      "32:8": {
+        "tag": 32,
+        "encoding": 8,
+        "count": 8,
+        "samples": [
+          0.0
+        ]
+      },
+      "33:8": {
+        "tag": 33,
+        "encoding": 8,
+        "count": 8,
+        "samples": [
+          0.0
+        ]
+      },
+      "34:8": {
+        "tag": 34,
+        "encoding": 8,
+        "count": 8,
+        "samples": [
+          0.0
+        ]
+      },
+      "35:8": {
+        "tag": 35,
+        "encoding": 8,
+        "count": 8,
+        "samples": [
+          0.0
+        ]
+      },
+      "36:8": {
+        "tag": 36,
+        "encoding": 8,
+        "count": 8,
+        "samples": [
+          14.0
+        ]
+      },
+      "37:8": {
+        "tag": 37,
+        "encoding": 8,
+        "count": 8,
+        "samples": [
+          0.0
+        ]
+      },
+      "38:8": {
+        "tag": 38,
+        "encoding": 8,
+        "count": 8,
+        "samples": [
+          14.0
+        ]
+      },
+      "10:6": {
+        "tag": 10,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          1
+        ]
+      },
+      "52:6": {
+        "tag": 52,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      },
+      "25:6": {
+        "tag": 25,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          -1
+        ]
+      },
+      "26:6": {
+        "tag": 26,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          -1
+        ]
+      },
+      "27:6": {
+        "tag": 27,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          -1
+        ]
+      },
+      "73:6": {
+        "tag": 73,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          1
+        ]
+      },
+      "74:6": {
+        "tag": 74,
+        "encoding": 6,
+        "count": 8,
+        "samples": [
+          0
+        ]
+      }
+    },
+    "instance_tags": {
+      "51:9": {
+        "tag": 51,
+        "encoding": 9,
+        "count": 183,
+        "samples": [
+          "devices"
+        ]
+      },
+      "39:8": {
+        "tag": 39,
+        "encoding": 8,
+        "count": 183,
+        "samples": [
+          -8884.0,
+          -8756.0,
+          -8628.0,
+          -8500.0,
+          -7604.0,
+          -7732.0
+        ]
+      },
+      "40:8": {
+        "tag": 40,
+        "encoding": 8,
+        "count": 183,
+        "samples": [
+          -68.0,
+          76.0,
+          124.0,
+          220.0,
+          316.0,
+          412.0
+        ]
+      },
+      "43:8": {
+        "tag": 43,
+        "encoding": 8,
+        "count": 183,
+        "samples": [
+          128.0
+        ]
+      },
+      "44:8": {
+        "tag": 44,
+        "encoding": 8,
+        "count": 183,
+        "samples": [
+          65.0,
+          32.0
+        ]
+      },
+      "41:8": {
+        "tag": 41,
+        "encoding": 8,
+        "count": 183,
+        "samples": [
+          -76.0,
+          -64.0
+        ]
+      },
+      "42:8": {
+        "tag": 42,
+        "encoding": 8,
+        "count": 183,
+        "samples": [
+          -28.0,
+          -16.0
+        ]
+      },
+      "45:8": {
+        "tag": 45,
+        "encoding": 8,
+        "count": 183,
+        "samples": [
+          0.0
+        ]
+      },
+      "137:4": {
+        "tag": 137,
+        "encoding": 4,
+        "count": 183,
+        "samples": [
+          500
+        ]
+      },
+      "126:2": {
+        "tag": 126,
+        "encoding": 2,
+        "count": 183,
+        "samples": [
+          0
+        ]
+      },
+      "127:2": {
+        "tag": 127,
+        "encoding": 2,
+        "count": 183,
+        "samples": [
+          200
+        ]
+      }
+    },
+    "parent_types": {
+      "none": 183
+    },
+    "child_types_if_parent": {}
+  }
+}

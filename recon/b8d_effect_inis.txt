@@ -1,0 +1,140 @@
+=== data/fx/ files ===
+  _bomb_dust.gif (11463 bytes)
+  _bubble_big.gif (552 bytes)
+  _bubble_small.gif (279 bytes)
+  _dark_bomb_cloud.gif (11238 bytes)
+  _dark_bomb_spark.gif (1405 bytes)
+  _dark_rocket_spark.gif (313 bytes)
+  _dark_spot.gif (10776 bytes)
+  _flame_dust.gif (4085 bytes)
+  _glow.gif (1806 bytes)
+  _rocks1.gif (688 bytes)
+  _rocks2.gif (695 bytes)
+  _rocks3.gif (686 bytes)
+  _rocks4.gif (685 bytes)
+  _rocks5.gif (689 bytes)
+  _wood1.gif (907 bytes)
+  _wood2.gif (896 bytes)
+  _wood3.gif (872 bytes)
+  bomb_cloud.jpg (1817 bytes)
+  bomb_dust.gif (196 bytes)
+  bomb_spark.gif (1405 bytes)
+  bonus_glow.gif (16316 bytes)
+  bubble_big.gif (53 bytes)
+  bubble_body.jpg (2211 bytes)
+  bubble_dust.tga (1836 bytes)
+  bubble_glow.tga (4140 bytes)
+  bubble_small.gif (48 bytes)
+  circle.gif (5484 bytes)
+  dark_bomb_cloud.gif (196 bytes)
+  dark_bomb_spark.gif (196 bytes)
+  dark_rocket_spark.gif (51 bytes)
+  dark_spot.gif (196 bytes)
+  fall_star.gif (4322 bytes)
+  firework_spark.gif (1665 bytes)
+  flame_cloud.jpg (1174 bytes)
+  flame_dust.gif (196 bytes)
+  glow_spot.gif (10776 bytes)
+  glow_white1.tga (156856 bytes)
+  glow_white2.tga (122444 bytes)
+  lava_texture.tga (12332 bytes)
+  play_glow1.tga (68150 bytes)
+  play_glow2.tga (68150 bytes)
+  ray.gif (3076 bytes)
+  rocket_spark.gif (313 bytes)
+  rocks1.gif (1979 bytes)
+  rocks2.gif (1976 bytes)
+  rocks3.gif (1931 bytes)
+  rocks4.gif (1896 bytes)
+  rocks5.gif (1883 bytes)
+  water_caustics2.tga (196652 bytes)
+  water_tex.jpg (10894 bytes)
+  wood1.gif (1144 bytes)
+  wood2.gif (1147 bytes)
+  wood3.gif (1149 bytes)
+
+=== data/objects/trap/trap.ini & mine/mine.ini & jumpad/explode.ini ===
+--- objects/trap/trap.ini ---
+[acid]
+shake=TRAP_SHAKE
+fall=TRAP_FALL
+charge=ACID_CHARGE
+land=ACID_LAND
+
+[forest_cone]
+shake=TRAP_SHAKE
+fall=TRAP_FALL
+land=CONE_LAND
+
+[lava_cone]
+shake=TRAP_SHAKE
+fall=TRAP_FALL
+land=STALACTIT_LAND
+
+[lava_volcano]
+shake=TRAP_SHAKE
+fall=TRAP_FALL
+land=VOLCANO_LAND
+start=VOLCANO_START
+
+[icecle]
+shake=TRAP_SHAKE
+fall=TRAP_FALL
+charge=ICECLE_CHARGE
+land=ICECLE_LAND
+
+[snow_volcano]
+shake=TRAP_SHAKE
+fall=TRAP_FALL
+land=VOLCANO_LAND
+start=VOLCANO_START
+
+[kaktus]
+shake=TRAP_SHAKE
+fall=TRAP_FALL
+land=KAKTUS_LAND
+start=KAKTUS_START
+
+[bullet]
+shake=TRAP_SHAKE
+fall=TRAP_FALL
+land=BULLET_FLY
+start=BULLET_START
+
+--- objects/mine/mine.ini ---
+[idle]
+name=data\objects\mine\mine.tga
+frames=1
+time=100
+sprx=-40
+spry=-40
+bbx=-40
+bby=-40
+bbxs=80
+bbys=80
+
+--- objects/jumpad/explode.ini ---
+[idle]
+name=data\objects\other\jumppad0.tga
+frames=1
+time=100
+
+[active]
+name=data\objects\other\jumppad0.tga
+frames=1
+time=250
+
+[deform]
+period=200
+delta=1.0
+
+[breath]
+period=2500
+delta=0.1
+
+[options]
+destroy=1
+animate=0
+sphere=0
+time=200
+sound=JUMPAD_EXPLODE

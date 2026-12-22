@@ -63,9 +63,11 @@ full reconstruction of every class before implementing playable slices.
 
 ## Rules
 
-1. Use REA with the Ghidra provider for all facts about the binary. Cite
-   function addresses for every claim. Anything unsupported must be labeled
-   "inference" or "unknown". Never present a guess as fact.
+1. Use the `rea` CLI (`rea-agents`) directly via bash with the Ghidra provider
+   (not the REA MCP server) for all facts about the binary, saving verbose
+   outputs and evidence bundles under `recon/`. Cite function addresses for
+   every claim. Anything unsupported must be labeled "inference" or "unknown".
+   Never present a guess as fact.
 2. Evidence IDs are content-addressed and can be re-verified, but a new Ghidra
    session may not resolve old ones. When you re-read something, record the
    new evidence ID next to the old one and flag any claim you cannot reproduce.
@@ -97,7 +99,9 @@ full reconstruction of every class before implementing playable slices.
 10. Do not run AlexGordon.exe. Do not modify anything outside this project
     folder without asking me first. Do not use full-access or sandbox-bypass modes.
     Do not modify original game assets. Do not install dependencies without
-    approval. Never copy original game assets into the repository.
+    approval. Never commit original game assets; a user-created gitignored
+    read-only copy under local_assets/ is permitted for sandboxed builds/tests,
+    while keeping the original external copy untouched.
 11. When a phase is done: update the phase tracker and session log in NOTES.md,
     give a short summary plus the top unresolved questions, then STOP and wait
     for my go-ahead.
@@ -129,8 +133,11 @@ the next phase or dependency installation.
 
 ## Tooling notes
 
-- REA is registered as an MCP server in ~/.codex/config.toml (Ghidra 12.1.4).
-  The first analysis of the exe is slow; allow it time.
+- Use the `rea` CLI (`rea-agents`) directly via bash with the Ghidra 12.1.4
+  provider (`GHIDRA_INSTALL_DIR`); do not register the bulky REA MCP server.
+  Redirect or export verbose CLI outputs/evidence JSON into `recon/` rather
+  than dumping them to stdout. The first analysis of the exe is slow; allow
+  it time.
 - At transition review, the usual C++ compiler, CMake, Ninja, pkg-config and
   Android tools were not on PATH; recheck before proposing setup. Nothing in
   src/ has ever been compiled. A Windows toolchain (VS2005/2008 for exact layouts, or any modern

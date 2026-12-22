@@ -1,0 +1,2165 @@
+{
+  "generated_utc": "2026-12-08T09:19:16.018018+00:00",
+  "source_mode": "saved_repo_evidence",
+  "sources": {
+    "map_parse": "recon/map_parse.jsonl",
+    "dtm_parse": "recon/dtm_parse.json",
+    "data_inventory": "tools/data_inventory.json"
+  },
+  "maps_summary": {
+    "total_maps": 51,
+    "all_trailing_zero": true,
+    "all_n2_index_ok": true,
+    "all_n2_split_ok": true,
+    "distinct_n2_types_total": 38,
+    "port_status_counts": {
+      "implemented": 11,
+      "partial": 6,
+      "unimplemented": 21
+    },
+    "worlds": {
+      "overworld": {
+        "map_count": 1,
+        "files": [
+          "map.map"
+        ],
+        "width_range": [
+          3899,
+          3899
+        ],
+        "height_range": [
+          600,
+          600
+        ],
+        "n1_range": [
+          32,
+          32
+        ],
+        "n2a_range": [
+          77,
+          77
+        ],
+        "n2b_range": [
+          481,
+          481
+        ],
+        "n3_range": [
+          8,
+          8
+        ],
+        "distinct_n2_types": [
+          100,
+          200,
+          205,
+          211,
+          214
+        ]
+      },
+      "world_1": {
+        "map_count": 9,
+        "files": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-6.map",
+          "map1-7.map",
+          "map1-8.map",
+          "map1-9.map"
+        ],
+        "width_range": [
+          2000,
+          15800
+        ],
+        "height_range": [
+          3000,
+          6000
+        ],
+        "n1_range": [
+          54,
+          200
+        ],
+        "n2a_range": [
+          156,
+          1472
+        ],
+        "n2b_range": [
+          1083,
+          6783
+        ],
+        "n3_range": [
+          29,
+          44
+        ],
+        "distinct_n2_types": [
+          10,
+          100,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          207,
+          208,
+          212,
+          213,
+          1001,
+          1101,
+          1102,
+          1103,
+          1104,
+          1105,
+          1106,
+          1107,
+          1109,
+          1112,
+          1116,
+          1119,
+          1120,
+          1124,
+          1127
+        ]
+      },
+      "world_2": {
+        "map_count": 10,
+        "files": [
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map2-8.map",
+          "map2-9.map",
+          "map2-10.map"
+        ],
+        "width_range": [
+          900,
+          20000
+        ],
+        "height_range": [
+          720,
+          10000
+        ],
+        "n1_range": [
+          35,
+          185
+        ],
+        "n2a_range": [
+          30,
+          1073
+        ],
+        "n2b_range": [
+          63,
+          10384
+        ],
+        "n3_range": [
+          28,
+          38
+        ],
+        "distinct_n2_types": [
+          10,
+          100,
+          200,
+          201,
+          203,
+          204,
+          205,
+          206,
+          207,
+          210,
+          212,
+          213,
+          1001,
+          1101,
+          1102,
+          1103,
+          1104,
+          1105,
+          1106,
+          1107,
+          1110,
+          1111,
+          1113,
+          1116,
+          1126
+        ]
+      },
+      "world_3": {
+        "map_count": 11,
+        "files": [
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map3-8.map",
+          "map3-9.map",
+          "map3-10.map",
+          "map3-11.map"
+        ],
+        "width_range": [
+          900,
+          15000
+        ],
+        "height_range": [
+          940,
+          6000
+        ],
+        "n1_range": [
+          23,
+          238
+        ],
+        "n2a_range": [
+          34,
+          1926
+        ],
+        "n2b_range": [
+          41,
+          12001
+        ],
+        "n3_range": [
+          26,
+          36
+        ],
+        "distinct_n2_types": [
+          10,
+          100,
+          200,
+          203,
+          204,
+          206,
+          207,
+          208,
+          210,
+          212,
+          213,
+          1001,
+          1101,
+          1102,
+          1103,
+          1104,
+          1105,
+          1106,
+          1107,
+          1109,
+          1110,
+          1112,
+          1113,
+          1116,
+          1119,
+          1120,
+          1122,
+          1124,
+          1127
+        ]
+      },
+      "world_4": {
+        "map_count": 10,
+        "files": [
+          "map4-1.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map4-8.map",
+          "map4-9.map",
+          "map4-10.map"
+        ],
+        "width_range": [
+          900,
+          30000
+        ],
+        "height_range": [
+          940,
+          10200
+        ],
+        "n1_range": [
+          31,
+          157
+        ],
+        "n2a_range": [
+          25,
+          1681
+        ],
+        "n2b_range": [
+          50,
+          10377
+        ],
+        "n3_range": [
+          25,
+          37
+        ],
+        "distinct_n2_types": [
+          10,
+          100,
+          200,
+          206,
+          207,
+          210,
+          212,
+          213,
+          1001,
+          1101,
+          1102,
+          1103,
+          1104,
+          1105,
+          1106,
+          1107,
+          1109,
+          1110,
+          1112,
+          1113,
+          1116,
+          1117,
+          1122,
+          1126
+        ]
+      },
+      "world_5": {
+        "map_count": 10,
+        "files": [
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-7.map",
+          "map5-8.map",
+          "map5-9.map",
+          "map5-10.map"
+        ],
+        "width_range": [
+          890,
+          20000
+        ],
+        "height_range": [
+          940,
+          8000
+        ],
+        "n1_range": [
+          31,
+          174
+        ],
+        "n2a_range": [
+          65,
+          2065
+        ],
+        "n2b_range": [
+          46,
+          15434
+        ],
+        "n3_range": [
+          17,
+          33
+        ],
+        "distinct_n2_types": [
+          10,
+          100,
+          200,
+          204,
+          206,
+          207,
+          209,
+          212,
+          213,
+          1001,
+          1101,
+          1102,
+          1103,
+          1104,
+          1105,
+          1106,
+          1107,
+          1109,
+          1110,
+          1112,
+          1113,
+          1116,
+          1117,
+          1119,
+          1122,
+          1126
+        ]
+      }
+    },
+    "types": [
+      {
+        "type_id": 200,
+        "class_name": "cInstance",
+        "category": "core_scene",
+        "port_status": "implemented",
+        "port_note": "Static world sprites, mirror/repeat/clip in level_scene.cpp",
+        "map_count": 51,
+        "earliest_map": "map.map",
+        "worlds": [
+          "overworld",
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map.map",
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-6.map",
+          "map1-7.map",
+          "map1-8.map",
+          "map1-9.map",
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map2-8.map",
+          "map2-9.map",
+          "map2-10.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map3-8.map",
+          "map3-9.map",
+          "map3-10.map",
+          "map3-11.map",
+          "map4-1.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map4-8.map",
+          "map4-9.map",
+          "map4-10.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-7.map",
+          "map5-8.map",
+          "map5-9.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1001,
+        "class_name": "cHero",
+        "category": "core_scene",
+        "port_status": "implemented",
+        "port_note": "Hero physics, animation & contacts in hero*.cpp (map1-1 verified)",
+        "map_count": 50,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-6.map",
+          "map1-7.map",
+          "map1-8.map",
+          "map1-9.map",
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map2-8.map",
+          "map2-9.map",
+          "map2-10.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map3-8.map",
+          "map3-9.map",
+          "map3-10.map",
+          "map3-11.map",
+          "map4-1.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map4-8.map",
+          "map4-9.map",
+          "map4-10.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-7.map",
+          "map5-8.map",
+          "map5-9.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1103,
+        "class_name": "cStaticCoin",
+        "category": "pickups_and_progression",
+        "port_status": "implemented",
+        "port_note": "Static coins/pickups in pickups.cpp / level_session.cpp",
+        "map_count": 50,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-6.map",
+          "map1-7.map",
+          "map1-8.map",
+          "map1-9.map",
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map2-8.map",
+          "map2-9.map",
+          "map2-10.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map3-8.map",
+          "map3-9.map",
+          "map3-10.map",
+          "map3-11.map",
+          "map4-1.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map4-8.map",
+          "map4-9.map",
+          "map4-10.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-7.map",
+          "map5-8.map",
+          "map5-9.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 100,
+        "class_name": "cFolder",
+        "category": "core_scene",
+        "port_status": "implemented",
+        "port_note": "cFolder hierarchy & link resolution in scene.cpp",
+        "map_count": 45,
+        "earliest_map": "map.map",
+        "worlds": [
+          "overworld",
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map.map",
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-6.map",
+          "map1-9.map",
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map2-8.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map3-8.map",
+          "map3-9.map",
+          "map3-10.map",
+          "map4-1.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map4-9.map",
+          "map4-10.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-7.map",
+          "map5-8.map",
+          "map5-9.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 10,
+        "class_name": "cOmni",
+        "category": "core_scene",
+        "port_status": "partial",
+        "port_note": "Decoded in scene.cpp; no dedicated runtime behavior",
+        "map_count": 44,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-6.map",
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map2-8.map",
+          "map2-9.map",
+          "map2-10.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map3-9.map",
+          "map3-10.map",
+          "map4-1.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map4-8.map",
+          "map4-9.map",
+          "map4-10.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-7.map",
+          "map5-8.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1105,
+        "class_name": "cEntrance",
+        "category": "pickups_and_progression",
+        "port_status": "implemented",
+        "port_note": "Level entrance/exit door in entrance.cpp",
+        "map_count": 40,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-6.map",
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map2-8.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map3-8.map",
+          "map3-9.map",
+          "map4-1.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map4-9.map",
+          "map4-10.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-7.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1106,
+        "class_name": "cEntranceFlag",
+        "category": "pickups_and_progression",
+        "port_status": "implemented",
+        "port_note": "Entrance flag in entrance.cpp",
+        "map_count": 40,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-6.map",
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map2-8.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map3-8.map",
+          "map3-9.map",
+          "map4-1.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map4-9.map",
+          "map4-10.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-7.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 213,
+        "class_name": "cCloud",
+        "category": "water_and_effects",
+        "port_status": "implemented",
+        "port_note": "Cloud parallax/drift in scene/level_scene (map1-1 verified)",
+        "map_count": 36,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-6.map",
+          "map1-7.map",
+          "map1-8.map",
+          "map1-9.map",
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-7.map",
+          "map2-9.map",
+          "map2-10.map",
+          "map3-1.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map3-8.map",
+          "map3-9.map",
+          "map4-1.map",
+          "map4-3.map",
+          "map4-5.map",
+          "map4-7.map",
+          "map4-9.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-7.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 207,
+        "class_name": "cTutorial",
+        "category": "triggers_and_world",
+        "port_status": "implemented",
+        "port_note": "Tutorial trigger & plate in guidance.cpp (map1-1 verified)",
+        "map_count": 35,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-6.map",
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map3-8.map",
+          "map4-1.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 212,
+        "class_name": "cSecretTrigger",
+        "category": "triggers_and_world",
+        "port_status": "implemented",
+        "port_note": "Secret trigger in guidance.cpp (map1-1 verified)",
+        "map_count": 34,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-9.map",
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map4-1.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1104,
+        "class_name": "cCheckpoint",
+        "category": "pickups_and_progression",
+        "port_status": "implemented",
+        "port_note": "Checkpoints in checkpoints.cpp / level_session.cpp",
+        "map_count": 34,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-6.map",
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-8.map",
+          "map4-1.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1102,
+        "class_name": "cJumpad",
+        "category": "platforms_and_interactives",
+        "port_status": "unimplemented",
+        "port_note": "Jumpad spring not implemented (B8c)",
+        "map_count": 31,
+        "earliest_map": "map1-3.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-9.map",
+          "map2-2.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map2-9.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map4-1.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map4-9.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-9.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 204,
+        "class_name": "cSkewTile",
+        "category": "water_and_effects",
+        "port_status": "partial",
+        "port_note": "Decoded in scene.cpp; skew rendering not implemented (B8d)",
+        "map_count": 30,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_5"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-6.map",
+          "map1-7.map",
+          "map1-8.map",
+          "map1-9.map",
+          "map2-1.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map3-8.map",
+          "map3-9.map",
+          "map3-10.map",
+          "map3-11.map",
+          "map5-1.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-7.map",
+          "map5-8.map",
+          "map5-9.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1107,
+        "class_name": "cWarrior",
+        "category": "enemies",
+        "port_status": "implemented",
+        "port_note": "Patrol warrior/turtle enemy in turtles.cpp / turtle_combat.cpp",
+        "map_count": 30,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-7.map",
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-9.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1101,
+        "class_name": "cElevator",
+        "category": "platforms_and_interactives",
+        "port_status": "unimplemented",
+        "port_note": "Moving elevator platform not implemented (B8c)",
+        "map_count": 25,
+        "earliest_map": "map1-4.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-4.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map2-9.map",
+          "map2-10.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1116,
+        "class_name": "cBox",
+        "category": "platforms_and_interactives",
+        "port_status": "unimplemented",
+        "port_note": "Pushable/breakable box not implemented (B8c)",
+        "map_count": 25,
+        "earliest_map": "map1-5.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-5.map",
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map4-1.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1109,
+        "class_name": "cStair",
+        "category": "platforms_and_interactives",
+        "port_status": "unimplemented",
+        "port_note": "Climbable stair/ladder not implemented (B8c)",
+        "map_count": 24,
+        "earliest_map": "map1-2.map",
+        "worlds": [
+          "world_1",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-2.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map3-9.map",
+          "map3-10.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map4-10.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-8.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 203,
+        "class_name": "cWaterBorder",
+        "category": "water_and_effects",
+        "port_status": "partial",
+        "port_note": "Water border mesh/wave in water.cpp",
+        "map_count": 19,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1",
+          "world_2",
+          "world_3"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-7.map",
+          "map1-9.map",
+          "map2-1.map",
+          "map2-2.map",
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map2-8.map",
+          "map2-9.map",
+          "map3-7.map",
+          "map3-9.map",
+          "map3-11.map"
+        ]
+      },
+      {
+        "type_id": 206,
+        "class_name": "cSpike",
+        "category": "hazards_and_traps",
+        "port_status": "unimplemented",
+        "port_note": "Spike hazard not implemented (B8c)",
+        "map_count": 19,
+        "earliest_map": "map2-1.map",
+        "worlds": [
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map2-1.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map4-2.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-8.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1110,
+        "class_name": "cPressUnit",
+        "category": "hazards_and_traps",
+        "port_status": "unimplemented",
+        "port_note": "Press/crusher hazard not implemented (B8c)",
+        "map_count": 15,
+        "earliest_map": "map2-3.map",
+        "worlds": [
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map2-3.map",
+          "map2-4.map",
+          "map3-1.map",
+          "map3-2.map",
+          "map3-3.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 210,
+        "class_name": "cBlinkLight",
+        "category": "water_and_effects",
+        "port_status": "unimplemented",
+        "port_note": "Blinking light effect not implemented (B8d)",
+        "map_count": 14,
+        "earliest_map": "map2-3.map",
+        "worlds": [
+          "world_2",
+          "world_3",
+          "world_4"
+        ],
+        "maps": [
+          "map2-3.map",
+          "map2-4.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map2-8.map",
+          "map2-9.map",
+          "map3-7.map",
+          "map4-2.map",
+          "map4-3.map",
+          "map4-4.map",
+          "map4-6.map",
+          "map4-7.map",
+          "map4-10.map"
+        ]
+      },
+      {
+        "type_id": 201,
+        "class_name": "cWaterPlane",
+        "category": "water_and_effects",
+        "port_status": "partial",
+        "port_note": "Water plane mesh/wave in water.cpp; B8d full effects/ambience pending",
+        "map_count": 12,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1",
+          "world_2"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-7.map",
+          "map1-9.map",
+          "map2-1.map",
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map2-8.map"
+        ]
+      },
+      {
+        "type_id": 1113,
+        "class_name": "cTrap",
+        "category": "hazards_and_traps",
+        "port_status": "unimplemented",
+        "port_note": "Trap hazard not implemented (B8c)",
+        "map_count": 12,
+        "earliest_map": "map2-5.map",
+        "worlds": [
+          "world_2",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map2-5.map",
+          "map2-6.map",
+          "map2-7.map",
+          "map3-4.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map3-7.map",
+          "map4-4.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-6.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1119,
+        "class_name": "cFishWarrior",
+        "category": "enemies",
+        "port_status": "unimplemented",
+        "port_note": "Fish warrior enemy not implemented (B8c)",
+        "map_count": 10,
+        "earliest_map": "map1-3.map",
+        "worlds": [
+          "world_1",
+          "world_3",
+          "world_5"
+        ],
+        "maps": [
+          "map1-3.map",
+          "map1-4.map",
+          "map1-6.map",
+          "map3-7.map",
+          "map3-8.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-3.map",
+          "map5-4.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1127,
+        "class_name": "cWaterCaustic",
+        "category": "water_and_effects",
+        "port_status": "partial",
+        "port_note": "Water caustic decoded in scene.cpp; full effect pending (B8d)",
+        "map_count": 10,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1",
+          "world_3"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-6.map",
+          "map1-7.map",
+          "map1-8.map",
+          "map1-9.map",
+          "map3-8.map"
+        ]
+      },
+      {
+        "type_id": 1112,
+        "class_name": "cRollingBarell",
+        "category": "hazards_and_traps",
+        "port_status": "unimplemented",
+        "port_note": "Rolling barrel hazard not implemented (B8c)",
+        "map_count": 8,
+        "earliest_map": "map1-5.map",
+        "worlds": [
+          "world_1",
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map1-5.map",
+          "map1-7.map",
+          "map3-5.map",
+          "map3-6.map",
+          "map4-2.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1117,
+        "class_name": "cFallSurface",
+        "category": "platforms_and_interactives",
+        "port_status": "unimplemented",
+        "port_note": "Falling surface/platform not implemented (B8c)",
+        "map_count": 8,
+        "earliest_map": "map4-7.map",
+        "worlds": [
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map4-7.map",
+          "map5-1.map",
+          "map5-2.map",
+          "map5-4.map",
+          "map5-5.map",
+          "map5-6.map",
+          "map5-7.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 202,
+        "class_name": "cWaterMirror",
+        "category": "water_and_effects",
+        "port_status": "partial",
+        "port_note": "Water mirror mesh/wave in water.cpp; B8d full reflection pending",
+        "map_count": 7,
+        "earliest_map": "map1-1.map",
+        "worlds": [
+          "world_1"
+        ],
+        "maps": [
+          "map1-1.map",
+          "map1-2.map",
+          "map1-3.map",
+          "map1-4.map",
+          "map1-5.map",
+          "map1-7.map",
+          "map1-9.map"
+        ]
+      },
+      {
+        "type_id": 1122,
+        "class_name": "cBombBird",
+        "category": "enemies",
+        "port_status": "unimplemented",
+        "port_note": "Bomb bird enemy not implemented (B8c)",
+        "map_count": 7,
+        "earliest_map": "map3-8.map",
+        "worlds": [
+          "world_3",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map3-8.map",
+          "map4-1.map",
+          "map4-2.map",
+          "map4-4.map",
+          "map4-5.map",
+          "map4-6.map",
+          "map5-4.map"
+        ]
+      },
+      {
+        "type_id": 208,
+        "class_name": "cDestroySurface",
+        "category": "platforms_and_interactives",
+        "port_status": "unimplemented",
+        "port_note": "Destroyable surface not implemented (B8c)",
+        "map_count": 4,
+        "earliest_map": "map1-4.map",
+        "worlds": [
+          "world_1",
+          "world_3"
+        ],
+        "maps": [
+          "map1-4.map",
+          "map1-5.map",
+          "map1-9.map",
+          "map3-1.map"
+        ]
+      },
+      {
+        "type_id": 205,
+        "class_name": "cWaterfall",
+        "category": "water_and_effects",
+        "port_status": "unimplemented",
+        "port_note": "Waterfall rendering/logic not implemented (B8d)",
+        "map_count": 3,
+        "earliest_map": "map.map",
+        "worlds": [
+          "overworld",
+          "world_1",
+          "world_2"
+        ],
+        "maps": [
+          "map.map",
+          "map1-5.map",
+          "map2-6.map"
+        ]
+      },
+      {
+        "type_id": 209,
+        "class_name": "cJumpadBack",
+        "category": "platforms_and_interactives",
+        "port_status": "unimplemented",
+        "port_note": "Jumpad background not implemented (B8c)",
+        "map_count": 3,
+        "earliest_map": "map5-4.map",
+        "worlds": [
+          "world_5"
+        ],
+        "maps": [
+          "map5-4.map",
+          "map5-9.map",
+          "map5-10.map"
+        ]
+      },
+      {
+        "type_id": 1120,
+        "class_name": "cBubbleSource",
+        "category": "water_and_effects",
+        "port_status": "unimplemented",
+        "port_note": "Bubble source not implemented (B8c/B8d)",
+        "map_count": 3,
+        "earliest_map": "map1-6.map",
+        "worlds": [
+          "world_1",
+          "world_3"
+        ],
+        "maps": [
+          "map1-6.map",
+          "map1-8.map",
+          "map3-8.map"
+        ]
+      },
+      {
+        "type_id": 1126,
+        "class_name": "cLoseTrigger",
+        "category": "triggers_and_world",
+        "port_status": "unimplemented",
+        "port_note": "Lose trigger not implemented (B8c)",
+        "map_count": 3,
+        "earliest_map": "map2-8.map",
+        "worlds": [
+          "world_2",
+          "world_4",
+          "world_5"
+        ],
+        "maps": [
+          "map2-8.map",
+          "map4-9.map",
+          "map5-7.map"
+        ]
+      },
+      {
+        "type_id": 1124,
+        "class_name": "cMine",
+        "category": "hazards_and_traps",
+        "port_status": "unimplemented",
+        "port_note": "Mine hazard not implemented (B8c)",
+        "map_count": 2,
+        "earliest_map": "map1-6.map",
+        "worlds": [
+          "world_1",
+          "world_3"
+        ],
+        "maps": [
+          "map1-6.map",
+          "map3-8.map"
+        ]
+      },
+      {
+        "type_id": 211,
+        "class_name": "cMapPoint",
+        "category": "overworld",
+        "port_status": "unimplemented",
+        "port_note": "Overworld map point not implemented (B8b/B8f)",
+        "map_count": 1,
+        "earliest_map": "map.map",
+        "worlds": [
+          "overworld"
+        ],
+        "maps": [
+          "map.map"
+        ]
+      },
+      {
+        "type_id": 214,
+        "class_name": "cEffectSource",
+        "category": "water_and_effects",
+        "port_status": "unimplemented",
+        "port_note": "Effect/particle source not implemented (B8d)",
+        "map_count": 1,
+        "earliest_map": "map.map",
+        "worlds": [
+          "overworld"
+        ],
+        "maps": [
+          "map.map"
+        ]
+      },
+      {
+        "type_id": 1111,
+        "class_name": "cRollingStone",
+        "category": "hazards_and_traps",
+        "port_status": "unimplemented",
+        "port_note": "Rolling stone hazard not implemented (B8c)",
+        "map_count": 1,
+        "earliest_map": "map2-6.map",
+        "worlds": [
+          "world_2"
+        ],
+        "maps": [
+          "map2-6.map"
+        ]
+      }
+    ]
+  },
+  "dtm_summary": {
+    "dtm_size": 92650,
+    "blockA_count": 29,
+    "blockA_exact": 28,
+    "blockA_modules": [
+      {
+        "name": "Arcade",
+        "offset": "0x24",
+        "size": 175,
+        "port_status": "partial",
+        "port_note": "Logical 800x600 screen bounds used in port/"
+      },
+      {
+        "name": "mnLoading",
+        "offset": "0xd3",
+        "size": 924,
+        "port_status": "partial",
+        "port_note": "Loading plate used in B1/B6"
+      },
+      {
+        "name": "mnMainMenu",
+        "offset": "0x46f",
+        "size": 9854,
+        "port_status": "implemented",
+        "port_note": "Main menu plate/flow in flow_menu.cpp & player_flow.cpp"
+      },
+      {
+        "name": "dlgExit",
+        "offset": "0x2aed",
+        "size": 886,
+        "port_status": "partial",
+        "port_note": "Quit action wired; dedicated dialog layout pending"
+      },
+      {
+        "name": "dlgBuyLevel",
+        "offset": "0x2e63",
+        "size": 891,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "dlgKeyChange",
+        "offset": "0x31de",
+        "size": 1089,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "dlgShopTutorial",
+        "offset": "0x361f",
+        "size": 659,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "dlgGame",
+        "offset": "0x38b2",
+        "size": 927,
+        "port_status": "partial",
+        "port_note": "Pause flow implemented in player_flow.cpp; full DTM layout pending"
+      },
+      {
+        "name": "dlgDelete",
+        "offset": "0x3c51",
+        "size": 887,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "dlgClearScore",
+        "offset": "0x3fc8",
+        "size": 896,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "dlgName",
+        "offset": "0x4348",
+        "size": 1030,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "dlgDublicate",
+        "offset": "0x474e",
+        "size": 662,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "dlgNotStar",
+        "offset": "0x49e4",
+        "size": 662,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "mnGame",
+        "offset": "0x4c7a",
+        "size": 658,
+        "port_status": "implemented",
+        "port_note": "HUD plate in gameplay_hud.cpp & flow_menu.cpp"
+      },
+      {
+        "name": "dlgOptions",
+        "offset": "0x4f0c",
+        "size": 2919,
+        "port_status": "implemented",
+        "port_note": "Settings flow in player_flow.cpp & settings.cpp"
+      },
+      {
+        "name": "dlgControls",
+        "offset": "0x5a73",
+        "size": 3612,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "dlgCredits",
+        "offset": "0x688f",
+        "size": 2237,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "dlgLevelUp",
+        "offset": "0x714c",
+        "size": 3843,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "dlgBonusComplete",
+        "offset": "0x804f",
+        "size": 3062,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "dlgPlayer",
+        "offset": "0x8c45",
+        "size": 1936,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "dlgScore",
+        "offset": "0x93d5",
+        "size": 1496,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "mnShop",
+        "offset": "0x99ad",
+        "size": 9052,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "mnMapMenu",
+        "offset": "0xbd09",
+        "size": 4969,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "mnSlide",
+        "offset": "0xd072",
+        "size": 465,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "mnFinal",
+        "offset": "0xd243",
+        "size": 252,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "mnGameOver",
+        "offset": "0xd33f",
+        "size": 877,
+        "port_status": "partial",
+        "port_note": "GameOver flow in player_flow.cpp; full DTM layout pending"
+      },
+      {
+        "name": "mnLoadLevel",
+        "offset": "0xd6ac",
+        "size": 1873,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      },
+      {
+        "name": "mnWin",
+        "offset": "0xddfd",
+        "size": 1630,
+        "port_status": "partial",
+        "port_note": "Level-complete flow in player_flow.cpp; full DTM layout pending"
+      },
+      {
+        "name": "mnSplash",
+        "offset": "0xe45b",
+        "size": 36,
+        "port_status": "unimplemented",
+        "port_note": "Pending B8b/B8f menu/dialog implementation"
+      }
+    ],
+    "blockB_object_count": 170,
+    "blockC_object_count": 290,
+    "blockC_prop_count": 2,
+    "blockC_exact": true,
+    "blockC_sample_first3": [
+      [
+        [
+          "key",
+          "lost_life"
+        ],
+        [
+          "text",
+          "ВЫ ПОТЕРЯЛИ ЖИЗНЬ!"
+        ]
+      ],
+      [
+        [
+          "key",
+          "level_up"
+        ],
+        [
+          "text",
+          "УРОВЕНЬ ПРОЙДЕН!"
+        ]
+      ],
+      [
+        [
+          "key",
+          "game_over"
+        ],
+        [
+          "text",
+          "ИГРА ЗАКОНЧЕНА!"
+        ]
+      ]
+    ],
+    "blockC_sample_last1": [
+      [
+        [
+          "key",
+          "txtCurrKey"
+        ],
+        [
+          "text",
+          "Текущая клавиша:"
+        ]
+      ]
+    ],
+    "localization_note": "Shipped v1.0.3 RUS Resources.dtm blockC stores 290 CP1251 Russian strings; port/src/player_flow.cpp and flow_menu.cpp also contain hardcoded UTF-8 Russian labels."
+  },
+  "data_inventory_summary": {
+    "data_file_count": 2364,
+    "data_total_bytes": 100234932,
+    "by_ext": {
+      "jpg": {
+        "count": 950,
+        "bytes": 13467167
+      },
+      "tga": {
+        "count": 858,
+        "bytes": 48410434
+      },
+      "gif": {
+        "count": 215,
+        "bytes": 1350146
+      },
+      "ogg": {
+        "count": 146,
+        "bytes": 4216183
+      },
+      "ini": {
+        "count": 82,
+        "bytes": 97110
+      },
+      "map": {
+        "count": 51,
+        "bytes": 32230845
+      },
+      "wrf": {
+        "count": 51,
+        "bytes": 179469
+      },
+      "txt": {
+        "count": 8,
+        "bytes": 63327
+      },
+      "xml": {
+        "count": 2,
+        "bytes": 127601
+      },
+      "dtm": {
+        "count": 1,
+        "bytes": 92650
+      }
+    },
+    "fonts_count": 24,
+    "font_descriptors": [
+      "data/images/font/PosterBodoniBT.txt",
+      "data/images/font/Statistic-Dark.txt",
+      "data/images/font/Statistic-Light.txt",
+      "data/images/font/buble.txt",
+      "data/images/font/menu.txt",
+      "data/images/font/stage.txt",
+      "data/images/font/stage_name.txt",
+      "data/images/font/story.txt"
+    ],
+    "music_count": 7,
+    "music_files": [
+      "data/music/bonus.ogg",
+      "data/music/menu.ogg",
+      "data/music/theme1.ogg",
+      "data/music/theme2.ogg",
+      "data/music/theme3.ogg",
+      "data/music/theme4.ogg",
+      "data/music/theme5.ogg"
+    ],
+    "sounds_count": 140,
+    "credits_files": [
+      "data/credits/_credits_Alawar.gif",
+      "data/credits/_credits_DayTerium.gif",
+      "data/credits/_credits_Sands.gif",
+      "data/credits/credits_Alawar.gif",
+      "data/credits/credits_DayTerium.gif",
+      "data/credits/credits_Sands.gif"
+    ],
+    "root_configs": [
+      "data/Resources.dtm",
+      "data/Resources.xml",
+      "data/data.xml",
+      "data/game_menu.ini",
+      "data/tutorial.ini"
+    ],
+    "design_dirs": [
+      "data/design0",
+      "data/design1",
+      "data/design2",
+      "data/design3",
+      "data/design4",
+      "data/design5",
+      "data/design6"
+    ]
+  }
+}

@@ -1,5 +1,218 @@
 # RESUME.md
 
+## Immediate Next Work — Live Playtest Re-Verification & M6/M7 Decision (2026-12-15)
+
+All 3 live PC playtest bug families from `recon/b8g_playtest_bugs.md` have been fixed against binary evidence (`0x44e8b0`/`0x44a7a0`/`0x43e3b0`, `0x470a20`/`0x41bed0`, `0x450250`/`0x4502b0`/`0x450360`/`0x40ba50`/`0x41ef80`) and verified (`python3 tools/dev.py build` `0` warnings, `13/13` focused CTests PASS in `recon/b8g_playtest_tests.log`):
+1. **Enemies (`cWarrior` / `cBullet`):** Fixed `warrior_enter_run` non-forcing clip select (`force = false`, fixing Panda/Dog/Hiena run-animation freeze on frame 0), removed bogus `friction = 0.5f` from `cWarrior`/`cBullet` `world.solve(...)` (restoring Panda chase & Archer patrol speeds + `0x72` mask), and aligned arrow/stone bounds to `0x43e3b0` (`64×11` for `arrow.tga`). Verified `map3-5.map` Archers spawn and fly live arrows.
+2. **Launch platforms (`cJumpad` `1102`):** Added `jumpad_hero_can_trigger(...)` feet-on-upper-surface landing gate (`vy >= 0`, upper band) for non-sphere jumpads while keeping hemisphere checks for sphere jumpads.
+3. **Fragile ground (`cDestroySurface` `208`):** Fixed vertical 9-frame UV slicing for `crack.tga` (`64×432`, gated on `proto_flags & 0x40`), added `CollisionWorld::disable_segments_in_bounds(...)` / `reset_segment_flags()` so broken fragile ground disables its `.wrf` floor segments on break and restores them on reset, and gated cracking on `impact_vy > 4.0f` (`0x41ef80`).
+
+**Next:** User live PC re-test on `map3-5` (`python3 tools/dev.py run`), then proceed to **M6** (optional DTM-driven UI) or **M7** (Android APK `versionCode 9` + touch tuning) upon user go-ahead.
+
+## Current B8g automated handoff — 2026-12-10
+
+**B8g** automated verification (51-map corpus & multi-rate regression, B8g2/B8g3/B8g4 runtime/rendering/rope/water/enemy fixes, offline Android APK `versionCode 8 / 0.1-b8g4`, and desktop/phone acceptance checklists) is **PASS** on `work` profile (`path-b8`); **B8g** and **B8** remain `IN PROGRESS` pending user desktop visual/audible sign-off and Android phone acceptance (`recon/b8g_device_acceptance.md`).
+
+Read `recon/b8g_results.md`, `recon/b8g_device_acceptance.md`, and `NOTES.md §11.60`:
+- `port/tests/b8g_corpus_regression.cpp` (`b8g_regression_unit` + `b8g_regression_corpus`) verifies `Settings` v1/v2, `PortableSave` v1/v2/v3, `0` unsupported `typeId`s across all 51 maps (`map.map` + 50 levels), spatial audio/loops, RU/EN HUD (`0` missing glyphs), `30/60/120 Hz` determinism across Worlds 1–5 + bonus/wave modes, `modulate2x` water caustics, spatially sorted oriented rope ribbons + pendulum bend/relax, stationary rope clinging, and `map1-3` live `cFishWarrior` movement/bobbing.
+- `port/platform/android/app/build.gradle` (`versionCode 8 / 0.1-b8g4`, `-DCMAKE_CXX_FLAGS_DEBUG=-O2 -g`), `platforms.hpp/.cpp` (`cFolder` `tag 48` spatial sorting, `GetCenter()`, dynamic pendulum/sag updates), `enemies.cpp` (`distance==0 && bob_amp!=0` bobbing), `hero.hpp/.cpp` + `hero_level.hpp/.cpp` (`drive_climb`, `add_velocity`, `climb_moving`), and `level_session.hpp/.cpp` (removed bogus `ready_enemies` `EntrancePhase::Open` gate, `0x41e010`/`0x41dc70`/`0x412fd0` edge-triggered rope pendulum inertia + post-collision wall blocking + horizontal/diagonal traversal + swing-jump momentum, `0x474f80` `GetCenter()` ribbon rendering).
+- **Verification:** `python3 tools/dev.py build` PASS with `0` warnings; B8g5 rope inertia/wall-blocking CTests PASS (`b8g_regression_unit`, `b8g_regression_corpus`, `platforms_unit`, `platforms_corpus`, `session_corpus`, `hero_unit`, `hero_animation_unit`); prior `python3 tools/dev.py smoke` PASS (`304` checks, `recon/b8g4_smoke.log`), full `78/78` CTest PASS (`recon/b8g_tests.log`), `python3 tools/test_b7c_import.py` **15/15** PASS, and offline APK `versionCode 8 / 0.1-b8g4` check/signature PASS (APK rebuild pending B8g5 desktop sign-off).
+- **M1 Visible Hazards (`2026-12-14`):** Fixed invisible `cSpike` (`206`, `0x406380` `cInstance::Draw`) and waiting/charging/shaking `cTrap` (`1113`, `0x449220`/`0x449310`/`0x449680`), and fixed scrambled `cTrap::ReadTag` (`0x449f40`, `recon/m1_trap_readtag.json`) tag-to-field mappings (`watch_dx`/`dy` `128/129`, `shake_dx`/`dy` `126/127`, `proj_gx`/`gy` `112/113`, timers `119..123`). Desktop build (`0` warnings) + `4/4` focused CTests PASS (`b8g_regression_unit`, `hazards_unit`, `hazards_corpus` with `map3-5.map` visibility + 5-rate determinism, `session_corpus`). See `recon/b8g_parity_roadmap.md` for the full PC-first → Android-last **M1–M7** zero-guessing decompilation roadmap (**M2** All Enemies & Projectiles is next).
+- **M2 Full Enemy AI (`2026-12-14`):** Batch-decompiled all `128` enemy functions (`recon/m2_decompile_warrior/` `51`, `recon/m2_decompile_fish_bird/` `77`) and rewrote `cWarrior` (all 17 states `0x44f080` + 18 clips `0x44f920` + `0x44b170` lunge + `0x44ad30` melee hit + `throw_rapid` bursts + `0x440bf0` sleep/spiky contact), `cFishWarrior` (`0x4438d0` boost/jump/kamikaze `terrain_expl`/`damage_on_jump`), and `cBombBird` (`0x43bab0`–`0x43da30`) in `enemies.hpp/.cpp` + `level_session.cpp`. Desktop build (`0` warnings) + `4/4` focused CTests PASS (`b8g_regression_unit`, `enemies_unit`, `enemies_corpus`, `session_corpus`).
+- **M3 Hero Ropes & Interactive Platforms (`2026-12-14`):** Disassembled all 5 platform `ReadProperty` switch tables (`recon/m3_readtags/`) and decompiled `cHero` rope helpers (`0x41da50`/`0x41ebb0`/`0x41ed40`), `cBox` (`0x456420`/`0x45d210`), `cJumpad` (`0x471060`), and `cFallSurface` (`0x453260`) (`recon/m3_decompile/`, `recon/m3_evidence.md`). Fixed `cElevator` swapped `tag 65` (`spline_mode`) / `tag 66` (`flip_x_on_dir`) and `wait_for_hero` mutation across resets; implemented `cStair` per-node held-flag (`+0x1f2`) relaxation (`0x475520`/`0x4757c0`) + exact `0x41ebb0`/`0x41ed40` rope pinning + `0x41da50` Up-edge horizontal-rope jump-off; implemented `cJumpad` sphere launch (`0x470c30`), `[offset]`/`[deform]` vertex deltas (`0x4710b0`), `destroy` lifecycle, sibling `cJumpadBack` (`209`) propagation, and rotated/deformed quads (`0x471640`/`0x473450`); implemented `cBox` `0x456420` `200 ms` bounce + `5..9` drop spawner + non-hero projectile/rolling-hazard triggers. Desktop build (`0` warnings) + `7/7` focused CTests PASS (`b8g_regression_unit`, `platforms_unit`, `hero_animation_unit`, `hero_unit`, `b8g_regression_corpus`, `platforms_corpus`, `session_corpus`).
+- **M4 Remaining Hazards + Environments, Water & Particles (`2026-12-14`):** Disassembled `ReadTag` jump tables & helpers (`recon/m4_readtags/`, `recon/m4_decompile_rolling/`, `recon/m4_evidence.md`) and extracted exact binary `ParticleTemplate` definitions (`0x42ca60`/`0x432cc0`, confirming no `data/fx/*.ini` exists in shipped assets) + burst dispatcher (`0x429b00`). Fixed `cPressUnit` easing to exact `1 - cos(t * pi/2)` (`0x448720`); fixed `cMine` oscillation to separate `tag 158`/`159` `cos`/`sin` with `pi` factor (`0x448070`) + enemy triggers & 150 px blast (`0x447cb0`/`0x447d20`); fixed `cRollingStone` timer launch (`0x477e80`/`0x477f10` `tags 112/113/114`) and `cRollingBarell` 300 ms kick ramp (`0x475f10`) + enemy-only active contact (`0x477c80`); added optional GLES2 `mask_image` support in `QuadRenderer` for `cWaterfall` dual-texture silhouette masking (`0x4377b0`/`0x402ac0`, `proto tag 13`); fixed `cBlinkLight` `2*pi / period_ms` + `proto tags 14..17` corner alphas (`0x429540`); replaced hardcoded particle approximations with 3-stop `ParticleTemplate` curves, emitter shapes (`0x432890`), sinusoidal X drift (`0x431f50`), `cSpike` variants `1`/`2` fire/lava emitters (`0x448980`), `cBubbleSource` `mirror_y` flip (`0x456570`), `cEffectSource` (`0x42aac0`), and `0x429b00` bursts. Desktop build (`0` warnings) + `11/11` M4 CTests PASS (`hazards_unit`/`corpus`, `effects_unit`/`corpus`, `water_unit`/`corpus`, `graphics_recovery`, `b8g_regression_unit`/`corpus`, `session_corpus`, `hero_trace_rates`).
+- **M5 Audio & Campaign/Level Rules Parity (`2026-12-15`):** Batch-decompiled `cHero`, `cCheckpoint`, `cStaticCoin`, `cDynamicCoin`, `cEntrance`, `cEntranceFlag`, `cTutorial`, `cGame`, `cSecretTrigger`, `CMapMenu`, and `CShopMenu` (`recon/m5_decompile_*/`, `recon/m5_evidence.md`). Implemented enemy `[snd_step]`/`[snd_run]` footsteps (`0x44f920`/`0x44b170`/`0x44b360`/`0x44b460`, including `turtle.ini`), hero `HERO_CLIME` (`0x4141c0`), vertical rope wall-impact `HERO_LAND` (`0x414540`), `cBubbleSource` air recharge `+100/tick` + `HERO_AIR_CHARGE` loop (`0x41d3c0`/`0x413900`), and `2000 ms` music fades (`0x47ee30`–`0x47f2b0`). Fixed 10× wave-coin lifetime bug to exact `header[4] * 100` ticks (`0x410590`/`0x45cf90`) + 25-tick zoom-in & last-100-tick blink (`0x45b8b0`), 16-bit bonus duration (`header[2..3]`, `0x4126b0`), exact `dlgBonusComplete` (`0x47b9b0`) 30-star / `-10` timeout-or-death star calculation without losing lives, all 4 timed powerups (`0x47dc60`/`0x47e610`–`0x47e660`/`0x441410`/`0x440bf0`: `freeze` shatter & icy tint, `sleep` immunity, airborne `cBombBird` downing, `lava_boots`/`ice_boots` ice traction + fire-spike/lava immunity + respawn clear `0x47d9a0`), `[condition]`/`[bonus]` HUD timers (`0x478a90`/`0x47ddc0`), `cSecretTrigger` sibling folder disabling (`0x428d50`), and `--unlock-all` CLI flag (default `false` in `hero_main.cpp`). Desktop build (`0` warnings) + `26/26` M5 CTests PASS (`recon/m5_tests.log`, `recon/m5_tests_part2.log`, `recon/m5_tests_retest.log`). See `recon/b8g_parity_roadmap.md` (**M6** optional DTM UI — confirm with user — or **M7** Android APK `versionCode 9` is next).
+- **APK:** `port/platform/android/app/build/outputs/apk/debug/app-debug.apk` (SHA-256 `49c49ab8a4ab24d5c3d199785067d9eb7d842153d774ebe274cbfb55e945f6c8`).
+- Git remains user-managed on `path-b8`; no `src/` or original assets were modified.
+
+## Historical B8f completion handoff — 2026-12-09
+
+**B8f** (English localization, `settings.agc` v2 `Language` toggle, Overworld `FlowScreen::Overworld`, Island Shop `shop_core` + `PortableSave` v3, Level-Complete tally, Controls, Credits, and Ending `final0..6`) is **DONE** on `work` profile (`path-b8`); **B8** remains `IN PROGRESS` (**B8g** queued next pending user go-ahead).
+
+Read `recon/b8f_results.md`, `recon/b8f_evidence.md`, and `NOTES.md §11.59`:
+- `settings.hpp/.cpp` and `localization.hpp/.cpp` (`localization_core`) provide RU/EN switching (`Language`) with v1/v2 `settings.agc` compatibility.
+- `shop.hpp/.cpp` (`shop_core`), `portable_save.hpp/.cpp` (v1/v2/v3), `level_catalog.hpp/.cpp`, `player_flow.hpp/.cpp`, `flow_menu.cpp`, `gameplay_hud.hpp/.cpp`, and `hero_main.cpp` implement Overworld, Shop, Tally, Controls, Credits, and Ending.
+- **Verification:** `python3 tools/dev.py build` PASS with `0` warnings (`recon/b8f_build.log`); focused UI/settings/save/catalog CTests (`12/12`) PASS; `python3 tools/dev.py test` **76/76** CTest PASS in `1003.34s` (`recon/b8f_tests.log`).
+- Git remains user-managed on `path-b8`; no `src/` or original assets were modified.
+
+## Historical B8e completion handoff — 2026-12-09
+
+**B8e** (Deferred B6 audio fidelity: spatial attenuation/panning `0x4964d0`/`0x496b60`, `music_fade`, `HERO_WATER_IDLE`/`HERO_AIR_CHARGE` loops `0x413900`/`0x496c80`, and `HERO_STAIR`/`HERO_ROPE`/`HERO_AIR_WARNING`/`HERO_WATER_DROP` cues) is **DONE** on `work` profile (`path-b8`); **B8** remains `IN PROGRESS` (**B8f**–**B8g** queued, **B8f** next pending user go-ahead).
+
+Read `recon/b8e_results.md`, `recon/b8e_evidence.md`, and `NOTES.md §11.58`:
+- `SoundCatalog` / `AudioBackend` (`port/include/alexgordon/audio.hpp`, `port/src/audio.cpp`) implement `compute_spatial_mix(...)`, `effect_at(...)`, `music_fade(...)`, and `set_loop(...)`.
+- `LevelSession`, `GameplayAudio`, and `port/src/hero_main.cpp` thread world positions, `air`/`maximum_air`, loops, and `500 ms` music fades.
+- **Verification:** `python3 tools/dev.py build` PASS with `0` warnings (`recon/b8e_build.log`); focused `audio` CTests (`4/4`) PASS; `python3 tools/dev.py test` **74/74** CTest PASS in `1209.05s` (`recon/b8e_tests.log`).
+- Git remains user-managed on `path-b8`; no `src/` or original assets were modified.
+
+## Historical B8d completion handoff — 2026-12-09
+
+**B8d** (Water, particles & special rendering effects: `cSkewTile` `204`,
+`cWaterfall` `205`, `cBlinkLight` `210`, `cEffectSource` `214`,
+`cBubbleSource` `1120`, `cWaterCaustic` `1127`, `ParticlePool`, and B8c2/B8c3
+deferred particle bursts) is **DONE** on `work` profile (`path-b8`); **B8**
+remains `IN PROGRESS` (**B8e**–**B8g** queued, **B8e** next pending user go-ahead).
+
+Read `recon/b8d_results.md`, `recon/b8d_evidence.md`, and `NOTES.md §11.57`:
+- `205`, `210`, `214`, and `1120` are registered in `port/src/scene.cpp` (`204`
+  and `1127` already whitelisted); `effects_core`
+  (`port/include/alexgordon/effects.hpp` / `port/src/effects.cpp`) implements
+  all B8d visual actors and the bounded visual-RNG `ParticlePool`.
+- Integrated into `LevelSession` (decode, tick, death-retry/reset, B8c2/B8c3
+  bursts) and `port/src/hero_main.cpp` `draw(...)` alongside `WaterScene`.
+- **Verification:** `python3 tools/dev.py build` PASS with `0` warnings
+  (`recon/b8d_build.log`); `effects_unit` (`4` checks) and `effects_corpus`
+  (`719` checks across all 51 maps) PASS; `python3 tools/dev.py test`
+  **74/74** CTest PASS in `1216.72s` (`recon/b8d_tests.log`).
+- Git remains user-managed on `path-b8`; no `src/` or original assets were
+  modified.
+
+## Historical B8c3 completion handoff — 2026-12-09
+
+**B8c3** (World 1–5 hazards, traps & lose triggers: `cSpike` `206`,
+`cPressUnit` `1110`, `cRollingStone` `1111`, `cRollingBarell` `1112`,
+`cTrap` `1113`, `cMine` `1124`, `cLoseTrigger` `1126`) is **DONE** on `work`
+profile (`path-b8`); **B8** remains `IN PROGRESS` (**B8d**–**B8g** queued,
+**B8d** next pending user go-ahead).
+
+Read `recon/b8c3_results.md`, `recon/b8c3_evidence.md`, and `NOTES.md §11.56`:
+- All 7 B8c3 `typeId`s are registered in `port/src/scene.cpp`; `hazards_core`
+  (`port/include/alexgordon/hazards.hpp` / `port/src/hazards.cpp`) implements
+  `HazardDefinitions` (`trap.ini`, `mine.ini`) and all 7 hazard families.
+  `cCannon` (`1115`) and `cLaunchStone` (`1123`) confirmed unused.
+- Integrated into `LevelSession` (decode, tick, hero contacts, death-retry
+  resets, quads) and `GameplayAudio` (`hazard_sounds`).
+- **Verification:** `python3 tools/dev.py build` PASS with `0` warnings
+  (`recon/b8c3_build.log`); `./port/build-work/hazards_tests` PASS (`61`
+  checks); `python3 tools/dev.py test` `72/72` CTest PASS in `997.15s`
+  (`recon/b8c3_tests.log`), including `hero_trace_rates`.
+- Git remains user-managed on `path-b8`; no `src/` or original assets were
+  modified.
+
+## Historical B8c2 completion handoff — 2026-12-09
+
+**B8c2** (World 1–5 non-turtle `cWarrior` `1107`, `cFishWarrior` `1119`,
+`cBombBird` `1122`, `cBullet`, and `cDynamicCoin` `1118` drops) is **DONE** on
+`work` profile (`path-b8`); **B8** remains `IN PROGRESS` (**B8c3**–**B8g**
+queued, **B8c3** next pending user go-ahead).
+
+Read `recon/b8c2_results.md`, `recon/b8c2_evidence.md`, and `NOTES.md §11.55`:
+- `1119` and `1122` are registered in `port/src/scene.cpp`; `enemies_core`
+  (`port/include/alexgordon/enemies.hpp` / `port/src/enemies.cpp`) implements
+  `EnemyDefinitions`, `BulletState`, `spawn_enemy_drops`, non-turtle `cWarrior`
+  (`267` instances; `78` variant `7` turtles remain untouched in `turtles.cpp`),
+  `cFishWarrior` (`141` instances), and `cBombBird` (`34` instances).
+- Integrated into `LevelSession`, `GameplayAudio`, and `PortableSave` (defeated
+  enemies persist across checkpoint saves and survive death retries).
+- **Verification:** `python3 tools/dev.py build` PASS with `0` warnings
+  (`recon/b8c2_build.log`); `./port/build-work/enemies_tests` PASS (`9` unit +
+  `42` corpus checks); `python3 tools/dev.py test` `70/70` CTest PASS in
+  `958.21s` (`recon/b8c2_tests.log`), including `hero_trace_rates`.
+- Git remains user-managed on `path-b8`; no `src/` or original assets were
+  modified.
+
+## Historical B8c2.1 handoff — 2026-12-09
+
+**B8c2.1** (corpus tag scan, `.ini` dump, and binary evidence extraction for
+World 1–5 enemies and dynamic spawns) is **DONE** on `work` profile
+(`path-b8`); **B8c2** remains `IN PROGRESS` (**B8c2.2–B8c2.5** ready to
+implement in a fresh session without re-running `rea`).
+
+Read `recon/b8c2_map_tags.json`, `recon/b8c2_object_inis.txt`,
+`recon/b8c2_evidence_01.json`..`22.json`, and `NOTES.md §11.54`:
+- **Corpus counts (`51` maps):** `1107` (`cWarrior`) = `345` across 30 maps
+  (`tag 145` in `0..8`, no `tag 55` on any instance; `78` are variant `7`
+  turtles, `267` are non-turtle variants); `1119` (`cFishWarrior`) = `141`
+  across 10 maps (`tag 139` in `0..4`); `1122` (`cBombBird`) = `34` across
+  7 maps (`tag 139` in `0..2`).
+- **Recovered variant tables (`rea@7.0.0` + Ghidra `12.2`):**
+  - `cWarrior` (`0x44a530`): `0=dog` (`1.2`), `1=panda`, `2=hiena` (`1.3`),
+    `3=archer` (`throw_id=2` `arrow.tga`), `4=hippo` (`throw_id=1` `stone1.tga`),
+    `5=beaver`, `6=hedgehog` (`damage_on_contact=1`), `7=turtle` (keep in
+    `turtles.cpp` untouched), `8=bars/bars.ini`.
+  - `cFishWarrior` (`0x443040`): `0=fish.ini` (`0.9`), `1=shark.ini`,
+    `2=fly_bird.ini`, `3=jump_fish.ini`, `4=kamikaze.ini` (`0.65`).
+  - `cBombBird` (`0x43b950`): `0=ride_bomb.ini` (drops `bomb.tga` `cBullet`),
+    `1=ride_bird.ini`, `2=ride_fish.ini` (`0.9`), `3=ride_shark.ini`.
+  - `cBullet` (`0x43e550`/`0x4401e0`) and `cBox::Contact` (`0x456420` in
+    `recon/b8c1_evidence_27.json`) recovered.
+- **Host tool note:** `rea@7.0.0` requires
+  `JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 GHIDRA_INSTALL_DIR=/home/user/tools/ghidra_12.2_PUBLIC`
+  (keep system default Java 21 untouched for Android Gradle).
+- **State:** No `src/`, `port/`, or original asset files were modified; no
+  builds/tests were run in this unit (`68/68` B8c1 CTest remains latest);
+  Git remains user-managed on `path-b8`.
+- **Next:** Summarize `recon/b8c2_evidence.md` from `01..22.json`, then
+  implement **B8c2.2** (`cBullet`/`cDynamicCoin`), **B8c2.3** (non-turtle
+  `cWarrior`), **B8c2.4** (`cFishWarrior`/`cBombBird`), and **B8c2.5**
+  (`LevelSession`/`GameplayAudio`/`PortableSave`/tests/full verification).
+
+## Current B8c1 completion handoff — 2026-12-09
+
+**B8c1** (World 1 completion & interactive platforms/surfaces: `cDestroySurface`
+208, `cJumpadBack` 209, `cElevator` 1101, `cJumpad` 1102, `cStair` 1109, `cBox`
+1116, `cFallSurface` 1117) is **DONE** on `work` profile (`path-b8`); **B8**
+remains `IN PROGRESS` (`B8c2`–`B8g` queued, **B8c2** next pending user
+go-ahead).
+
+Read `recon/b8c1_results.md`, `recon/b8c1_evidence.md`, and `NOTES.md §11.53`:
+- All 7 B8c1 `typeId`s are registered in `port/src/scene.cpp` and implemented in
+  `port/include/alexgordon/platforms.hpp` / `port/src/platforms.cpp`, with
+  `HeroSimulation` (`launch`, `apply_platform_carry`, `set_climbing`),
+  `LevelSession`, and `GameplayAudio` integration.
+- **Verification:** `python3 tools/dev.py build` PASS with 0 warnings
+  (`recon/b8c1_build.log`); `./port/build-work/platforms_tests` PASS (`85` checks);
+  `python3 tools/dev.py test` `68/68` CTest PASS in `712.67s`
+  (`recon/b8c1_tests.log`), including `platforms_unit`, `platforms_corpus`,
+  `level_catalog_corpus`, `hero_trace_rates`, `checkpoint_corpus`, and
+  `session_corpus`.
+- Git remains user-managed on `path-b8`; no `src/` or original assets were
+  modified.
+
+## Current B8b completion handoff — 2026-12-08
+
+**B8b** (multi-level loading, `map.header[1]`/`header[5]` modes, overworld
+catalog & progression, versioned portable save v1+v2) is **DONE** on `work`
+profile (`path-b8`); **B8** remains `IN PROGRESS` (`B8c`–`B8g` queued,
+**B8c** next pending user go-ahead).
+
+Read `recon/b8b_results.md`, `recon/b8b_progression_evidence.md`, and
+`NOTES.md §11.52`:
+- All 19 pickup kinds (`0..18`), `map.header[1]`/`header[2]` collection-goal
+  bonus mode, `map.header[5]`/`header[4]` wave-spawn mode (ordered by `tag 157`),
+  50-level `map.map` catalog (`level_catalog.hpp/.cpp`), versioned `PortableSave`
+  (v1 backward-compatible + v2 multi-level/progression), and `FlowAction::NextLevel`
+  / `ActiveLevel` reload (`theme1..5.ogg` / `bonus.ogg`) are implemented.
+- **Verification:** `python3 tools/dev.py build` PASS with 0 warnings
+  (`recon/b8b_build.log`); `python3 tools/dev.py test` `66/66` CTest PASS in
+  `278.68s` (`recon/b8b_tests.log`), including `hero_trace_rates`,
+  `level_catalog_unit`/`corpus` (all 50 levels loaded & ticked),
+  `portable_save_unit`/`corpus`, `pickup_unit`/`corpus`, `checkpoint_corpus`,
+  and `session_corpus`.
+- Git remains user-managed on `path-b8`; no `src/` or original assets were
+  modified.
+
+## Current B8a completion handoff — 2026-12-08
+
+**B8a** (corpus-wide inventory, progression & localization audit) is **DONE**
+on `work` profile; **B8** is `IN PROGRESS` (`B8b`–`B8g` queued, **B8b** next
+pending user go-ahead).
+
+Read `recon/b8a_corpus_inventory.md` and `NOTES.md §11.51`. Generated
+`tools/inventory_b8a.py` and `recon/b8a_corpus_inventory.json` from saved
+repository evidence (`recon/map_parse.jsonl`, `recon/dtm_parse.json`,
+`tools/data_inventory.json`, `recon/phase3_formats.md` `0x40d460`) plus
+`port/src/` inspection:
+- 51 maps audited: 38 distinct `n2_types` (11 `implemented`, 6 `partial`, 21
+  `unimplemented`). `level_session.cpp` currently locks saves to `map1-1.map`
+  and rejects `map.header[1]`/`header[5]` modes.
+- 29 DTM `blockA` modules: 3 `implemented`, 6 `partial`, 20 `unimplemented`.
+- Localization: `v1.0.3 RUS` ships only 290 CP1251 Russian strings in
+  `Resources.dtm` `blockC`; B8f needs a portable English string table and
+  `settings.agc` language toggle.
+- Sandbox note: `/mnt/c/...` and `rea`/Ghidra are outside the sandbox mount;
+  no `src/` or `port/` code, assets, or Git commits were modified.
+
 ## Current B7e / B7 completion handoff — 2026-12-07
 
 B7e and B7 are **DONE at user-reported partial phone-acceptance scope**.

@@ -55,15 +55,23 @@ TurtleDefinitions::TurtleDefinitions(const AssetSource& assets) {
         c.image=load_map_image(assets,c.path).image;c.frame_width();c.frame_height();return c;};
     for(std::size_t n=0;n<idle_.size();++n)idle_[n]=load("idle"+std::to_string(n));
     move_=load("move");
+    if(const auto n=ini.get("snd_step","name"))step_sound_name_=n->utf8;
+    step_sound_period_ms_=static_cast<std::uint32_t>(std::max(0,ini.integer("snd_step","period").value_or(0)));
+    step_sound_offset_ms_=static_cast<std::uint32_t>(std::max(0,ini.integer("snd_step","offset").value_or(0)));
 }
-std::vector<TurtleSpawn> decode_turtle_spawns(const ObjectScene& objects) {
+std::vector<TurtleSpawn> decode_turtle_spawns(const ObjectScene& objects,bool skip_other_variants) {
     std::vector<TurtleSpawn> out;
     for(std::size_t n=0;n<objects.scene.instances.size();++n) {
         const auto& i=objects.scene.instances[n];if(i.type!=1107)continue;
         const auto p=i.position();
-        if(!i.decoded || i.original_index!=n || !p || !std::isfinite((*p)[0]) || !std::isfinite((*p)[1]) ||
-           number(i,145,6)!=7 || number(i,55,2)!=0)
+        if(!i.decoded || i.original_index!=n || !p || !std::isfinite((*p)[0]) || !std::isfinite((*p)[1]))
             throw std::runtime_error("Unsupported turtle identity/variant/vertical patrol");
+        const auto variant=number(i,145,6);
+        const auto vertical=number(i,55,2);
+        if(variant!=7 || vertical!=0) {
+            if(skip_other_variants)continue;
+            throw std::runtime_error("Unsupported turtle identity/variant/vertical patrol");
+        }
         const auto raw=number(i,54,2);
         const auto signed_distance=static_cast<std::int16_t>(raw<32768?static_cast<int>(raw):static_cast<int>(raw)-65536);
         out.push_back({n,{(*p)[0],(*p)[1]},signed_distance,number(i,53,4),number(i,140,4),

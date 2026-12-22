@@ -7,9 +7,11 @@ namespace ag {
 struct QuadVertex {
     float x = 0, y = 0, u = 0, v = 0;
     std::array<std::uint8_t,4> color{255,255,255,255};
+    float mu = 0, mv = 0;
 };
 struct DrawQuad {
     std::shared_ptr<const Image> image;
+    std::shared_ptr<const Image> mask_image;
     // Top-left, top-right, bottom-right, bottom-left; normalized texture UVs.
     // Positions use the 800x600 logical screen; vertices may form arbitrary quads.
     std::array<QuadVertex,4> vertices{};
@@ -17,6 +19,7 @@ struct DrawQuad {
     // in the shader, including negative coordinates; textures stay clamp-to-edge.
     bool repeat = false;
     bool additive = false;
+    bool modulate2x = false;
 };
 // Portable renderer: ordered straight-alpha textured quads, interpolated vertex tint,
 // nearest sampling and clamp-to-edge. No original game rendering claim.
