@@ -18,12 +18,13 @@ android {
         applicationId 'org.alexgordon.study'
         minSdk 26
         targetSdk 35
-        versionCode 4
-        versionName '0.1-b7e'
+        versionCode 8
+        versionName '0.1-b8g4'
         ndk { abiFilters 'arm64-v8a' }
         externalNativeBuild {
             cmake {
                 arguments '-DANDROID_STL=c++_shared', '-DBUILD_TESTING=OFF',
+                    '-DCMAKE_CXX_FLAGS_DEBUG=-O2 -g',
                     '-DCMAKE_JOB_POOLS=ag_compile=4', '-DCMAKE_JOB_POOL_COMPILE=ag_compile',
                     "-DAG_ANDROID_SOURCES=${nativeSources.absolutePath}"
                 targets 'alexgordon_hero'

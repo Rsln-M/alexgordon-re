@@ -3,6 +3,7 @@
 #include "alexgordon/hero_animation.hpp"
 #include "alexgordon/level_scene.hpp"
 #include "alexgordon/scene.hpp"
+#include "alexgordon/turtle_combat.hpp"
 #include <array>
 #include <cstdint>
 #include <memory>
@@ -39,6 +40,7 @@ private:
 
 struct JumpadSpawn {
     std::size_t original_index = 0;
+    std::optional<std::size_t> folder_index;
     std::size_t layer = 0;
     CollisionVec position;
     CollisionBounds authored_bounds;
@@ -56,22 +58,32 @@ struct JumpadState {
     int state = 0; // 0 = idle, 1 = active
     int cooldown_ms = 0;
     float angle_degrees = 0;
+    CollisionVec deform_dir{0.0f, 1.0f}; // +0x248/+0x24c
+    std::array<CollisionVec, 4> vertex_offsets{}; // +0x228..+0x244
     bool enabled = true;
     HeroAnimationPlayer animation;
 };
 
 std::vector<JumpadSpawn> decode_jumpad_spawns(const AssetSource&, const ObjectScene&);
 void reset_jumpad(JumpadState&, const JumpadDefinitions&);
-// Returns true if hero was launched; impulse & boost_ms are set.
-bool trigger_jumpad(JumpadState&, const JumpadDefinitions&, CollisionVec& out_impulse, unsigned& out_boost_ms, std::string& out_sound);
+// Binary 0x470a20 (+0x6c=0x800) / 0x470fc0 / 0x41bed0: non-sphere jumpads require Alex's feet
+// to land on the upper surface while descending/grounded; sphere jumpads accept full AABB overlap.
+bool jumpad_hero_can_trigger(const JumpadState&, const JumpadDefinitions&,
+                             float hero_x0, float hero_y0, float hero_x1, float hero_y1,
+                             float hero_vy, bool hero_can_bounce);
+// Binary 0x470c30: returns true if hero was launched; impulse & boost_ms are set.
+bool trigger_jumpad(JumpadState&, const JumpadDefinitions&, CollisionVec hero_center,
+                    CollisionVec& out_impulse, unsigned& out_boost_ms, std::string& out_sound);
 void tick_jumpad(JumpadState&, const JumpadDefinitions&);
 
 struct JumpadBackSpawn {
     std::size_t original_index = 0;
+    std::optional<std::size_t> folder_index;
     std::size_t layer = 0;
     CollisionVec position;
     CollisionBounds authored_bounds;
     float angle_degrees = 0;
+    std::array<CollisionVec, 4> vertex_offsets{};
     std::shared_ptr<const Image> image;
     std::uint16_t proto_flags = 0;
 };
@@ -109,6 +121,7 @@ struct ElevatorState {
     bool solid = true;
     bool mirror_x = false;
     bool reverse = false;
+    bool waiting_for_hero = false;
     bool hero_on = false;
     bool initial_pause = true;
     bool started_sound_played = false;
@@ -194,6 +207,9 @@ struct BoxState {
 
 std::vector<BoxSpawn> decode_box_spawns(const AssetSource&, const ObjectScene&);
 void reset_box(BoxState&);
+// Binary 0x456420 + 0x45d350 + 0x45d210: 5..9 drops with vx in [1,3], vy in [3,8], angle in [0,pi].
+std::vector<DropState> spawn_box_drops(CollisionVec origin, unsigned lives, float health,
+                                       std::uint32_t& motion_rng, std::uint32_t& kind_rng);
 
 struct StairNode {
     std::size_t original_index = 0;
@@ -203,16 +219,38 @@ struct StairNode {
     CollisionBounds authored_bounds;
     std::shared_ptr<const Image> image;
     std::uint16_t proto_flags = 0;
+    std::int32_t tag99 = 0;
     std::int8_t tag100 = 0;
     bool is_rope = false;
+    bool held = false; // +0x1f2: pinned by hero (0x41ebb0/0x41ed40), cleared in 0x475520/0x4757c0.
+    float seg_len = 16.0f;
+    float angle = 0.0f;
+    float angular_vel = 0.0f;
+    float sag_vel = 0.0f;
+
+    CollisionVec center() const {
+        return {position.x + authored_bounds.x + authored_bounds.width * 0.5f,
+                position.y + authored_bounds.y + authored_bounds.height * 0.5f};
+    }
+    CollisionVec spawn_center() const {
+        return {spawn_position.x + authored_bounds.x + authored_bounds.width * 0.5f,
+                spawn_position.y + authored_bounds.y + authored_bounds.height * 0.5f};
+    }
+    void set_center(CollisionVec c) {
+        position.x = c.x - (authored_bounds.x + authored_bounds.width * 0.5f);
+        position.y = c.y - (authored_bounds.y + authored_bounds.height * 0.5f);
+    }
 };
 
 struct StairChain {
     std::size_t folder_index = 0;
+    std::int8_t sort_mode = 0; // cFolder tag 48: 1=sort X, 2=sort Y, 0=file order.
     std::vector<StairNode> nodes;
-    bool is_rope = false;
+    bool is_rope = false;         // tag101 != 0 (vertical hanging rope/ladder).
+    bool is_static_ladder = false; // (tag100 & 1) != 0 (static ladder, not rope).
     float min_x = 0, min_y = 0, max_x = 0, max_y = 0;
-    float slope = 1.0f;
+    float slope = 0.0f;
+    float total_length = 0.0f;
     float angle = 0;
     float angular_vel = 0;
 };
@@ -220,5 +258,7 @@ struct StairChain {
 std::vector<StairChain> decode_stair_chains(const AssetSource&, const ObjectScene&);
 void reset_stair_chain(StairChain&);
 void tick_stair_chain(StairChain&);
+// Binary 0x41ebb0 (vertical) & 0x41ed40 (horizontal/diagonal) post-collision rope pin.
+void update_stair_chain_held(StairChain&, CollisionVec hand_pos, float hero_dist);
 
 } // namespace ag

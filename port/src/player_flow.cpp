@@ -106,7 +106,7 @@ std::vector<FlowButton> PlayerFlow::buttons() const {
             const auto& prog=progress_?*progress_:empty_progress;
             for(unsigned i=0;i<world_levels.size()&&i<11;++i) {
                 const auto* e=world_levels[i];
-                const bool unlocked=is_level_unlocked(*catalog_,prog,e->map_path);
+                const bool unlocked=unlock_all_levels_||is_level_unlocked(*catalog_,prog,e->map_path);
                 const bool done=std::find(prog.completed_levels.begin(),prog.completed_levels.end(),e->id)!=prog.completed_levels.end();
                 std::string label=e->id+" "+localized_dtm_string(lang,e->name_key,e->russian_name);
                 if(done)label+=" ["+std::string(ui_text(lang,UiText::CompletedTag))+"]";
@@ -246,9 +246,9 @@ FlowEffect PlayerFlow::dispatch(FlowAction a) {
                 const auto* e=world_levels[idx];
                 const CampaignProgress empty_progress;
                 const auto& prog=progress_?*progress_:empty_progress;
-                if(prog.total_stars<e->stars_required) {
+                if(!unlock_all_levels_&&prog.total_stars<e->stars_required) {
                     notify(ui_text(active_language(),UiText::NoticeNotEnoughStars));
-                } else if(!is_level_unlocked(*catalog_,prog,e->map_path)) {
+                } else if(!unlock_all_levels_&&!is_level_unlocked(*catalog_,prog,e->map_path)) {
                     notify(ui_text(active_language(),UiText::NoticeLevelLocked));
                 } else {
                     selected_map_path_=e->map_path;

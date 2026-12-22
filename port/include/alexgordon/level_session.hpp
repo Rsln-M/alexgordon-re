@@ -18,12 +18,20 @@ namespace ag {
 // session; no legacy profile import. Lifecycle: recon/b5d2_lifecycle_evidence.md.
 enum class SessionPhase {Playing, Dying, AwaitingRetry, GameOver, Winning, Completed};
 enum class LifecycleEvent {Death, LifeLost, Restart, GameOver};
+enum class BonusEndReason {None, Cleared, Timeout, Died};
 struct LevelSessionState : HeroVitals {
     std::uint32_t score=0, collected=0, stars=0, star_bits=0;
     CollisionVec respawn_position;
     std::optional<std::size_t> checkpoint;
     unsigned lives=3; // Fresh normal profile default, 0x478a90.
+    // 0x47dc60 / 0x47b020 / 0x47e610..0x47e660 timed powerups (ms remaining).
+    unsigned freeze_ms=0;     // kind 14: 10000 ms
+    unsigned sleep_ms=0;      // kind 15: 10000 ms
+    unsigned lava_boots_ms=0; // kind 16: 15000 ms
+    unsigned ice_boots_ms=0;  // kind 17: 15000 ms
+    bool has_boots_protection() const {return lava_boots_ms>0||ice_boots_ms>0;} // 0x47e660
     SessionPhase phase=SessionPhase::Playing;
+    BonusEndReason bonus_end_reason=BonusEndReason::None;
 };
 struct PositionedSound {
     std::string key;
@@ -49,7 +57,7 @@ struct SessionActor {
 };
 struct SessionPickup : SessionActor {PickupSpawn spawn;};
 struct SessionCheckpoint : SessionActor {CheckpointSpawn spawn;bool activated=false;};
-struct SessionTurtle : SessionActor {TurtleSpawn spawn;TurtleSimulation simulation;std::uint16_t offscreen_ticks=0;};
+struct SessionTurtle : SessionActor {TurtleSpawn spawn;TurtleSimulation simulation;std::uint16_t offscreen_ticks=0;std::uint32_t step_sound_ms=0;};
 struct SessionDrop : SessionActor {DropState motion;std::uint16_t offscreen_ticks=0;};
 struct CombatEvent {std::size_t turtle=0;bool defeated=false,hero_damaged=false;unsigned drops=0;CollisionVec position{};};
 struct CheckpointEvent {std::size_t original_index=0;CollisionVec position;};
@@ -82,7 +90,10 @@ public:
     bool collection_goal_mode() const {return collection_goal_mode_;}
     std::size_t total_goal_coins() const {return pickups_.size();}
     unsigned bonus_ticks_remaining() const {return bonus_ticks_remaining_;}
+    unsigned bonus_duration_ticks() const {return bonus_duration_ticks_;}
+    std::uint32_t max_pickup_score() const {return max_pickup_score_;}
     std::uint8_t wave_spawn_count() const {return wave_spawn_count_;}
+    unsigned wave_lifetime_ticks() const {return wave_lifetime_ticks_;}
     const HeroLevel& hero() const {return hero_;}
     const LevelSessionState& state() const {return state_;}
     const std::vector<SessionPickup>& pickups() const {return pickups_;}
@@ -111,6 +122,7 @@ public:
     const std::vector<MineState>& mines() const {return mines_;}
     const std::vector<std::string>& hazard_sounds() const {return hazard_sounds_;}
     const std::vector<PositionedSound>& positioned_sounds() const {return positioned_sounds_;}
+    bool air_recharging() const {return air_recharging_;}
     const EffectsScene& effects() const {return *effects_;}
     const GuidanceSystem& guidance() const {return *guidance_;}
     const std::vector<CompletionEvent>& completion_events() const {return completion_events_;}
@@ -185,15 +197,29 @@ private:
     std::vector<PickupEvent> events_;
     std::vector<LifecycleEvent> lifecycle_events_;
     bool retry_requested_=false;
+    bool air_recharging_=false;
+    unsigned climb_cooldown_=0;
+    struct RopeAttachment {
+        std::optional<std::size_t> chain_index;
+        float dist=0.0f;
+        float angle=0.0f;
+        float ang_vel=0.0f;
+        float ang_acc=0.0f;
+        int prev_dir=0;
+        int prev_vertical=0;
+    } rope_attach_;
     std::string map_path_;
     bool collection_goal_mode_=false;
     unsigned bonus_duration_ticks_=0,bonus_ticks_remaining_=0;
+    std::uint32_t max_pickup_score_=0;
     std::uint8_t wave_spawn_count_=0;
     unsigned wave_lifetime_ticks_=0;
     std::vector<std::size_t> wave_order_;
     std::size_t wave_cursor_=0;
     unsigned wave_active_count_=0;
     std::vector<unsigned> wave_ticks_remaining_;
+    std::vector<unsigned> wave_age_ticks_;
+    void finish_bonus_level(BonusEndReason reason);
     std::uint64_t save_content_=0;
     bool save_supported_=false;
     std::uint32_t width_=0,height_=0;

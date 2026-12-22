@@ -1,0 +1,13 @@
+Environment: work (Ubuntu / WSL on Windows)
+Assets: /mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS
+Build: /home/user/re/alexgordon/port/build-work
+hero_instance=42 layer=26 WRF_segments=124 spawn=-5831,-57 tick_ms=10
+Hero, pickups, checkpoints, turtle combat/drops and entrance completion.
+pickups=181 checkpoints=3 turtles=5 entrances=1 tutorials=8 secrets=1 score=0 health=4
+video=x11 GL_VERSION=OpenGL ES 3.2 Mesa 26.2.4-1ubuntu1~26.04.1 renderer=llvmpipe (LLVM 22.1.2, 256 bits)
+Quad smoke 800x600 drawable=800x600 textures/order/alpha/mirror/repeat/tint/clipping/input PASS
+Quad smoke 1200x600 drawable=1200x600 textures/order/alpha/mirror/repeat/tint/clipping/input PASS
+Quad smoke 600x900 drawable=600x900 textures/order/alpha/mirror/repeat/tint/clipping/input PASS
+Quad smoke 1024x768 drawable=1024x768 textures/order/alpha/mirror/repeat/tint/clipping/input PASS
+Quad renderer graphical smoke PASS checks=304
+B5e1 graphical smoke PASS (portable draw; original runtime unobserved)

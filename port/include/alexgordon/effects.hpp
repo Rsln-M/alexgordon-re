@@ -48,15 +48,16 @@ struct WaterfallActor {
     std::array<float, 7> geometry{};
     std::array<float, 2> parallax{1.0f, 1.0f};
     std::array<std::array<std::uint8_t, 4>, 4> color{};
-    std::shared_ptr<const Image> image;
+    std::shared_ptr<const Image> image;           // proto tag 12 (static silhouette / base)
+    std::shared_ptr<const Image> secondary_image; // proto tag 13 (scrolling water/lava texture)
     bool mirror_x = false;
     bool mirror_y = false;
     bool additive = false;
-    float angle_rad = 0.0f;    // tag 92 (0x5c) * pi / 180
-    float tile_scale_x = 1.0f; // tag 93 (0x5d)
-    float tile_scale_y = 1.0f; // tag 94 (0x5e)
+    float angle_rad = 0.0f;         // tag 92 (0x5c) * pi / 180
+    float tile_scale_x = 1.0f;      // tag 93 (0x5d)
+    float tile_scale_y = 1.0f;      // tag 94 (0x5e)
     std::uint16_t period_ms = 1000; // tag 95 (0x5f)
-    std::uint8_t mode = 0;     // tag 96 (0x60)
+    std::uint8_t mode = 0;          // tag 96 (0x60) overlay alpha
     std::uint32_t timer_ms = 0;
 };
 
@@ -108,20 +109,40 @@ enum class ParticlePreset {
     StoneDebris
 };
 
+// Binary-verified ParticleTemplate (0x432cc0 / 0x42ca60 / 0x431710 / 0x431f50).
+struct ParticleTemplate {
+    std::uint16_t flags = 0x15; // 0x02=additive, 0x04=scale, 0x08=rot, 0x10=colorize, 0x80=sin_drift
+    float drag = 1.0f;
+    float gx = 0.0f, gy = 0.0f;
+    float split_t = 0.5f;
+    int loops = 1;
+    std::array<float, 3> scale{1.0f, 1.0f, 1.0f};
+    std::array<float, 3> r{255.0f, 255.0f, 255.0f};
+    std::array<float, 3> g{255.0f, 255.0f, 255.0f};
+    std::array<float, 3> b{255.0f, 255.0f, 255.0f};
+    std::array<float, 3> a{255.0f, 255.0f, 0.0f};
+    int sin_period_ms = 0;
+    float sin_amp = 0.0f;
+    std::shared_ptr<const Image> image;
+};
+
+// Binary-verified emitter distribution shape (0x432890: 0=Point, 1=Line, 5=Disc).
+struct ParticleShape {
+    int type = 0;
+    float x = 0.0f, y = 0.0f;
+    float dx = 0.0f, dy = 0.0f;     // Line delta
+    float sx = 1.0f, sy = 1.0f;     // Disc scale
+    float r_min = 0.0f, r_max = 0.0f; // Disc radius range
+};
+
 struct ParticleInstance {
     bool active = false;
-    bool additive = false;
     std::size_t layer = 0;
     std::size_t original_index = 0;
-    std::shared_ptr<const Image> image;
+    ParticleTemplate tmpl{};
     float x = 0.0f, y = 0.0f;
     float vx = 0.0f, vy = 0.0f;
-    float gravity = 0.0f;
-    float drag = 0.99f;
-    float scale_start = 1.0f, scale_end = 1.0f;
-    float alpha_start = 255.0f, alpha_end = 0.0f;
     float rotation = 0.0f, angular_vel = 0.0f;
-    std::array<std::uint8_t, 3> rgb{255, 255, 255};
     std::uint32_t age_ms = 0;
     std::uint32_t lifetime_ms = 500;
 };
@@ -131,22 +152,31 @@ struct ParticleEmitter {
     bool continuous = true;
     std::size_t layer = 0;
     std::size_t original_index = 0;
-    float x = 0.0f, y = 0.0f;
+    ParticleShape pos_shape{};
+    ParticleShape vel_shape{};
+    ParticleTemplate tmpl{};
+    std::uint32_t base_life_ms = 500;
+    std::uint32_t rand_life_ms = 0;
     float rate_hz = 20.0f;
     float accum = 0.0f;
+    bool use_preset_fallback = false;
     ParticlePreset preset = ParticlePreset::BubbleSmall;
 };
 
 class ParticlePool {
 public:
     static constexpr std::size_t kMaxParticles = 512;
-    static constexpr std::size_t kMaxEmitters = 128;
+    static constexpr std::size_t kMaxEmitters = 512;
 
     explicit ParticlePool(std::uint32_t visual_seed = 1);
     void load_assets(const AssetSource&);
     void reset();
     void add_continuous_emitter(ParticlePreset preset, float x, float y, std::size_t layer,
                                 std::size_t original_index, float rate_hz);
+    void add_template_emitter(const ParticleTemplate& tmpl, const ParticleShape& pos_shape,
+                              const ParticleShape& vel_shape, std::uint32_t base_life_ms,
+                              std::uint32_t rand_life_ms, std::size_t layer,
+                              std::size_t original_index, float rate_hz);
     void spawn_burst(ParticlePreset preset, float x, float y, std::size_t layer,
                      std::size_t original_index = 0);
     void tick();
@@ -155,14 +185,22 @@ public:
     std::size_t active_particle_count() const;
     std::size_t emitter_count() const { return emitters_.size(); }
 
+    const std::shared_ptr<const Image>& fx_image(const std::string& name) const;
+
 private:
     std::uint32_t next_rng();
     float rand_unit();
+    void sample_shape(const ParticleShape& s, float& out_x, float& out_y);
+    void spawn_from_template(const ParticleTemplate& tmpl, const ParticleShape& pos_shape,
+                             const ParticleShape& vel_shape, std::uint32_t base_life_ms,
+                             std::uint32_t rand_life_ms, std::size_t layer,
+                             std::size_t original_index);
     void spawn_one(ParticlePreset preset, float x, float y, std::size_t layer,
                    std::size_t original_index);
 
     std::uint32_t rng_ = 1;
     std::array<std::shared_ptr<const Image>, 10> preset_images_{};
+    std::array<std::shared_ptr<const Image>, 14> named_fx_{};
     std::vector<ParticleEmitter> emitters_;
     std::vector<ParticleInstance> particles_;
 };
@@ -171,6 +209,8 @@ struct BubbleSourceActor {
     std::size_t original_index = 0;
     std::size_t layer = 0;
     float x = 0.0f, y = 0.0f;
+    CollisionVec position{};
+    CollisionBounds bounds{};
 };
 
 struct EffectSourceActor {

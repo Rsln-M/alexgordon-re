@@ -55,6 +55,9 @@ TurtleDefinitions::TurtleDefinitions(const AssetSource& assets) {
         c.image=load_map_image(assets,c.path).image;c.frame_width();c.frame_height();return c;};
     for(std::size_t n=0;n<idle_.size();++n)idle_[n]=load("idle"+std::to_string(n));
     move_=load("move");
+    if(const auto n=ini.get("snd_step","name"))step_sound_name_=n->utf8;
+    step_sound_period_ms_=static_cast<std::uint32_t>(std::max(0,ini.integer("snd_step","period").value_or(0)));
+    step_sound_offset_ms_=static_cast<std::uint32_t>(std::max(0,ini.integer("snd_step","offset").value_or(0)));
 }
 std::vector<TurtleSpawn> decode_turtle_spawns(const ObjectScene& objects,bool skip_other_variants) {
     std::vector<TurtleSpawn> out;

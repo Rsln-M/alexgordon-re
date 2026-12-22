@@ -56,7 +56,8 @@ HeroAnimationClip read_hero_animation_clip(const IniFile& ini,const std::string&
 HeroAnimationSet::HeroAnimationSet(const AssetSource& source) {
     const auto ini=read_ini(source.read("data/objects/hero/cat.ini"),"hero/cat.ini");
     for(const auto* section:{"stand","run","walk","crouch","brake","jump_up","jump_down","jump_double",
-                            "swim","swim_idle","swim_idle_in","damage","die","win"}) {
+                            "swim","swim_idle","swim_idle_in","stair","v_rope","h_rope","d_rope",
+                            "damage","die","win"}) {
         auto c=read_hero_animation_clip(ini,section);c.image=load_map_image(source,c.path).image;
         c.frame_width();c.frame_height();clips_.emplace(section,std::move(c));
     }

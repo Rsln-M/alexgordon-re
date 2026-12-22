@@ -42,14 +42,25 @@ GameplayHud::GameplayHud(const AssetSource& source) {
     const auto db=read_dtm(source.read("data/Resources.dtm"));ResourceStore store(source,db);
     const auto manifest=read_manifest(source.read("data/data.xml"));
     general_=load_bitmap_font(source,manifest,"FONT_GENERAL");text_=load_bitmap_font(source,manifest,"FONT_TUTORIAL");
+    stage_=load_bitmap_font(source,manifest,"FONT_STAGE_NAME");
     hud_=read_ini(source.read("data/game_menu.ini"));
     tutorial_=read_ini(source.read("data/tutorial/tutorial.ini"));
     for(const auto& binding:std::vector<std::pair<std::string,std::string>>{
         {"scores","icon_image"},{"life","icon_image"},{"level","icon_image"},
-        {"hit","image"},{"oxygen","back_image"},{"oxygen","bar_image"},{"star","plate"}}) {
+        {"hit","image"},{"oxygen","back_image"},{"oxygen","bar_image"},{"star","plate"},
+        {"condition","item_plate"},{"condition","time_plate"},{"bonus","plate_image"}}) {
         const auto key=hud_.get(binding.first,binding.second);
         if(!key)throw std::runtime_error("Missing HUD image binding");
         images_[key->bytes]=store.image(key->bytes);
+    }
+    const auto bonus_ini=read_ini(source.read("data/objects/bonus/bonus.ini"));
+    static constexpr const char* kPowerupSecs[4]={"freeze","sleep","lava_boots","ice_boots"};
+    for(std::size_t i=0;i<4;++i) {
+        if(const auto p=bonus_ini.get(kPowerupSecs[i],"name")) {
+            auto path=p->bytes;
+            while(!path.empty()&&(path.back()==' '||path.back()=='\t'))path.pop_back();
+            powerup_icons_[i]=load_map_image(source,path).image;
+        }
     }
     const auto plate=tutorial_.get("main","plate_image");
     if(!plate)throw std::runtime_error("Missing tutorial plate");
@@ -88,10 +99,51 @@ HudFrame GameplayHud::frame(const HudState& s) const {
     label("lives","x "+std::to_string(s.lives),general_,number(hud_,"life","text_x"),number(hud_,"life","text_y"));
     const auto level=std::to_string(s.world)+"-"+std::to_string(s.level);
     label("level",level,general_,number(hud_,"level","text_x")-1-measure_text(general_,level),number(hud_,"level","text_y"));
-    // Normal mode,0x47a440. Timed/condition alternate modes are outside B6a.
-    sprite(hud_,"star","plate","plate_");
-    const auto stars=std::to_string(s.stars);
-    label("stars",stars,general_,number(hud_,"star","text_x")-measure_text(general_,stars),number(hud_,"star","text_y"));
+    // 0x47a440 / 0x478a90: bonus [condition] mode replaces [star] plate with time + item counter.
+    if(s.collection_goal_mode) {
+        sprite(hud_,"condition","time_plate","time_plate_");
+        sprite(hud_,"condition","item_plate","item_plate_");
+        const unsigned secs=(s.bonus_ticks_remaining+99U)/100U;
+        std::ostringstream tstr;
+        tstr<<(secs/60U)<<':'<<std::setw(2)<<std::setfill('0')<<(secs%60U);
+        const auto ttxt=tstr.str();
+        label("bonus_time",ttxt,general_,number(hud_,"condition","time_x")-measure_text(general_,ttxt)*0.5,
+              number(hud_,"condition","time_y"));
+        const auto ctxt=std::to_string(s.collected)+"/"+std::to_string(s.total_goal_coins);
+        label("bonus_items",ctxt,general_,number(hud_,"condition","item_x")-measure_text(general_,ctxt)*0.5,
+              number(hud_,"condition","item_y"));
+    } else {
+        sprite(hud_,"star","plate","plate_");
+        const auto stars=std::to_string(s.stars);
+        label("stars",stars,general_,number(hud_,"star","text_x")-measure_text(general_,stars),number(hud_,"star","text_y"));
+    }
+    // 0x47ddc0: active timed powerup indicators stacked vertically from [bonus] layout.
+    const std::array<unsigned,4> timers{s.freeze_ms,s.sleep_ms,s.lava_boots_ms,s.ice_boots_ms};
+    const int bx=number(hud_,"bonus","x"),by=number(hud_,"bonus","y"),bstep=number(hud_,"bonus","step");
+    const int bpx=number(hud_,"bonus","plate_x"),bpy=number(hud_,"bonus","plate_y");
+    const int bfx=number(hud_,"bonus","font_x"),bfy=number(hud_,"bonus","font_y");
+    const int bix=number(hud_,"bonus","icon_x"),biy=number(hud_,"bonus","icon_y");
+    const int bisx=number(hud_,"bonus","icon_sx"),bisy=number(hud_,"bonus","icon_sy");
+    const auto bplate_key=field(hud_,"bonus","plate_image");
+    const auto& bplate_im=image(bplate_key);
+    unsigned active_slot=0;
+    for(std::size_t i=0;i<4;++i) {
+        if(timers[i]==0)continue;
+        // 0x47ddc0: blink every 80 ms during final 1000 ms.
+        const unsigned alpha=(timers[i]<1000U&&((timers[i]/80U)&1U)!=0U)?0U:255U;
+        const int sy=by+static_cast<int>(active_slot)*bstep;
+        ++active_slot;
+        if(alpha==0U)continue;
+        out.quads.push_back(rectangle(images_.at(bplate_key),bx+bpx,sy+bpy,bplate_im.width,bplate_im.height,1,1,alpha));
+        if(powerup_icons_[i]) {
+            // Bonus icons are 10-frame horizontal strips; draw frame 0 (u1=0.1).
+            out.quads.push_back(rectangle(powerup_icons_[i],bx+bix,sy+biy,bisx,bisy,0.1,1.0,alpha));
+        }
+        const unsigned sec=timers[i]/1000U;
+        std::ostringstream pstr;
+        pstr<<(sec/60U)<<':'<<std::setw(2)<<std::setfill('0')<<(sec%60U);
+        label("powerup",pstr.str(),stage_,bx+bfx,sy+bfy,0,TextClip{},alpha);
+    }
     const auto heart=field(hud_,"hit","image");const auto& hi=image(heart);
     const double health=std::clamp(double(s.health),0.,64.);
     const auto whole=static_cast<unsigned>(std::floor(health));
@@ -147,7 +199,13 @@ HudState hud_state(const LevelSession& session,unsigned oxygen_ticks,unsigned wo
     const auto& s=session.state();HudState h;h.score=s.score;h.stars=s.stars;h.lives=s.lives;
     h.health=s.health;h.air=s.air;h.maximum_air=s.maximum_air;h.phase=s.phase;
     h.oxygen_ticks=oxygen_ticks;h.world=world;h.level=level;
-    h.prompt=session.guidance().prompt();h.prompt_ticks=session.guidance().prompt_ticks();return h;
+    h.prompt=session.guidance().prompt();h.prompt_ticks=session.guidance().prompt_ticks();
+    h.collection_goal_mode=session.collection_goal_mode();
+    h.collected=s.collected;h.total_goal_coins=session.total_goal_coins();
+    h.bonus_ticks_remaining=session.bonus_ticks_remaining();
+    h.freeze_ms=s.freeze_ms;h.sleep_ms=s.sleep_ms;
+    h.lava_boots_ms=s.lava_boots_ms;h.ice_boots_ms=s.ice_boots_ms;
+    return h;
 }
 unsigned advance_oxygen_fade(unsigned ticks,bool swimming) {
     ticks=std::min(ticks,20U);

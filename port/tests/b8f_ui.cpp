@@ -137,6 +137,11 @@ void unit_tests() {
         check(f.screen() == ag::FlowScreen::Overworld, "Main opens Overworld");
         check(f.dispatch(ag::FlowAction::SelectLevel1) == ag::FlowEffect::None && !f.notice().empty(), "locked 1-2 blocked with notice");
         check(f.dispatch(ag::FlowAction::SelectLevel2) == ag::FlowEffect::None && !f.notice().empty(), "star-gated 1-7 blocked");
+        f.set_unlock_all_levels(true);
+        check(f.dispatch(ag::FlowAction::SelectLevel2) == ag::FlowEffect::SelectLevel && f.selected_map_path() == "data/maps/map1-7.map", "unlock-all allows launching star-gated level");
+        f.set_unlock_all_levels(false);
+        f.dispatch(ag::FlowAction::Pause);
+        f.dispatch(ag::FlowAction::Overworld);
         check(f.dispatch(ag::FlowAction::SelectLevel0) == ag::FlowEffect::SelectLevel && f.selected_map_path() == "data/maps/map1-1.map", "unlocked 1-1 launches");
         f.dispatch(ag::FlowAction::Pause);
         f.dispatch(ag::FlowAction::Overworld);

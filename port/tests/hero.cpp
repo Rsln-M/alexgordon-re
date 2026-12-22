@@ -142,6 +142,23 @@ void corpus(const std::string& root) {
         bool rejected=false;try{ag::decode_hero_instance(truncated,index);}catch(const std::runtime_error&){rejected=true;}
         check(rejected,"truncated hero common header rejected");
     }
+    // M5.3: ice boots protection cancels ice slipperiness (0x4131d0).
+    const ag::CollisionWorld ice_world(std::vector<ag::CollisionSegment>{{{0,100},{400,100},400.f,7,0}});
+    ag::HeroSimulation slippery,protected_hero;
+    ag::HeroVitals v1,v2;
+    slippery.reset({100,100},0);protected_hero.reset({100,100},0);
+    const ag::CollisionBounds hb{-20,-130,40,130};
+    // Settle 1 idle tick onto ice floor so s.ice == true before pressing Right.
+    slippery.movement({}, {0,hb,hb,false,false,hb,false},v1);slippery.collide_and_integrate(ice_world,hb);
+    protected_hero.movement({}, {0,hb,hb,false,true,hb,false},v2);protected_hero.collide_and_integrate(ice_world,hb);
+    ag::HeroInput right;right.direction=1;
+    for(int t=0;t<5;++t) {
+        slippery.movement(right,{0,hb,hb,false,false,hb,false},v1);slippery.collide_and_integrate(ice_world,hb);
+        protected_hero.movement(right,{0,hb,hb,false,true,hb,false},v2);protected_hero.collide_and_integrate(ice_world,hb);
+    }
+    check(slippery.state().ice&&protected_hero.state().ice,"both heroes detect ice surface");
+    check(protected_hero.state().velocity.x>slippery.state().velocity.x*4.0f,
+          "boots protection cancels ice slipperiness for full acceleration (0x4131d0)");
 }
 }
 int main(int argc,char** argv) {

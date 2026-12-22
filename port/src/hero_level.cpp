@@ -54,11 +54,13 @@ void HeroLevel::respawn(CollisionVec position,HeroVitals& vitals) {
     vitals={};if(state().swimming)vitals.air=vitals.maximum_air;
     player_.set_speed(1);player_.select(animations_.clip(state().animation),true,false,true);
 }
-void HeroLevel::tick(const HeroInput& input,HeroVitals& vitals,const ObjectContactStage& contacts,bool entrance_ready) {
-    player_.tick();const auto& before=player_.clip();const auto& swim=animations_.clip("swim");
+void HeroLevel::tick(const HeroInput& input,HeroVitals& vitals,const ObjectContactStage& contacts,bool entrance_ready,bool boots_protection) {
+    const bool climb_idle=state().climbing && !state().climb_moving;
+    if(!climb_idle)player_.tick();
+    const auto& before=player_.clip();const auto& swim=animations_.clip("swim");
     const auto bounds=[](const HeroAnimationClip& c){return CollisionBounds{static_cast<float>(c.bounds_x),
         static_cast<float>(c.bounds_y),static_cast<float>(c.bounds_width),static_cast<float>(c.bounds_height)};};
-    simulation_.movement(input,{map_flags_,bounds(before),bounds(swim),player_.cycles()!=player_.previous_cycles(),false,
+    simulation_.movement(input,{map_flags_,bounds(before),bounds(swim),player_.cycles()!=player_.previous_cycles(),boots_protection,
         bounds(animations_.clip("stand")),entrance_ready},vitals);
     const auto& section=simulation_.state().animation;
     player_.select(animations_.clip(section),state().animation_loop,state().animation_reverse);

@@ -70,8 +70,8 @@ bool aabb_overlap(CollisionVec pa, CollisionBounds ba, CollisionVec pb, Collisio
 }
 
 void emit_quad(const std::shared_ptr<const Image>& image, double x, double y, double w, double h,
-               std::size_t layer, std::size_t id, bool mirror_x, float angle_deg,
-               const Camera& view, std::vector<SceneActorQuad>& out) {
+               std::size_t layer, std::size_t id, bool mirror_x, bool mirror_y, bool additive,
+               float angle_deg, const Camera& view, std::vector<SceneActorQuad>& out) {
     if (!image || w <= 0.0 || h <= 0.0) return;
     const double cx = x + w * 0.5;
     const double cy = y + h * 0.5;
@@ -86,16 +86,19 @@ void emit_quad(const std::shared_ptr<const Image>& image, double x, double y, do
     }};
     const float u0 = mirror_x ? 1.0f : 0.0f;
     const float u1 = mirror_x ? 0.0f : 1.0f;
-    const std::array<std::array<float, 2>, 4> uv{{{u0, 0.0f}, {u1, 0.0f}, {u1, 1.0f}, {u0, 1.0f}}};
+    const float v0 = mirror_y ? 1.0f : 0.0f;
+    const float v1 = mirror_y ? 0.0f : 1.0f;
+    const std::array<std::array<float, 2>, 4> uv{{{u0, v0}, {u1, v0}, {u1, v1}, {u0, v1}}};
     DrawQuad q;
     q.image = image;
+    q.additive = additive;
     for (std::size_t i = 0; i < 4; ++i) {
         const double wx = cx + local[i].x * c - local[i].y * s;
         const double wy = cy + local[i].x * s + local[i].y * c;
         const auto p = view.world_to_screen(wx, wy);
         q.vertices[i] = QuadVertex{static_cast<float>(p.x), static_cast<float>(p.y), uv[i][0], uv[i][1]};
     }
-    out.push_back({q, layer, id});
+    out.push_back({std::move(q), layer, id});
 }
 
 } // namespace
@@ -133,17 +136,20 @@ const TrapVariantDef& HazardDefinitions::trap_variant(std::uint8_t variant) cons
 
 // --- cSpike (206) ---
 
-std::vector<SpikeState> decode_spikes(const ObjectScene& objects) {
+std::vector<SpikeState> decode_spikes(const AssetSource& assets, const ObjectScene& objects) {
     std::vector<SpikeState> out;
     for (std::size_t i = 0; i < objects.scene.instances.size(); ++i) {
         const auto& inst = objects.scene.instances[i];
         if (inst.type != 206) continue;
+        const auto& link = objects.links.at(i);
         SpikeState s;
         s.original_index = i;
+        s.layer = link.layer.value_or(0);
         s.position = {inst.geometry[0], inst.geometry[1]};
         s.authored_bounds = require_bounds(inst, "Spike");
+        s.image = proto_image(assets, objects, inst.prototype_index, s.proto_flags);
         s.variant = static_cast<std::uint8_t>(unsigned_tag(inst, 145, 0));
-        out.push_back(s);
+        out.push_back(std::move(s));
     }
     return out;
 }
@@ -220,9 +226,10 @@ void tick_press_unit(PressUnitState& p, std::vector<std::string>& out_sounds) {
                           p.spawn.position.y + static_cast<float>(p.spawn.dy)};
             out_sounds.emplace_back("PRESS_STOP");
         } else if (p.spawn.time_go_ms > 0) {
+            // 0x448720: ease = 1.0 - cos(t * pi * 0.5) (0x60d218, 0x60d108, 0x5fb0a8)
             const float t = static_cast<float>(std::max(0, p.timer_ms)) /
                             static_cast<float>(p.spawn.time_go_ms);
-            const float ease = 0.5f * (1.0f - std::cos(kPi * t));
+            const float ease = 1.0f - std::cos(static_cast<float>(static_cast<double>(t) * 3.1415927410125732 * 0.5));
             p.position.x = p.spawn.position.x + ease * static_cast<float>(p.spawn.dx);
             p.position.y = p.spawn.position.y + ease * static_cast<float>(p.spawn.dy);
         }
@@ -240,9 +247,10 @@ void tick_press_unit(PressUnitState& p, std::vector<std::string>& out_sounds) {
             p.timer_ms = 0;
             p.position = p.spawn.position;
         } else if (p.spawn.time_back_ms > 0) {
+            // 0x448720: ease = 1.0 - cos(t * pi * 0.5)
             const float t = static_cast<float>(std::max(0, static_cast<int>(p.spawn.time_back_ms) - p.timer_ms)) /
                             static_cast<float>(p.spawn.time_back_ms);
-            const float ease = 0.5f * (1.0f - std::cos(kPi * t));
+            const float ease = 1.0f - std::cos(static_cast<float>(static_cast<double>(t) * 3.1415927410125732 * 0.5));
             p.position.x = p.spawn.position.x + ease * static_cast<float>(p.spawn.dx);
             p.position.y = p.spawn.position.y + ease * static_cast<float>(p.spawn.dy);
         }
@@ -278,28 +286,40 @@ std::vector<TrapSpawn> decode_traps(const AssetSource& assets, const ObjectScene
         s.variant = (v >= 0 && v < static_cast<int>(HazardDefinitions::trap_variant_count))
                         ? static_cast<std::uint8_t>(v)
                         : 0;
-        s.watch_dx = static_cast<std::int16_t>(signed_tag(inst, 112, 0));
-        s.watch_dy = static_cast<std::int16_t>(signed_tag(inst, 113, 0));
-        s.respawnable = unsigned_tag(inst, 117, 0) != 0 || signed_tag(inst, 119, 0) > 0;
-        s.respawn_ms = signed_tag(inst, 119, 0);
-        s.charge_ms = signed_tag(inst, 120, 0);
-        s.shake_ms = signed_tag(inst, 121, 0);
-        s.period_ms = signed_tag(inst, 122, 0);
+        // Binary-verified cTrap::ReadTag (0x449f40, recon/m1_trap_readtag.json):
+        s.watch_dx = static_cast<std::int16_t>(signed_tag(inst, 128, 0));
+        s.watch_dy = static_cast<std::int16_t>(signed_tag(inst, 129, 0));
+        s.shake_dx = static_cast<std::int16_t>(signed_tag(inst, 126, 0));
+        s.shake_dy = static_cast<std::int16_t>(signed_tag(inst, 127, 0));
+        s.respawn_ms = signed_tag(inst, 120, 0);
+        s.charge_ms = signed_tag(inst, 121, 0);
+        s.shake_ms = signed_tag(inst, 123, 0);
+        s.period_ms = signed_tag(inst, 119, 0);
+        s.bullet_lifetime_ms = signed_tag(inst, 122, 0);
         s.start_delay_ms = signed_tag(inst, 132, 0);
+        s.ammo_count = static_cast<std::uint16_t>(unsigned_tag(inst, 131, 0));
         s.proj_vx = static_cast<float>(signed_tag(inst, 124, 0)) / 100.0f;
         s.proj_vy = static_cast<float>(signed_tag(inst, 125, 0)) / 100.0f;
-        s.proj_gx = static_cast<float>(signed_tag(inst, 126, 0)) / 100.0f;
-        s.proj_gy = static_cast<float>(signed_tag(inst, 127, 30)) / 100.0f;
-        if (s.proj_gy == 0.0f && s.proj_vy == 0.0f) s.proj_gy = 0.3f;
+        s.proj_gx = static_cast<float>(signed_tag(inst, 112, 0)) / 100.0f;
+        s.proj_gy = static_cast<float>(signed_tag(inst, 113, 0)) / 100.0f;
+        if (s.proj_gx == 0.0f && s.proj_gy == 0.0f && s.proj_vx == 0.0f && s.proj_vy == 0.0f) {
+            s.proj_gy = 0.3f;
+        }
+        s.wait_for_bullet = unsigned_tag(inst, 130, 1) != 0;
+        s.respawnable = (s.respawn_ms > 0) || !s.wait_for_bullet;
         out.push_back(std::move(s));
     }
     return out;
 }
 
 void reset_trap(TrapState& t) {
+    // 0x449220 + 0x449310: trap spawns its ready projectile immediately at center on PostLoad/Reset.
     t.timer_ms = 0;
     t.phase = (t.spawn.start_delay_ms > 0) ? 0 : 3;
+    t.visual_scale = (t.phase == 3) ? 1.0f : 0.0f;
+    t.shake_offset = {0.0f, 0.0f};
     t.projectile.active = false;
+    t.projectile.age_ms = 0;
     t.projectile.position = {
         t.spawn.position.x + t.spawn.authored_bounds.x + t.spawn.authored_bounds.width * 0.5f,
         t.spawn.position.y + t.spawn.authored_bounds.y + t.spawn.authored_bounds.height * 0.5f,
@@ -321,34 +341,49 @@ void tick_trap(TrapState& t, const HazardDefinitions& defs, const CollisionWorld
     t.timer_ms += 10;
 
     switch (t.phase) {
-    case 0: // Init delay
+    case 0: // Init delay (0x449680 case 0)
+        t.visual_scale = 0.0f;
+        t.shake_offset = {0.0f, 0.0f};
         if (t.timer_ms > t.spawn.start_delay_ms) {
             t.phase = (t.spawn.charge_ms > 0) ? 2 : 3;
             t.timer_ms = 0;
+            t.visual_scale = (t.phase == 3) ? 1.0f : 0.0f;
         }
         break;
-    case 1: // Respawn wait
+    case 1: // Respawn wait (0x449680 case 1)
+        t.visual_scale = 0.0f;
+        t.shake_offset = {0.0f, 0.0f};
         if (t.timer_ms > t.spawn.respawn_ms) {
             t.phase = (t.spawn.charge_ms > 0) ? 2 : 3;
             t.timer_ms = 0;
+            t.visual_scale = (t.phase == 3) ? 1.0f : 0.0f;
             if (!def.charge_sound.empty() && t.spawn.charge_ms > 0) {
                 out_sounds.push_back(def.charge_sound);
             }
         }
         break;
-    case 2: // Charge
+    case 2: // Charge (0x449680 case 2: scales projectile 0 -> 1)
+        t.shake_offset = {0.0f, 0.0f};
         if (t.timer_ms > t.spawn.charge_ms) {
             t.phase = 3;
             t.timer_ms = 0;
+            t.visual_scale = 1.0f;
+        } else if (t.spawn.charge_ms > 0) {
+            t.visual_scale = std::clamp(static_cast<float>(t.timer_ms) / static_cast<float>(t.spawn.charge_ms), 0.0f, 1.0f);
+        } else {
+            t.visual_scale = 1.0f;
         }
         break;
     case 3: { // Ready (0x449570)
+        t.visual_scale = 1.0f;
+        t.shake_offset = {0.0f, 0.0f};
         bool trigger = (t.spawn.period_ms > 0 && t.timer_ms > t.spawn.period_ms);
         if (!trigger && (t.spawn.watch_dx > 0 || t.spawn.watch_dy > 0)) {
             const float cx = t.spawn.position.x + t.spawn.authored_bounds.x + t.spawn.authored_bounds.width * 0.5f;
             const float cy = t.spawn.position.y + t.spawn.authored_bounds.y + t.spawn.authored_bounds.height * 0.5f;
-            if (std::abs(hero_center.x - cx) < static_cast<float>(t.spawn.watch_dx) &&
-                std::abs(hero_center.y - cy) < static_cast<float>(t.spawn.watch_dy)) {
+            const bool in_x = (t.spawn.watch_dx <= 0) || (std::abs(hero_center.x - cx) < static_cast<float>(t.spawn.watch_dx));
+            const bool in_y = (t.spawn.watch_dy <= 0) || (std::abs(hero_center.y - cy) < static_cast<float>(t.spawn.watch_dy));
+            if (in_x && in_y) {
                 trigger = true;
             }
         }
@@ -361,6 +396,7 @@ void tick_trap(TrapState& t, const HazardDefinitions& defs, const CollisionWorld
                 t.phase = 5;
                 t.timer_ms = 0;
                 t.projectile.active = true;
+                t.projectile.age_ms = 0;
                 t.projectile.position = {
                     t.spawn.position.x + t.spawn.authored_bounds.x + t.spawn.authored_bounds.width * 0.5f,
                     t.spawn.position.y + t.spawn.authored_bounds.y + t.spawn.authored_bounds.height * 0.5f,
@@ -372,11 +408,14 @@ void tick_trap(TrapState& t, const HazardDefinitions& defs, const CollisionWorld
         }
         break;
     }
-    case 4: // Shake
+    case 4: // Shake (0x449680 case 4)
+        t.visual_scale = 1.0f;
         if (t.timer_ms >= t.spawn.shake_ms) {
             t.phase = 5;
             t.timer_ms = 0;
+            t.shake_offset = {0.0f, 0.0f};
             t.projectile.active = true;
+            t.projectile.age_ms = 0;
             t.projectile.position = {
                 t.spawn.position.x + t.spawn.authored_bounds.x + t.spawn.authored_bounds.width * 0.5f,
                 t.spawn.position.y + t.spawn.authored_bounds.y + t.spawn.authored_bounds.height * 0.5f,
@@ -384,10 +423,18 @@ void tick_trap(TrapState& t, const HazardDefinitions& defs, const CollisionWorld
             t.projectile.velocity = {t.spawn.proj_vx, t.spawn.proj_vy};
             if (!def.start_sound.empty()) out_sounds.push_back(def.start_sound);
             else if (!def.fall_sound.empty()) out_sounds.push_back(def.fall_sound);
+        } else {
+            // Deterministic shake jitter bounded by ±shake_dx / ±shake_dy (0x449680: FUN_0040b810).
+            const int step = t.timer_ms / 10;
+            const float sx = (step & 1) ? 1.0f : -1.0f;
+            const float sy = ((step >> 1) & 1) ? 1.0f : -1.0f;
+            t.shake_offset = {sx * static_cast<float>(t.spawn.shake_dx),
+                              sy * static_cast<float>(t.spawn.shake_dy)};
         }
         break;
     case 5: // Fired
         if (t.projectile.active) {
+            t.projectile.age_ms += 10;
             t.projectile.velocity.x += t.spawn.proj_gx;
             t.projectile.velocity.y += t.spawn.proj_gy;
             const auto res = world.solve(t.projectile.position, t.projectile.velocity, t.projectile.bounds, 0x60, 0.0f, 0.0f, 1.0);
@@ -400,9 +447,10 @@ void tick_trap(TrapState& t, const HazardDefinitions& defs, const CollisionWorld
                 out_damage = {-1.0f, {t.projectile.velocity.x >= 0 ? 6.0f : -6.0f, -6.0f}, 1113, 0, false};
                 t.projectile.active = false;
                 if (!def.land_sound.empty()) out_sounds.push_back(def.land_sound);
-            } else if (!res.contacts.empty()) {
+            } else if (!res.contacts.empty() ||
+                       (t.spawn.bullet_lifetime_ms > 0 && t.projectile.age_ms >= t.spawn.bullet_lifetime_ms)) {
                 t.projectile.active = false;
-                if (!def.land_sound.empty()) out_sounds.push_back(def.land_sound);
+                if (!def.land_sound.empty() && !res.contacts.empty()) out_sounds.push_back(def.land_sound);
             }
 
             if (!t.projectile.active) {
@@ -458,9 +506,11 @@ std::vector<RollingHazardSpawn> decode_rolling_hazards(const AssetSource& assets
         s.image = proto_image(assets, objects, inst.prototype_index, s.proto_flags);
         s.variant = static_cast<std::uint8_t>(unsigned_tag(inst, 145, 0));
         if (s.is_stone) {
+            // 0x477f10: tag 53 = start_delay_ms (+0x364), tag 112 = launch_vx_raw (+0x360),
+            // tag 113 = launch_vy_raw (+0x362), tag 114 = ramp_ms (+0x36c).
             s.start_delay_ms = unsigned_tag(inst, 53, 0);
-            s.watch_dx = static_cast<std::int16_t>(signed_tag(inst, 112, 0));
-            s.watch_dy = static_cast<std::int16_t>(signed_tag(inst, 113, 0));
+            s.launch_vx_raw = static_cast<std::int16_t>(signed_tag(inst, 112, 0));
+            s.launch_vy_raw = static_cast<std::int16_t>(signed_tag(inst, 113, 0));
             s.ramp_ms = unsigned_tag(inst, 114, 0);
         }
         out.push_back(std::move(s));
@@ -471,49 +521,46 @@ std::vector<RollingHazardSpawn> decode_rolling_hazards(const AssetSource& assets
 void reset_rolling_hazard(RollingHazardState& r) {
     r.position = r.spawn.position;
     r.velocity = {0.0f, 0.0f};
+    r.ramp_accel = {0.0f, 0.0f};
     r.angle_degrees = 0.0f;
     r.active = false;
     r.enabled = true;
+    r.active_ramp_ms = 0;
     r.ramp_timer_ms = 0;
     r.rest_timer_ms = 0;
     r.delay_timer_ms = 0;
 }
 
 void tick_rolling_hazard(RollingHazardState& r, const CollisionWorld& world,
-                         CollisionVec hero_center, std::vector<std::string>& out_sounds) {
+                         CollisionVec /*hero_center*/, std::vector<std::string>& out_sounds) {
     if (!r.enabled) return;
 
+    // 0x475bb0: cRollingItem::Update
+    const float speed = std::sqrt(r.velocity.x * r.velocity.x + r.velocity.y * r.velocity.y);
     if (!r.active) {
         r.velocity.x *= 0.98f;
         r.velocity.y *= 0.98f;
-        if (r.spawn.is_stone) {
-            r.delay_timer_ms += 10;
-            const bool has_watch = (r.spawn.watch_dx != 0 || r.spawn.watch_dy != 0);
-            const float cx = r.position.x + r.spawn.authored_bounds.x + r.spawn.authored_bounds.width * 0.5f;
-            const float cy = r.position.y + r.spawn.authored_bounds.y + r.spawn.authored_bounds.height * 0.5f;
-            const bool in_watch = has_watch &&
-                                  (std::abs(hero_center.x - cx) < std::abs(static_cast<float>(r.spawn.watch_dx)) * 10.0f) &&
-                                  (hero_center.y >= cy - 100.0f);
-            if ((has_watch && in_watch) ||
-                (!has_watch && r.delay_timer_ms > static_cast<int>(r.spawn.start_delay_ms))) {
-                r.active = true;
-                const float dir = (r.spawn.watch_dx < 0) ? -1.0f : 1.0f;
-                r.velocity.x = dir * 2.5f;
-                out_sounds.emplace_back("STONE_MOVE");
-            }
+        if (speed > 5.0f) {
+            // 0x476030: activate when pushed/falling fast
+            r.active = true;
+            r.active_ramp_ms = 0;
+            r.ramp_timer_ms = 0;
+            r.ramp_accel = {0.0f, 0.0f};
         }
     } else {
+        if (r.ramp_timer_ms < r.active_ramp_ms && r.active_ramp_ms > 0) {
+            const float f = static_cast<float>(r.ramp_timer_ms) / static_cast<float>(r.active_ramp_ms);
+            r.velocity.x += f * r.ramp_accel.x;
+            r.velocity.y += f * r.ramp_accel.y;
+        }
         r.ramp_timer_ms += 10;
-        const float speed = std::sqrt(r.velocity.x * r.velocity.x + r.velocity.y * r.velocity.y);
         if (speed < 0.001f) {
-            r.rest_timer_ms += 10;
-            if (r.rest_timer_ms >= 200) {
+            if (r.rest_timer_ms > 199) {
                 r.enabled = false;
                 out_sounds.emplace_back(r.spawn.is_stone ? "STONE_DESTROY" : "BAREL_DESTROY");
                 return;
             }
-        } else {
-            r.rest_timer_ms = 0;
+            r.rest_timer_ms += 10;
         }
     }
 
@@ -529,35 +576,77 @@ void tick_rolling_hazard(RollingHazardState& r, const CollisionWorld& world,
     r.position.x = res.position.x + res.velocity.x;
     r.position.y = res.position.y + res.velocity.y;
     r.velocity = res.velocity;
+
+    // 0x477e80: cRollingStone::Update timer launch (does not check hero proximity).
+    if (r.spawn.is_stone) {
+        r.delay_timer_ms += 10;
+        if ((r.spawn.launch_vx_raw != 0 || r.spawn.launch_vy_raw != 0) &&
+            r.delay_timer_ms > r.spawn.start_delay_ms && !r.active) {
+            const float ax = static_cast<float>(r.spawn.launch_vx_raw) / 100.0f;
+            const float ay = static_cast<float>(r.spawn.launch_vy_raw) / 100.0f;
+            r.active = true;
+            r.ramp_timer_ms = 0;
+            r.active_ramp_ms = r.spawn.ramp_ms;
+            if (r.active_ramp_ms == 0) {
+                r.velocity.x += ax;
+                r.velocity.y += ay;
+                r.ramp_accel = {0.0f, 0.0f};
+            } else {
+                r.ramp_accel = {ax, ay};
+            }
+            out_sounds.emplace_back("STONE_MOVE");
+        }
+    }
 }
 
-bool rolling_hazard_hits_hero(RollingHazardState& r, CollisionBounds hb, CollisionVec hero_vel,
+bool rolling_hazard_hits_hero(RollingHazardState& r, CollisionBounds hb, CollisionVec /*hero_vel*/,
                               HeroDamage& out_damage, std::vector<std::string>& out_sounds) {
     if (!r.enabled) return false;
     if (!aabb_overlap(r.position, r.spawn.authored_bounds, {0.0f, 0.0f}, hb)) return false;
 
-    if (!r.spawn.is_stone && !r.active) {
-        // 0x41d3c0: hero can kick dormant barrel
-        const float hcx = hb.x + hb.width * 0.5f;
-        const float rcx = r.position.x + r.spawn.authored_bounds.x + r.spawn.authored_bounds.width * 0.5f;
-        const float dir = (rcx >= hcx) ? 1.0f : -1.0f;
-        r.active = true;
-        r.velocity.x = dir * (std::abs(hero_vel.x) + 4.0f);
-        r.velocity.y = -2.0f;
-        out_sounds.emplace_back("HERO_KICK");
+    if (!r.spawn.is_stone) {
+        // 0x475f10: hero kicks dormant barrel (ramp_ms = 300, ramp_accel = ±0.2f).
+        // 0x477c80: active cRollingBarell only damages enemies (+0x6c == 4), NOT hero.
+        if (!r.active) {
+            const float hcx = hb.x + hb.width * 0.5f;
+            const float rcx = r.position.x + r.spawn.authored_bounds.x + r.spawn.authored_bounds.width * 0.5f;
+            const float dx = hcx - rcx;
+            if (dx > 1.0f || dx < -1.0f) {
+                r.active = true;
+                r.active_ramp_ms = 300;
+                r.ramp_timer_ms = 0;
+                r.ramp_accel = {(dx > 1.0f) ? -0.2f : 0.2f, 0.0f};
+                out_sounds.emplace_back("HERO_KICK");
+            }
+        }
         return false;
     }
 
+    // 0x477cd0: active cRollingStone damages hero (-1.0f) and destroys itself.
     if (r.active) {
         const float hcx = hb.x + hb.width * 0.5f;
         const float rcx = r.position.x + r.spawn.authored_bounds.x + r.spawn.authored_bounds.width * 0.5f;
         const float dir = (hcx >= rcx) ? 1.0f : -1.0f;
-        out_damage = {-1.0f, {dir * 8.0f, -8.0f}, static_cast<std::uint16_t>(r.spawn.is_stone ? 1111 : 1112), 0, false};
+        out_damage = {-1.0f, {dir * 8.0f, -8.0f}, 1111, 0, false};
         r.enabled = false;
-        out_sounds.emplace_back(r.spawn.is_stone ? "STONE_DESTROY" : "BAREL_DESTROY");
+        out_sounds.emplace_back("STONE_DESTROY");
         return true;
     }
     return false;
+}
+
+bool rolling_hazard_hits_enemy(const RollingHazardState& r, CollisionBounds enemy_bounds) {
+    if (!r.enabled || !r.active) return false;
+    if (!aabb_overlap(r.position, r.spawn.authored_bounds, {0.0f, 0.0f}, enemy_bounds)) return false;
+    if (!r.spawn.is_stone) {
+        // 0x477c80: cRollingBarell damages any overlapping enemy when active.
+        return true;
+    }
+    // 0x477cd0 + 0x4760c0: cRollingStone damages enemy when velocity points toward enemy center.
+    const float ecx = enemy_bounds.x + enemy_bounds.width * 0.5f;
+    const float ecy = enemy_bounds.y + enemy_bounds.height * 0.5f;
+    const float dot = r.velocity.x * (ecx - r.position.x) + r.velocity.y * (ecy - r.position.y);
+    return dot > 0.0f;
 }
 
 // --- cMine (1124) ---
@@ -574,10 +663,13 @@ std::vector<MineSpawn> decode_mines(const ObjectScene& objects) {
         s.layer = *link.layer;
         s.position = {inst.geometry[0], inst.geometry[1]};
         s.authored_bounds = require_bounds(inst, "Mine");
+        // 0x447e80: tag 53 = start_time_ms (+0x220), tag 54 = dx (+0x218), tag 55 = dy (+0x21a),
+        // tag 158 = period_x_ms (+0x21c), tag 159 = period_y_ms (+0x21e).
         s.start_time_ms = signed_tag(inst, 53, 0);
         s.dx = static_cast<std::int16_t>(signed_tag(inst, 54, 0));
         s.dy = static_cast<std::int16_t>(signed_tag(inst, 55, 0));
-        s.period_ms = static_cast<std::uint16_t>(std::max<std::uint32_t>(100, unsigned_tag(inst, 159, 5000)));
+        s.period_x_ms = static_cast<std::int16_t>(signed_tag(inst, 158, 0));
+        s.period_y_ms = static_cast<std::int16_t>(signed_tag(inst, 159, 0));
         out.push_back(s);
     }
     return out;
@@ -587,53 +679,92 @@ void reset_mine(MineState& m, const HazardDefinitions& defs) {
     // 0x447c20
     m.position = m.spawn.position;
     m.velocity = {0.0f, 0.0f};
-    m.timer_ms = m.spawn.start_time_ms;
+    m.timer_ms = static_cast<std::uint32_t>(m.spawn.start_time_ms);
     m.enabled = true;
     m.animation.select(defs.mine_idle(), true, false, true);
 }
 
 void tick_mine(MineState& m, const HazardDefinitions&) {
     if (!m.enabled) return;
-    // 0x447c50 + 0x448070
-    m.timer_ms += 10;
-    const float phase = (2.0f * kPi * static_cast<float>(m.timer_ms)) /
-                        static_cast<float>(m.spawn.period_ms);
-    const float s = std::sin(phase);
-    const float nx = m.spawn.position.x + s * static_cast<float>(m.spawn.dx);
-    const float ny = m.spawn.position.y + s * static_cast<float>(m.spawn.dy);
+    // 0x447c50 + 0x448070: X = x0 + dx * cos(timer * pi / period_x), Y = y0 + dy * sin(timer * pi / period_y)
+    m.timer_ms += 10U;
+    float nx = m.spawn.position.x;
+    float ny = m.spawn.position.y;
+    if (m.spawn.period_x_ms != 0) {
+        const float ang_x = static_cast<float>(
+            (static_cast<double>(m.timer_ms) * 3.1415927410125732) / static_cast<double>(m.spawn.period_x_ms));
+        nx += static_cast<float>(m.spawn.dx) * std::cos(ang_x);
+    }
+    if (m.spawn.period_y_ms != 0) {
+        const float ang_y = static_cast<float>(
+            (static_cast<double>(m.timer_ms) * 3.1415927410125732) / static_cast<double>(m.spawn.period_y_ms));
+        ny += static_cast<float>(m.spawn.dy) * std::sin(ang_y);
+    }
     m.velocity = {nx - m.position.x, ny - m.position.y};
     m.position = {nx, ny};
     m.animation.tick();
 }
 
-bool mine_hits_hero(MineState& m, CollisionBounds hb, HeroDamage& out_damage, std::vector<std::string>& out_sounds) {
-    if (!m.enabled) return false;
-    if (!aabb_overlap(m.position, m.spawn.authored_bounds, {0.0f, 0.0f}, hb)) return false;
+bool mine_hits_target(const MineState& m, CollisionBounds target_bounds) {
+    return m.enabled && aabb_overlap(m.position, m.spawn.authored_bounds, {0.0f, 0.0f}, target_bounds);
+}
 
-    // 0x447cb0 + 0x447d20: radius^2 < 22500.0 (150px), damage -1.0f
+void detonate_mine(MineState& m, std::vector<std::string>& out_sounds) {
     m.enabled = false;
     out_sounds.emplace_back("MINE_EXPLOSION");
-    const float mcx = m.position.x + m.spawn.authored_bounds.x + m.spawn.authored_bounds.width * 0.5f;
-    const float mcy = m.position.y + m.spawn.authored_bounds.y + m.spawn.authored_bounds.height * 0.5f;
-    const float hcx = hb.x + hb.width * 0.5f;
-    const float hcy = hb.y + hb.height * 0.5f;
-    const float dx = hcx - mcx;
-    const float dy = hcy - mcy;
-    const float dist = std::sqrt(dx * dx + dy * dy);
-    const float vx = (dist > 0.001f) ? (dx / dist) * 8.0f : 0.0f;
-    const float vy = (dist > 0.001f) ? (dy / dist) * 8.0f : -8.0f;
-    out_damage = {-1.0f, {vx, vy}, 1124, 0, false};
+}
+
+bool mine_blast_hits(CollisionVec mine_center, CollisionBounds target_bounds, CollisionVec& out_impulse) {
+    // 0x447d20: dist_sq < 22500.0 (150px radius)
+    const float tcx = target_bounds.x + target_bounds.width * 0.5f;
+    const float tcy = target_bounds.y + target_bounds.height * 0.5f;
+    const float dx = tcx - mine_center.x;
+    const float dy = tcy - mine_center.y;
+    const float dist_sq = dx * dx + dy * dy;
+    if (dist_sq >= 22500.0f) return false;
+    const float dist = std::sqrt(dist_sq);
+    if (dist > 0.001f) {
+        const float k = std::min(12.0f, ((22500.0f - dist_sq) * 5.0f) / (dist * dist_sq));
+        out_impulse = {k * dx, k * dy};
+    } else {
+        out_impulse = {0.0f, -8.0f};
+    }
+    return true;
+}
+
+bool mine_hits_hero(MineState& m, CollisionBounds hb, HeroDamage& out_damage, std::vector<std::string>& out_sounds) {
+    if (!mine_hits_target(m, hb)) return false;
+    detonate_mine(m, out_sounds);
+    const CollisionVec mc{
+        m.position.x + m.spawn.authored_bounds.x + m.spawn.authored_bounds.width * 0.5f,
+        m.position.y + m.spawn.authored_bounds.y + m.spawn.authored_bounds.height * 0.5f,
+    };
+    CollisionVec imp{0.0f, -8.0f};
+    mine_blast_hits(mc, hb, imp);
+    out_damage = {-1.0f, imp, 1124, 0, false};
     return true;
 }
 
 // --- Quad Emission ---
 
-void append_hazard_quads(const std::vector<PressUnitState>& presses,
+void append_hazard_quads(const std::vector<SpikeState>& spikes,
+                         const std::vector<PressUnitState>& presses,
                          const std::vector<TrapState>& traps,
                          const std::vector<RollingHazardState>& rolling,
                          const std::vector<MineState>& mines,
                          const Camera& view,
                          std::vector<SceneActorQuad>& out) {
+    for (const auto& s : spikes) {
+        if (!s.image) continue;
+        emit_quad(s.image,
+                  s.position.x + s.authored_bounds.x,
+                  s.position.y + s.authored_bounds.y,
+                  s.authored_bounds.width,
+                  s.authored_bounds.height,
+                  s.layer, s.original_index,
+                  (s.proto_flags & 0x80U) != 0, (s.proto_flags & 0x100U) != 0,
+                  (s.proto_flags & 0x10U) != 0, 0.0f, view, out);
+    }
     for (const auto& p : presses) {
         if (!p.spawn.image) continue;
         emit_quad(p.spawn.image,
@@ -641,16 +772,36 @@ void append_hazard_quads(const std::vector<PressUnitState>& presses,
                   p.position.y + p.spawn.authored_bounds.y,
                   p.spawn.authored_bounds.width,
                   p.spawn.authored_bounds.height,
-                  p.spawn.layer, p.spawn.original_index, false, 0.0f, view, out);
+                  p.spawn.layer, p.spawn.original_index,
+                  (p.spawn.proto_flags & 0x80U) != 0, (p.spawn.proto_flags & 0x100U) != 0,
+                  (p.spawn.proto_flags & 0x10U) != 0, 0.0f, view, out);
     }
     for (const auto& t : traps) {
-        if (!t.spawn.image || !t.projectile.active) continue;
-        emit_quad(t.spawn.image,
-                  t.projectile.position.x + t.projectile.bounds.x,
-                  t.projectile.position.y + t.projectile.bounds.y,
-                  t.projectile.bounds.width,
-                  t.projectile.bounds.height,
-                  t.spawn.layer, t.spawn.original_index, false, 0.0f, view, out);
+        if (!t.spawn.image) continue;
+        const bool mx = (t.spawn.proto_flags & 0x80U) != 0;
+        const bool my = (t.spawn.proto_flags & 0x100U) != 0;
+        const bool add = (t.spawn.proto_flags & 0x10U) != 0;
+        if (t.phase == 5 && t.projectile.active) {
+            emit_quad(t.spawn.image,
+                      t.projectile.position.x + t.projectile.bounds.x,
+                      t.projectile.position.y + t.projectile.bounds.y,
+                      t.projectile.bounds.width,
+                      t.projectile.bounds.height,
+                      t.spawn.layer, t.spawn.original_index, mx, my, add, 0.0f, view, out);
+        } else if ((t.phase == 2 && t.visual_scale > 0.01f) || t.phase == 3 || t.phase == 4) {
+            // 0x449220 + 0x449310 + 0x449680: armed projectile is visible at center during Charge/Ready/Shake.
+            const double sc = (t.phase == 2) ? static_cast<double>(t.visual_scale) : 1.0;
+            const double w = static_cast<double>(t.spawn.authored_bounds.width) * sc;
+            const double h = static_cast<double>(t.spawn.authored_bounds.height) * sc;
+            const double cx = static_cast<double>(t.spawn.position.x + t.spawn.authored_bounds.x) +
+                              static_cast<double>(t.spawn.authored_bounds.width) * 0.5 +
+                              static_cast<double>(t.shake_offset.x);
+            const double cy = static_cast<double>(t.spawn.position.y + t.spawn.authored_bounds.y) +
+                              static_cast<double>(t.spawn.authored_bounds.height) * 0.5 +
+                              static_cast<double>(t.shake_offset.y);
+            emit_quad(t.spawn.image, cx - w * 0.5, cy - h * 0.5, w, h,
+                      t.spawn.layer, t.spawn.original_index, mx, my, add, 0.0f, view, out);
+        }
     }
     for (const auto& r : rolling) {
         if (!r.enabled || !r.spawn.image) continue;
@@ -659,7 +810,9 @@ void append_hazard_quads(const std::vector<PressUnitState>& presses,
                   r.position.y + r.spawn.authored_bounds.y,
                   r.spawn.authored_bounds.width,
                   r.spawn.authored_bounds.height,
-                  r.spawn.layer, r.spawn.original_index, false, r.angle_degrees, view, out);
+                  r.spawn.layer, r.spawn.original_index,
+                  (r.spawn.proto_flags & 0x80U) != 0, (r.spawn.proto_flags & 0x100U) != 0,
+                  (r.spawn.proto_flags & 0x10U) != 0, r.angle_degrees, view, out);
     }
     for (const auto& m : mines) {
         if (!m.enabled) continue;
@@ -671,7 +824,7 @@ void append_hazard_quads(const std::vector<PressUnitState>& presses,
                   m.position.x + clip.sprite_x,
                   m.position.y + clip.sprite_y,
                   fw, fh,
-                  m.spawn.layer, m.spawn.original_index, false, 0.0f, view, out);
+                  m.spawn.layer, m.spawn.original_index, false, false, false, 0.0f, view, out);
     }
 }
 

@@ -107,15 +107,41 @@ void validate(const std::vector<CollisionSegment>& segments) {
 }
 CollisionWorld::CollisionWorld(const WrfFile& wrf) {
     segments_.reserve(wrf.records.size());
+    initial_flags_.reserve(wrf.records.size());
     for(std::size_t i=0;i<wrf.records.size();++i) {
         const auto& r=wrf.records[i];
         segments_.push_back({{r.values[0],r.values[1]},{r.values[2],r.values[3]},r.values[4],r.flag,i});
+        initial_flags_.push_back(r.flag);
     }
     validate(segments_);
 }
 CollisionWorld::CollisionWorld(std::vector<CollisionSegment> segments):segments_(std::move(segments)) {
-    for(std::size_t i=0;i<segments_.size();++i)segments_[i].source_index=i;
+    initial_flags_.reserve(segments_.size());
+    for(std::size_t i=0;i<segments_.size();++i) {
+        segments_[i].source_index=i;
+        initial_flags_.push_back(segments_[i].flags);
+    }
     validate(segments_);
+}
+std::size_t CollisionWorld::disable_segments_in_bounds(CollisionBounds box, float margin) {
+    const float x0=box.x-margin,y0=box.y-margin;
+    const float x1=box.x+box.width+margin,y1=box.y+box.height+margin;
+    std::size_t disabled=0;
+    for(auto& s:segments_) {
+        if((s.flags&0x10u)!=0)continue;
+        const bool a_in=s.a.x>=x0&&s.a.x<=x1&&s.a.y>=y0&&s.a.y<=y1;
+        const bool b_in=s.b.x>=x0&&s.b.x<=x1&&s.b.y>=y0&&s.b.y<=y1;
+        if(a_in&&b_in) {
+            s.flags=static_cast<std::uint8_t>(s.flags|0x10u);
+            ++disabled;
+        }
+    }
+    return disabled;
+}
+void CollisionWorld::reset_segment_flags() {
+    for(std::size_t i=0;i<segments_.size()&&i<initial_flags_.size();++i) {
+        segments_[i].flags=initial_flags_[i];
+    }
 }
 std::optional<CollisionContact> CollisionWorld::sweep_line(CollisionVec a,CollisionVec b,
         CollisionVec velocity,std::uint16_t mask,bool solid_only) const {

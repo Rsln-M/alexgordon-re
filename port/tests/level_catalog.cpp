@@ -94,7 +94,12 @@ void corpus(const char* root) {
         std::vector<std::uint16_t> first_wave;
         for(const auto& p:s.pickups())if(p.enabled)first_wave.push_back(p.spawn.star_id);
         check(first_wave.size()==1&&first_wave[0]==1,"first wave spawns coin order 1");
-        for(int i=0;i<100;++i)s.tick({});
+        check(s.wave_lifetime_ticks()==static_cast<unsigned>(map.header[4])*100U,"map2-10 wave lifetime is header[4]*100 ticks (0x410590/0x45cf90)");
+        for(unsigned i=0;i<100;++i)s.tick({});
+        std::vector<std::uint16_t> still_first;
+        for(const auto& p:s.pickups())if(p.enabled)still_first.push_back(p.spawn.star_id);
+        check(still_first.size()==1&&still_first[0]==1,"wave 1 remains active after 1.0s (not 10x shortened)");
+        for(unsigned i=100;i<s.wave_lifetime_ticks();++i)s.tick({});
         std::vector<std::uint16_t> second_wave;
         for(const auto& p:s.pickups())if(p.enabled)second_wave.push_back(p.spawn.star_id);
         check(second_wave.size()==1&&second_wave[0]==2,"expired wave 1 advances to coin order 2");

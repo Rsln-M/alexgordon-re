@@ -34,6 +34,7 @@ struct AudioTick {
     std::vector<std::string> hazard_sounds;
     std::string tutorial;
     float air = 0.0f, maximum_air = 40000.0f;
+    bool air_recharging = false;
     CollisionVec listener{};
     std::vector<CollisionVec> pickup_positions;
     std::vector<CollisionVec> checkpoint_positions;

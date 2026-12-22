@@ -1,0 +1,46 @@
+Environment: work (Ubuntu / WSL on Windows)
+Assets: /mnt/c/Users/User/Desktop/Ruslan/Alex Gordon v1.0.3 RUS
+Build: /home/user/re/alexgordon/port/build-work
+-- Configuring done (0.7s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/user/re/alexgordon/port/build-work
+[1/40] Building CXX object CMakeFiles/hazards_tests.dir/tests/hazards.cpp.o
+[2/40] Building CXX object CMakeFiles/enemies_tests.dir/tests/enemies.cpp.o
+[3/40] Building CXX object CMakeFiles/effects_tests.dir/tests/effects.cpp.o
+[4/40] Building CXX object CMakeFiles/level_route_tests.dir/tests/level_route.cpp.o
+[5/40] Building CXX object CMakeFiles/turtle_combat_tests.dir/tests/turtle_combat.cpp.o
+[6/40] Building CXX object CMakeFiles/entrance_tests.dir/tests/entrance.cpp.o
+[7/40] Building CXX object CMakeFiles/turtle_tests.dir/tests/turtles.cpp.o
+[8/40] Building CXX object CMakeFiles/hero_lifecycle_tests.dir/tests/hero_lifecycle.cpp.o
+[9/40] Building CXX object CMakeFiles/hero_hazard_tests.dir/tests/hero_hazards.cpp.o
+[10/40] Building CXX object CMakeFiles/checkpoint_tests.dir/tests/checkpoints.cpp.o
+[11/40] Building CXX object CMakeFiles/hero_tests.dir/tests/hero.cpp.o
+[12/40] Building CXX object CMakeFiles/session_tests.dir/tests/level_session.cpp.o
+[13/40] Linking CXX executable alexgordon_hero
+[14/40] Linking CXX executable host_lifecycle_tests
+[15/40] Linking CXX executable touch_input_tests
+[16/40] Linking CXX executable settings_tests
+[17/40] Linking CXX executable audio_tests
+[18/40] Linking CXX executable portable_save_tests
+[19/40] Linking CXX executable pickup_effect_tests
+[20/40] Linking CXX executable flow_menu_tests
+[21/40] Linking CXX executable player_flow_tests
+[22/40] Linking CXX executable b8f_ui_tests
+[23/40] Linking CXX executable b8g_regression_tests
+[24/40] Linking CXX executable gameplay_hud_tests
+[25/40] Linking CXX executable guidance_overlay_tests
+[26/40] Linking CXX executable guidance_tests
+[27/40] Linking CXX executable platforms_tests
+[28/40] Linking CXX executable level_catalog_tests
+[29/40] Linking CXX executable hazards_tests
+[30/40] Linking CXX executable enemies_tests
+[31/40] Linking CXX executable level_route_tests
+[32/40] Linking CXX executable effects_tests
+[33/40] Linking CXX executable turtle_combat_tests
+[34/40] Linking CXX executable entrance_tests
+[35/40] Linking CXX executable turtle_tests
+[36/40] Linking CXX executable hero_lifecycle_tests
+[37/40] Linking CXX executable hero_hazard_tests
+[38/40] Linking CXX executable checkpoint_tests
+[39/40] Linking CXX executable hero_tests
+[40/40] Linking CXX executable session_tests

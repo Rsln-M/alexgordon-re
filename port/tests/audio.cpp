@@ -94,6 +94,24 @@ void projection(const ag::AssetSource& assets) {
     climb.hero.tick=0;climb.hero.climbing_rope=true;cues.reset(climb);
     for(unsigned n=1;n<=26;++n){climb.hero.tick=n;climb.hero.position.x+=1.0f;const auto res=cues.advance(climb);
         check((n==26)?res==std::vector<std::string>{"HERO_ROPE"}:res.empty(),"rope feedback uses 260ms cadence");}
+    // M5.2: tunnel climbing feedback (0x4141c0 [snd_clime]) and explicit air_recharging flag (0x41d3c0 cBubbleSource).
+    ag::AudioTick tunnel;tunnel.hero.animation="tunnel";cues.reset(tunnel);
+    for(unsigned n=1;n<=26;++n){tunnel.hero.tick=n;tunnel.hero.position.y-=1.0f;const auto res=cues.advance(tunnel);
+        check((n==26)?res==std::vector<std::string>{"HERO_CLIME"}:res.empty(),"tunnel clime feedback uses 260ms cadence");}
+    ag::AudioTick bubble_air;bubble_air.hero.swimming=true;bubble_air.air=40000.0f;bubble_air.maximum_air=40000.0f;bubble_air.air_recharging=true;
+    check(cues.loops(bubble_air).air_charge,"explicit air_recharging flag activates HERO_AIR_CHARGE loop");
+    // M5.2: enemy periodic footstep definitions (0x44f920 [snd_step]/[snd_run]).
+    const ag::EnemyDefinitions edefs(assets);
+    check(edefs.warrior(0).snd_step.name=="MEDIUM_MONSTER_STEP"&&edefs.warrior(0).snd_step.period_ms==500&&
+          edefs.warrior(0).snd_run.name=="MEDIUM_MONSTER_STEP"&&edefs.warrior(0).snd_run.period_ms==500,
+          "dog loads [snd_step] and [snd_run] footsteps");
+    check(edefs.warrior(1).snd_step.offset_ms==200&&edefs.warrior(1).snd_run.period_ms==250,
+          "panda loads [snd_step] offset=200 and [snd_run] period=250");
+    check(edefs.warrior(6).snd_run.name=="HEDGEHOG_ATTACK"&&edefs.warrior(6).snd_run.period_ms==250,
+          "hedgehog loads [snd_run] HEDGEHOG_ATTACK");
+    const ag::TurtleDefinitions tdefs(assets);
+    check(tdefs.step_sound_name()=="SMALL_MONSTER_STEP"&&tdefs.step_sound_period_ms()==750&&tdefs.step_sound_offset_ms()==250,
+          "turtle loads [snd_step] SMALL_MONSTER_STEP period=750 offset=250");
     ag::AudioTick low_air;low_air.hero.swimming=true;low_air.air=5000.0f;low_air.maximum_air=40000.0f;cues.reset(low_air);
     for(unsigned n=1;n<=50;++n){low_air.hero.tick=n;const auto res=cues.advance(low_air);
         check((n==50)?res==std::vector<std::string>{"HERO_AIR_WARNING"}:res.empty(),"low-air warning uses 500ms cadence");}

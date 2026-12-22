@@ -7,6 +7,7 @@ AudioTick audio_tick(const LevelSession& s) {
     out.hero = s.hero().state();
     out.air = s.state().air;
     out.maximum_air = s.state().maximum_air;
+    out.air_recharging = s.air_recharging();
     out.listener = out.hero.position;
     for (const auto& e : s.events()) {
         out.pickups.push_back(e.kind);
@@ -57,6 +58,7 @@ GameplayAudio::GameplayAudio(const AssetSource& assets) {
     feedback(hero, "snd_crouch", "crouch");
     feedback(hero, "snd_stair", "stair");
     feedback(hero, "snd_rope", "rope");
+    feedback(hero, "snd_clime", "clime");
     feedback(hero, "snd_air_warning", "air_warning");
     feedback(hero, "snd_swim", "swim");
     feedback(tutorial, "snd_talk", "tutorial");
@@ -167,6 +169,8 @@ std::vector<AudioCue> GameplayAudio::advance_spatial(const AudioTick& tick) {
     const bool climb_moved = h.climbing && (h.position.x != p.position.x || h.position.y != p.position.y);
     feedback("stair", climb_moved && !h.climbing_rope);
     feedback("rope", climb_moved && h.climbing_rope);
+    const bool tunnel_moved = (h.animation == "tunnel" || h.animation == "tunnel_in") && h.position.y != p.position.y;
+    feedback("clime", tunnel_moved);
     feedback("swim", h.swimming && h.animation == "swim");
     feedback("air_warning",
              h.swimming && !h.death_requested &&
@@ -185,7 +189,8 @@ AmbientLoops GameplayAudio::loops(const AudioTick& tick) const {
     AmbientLoops out;
     if (tick.hero.swimming && !tick.hero.death_requested) {
         out.water_idle = (tick.hero.animation == "swim_idle");
-        out.air_charge = (tick.maximum_air > 0.0f && tick.air > previous_.air && tick.air < tick.maximum_air);
+        out.air_charge = tick.air_recharging ||
+                         (tick.maximum_air > 0.0f && tick.air > previous_.air && tick.air < tick.maximum_air);
     }
     return out;
 }

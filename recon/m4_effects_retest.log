@@ -1,0 +1,9 @@
+Test project /home/user/re/alexgordon/port/build-work
+    Start 20: effects_unit
+1/2 Test #20: effects_unit .....................   Passed    0.05 sec
+    Start 54: effects_corpus
+2/2 Test #54: effects_corpus ...................   Passed   42.06 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =  42.11 sec

@@ -3,8 +3,12 @@
 set -euo pipefail
 ag_project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 ag_tools_root="$ag_project_root/port/build-android-tools"
-if [[ -z "${JAVA_HOME:-}" && -x /usr/lib/jvm/java-21-openjdk/bin/java ]]; then
-    export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
+if [[ -z "${JAVA_HOME:-}" ]]; then
+    if [[ -x /usr/lib/jvm/java-21-openjdk/bin/java ]]; then
+        export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
+    elif [[ -x /usr/lib/jvm/java-21-openjdk-amd64/bin/java ]]; then
+        export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+    fi
 fi
 if [[ ! -x "$ag_tools_root/gradle-8.11.1/bin/gradle" ||
       ! -f "$ag_tools_root/sdk/platforms/android-35/android.jar" ||

@@ -12,7 +12,10 @@ std::vector<GuidanceSpawn> decode_guidance_spawns(const ObjectScene& objects) {
     for(std::size_t n=0;n<objects.scene.instances.size();++n) {
         const auto& i=objects.scene.instances[n];if(i.type!=207&&i.type!=212)continue;
         const auto& link=objects.links[n];
-        if(!i.decoded||i.original_index!=n||!i.header||i.header->parent_ref||!link.layer||
+        const bool parent_ok=!i.header?false:(i.header->parent_ref
+            ?(i.type==212&&link.parent&&objects.scene.instances.at(*link.parent).type==100)
+            :!link.parent);
+        if(!i.decoded||i.original_index!=n||!parent_ok||!link.layer||
            objects.scene.layers.at(*link.layer).parallax!=std::array<float,2>{1,1}||
            (i.geometry_present&0x3f)!=0x3f||i.geometry[6]!=0||i.geometry[4]<=0||i.geometry[5]<=0)
             throw std::runtime_error("Unsupported guidance identity/parent/layer/geometry");
@@ -20,7 +23,7 @@ std::vector<GuidanceSpawn> decode_guidance_spawns(const ObjectScene& objects) {
         const auto flags=objects.prototype_flags.at(i.prototype_index);
         if(!(flags&1)||(flags&2)||(flags&0x1000))throw std::runtime_error("Unsupported guidance prototype flags");
         GuidanceSpawn s{n,*link.layer,i.type,{i.geometry[0],i.geometry[1]},
-            {i.geometry[2],i.geometry[3],i.geometry[4],i.geometry[5]},{},{}};
+            {i.geometry[2],i.geometry[3],i.geometry[4],i.geometry[5]},{},{},link.parent};
         if(i.type==207) {
             const auto* t=scene_tag(i.tags,97);
             if(!t||t->encoding!=9||t->string_value().empty())throw std::runtime_error("Tutorial requires text key tag97");
@@ -92,8 +95,10 @@ void GuidanceSystem::tick(CollisionVec p,CollisionBounds b,const Camera& view) {
     }
     for(auto& a:secrets_)if(a.enabled&&visible(a.spawn)&&guidance_overlap(a.spawn,p,b)) {
         a.enabled=false;++secret_count_;secret_events_.push_back(a.spawn.original_index);
-        // map1-1 has no parent-linked sibling triggers. Other maps remain a
-        // rejected configuration above, rather than inventing sibling scope.
+        // 0x428d50: disable sibling cSecretTriggers in the same cFolder.
+        if(a.spawn.folder) {
+            for(auto& other:secrets_)if(other.spawn.folder&&*other.spawn.folder==*a.spawn.folder)other.enabled=false;
+        }
     }
     // 0x4888d0: increment/clamp30 while requested; decay, then clear on the
     // next tick after zero. Active prompt controls the expanded170 radius.

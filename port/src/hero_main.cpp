@@ -43,6 +43,7 @@ struct Options {
     std::string root,map="data/maps/map1-1.map",save_dir=AG_SAVE_ROOT,save_root=AG_SAVE_ROOT;
     bool inspect=false,trace=false,session_trace=false,turtle_trace=false,combat_trace=false,completion_trace=false,guidance_trace=false,smoke=false,help=false;
     unsigned ticks=1000,hz=60;
+    bool unlock_all=false;
 };
 const char* pickup_label(std::uint8_t kind) {
     switch(kind) {
@@ -96,6 +97,7 @@ Options options(int argc,char** argv) {
         else if(arg=="--completion-trace"){o.trace=true;o.completion_trace=true;}
         else if(arg=="--guidance-trace"){o.trace=true;o.guidance_trace=true;}
         else if(arg=="--smoke-test")o.smoke=true;
+        else if(arg=="--unlock-all")o.unlock_all=true;
         else if(arg=="--save-dir" || arg=="--asset-root" || arg=="--map" || arg=="--ticks" || arg=="--render-hz") {
             if(++i==argc)throw std::runtime_error("Missing value: "+arg);
             if(arg=="--save-dir")o.save_dir=argv[i];
@@ -228,7 +230,7 @@ int main(int argc,char** argv) {
     try {
         const auto o=options(argc,argv);
         if(o.help) {
-            std::cout<<"Usage: alexgordon_hero [--asset-root ROOT] [--map data/maps/map1-1.map] [--save-dir DIR]\n"
+            std::cout<<"Usage: alexgordon_hero [--asset-root ROOT] [--map data/maps/map1-1.map] [--save-dir DIR] [--unlock-all]\n"
                 "       [--inspect | --trace | --session-trace | --turtle-trace | --combat-trace | --completion-trace | --guidance-trace | --smoke-test] [--ticks N] [--render-hz N]\n"
                 "Left/right or A/D move; Space/Up/W jump; Shift walk; Ctrl crouch; Enter selects/retries; Escape pauses or goes back. Menu supports mouse and arrow keys.\n";
             return 0;
@@ -273,6 +275,7 @@ int main(int argc,char** argv) {
         }
         const ag::FlowMenu menu(assets);ag::PlayerFlow flow;ag::TouchInput touch;
         if(!catalog.empty())flow.set_campaign(&catalog,&progress);
+        flow.set_unlock_all_levels(o.unlock_all);
         flow.set_shop(&shop);
         flow.set_final_level(ag::is_final_level(active_level->map_path));
         flow.set_next_level(ag::next_normal_level(catalog,active_level->map_path)!=nullptr);
@@ -311,8 +314,12 @@ int main(int argc,char** argv) {
         catch(const std::exception& e){audio_config_status=e.what();std::cerr<<"Audio configuration: "<<e.what()<<'\n';}
         std::unique_ptr<ag::SettingsStore> settings_store;
         auto fullscreen=[&](bool enabled) {
+#ifndef __ANDROID__
             if(SDL_SetWindowFullscreen(platform.window,enabled?SDL_WINDOW_FULLSCREEN_DESKTOP:0)!=0)
                 throw std::runtime_error(std::string("Fullscreen: ")+SDL_GetError());
+#else
+            (void)enabled;
+#endif
         };
         try {
             settings_store=std::make_unique<ag::SettingsStore>(o.save_dir,o.save_root);
@@ -321,7 +328,9 @@ int main(int argc,char** argv) {
             fullscreen(settings.fullscreen);
         } catch(const std::exception& e) {
             flow.set_settings({});
+#ifndef __ANDROID__
             SDL_SetWindowFullscreen(platform.window,0);
+#endif
             std::cerr<<"Settings: "<<e.what()<<'\n';
             flow.notify(ag::ui_text(flow.active_language(),ag::UiText::NoticeSettingsUnavailable));
         }
@@ -379,8 +388,12 @@ int main(int argc,char** argv) {
                     flow.settings_applied();flow.notify(ag::ui_text(flow.active_language(),ag::UiText::NoticeSettingsSaved));
                 } catch(const std::exception& e) {
                     std::cerr<<"Settings apply: "<<e.what()<<'\n';
+#ifndef __ANDROID__
                     if(SDL_SetWindowFullscreen(platform.window,previous_settings.fullscreen?SDL_WINDOW_FULLSCREEN_DESKTOP:0)!=0)
                         std::cerr<<"Fullscreen rollback: "<<SDL_GetError()<<'\n';
+#else
+                    (void)previous_settings;
+#endif
                     flow.notify(ag::ui_text(flow.active_language(),ag::UiText::NoticeSettingsApplyFailed));
                 }
             }
@@ -529,7 +542,7 @@ int main(int argc,char** argv) {
             else lifecycle.signal(ag::HostLifecycle::Event::FocusGained);
             const bool active=focused&&lifecycle.active();
             audio->paused(!active||(!flow.playing()&&flow.screen()!=ag::FlowScreen::Settings&&!flow.menu_context()));
-            if(active)audio->music_fade(flow.menu_context()?"data/music/menu.ogg":active_level->music_path,500u);
+            if(active)audio->music_fade(flow.menu_context()?"data/music/menu.ogg":active_level->music_path,2000u);
             if(audio_status!=audio->status()) {
                 audio_status=audio->status();flow.audio_available(audio_status.empty()&&audio_config_status.empty());
                 if(!audio_status.empty())std::cerr<<"Audio: "<<audio_status<<'\n';
@@ -548,7 +561,8 @@ int main(int argc,char** argv) {
             const bool left=keys[SDL_SCANCODE_LEFT]||keys[SDL_SCANCODE_A];
             const bool right=keys[SDL_SCANCODE_RIGHT]||keys[SDL_SCANCODE_D];
             input.direction=left&&right?last_direction:right?1:left?-1:0;
-            input.jump=keys[SDL_SCANCODE_SPACE]||keys[SDL_SCANCODE_UP]||keys[SDL_SCANCODE_W];
+            const bool climbing=active_level->session.hero().state().climbing;
+            input.jump=keys[SDL_SCANCODE_SPACE]||(!climbing&&(keys[SDL_SCANCODE_UP]||keys[SDL_SCANCODE_W]));
             input.walk=keys[SDL_SCANCODE_LSHIFT]||keys[SDL_SCANCODE_RSHIFT];
             input.crouch=keys[SDL_SCANCODE_LCTRL]||keys[SDL_SCANCODE_RCTRL];
             input.vertical=(keys[SDL_SCANCODE_DOWN]||keys[SDL_SCANCODE_S]?1:0)-

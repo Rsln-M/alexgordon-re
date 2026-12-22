@@ -1,0 +1,13 @@
+Test project /home/user/re/alexgordon/port/build-work
+    Start 16: level_catalog_unit
+1/4 Test #16: level_catalog_unit ...............   Passed    0.01 sec
+    Start 33: hero_unit
+2/4 Test #33: hero_unit ........................   Passed    0.02 sec
+    Start 50: level_catalog_corpus
+3/4 Test #50: level_catalog_corpus .............   Passed  306.72 sec
+    Start 70: hero_corpus
+4/4 Test #70: hero_corpus ......................   Passed    1.74 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) = 308.50 sec

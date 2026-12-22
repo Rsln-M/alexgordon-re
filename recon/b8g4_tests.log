@@ -1,0 +1,11 @@
+Test project /home/user/re/alexgordon/port/build-work
+    Start 11: b8g_regression_unit
+1/3 Test #11: b8g_regression_unit ..............   Passed    0.00 sec
+    Start 17: platforms_unit
+2/3 Test #17: platforms_unit ...................   Passed    0.00 sec
+    Start 48: b8g_regression_corpus
+3/3 Test #48: b8g_regression_corpus ............   Passed  353.56 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) = 353.57 sec

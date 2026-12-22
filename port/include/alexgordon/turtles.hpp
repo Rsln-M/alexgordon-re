@@ -15,10 +15,15 @@ public:
     const HeroAnimationClip& idle(std::size_t n) const {return idle_.at(n);}
     const HeroAnimationClip& move() const {return move_;}
     const TurtleParameters& parameters() const {return parameters_;}
+    const std::string& step_sound_name() const {return step_sound_name_;}
+    std::uint32_t step_sound_period_ms() const {return step_sound_period_ms_;}
+    std::uint32_t step_sound_offset_ms() const {return step_sound_offset_ms_;}
 private:
     std::array<HeroAnimationClip,3> idle_;
     HeroAnimationClip move_;
     TurtleParameters parameters_;
+    std::string step_sound_name_;
+    std::uint32_t step_sound_period_ms_=0,step_sound_offset_ms_=0;
 };
 struct TurtleSpawn {
     std::size_t original_index=0;

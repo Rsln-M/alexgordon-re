@@ -23,7 +23,7 @@ void check(bool cond, const char* msg) {
 void run_unit_tests() {
     // 1. Bounded ParticlePool capacity & lifecycle expiration
     ag::ParticlePool pool(1u);
-    for (int i = 0; i < 150; ++i) {
+    for (std::size_t i = 0; i < ag::ParticlePool::kMaxEmitters + 25; ++i) {
         pool.add_continuous_emitter(ag::ParticlePreset::BubbleSmall, 10.0f, 20.0f, 0, 0, 100.0f);
     }
     check(pool.emitter_count() == ag::ParticlePool::kMaxEmitters, "emitter pool bounded at kMaxEmitters");
@@ -105,6 +105,29 @@ void run_corpus_tests(const std::string& asset_root) {
     check(cnt_214 == 1, "exact 51-map cEffectSource count = 1");
     check(cnt_1120 == 44, "exact 51-map cBubbleSource count = 44");
     check(cnt_1127 == 20, "exact 51-map cWaterCaustic count = 20");
+
+    // M4.3: Verify cWaterfall dual-texture secondary image & masked overlay + cSpike fire/lava emitters
+    {
+        const auto m15 = ag::read_map(assets.read("data/maps/map1-5.map"), "data/maps/map1-5.map");
+        const auto obj15 = ag::decode_object_scene(m15);
+        ag::EffectsScene fx15(assets, obj15);
+        check(fx15.waterfalls().size() == 14 && fx15.waterfalls().front().secondary_image != nullptr,
+              "map1-5 cWaterfall decodes secondary scrolling texture (tag 13)");
+        const auto wquads = fx15.quads(ag::Camera(fx15.waterfalls().front().geometry[0],
+                                                  fx15.waterfalls().front().geometry[1]));
+        const bool has_masked_overlay = std::any_of(wquads.begin(), wquads.end(),
+            [](const ag::SceneActorQuad& sq) { return sq.quad.mask_image != nullptr && sq.quad.repeat; });
+        check(has_masked_overlay, "cWaterfall emits masked scrolling secondary overlay quad (0x4377b0/0x402ac0)");
+
+        const auto m21 = ag::read_map(assets.read("data/maps/map2-1.map"), "data/maps/map2-1.map");
+        const auto obj21 = ag::decode_object_scene(m21);
+        ag::EffectsScene fx21(assets, obj21);
+        check(fx21.particles().emitter_count() > 0, "map2-1 registers continuous fire/lava emitters (cSpike 0x448980)");
+        for (int t = 0; t < 15; ++t) {
+            fx21.tick({0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f, 32.0f, 32.0f});
+        }
+        check(fx21.particles().active_particle_count() > 0, "map2-1 continuous emitters spawn active particles");
+    }
 
     // Representative LevelSession + EffectsScene tick & reset determinism
     std::size_t total_session_fx_quads = 0;

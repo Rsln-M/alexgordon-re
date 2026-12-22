@@ -44,6 +44,8 @@ public:
     void set_campaign(const std::vector<LevelEntry>* catalog,const CampaignProgress* progress) {
         catalog_=catalog;progress_=progress;
     }
+    void set_unlock_all_levels(bool unlock_all) {unlock_all_levels_=unlock_all;}
+    bool unlock_all_levels() const {return unlock_all_levels_;}
     void set_shop(const ShopState* shop) {shop_=shop;}
     void set_level_summary(LevelSummary summary) {summary_=std::move(summary);}
     const LevelSummary& level_summary() const {return summary_;}
@@ -99,7 +101,7 @@ private:
     LevelSummary summary_;
     unsigned selection_=0,overworld_world_=1,selected_shop_category_=0,ending_slide_=0;
     bool barrier_=true,release_=true,continue_=false,has_next_level_=false,final_level_=false;
-    bool audio_available_=true;
+    bool audio_available_=true,unlock_all_levels_=false;
     SimulationClock clock_;
     void set(FlowScreen);
 };

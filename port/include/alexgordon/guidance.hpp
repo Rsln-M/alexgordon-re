@@ -10,6 +10,7 @@ struct GuidanceSpawn {
     CollisionVec position;
     CollisionBounds bounds;
     std::string key,text;
+    std::optional<std::size_t> folder;
 };
 std::vector<GuidanceSpawn> decode_guidance_spawns(const ObjectScene&);
 // Strict rectangle overlap: 0x428d50; tutorial expansion 0x4783f0.
